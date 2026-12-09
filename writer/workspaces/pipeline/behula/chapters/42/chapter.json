@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the paradoxical nature of triumph—is it catharsis or merely a temporary cessation of sustained warfare?",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter contrasts sharply with previous focus on struggle; it concentrates entirely on the dense aftermath and the philosophical weight carried by hard-won peace."
   },
   "draft": {
-    "sha256": "9aefd24c8f75fdf8daea3e7169ddc7f8f24bb13d8bdda663e8d9ee0555315e50",
-    "written_at": "2026-11-16T05:49:19.040547+00:00",
-    "origin": "write"
+    "sha256": "4909073b7c088b4d7f6586bcc082dd596a96744f881a4195fe70ef474822046f",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "d239cd96e6b96313b57978cc3c36be60cc2b0b0c1bbfef304937da5e36c28f33",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

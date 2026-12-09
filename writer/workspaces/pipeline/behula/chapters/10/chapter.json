@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the subtle, non-verbal exchange between husband and wife upon reunion—a dialect of shared trauma and triumph.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter shifts from the sustained tension of endurance (previous segments) to a focused, pressurized scene of consummated relief and its immediate philosophical implications."
   },
   "draft": {
-    "sha256": "ca89d2600abe02fbcf3c881f092519ae70233a56b10e97a3ebc42a2f38e6835f",
-    "written_at": "2026-11-16T04:12:56.833128+00:00",
-    "origin": "write"
+    "sha256": "5d973707ed92d07b0753ba414600e2926ee262a0fa253a7918239a0aa1d2c2d1",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "a30ec22835fc48152d4ee602161cbc8df94a9569c46022f2b3255323741e79c4",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

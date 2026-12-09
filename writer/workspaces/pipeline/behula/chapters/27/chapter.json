@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The poem centers on the acoustic quality of reunion—the resonance between two separated souls rather than visual splendor.",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter focuses on the philosophical aftermath and ontological validation of their union, moving beyond simple narrative closure towards defining what enduring presence means."
   },
   "draft": {
-    "sha256": "58d14d604f36e414428b8db44010378921f2961a99ff621a15d24d492db5dfab",
-    "written_at": "2026-11-16T05:03:54.152533+00:00",
-    "origin": "write"
+    "sha256": "a54930408964f415d498b9b5806d9bb24658ae3c81ec7579036ee8276e492fd8",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "0f3928cc881865e3931b78731ba5d0999c92d9798ef2a528cd766779d7884f29",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -67,22 +67,78 @@ namespace XZen.AI.Workflows.genai.agent
             var fullRoot = TrimTrailingSeparator(Path.GetFullPath(root));
             var candidate = TrimTrailingSeparator(Path.GetFullPath(Path.Combine(fullRoot, relativePath)));
 
-            if (string.Equals(candidate, fullRoot, StringComparison.OrdinalIgnoreCase))
-            {
-                return candidate;
-            }
-
-            // A bare "StartsWith(root)" would accept "C:\workspace-evil" for root "C:\workspace".
-            var prefix = fullRoot.EndsWith(Path.DirectorySeparatorChar)
-                ? fullRoot
-                : fullRoot + Path.DirectorySeparatorChar;
-
-            if (!candidate.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            if (!IsInside(fullRoot, candidate))
             {
                 throw new AgentToolException($"'{relativePath}' is outside the workspace.");
             }
 
+            // A junction or symlink planted inside the workspace can still point at the rest of the disk, so
+            // the real target of every segment has to be inside as well.
+            if (!IsInside(fullRoot, RealPath(fullRoot, candidate)))
+            {
+                throw new AgentToolException($"'{relativePath}' resolves outside the workspace.");
+            }
+
             return candidate;
+        }
+
+        /// <summary>
+        /// Separator-aware containment test. A bare <c>StartsWith(root)</c> would accept
+        /// <c>C:\workspace-evil</c> for the root <c>C:\workspace</c>.
+        /// </summary>
+        private static bool IsInside(string root, string path)
+        {
+            if (string.Equals(path, root, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            var prefix = root.EndsWith(Path.DirectorySeparatorChar)
+                ? root
+                : root + Path.DirectorySeparatorChar;
+
+            return path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Walks the path one segment at a time from <paramref name="root"/>, dereferencing every link it
+        /// meets, so a link anywhere below the root cannot be used to step outside it.
+        /// </summary>
+        private static string RealPath(string root, string path)
+        {
+            var relative = Path.GetRelativePath(root, path);
+            if (relative is "." or "")
+            {
+                return root;
+            }
+
+            var current = root;
+            foreach (var segment in relative.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+            {
+                current = Dereference(Path.Combine(current, segment));
+            }
+
+            return TrimTrailingSeparator(current);
+        }
+
+        /// <summary>Final target of a link, or the path itself when it is not one (or does not exist yet).</summary>
+        private static string Dereference(string path)
+        {
+            try
+            {
+                FileSystemInfo info = Directory.Exists(path) ? new DirectoryInfo(path) : new FileInfo(path);
+                if (!info.Exists)
+                {
+                    return path;
+                }
+
+                var target = info.ResolveLinkTarget(returnFinalTarget: true);
+                return target is null ? path : TrimTrailingSeparator(Path.GetFullPath(target.FullName));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                return path;
+            }
         }
 
         /// <summary>

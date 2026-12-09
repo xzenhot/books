@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
@@ -37,6 +38,8 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
     private bool _thinkingDirty;
     private string _input = string.Empty;
     private string? _selectedModel;
+    private string? _workspace;
+    private bool _toolsStale;
     private string _status = string.Empty;
     private bool _isBusy;
     private bool _disposed;
@@ -50,6 +53,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
     {
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         _provider = ChatProviderRegistry.Create(settings);
+        _workspace = NormalizeWorkspace(settings.WorkspaceRoot);
         _selectedModel = string.IsNullOrWhiteSpace(settings.Model) ? null : settings.Model;
         _status = $"Connecting to {_provider.DisplayName}…";
 
@@ -102,6 +106,37 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
     /// <summary>Folder the current session is written to.</summary>
     public string SessionFolder => ChatHistoryStore.FolderOf(_session.Name);
 
+    /// <summary>
+    /// Folder the shell has open. The assistant is confined to it: its file tools refuse anything outside,
+    /// and the model is told about it in the system prompt.
+    /// </summary>
+    public string? Workspace
+    {
+        get => _workspace;
+        private set
+        {
+            if (!Set(ref _workspace, value)) return;
+            OnPropertyChanged(nameof(HasWorkspace));
+            OnPropertyChanged(nameof(WorkspaceLabel));
+            OnPropertyChanged(nameof(WorkspaceHint));
+            OnPropertyChanged(nameof(CanUseTools));
+        }
+    }
+
+    /// <summary>False when no folder is open, in which case the assistant gets no file access at all.</summary>
+    public bool HasWorkspace => _workspace is not null;
+
+    /// <summary>Short name of the workspace for the status bar.</summary>
+    public string WorkspaceLabel => _workspace is null
+        ? "no workspace"
+        : Path.GetFileName(_workspace.TrimEnd(Path.DirectorySeparatorChar)) is { Length: > 0 } name
+            ? name
+            : _workspace;
+
+    public string WorkspaceHint => _workspace is null
+        ? "Open a folder to let the assistant read it"
+        : $"The assistant may only read files under {_workspace}";
+
     public string ProviderName => _provider.DisplayName;
 
     public string Endpoint => _provider.Endpoint;
@@ -140,13 +175,13 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
             if (_settings.ToolsEnabled == value) return;
             _settings.ToolsEnabled = value;
             _settings.Save();
-            RebuildProvider();
+            ApplyWorkspaceTools();
             OnPropertyChanged();
         }
     }
 
-    /// <summary>True when the bound backend can actually run tools, so the toggle can be disabled.</summary>
-    public bool CanUseTools => _provider.SupportsTools;
+    /// <summary>True when the bound backend can run tools and there is a folder to confine them to.</summary>
+    public bool CanUseTools => _provider.SupportsTools && HasWorkspace;
 
     /// <summary>One line describing what the pane is doing or why it is idle.</summary>
     public string Status
@@ -290,7 +325,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 
         try
         {
-            var request = new ChatRequest(_selectedModel!, _conversation.ToList(), _settings.SystemPrompt);
+            var request = new ChatRequest(_selectedModel!, _conversation.ToList(), BuildSystemPrompt());
             var stream = _settings.ToolsEnabled && _provider.SupportsTools && _provider.Tools.Count > 0
                 ? _provider.StreamAgentAsync(request, _settings.MaxAgentSteps, _cancellation.Token)
                 : _provider.StreamAsync(request, _cancellation.Token);
@@ -387,6 +422,13 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
             _cancellation = null;
             _reply = null;
             IsBusy = false;
+
+            if (_toolsStale)
+            {
+                _toolsStale = false;
+                ApplyWorkspaceTools();
+            }
+
             SaveSession();
             ContentChanged?.Invoke(this, EventArgs.Empty);
         }
@@ -445,6 +487,41 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         ContentChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>
+    /// Points the assistant at the folder the shell has open. Called whenever the user opens another folder,
+    /// so the agent always answers about the folder in front of them and never about a stale one.
+    /// </summary>
+    public void SetWorkspace(string? path)
+    {
+        var normalized = NormalizeWorkspace(path);
+        if (string.Equals(_workspace, normalized, StringComparison.OrdinalIgnoreCase)) return;
+
+        Workspace = normalized;
+        _settings.WorkspaceRoot = normalized ?? string.Empty;
+        _settings.Save();
+
+        if (IsBusy)
+        {
+            // The running request keeps the root it started with; swap the tools in as soon as it finishes.
+            _toolsStale = true;
+        }
+        else
+        {
+            ApplyWorkspaceTools();
+        }
+
+        Status = normalized is null
+            ? "No folder is open, so the assistant has no file access."
+            : $"Workspace: {normalized}";
+    }
+
+    /// <summary>Repoints the sandbox at the current workspace without recreating the model client.</summary>
+    private void ApplyWorkspaceTools()
+    {
+        _provider.ReplaceTools(ChatProviderRegistry.BuildTools(_settings));
+        OnPropertyChanged(nameof(CanUseTools));
+    }
+
     private void ResetTranscript()
     {
         Messages.Clear();
@@ -464,7 +541,8 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         _session.Provider = _provider.DisplayName;
         _session.Endpoint = _provider.Endpoint;
         _session.Model = _selectedModel ?? string.Empty;
-        _session.SystemPrompt = _settings.SystemPrompt;
+        _session.SystemPrompt = BuildSystemPrompt();
+        _session.Workspace = _workspace ?? string.Empty;
         _session.Messages = [.. _conversation];
         _session.Transcript =
         [
@@ -622,35 +700,42 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         return builder.ToString();
     }
 
-    private void RebuildProvider()
+    /// <summary>
+    /// The configured prompt plus a paragraph that pins the model to the open folder. Without it a local model
+    /// happily invents absolute paths; with it, "read the manuscript" means the manuscript in the workspace.
+    /// </summary>
+    private string BuildSystemPrompt()
     {
-        if (IsBusy) return;
+        var prompt = _settings.SystemPrompt?.Trim() ?? string.Empty;
+
+        if (_workspace is null)
+        {
+            return prompt +
+                "\n\nNo workspace folder is open, so you have no file access. Ask the user to open a folder " +
+                "before discussing the contents of any file.";
+        }
+
+        return prompt +
+            $"\n\nThe workspace is the folder the user has open: {_workspace}" +
+            "\nAll file paths you list, read or write are relative to that folder. You cannot see anything " +
+            "outside it and you must not try: if a request needs a file elsewhere, say so and ask the user " +
+            "to open that folder instead.";
+    }
+
+    /// <summary>Absolute existing folder for <paramref name="path"/>, or null when there is no usable workspace.</summary>
+    private static string? NormalizeWorkspace(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return null;
 
         try
         {
-            _provider.Dispose();
+            var full = Path.GetFullPath(path.Trim());
+            return Directory.Exists(full) ? full : null;
         }
-        catch (Exception)
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException)
         {
-            // Disposal is best effort; a new provider replaces this one either way.
+            return null;
         }
-
-        try
-        {
-            _provider = ChatProviderRegistry.Create(_settings);
-        }
-        catch (ChatProviderException ex)
-        {
-            Status = ex.Message;
-            OnPropertyChanged(nameof(ProviderName));
-            OnPropertyChanged(nameof(Endpoint));
-            OnPropertyChanged(nameof(CanUseTools));
-            return;
-        }
-
-        OnPropertyChanged(nameof(ProviderName));
-        OnPropertyChanged(nameof(Endpoint));
-        OnPropertyChanged(nameof(CanUseTools));
     }
 
     private bool Set<T>(ref T field, T value, [CallerMemberName] string? name = null)

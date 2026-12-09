@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the quiet exhaustion required to perform strength in public while feeling crumbling internally.",
@@ -110,8 +110,15 @@
     "variety_note": "Unlike previous chapters which focused on initial shock or external judgment, this chapter focuses specifically on the metabolic cost—the active energy expenditure—of maintaining symbolic fortitude against constant societal attrition."
   },
   "draft": {
-    "sha256": "3853a415d4a8e33c1f98850bc90b01ec4163ccbf3b647472d8dbca344da6892b",
-    "written_at": "2026-11-16T07:24:20.847427+00:00",
-    "origin": "write"
+    "sha256": "85f4583fa59be692863380d2fdc4efcb18ec3ba5ef34999ad63d322280f02ca7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "c893f13e1475fab77475c2c104bab5cd38d5f01428b4faeb2728fbde48c1801f",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

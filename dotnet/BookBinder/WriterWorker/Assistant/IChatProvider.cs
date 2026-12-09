@@ -33,6 +33,12 @@ public interface IChatProvider : IDisposable
     /// <summary>Tools handed to the model when the agent loop is enabled. May be empty.</summary>
     IReadOnlyList<IAgentTool> Tools { get; }
 
+    /// <summary>
+    /// Swaps the tool set without rebuilding the client, which is how the pane follows the user into another
+    /// workspace. Callers must not do this while a request is streaming.
+    /// </summary>
+    void ReplaceTools(IReadOnlyList<IAgentTool> tools);
+
     /// <summary>Lists the models installed on the host.</summary>
     Task<IReadOnlyList<string>> GetModelsAsync(CancellationToken cancellationToken = default);
 

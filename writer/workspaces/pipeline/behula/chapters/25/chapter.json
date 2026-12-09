@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "আলো-আঁধারির মিলনকে শুধুমাত্র 'শান্তি' নয়, বরং একটি নতুন, উচ্চতর 'জ্যোতির্বিদ্যার স্থিতাবস্থা' হিসেবে বর্ণনা করা—যেখানে সংঘর্ষের পরেও গতিশীলতা বিদ্যমান।",
@@ -108,8 +108,15 @@
     "variety_note": "এই পর্বটি পার্শ্ববর্তী অধ্যায়গুলোর আবেগঘন বর্ণনা থেকে সরে এসে, বিজয়ের পর সৃষ্ট দার্শনিক স্থিতি এবং সেই স্থিতি যে কতটা ভঙ্গুর হতে পারে—সেদিকে মনোনিবেশ করবে। এখানে কোনো নতুন বাহ্যিক ঘটনার প্রয়োজন নেই; কেবল অন্তঃস্থ পরিবর্তন যথেষ্ট।"
   },
   "draft": {
-    "sha256": "5875118c6060159184df5748c5dec4b99287733e7b51bfe4961a0924fdec5354",
-    "written_at": "2026-11-16T04:57:46.806813+00:00",
-    "origin": "write"
+    "sha256": "b5db409fc7d38034a0999f322438536ac8a6ec9c7bf914e9f99c12436be34579",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "6831821b2570c7274dcee857c7fa22bdfc03236238cbdd3d4fff762ea188b147",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

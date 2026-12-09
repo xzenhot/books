@@ -51,7 +51,10 @@ public sealed class ChatAssistantSettings
     /// <summary>When true the <c>write_file</c> tool is offered as well.</summary>
     public bool AllowFileWrite { get; set; }
 
-    /// <summary>Folder the file tools are sandboxed to. Empty means the user's Documents folder.</summary>
+    /// <summary>
+    /// Folder the assistant is allowed to look at, normally the folder the shell has open. Empty means no
+    /// workspace, in which case the file tools are not offered at all — the agent never reads outside it.
+    /// </summary>
     public string WorkspaceRoot { get; set; } = string.Empty;
 
     /// <summary>How many model turns a single agent request may take.</summary>
@@ -59,19 +62,26 @@ public sealed class ChatAssistantSettings
 
     public static string FilePath => AppStorage.PathFor(AppStorage.AssistantFileName);
 
-    /// <summary>Absolute, existing folder the tools operate in.</summary>
+    /// <summary>
+    /// Absolute folder the tools operate in, or an empty string when no workspace is open. There is no
+    /// fallback: without a workspace the assistant gets no file access rather than access to a guessed folder.
+    /// </summary>
     public string ResolveWorkspaceRoot()
     {
-        var candidate = string.IsNullOrWhiteSpace(WorkspaceRoot)
-            ? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
-            : WorkspaceRoot.Trim();
-
-        if (string.IsNullOrWhiteSpace(candidate))
+        if (string.IsNullOrWhiteSpace(WorkspaceRoot))
         {
-            candidate = AppStorage.Folder;
+            return string.Empty;
         }
 
-        return candidate;
+        try
+        {
+            var full = Path.GetFullPath(WorkspaceRoot.Trim());
+            return Directory.Exists(full) ? full : string.Empty;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException)
+        {
+            return string.Empty;
+        }
     }
 
     public static ChatAssistantSettings Load()

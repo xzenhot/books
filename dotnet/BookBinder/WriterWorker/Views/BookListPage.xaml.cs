@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -10,6 +12,7 @@ using Microsoft.Win32;
 
 using WriterWorker.Controller;
 using WriterWorker.Models;
+using WriterWorker.Parser.BacklogParser.Commands;
 using WriterWorker.Parser.PipelineParser.Commands;
 using WriterWorker.Parser.PublishedParser.Commands;
 using WriterWorker.Themes;
@@ -18,15 +21,18 @@ namespace WriterWorker.Views
 {
     /// <summary>
     /// Lists the books of a pipeline root (defaults to the pipeline folder of the current
-    /// workspace) and opens the selected book in a <see cref="BookPage"/> tab, and lists the
-    /// published editions of a published root and opens them in a <see cref="BookViewPage"/> tab.
+    /// workspace) and opens the selected book in a <see cref="BookPage"/> tab, lists the books that
+    /// are still only a plan in the backlog root, and lists the published editions of a published
+    /// root and opens them in a <see cref="BookViewPage"/> tab.
     /// </summary>
     public partial class BookListPage : UserControl, INotifyPropertyChanged, IBookPage
     {
         private readonly IBookPageHost? _host;
         private readonly BookReadCommand _reader = new();
+        private readonly BacklogReadCommand _backlogReader = new();
         private readonly PublishedReadCommand _publishedReader = new();
         private string _rootFolderText = string.Empty;
+        private string _backlogRootFolderText = string.Empty;
         private string _publishedRootFolderText = string.Empty;
 
         public BookListPage()
@@ -35,8 +41,8 @@ namespace WriterWorker.Views
         }
 
         /// <param name="rootFolder">
-        /// Folder of the main window. A book folder, a workspaces folder or a pipeline folder are
-        /// all accepted; when null the pipeline folder is located automatically.
+        /// Folder of the main window. A book folder, a workspaces folder, or a pipeline, backlog or
+        /// published folder are all accepted; when null the folders are located automatically.
         /// </param>
         /// <param name="host">Host that shows the book pages as tabs.</param>
         public BookListPage(string? rootFolder, IBookPageHost? host)
@@ -47,13 +53,17 @@ namespace WriterWorker.Views
             DataContext = this;
 
             _reader.BooksLoaded += (_, _) => UpdateTitle();
+            _backlogReader.BooksLoaded += (_, _) => UpdateTitle();
             _publishedReader.EditionsLoaded += (_, _) => UpdateTitle();
 
             // The commands resolve the roots themselves (a selected book, a workspaces folder, a
-            // pipeline/published folder, or the folder located automatically), so the page only
-            // shows the folder that was actually read.
+            // pipeline/backlog/published folder, or the folder located automatically), so the page
+            // only shows the folder that was actually read.
             _reader.Read(rootFolder);
             RootFolderText = _reader.RootFolder ?? rootFolder ?? string.Empty;
+
+            _backlogReader.Read(rootFolder);
+            BacklogRootFolderText = _backlogReader.RootFolder ?? string.Empty;
 
             _publishedReader.Read(null);
             PublishedRootFolderText = _publishedReader.RootFolder ?? string.Empty;
@@ -62,6 +72,9 @@ namespace WriterWorker.Views
         /// <summary>Reads the book plans of the pipeline root; the pipeline grid binds to it.</summary>
         public object Reader => _reader;
 
+        /// <summary>Reads the plans of the backlog root; the backlog grid binds to it.</summary>
+        public object BacklogReader => _backlogReader;
+
         /// <summary>Reads the editions of the published root; the published grid binds to it.</summary>
         public object PublishedReader => _publishedReader;
 
@@ -69,16 +82,23 @@ namespace WriterWorker.Views
         {
             get
             {
-                var pipeline = _reader.BookCount;
-                var published = _publishedReader.EditionCount;
-
-                return (pipeline, published) switch
+                var counts = new List<string>();
+                if (_reader.BookCount > 0)
                 {
-                    (0, 0) => "Books",
-                    (0, _) => $"Books ({published} published)",
-                    (_, 0) => $"Books ({pipeline})",
-                    _ => $"Books ({pipeline} + {published} published)",
-                };
+                    counts.Add(_reader.BookCount.ToString(CultureInfo.InvariantCulture));
+                }
+
+                if (_backlogReader.BookCount > 0)
+                {
+                    counts.Add($"{_backlogReader.BookCount.ToString(CultureInfo.InvariantCulture)} backlog");
+                }
+
+                if (_publishedReader.EditionCount > 0)
+                {
+                    counts.Add($"{_publishedReader.EditionCount.ToString(CultureInfo.InvariantCulture)} published");
+                }
+
+                return counts.Count == 0 ? "Books" : $"Books ({string.Join(" + ", counts)})";
             }
         }
 
@@ -107,6 +127,22 @@ namespace WriterWorker.Views
                 _rootFolderText = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CreatedOn));
+            }
+        }
+
+        /// <summary>Folder the backlog books are read from.</summary>
+        public string BacklogRootFolderText
+        {
+            get => _backlogRootFolderText;
+            set
+            {
+                if (string.Equals(_backlogRootFolderText, value, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                _backlogRootFolderText = value;
+                OnPropertyChanged();
             }
         }
 
@@ -188,6 +224,63 @@ namespace WriterWorker.Views
                 Title = book.DisplayName,
                 Glyph = BookGlyphs.Book,
                 Key = $"book:{book.FolderPath}",
+                Content = new BookPage(book.FolderPath, _host),
+            });
+        }
+
+        private void BacklogBrowse_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFolderDialog
+            {
+                Title = "Select the backlog folder",
+                Multiselect = false,
+                InitialDirectory = _backlogReader.RootFolder ?? BacklogRootFolderText,
+            };
+
+            if (dialog.ShowDialog(Window.GetWindow(this)) != true)
+            {
+                return;
+            }
+
+            BacklogRootFolderText = dialog.FolderName;
+            _backlogReader.Read(BacklogRootFolderText);
+        }
+
+        private void BacklogRefresh_Click(object sender, RoutedEventArgs e) => _backlogReader.Read(BacklogRootFolderText);
+
+        private void BacklogOpen_Click(object sender, RoutedEventArgs e) => OpenSelectedBacklogBook();
+
+        private void BacklogRootBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter)
+            {
+                return;
+            }
+
+            _backlogReader.Read(BacklogRootFolderText);
+            e.Handled = true;
+        }
+
+        private void BacklogGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+            {
+                OpenSelectedBacklogBook();
+            }
+        }
+
+        private void OpenSelectedBacklogBook()
+        {
+            if (BacklogGrid.SelectedItem is not BookListEntry book)
+            {
+                return;
+            }
+
+            _host?.ShowPage(new BookPageRequest
+            {
+                Title = book.DisplayName,
+                Glyph = BookGlyphs.Book,
+                Key = $"backlog:{book.FolderPath}",
                 Content = new BookPage(book.FolderPath, _host),
             });
         }

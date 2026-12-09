@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "বিজয়কে 'পূনঃস্থাপন' হিসেবে দেখা, যেখানে সম্পর্কটি ফিরে আসে কিন্তু আগের মতো সরল বা ত্রুটিমুক্ত নয়; এটি অতীত ট্রমার সাথে এক নতুন সংমিশণ।",
@@ -112,8 +112,15 @@
     "variety_note": "এই পর্বটি অন্যান্য প্রতিবেশী পর্বগুলি থেকে ভিন্নভাবে শেষ হয়; এটি চূড়ান্ত মিলন বা জয় না দেখিয়ে সেই জয়ের পরের দীর্ঘশ্বাস এবং টিকে থাকার দার্শনিক ভার নিয়ে শুরু করে।"
   },
   "draft": {
-    "sha256": "d6771b33fccfaa2ad8a4327df6604a281727ab38a88a51bfeb16367a24f11824",
-    "written_at": "2026-11-16T05:06:57.655166+00:00",
-    "origin": "write"
+    "sha256": "2aabaeb887e15d8400183ff4db67dfde3dc002267064459c5372e1898240d55e",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "ca00e604a505989c01378886fa382aa93281daa4cfc6d120cb647dc141bf6f04",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

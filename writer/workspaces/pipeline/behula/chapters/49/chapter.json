@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The reunion is depicted not through grand gestures, but via the minute, painstaking mending of a single worn thread within their shared garment.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter pivots entirely away from external conflict towards internal resolution; unlike neighbours focusing on the struggle itself, this sequence focuses intensely on the *residue* and the *new equilibrium* that follows ultimate overcoming."
   },
   "draft": {
-    "sha256": "71e7b8985423cecd48889394f5b0546505fb7459413b3118761993fe43c0443c",
-    "written_at": "2026-11-16T06:09:26.947176+00:00",
-    "origin": "write"
+    "sha256": "8ae497c5e7b4051082f9bfcc2945d593b6143c5bb92a00fddabc6987d6b57739",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "dce7d2dd1b4d7c3b5ceba1783420dfe5e36b350690f1b56e5303d7636da208f0",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

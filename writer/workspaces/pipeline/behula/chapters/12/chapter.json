@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The sonic layering: Prioritizing the hard, percussive sounds (ক/ট/ড) to embody societal friction before allowing softer vowels to represent internal release.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter shifts focus from intimate struggle (previous chapters) to sociological resonance; it is about transforming personal pain into a palpable, shared cultural frequency rather than achieving singular dramatic resolution."
   },
   "draft": {
-    "sha256": "47865c0137b244f6fc266df1421c9aa697d61b831552ff9ca589d60292616ea9",
-    "written_at": "2026-11-16T04:18:37.640227+00:00",
-    "origin": "write"
+    "sha256": "77bd708fcbddb040c084fd3ae6a6edabbfca1773f711f4b657a639e042610606",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "4cf505e4141a8da1f6af569aba8b8bfeb89107fb0b755fa44d190af1507777d5",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

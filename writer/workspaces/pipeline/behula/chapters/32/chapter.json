@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The nature of the 'correction': Is the universe repairing a flaw, or is the reunion itself creating a new, necessary instability in the social order?",
@@ -114,8 +114,15 @@
     "variety_note": "Unlike earlier chapters focused on the struggle's intensity (the fire/abyss), this chapter focuses on the residual texture—the silent resonance and profound weight accompanying absolute resolution."
   },
   "draft": {
-    "sha256": "b17f92c8d886c6da716d19030a9ea42d8f3610886f9107fd63dcb990ee710eee",
-    "written_at": "2026-11-16T05:17:35.916639+00:00",
-    "origin": "write"
+    "sha256": "e487632171f304e4c7723caf23175df90fdf7c70176d69d3d92f8d9666f26831",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "6eeae6160f4ff52402124e0cf65fb0c6c85a47461becdf8b324e79a5e4389386",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

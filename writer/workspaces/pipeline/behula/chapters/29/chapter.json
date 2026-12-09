@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing entirely on the 'pigment' of her resilience—how the physical markers of suffering (scars, weariness) become the most luminous features upon reunion.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter moves past the immediate action of reunion (seen in earlier segments) into a deep meditation on what that reunion structurally and philosophically means for existence, embracing an unsettling ambiguity rather than pure triumph."
   },
   "draft": {
-    "sha256": "9776817b619af9af73a09ca6708f375924a679e1484f4363cbbffbe06253fd4f",
-    "written_at": "2026-11-16T05:09:38.094849+00:00",
-    "origin": "write"
+    "sha256": "1bcaa23c59070d9629af5f255292017f60e1794d8ae43618058f875480708db3",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5782884a9c96353d6942ca594e0c5a16d6dc2ef76e73a92fddbeb363431cfff5",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

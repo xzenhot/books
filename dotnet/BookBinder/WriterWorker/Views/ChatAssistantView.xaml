@@ -423,7 +423,7 @@
                                   FontSize="11"
                                   IsChecked="{Binding ToolsEnabled, Mode=TwoWay}"
                                   IsEnabled="{Binding CanUseTools}"
-                                  ToolTip="Let the model read files in the workspace while it answers" />
+                                  ToolTip="{Binding WorkspaceHint}" />
                     </StackPanel>
 
                     <Button Grid.Column="1"
@@ -445,6 +445,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Grid.Column="0"
@@ -453,6 +454,16 @@
                            TextTrimming="CharacterEllipsis" />
 
                 <TextBlock Grid.Column="1"
+                           Margin="10,0,0,0"
+                           MaxWidth="90"
+                           FontFamily="Consolas"
+                           FontSize="10"
+                           Foreground="{DynamicResource MutedTextBrush}"
+                           Text="{Binding WorkspaceLabel}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding WorkspaceHint}" />
+
+                <TextBlock Grid.Column="2"
                            Margin="10,0,0,0"
                            FontFamily="Consolas"
                            FontSize="10"

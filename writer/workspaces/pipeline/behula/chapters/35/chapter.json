@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing solely on the *sound* of silence following the reunion: treating the resulting quiet as louder and more complex than any previous clamor.",
@@ -111,8 +111,15 @@
     "variety_note": "This chapter differs from its predecessors by moving decisively into the aftermath, focusing less on 'how' she survived and more on the philosophical texture of having won—a quiet confrontation between achieved peace and enduring systemic critique."
   },
   "draft": {
-    "sha256": "f5efac83c7117ea6214c13b3ff3a4be4ec333ad52fa7ce209a40d337c7c5564c",
-    "written_at": "2026-11-16T05:27:27.491807+00:00",
-    "origin": "write"
+    "sha256": "046b830b0dd1733142b721fae2d265036b6aac8aa1631f7a8434a7ec76cd0545",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "86255d8eb50d706f22666757555ee2c9186dee41c906ca7ee9b413cf36fd3b53",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

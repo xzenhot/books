@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the ritualistic adherence to tradition not as pure piety, but as a complex, sometimes oppressive social mechanism that paradoxically demands individual spiritual transgression (the turning point).",
@@ -112,8 +112,15 @@
     "variety_note": "Unlike previous chapters that dealt with personal grief or internal strength, this segment focuses externally, using the rigid social body politic as its primary antagonist against her inner luminescence."
   },
   "draft": {
-    "sha256": "a615db9a6782c1eefdf9df75fc84efba76bf3c069999957c65a8135c33447943",
-    "written_at": "2026-11-16T04:08:53.427070+00:00",
-    "origin": "write"
+    "sha256": "25fa39839d599ffe54888907291a9e3043bc54509e182f92b23e328191590adf",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "c52dc9fcbfbcf5f7021feb3a8a449e0f911b3721d1c274ccc643e88902fcfe0a",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

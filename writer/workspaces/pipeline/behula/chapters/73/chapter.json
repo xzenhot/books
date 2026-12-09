@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the 'thread' metaphor: Tracking a single, fine line (a thread of faith/dignity) woven through every act of endurance, with each segment showing the thread being drawn tighter or strained to breaking point.",
@@ -112,8 +112,15 @@
     "variety_note": "Where previous chapters focused on the *consequences* of grief (শূন্যতার অতল) or external trials, this chapter deepens into the *mechanism* of survival: how inner fortitude actively shapes and repurposes external suffering."
   },
   "draft": {
-    "sha256": "5de70424075a99f36ef54e6f609dc11f582d534d2c63137aeae6a21f28f78ddc",
-    "written_at": "2026-11-16T07:18:48.506316+00:00",
-    "origin": "write"
+    "sha256": "3758d3df035741fd4c12c931f145bfe912bfa42c9b0397e94f162149ce077e17",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "82757f52b2cadeb25c3c33b87258ab1e06a19f0d206e08ce41bf88f1e6e83c9d",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

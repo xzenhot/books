@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "স্থির বা অব্যক্ত দর্শকের প্রতি সরাসরি সম্বোধন (দেয়ালের উদ্দেশ্যে বলা কবিতা), যেখানে উত্তর প্রত্যাশিত কিন্তু কখনোই আসে না।",
@@ -113,8 +113,15 @@
     "variety_note": "এই পর্বটি পূর্ববর্তী সংগ্রাম পর্বগুলো থেকে সরে এসে সম্পূর্ণ অভ্যন্তরীণ মনোবিশ্লেষণের দিকে ঝুঁকছে; এখানে প্রধান মনোযোগ বাহ্যিক ঘটনা নয়, বরং অন্তরের 'অগ্নির দীপশিখা' এবং তার 주변ের গাঢ় অন্ধকারময় শূন্যতার দার্শনিক সংলাপ নির্মাণে দেওয়া হচ্ছে।"
   },
   "draft": {
-    "sha256": "93ef9bfba47ac1c86406e216bbd1c9fae70363f11192557f7726c24ab70b4a5f",
-    "written_at": "2026-11-16T06:35:03.460106+00:00",
-    "origin": "write"
+    "sha256": "48355c4e1946400c535346c35738f3caa51d2852e494e5cff108b583019ec49b",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "7fb21c5e20301b38903e59d908e851154a61915a66c1b4a1ae7692f4fb580671",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

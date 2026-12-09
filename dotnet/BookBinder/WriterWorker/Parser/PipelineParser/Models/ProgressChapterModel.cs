@@ -33,8 +33,10 @@ internal sealed class ProgressChapterModel
     [JsonPropertyName("published")]
     public bool? Published { get; set; }
 
+    /// <summary>Version folder the chapter was published in (<c>3</c> or <c>"version3"</c>).</summary>
     [JsonPropertyName("published_version")]
-    public int? PublishedVersion { get; set; }
+    [JsonConverter(typeof(StringOrNumberConverter))]
+    public string? PublishedVersion { get; set; }
 
     [JsonPropertyName("published_sha256")]
     public string? PublishedSha256 { get; set; }

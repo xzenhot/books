@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The speaker shifts focus from defending her presence against outsiders to internally wrestling with the morality of endurance itself (a philosophical doubt).",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter diverges from later, more triumphant segments by dwelling exclusively in the grinding exhaustion of the middle phase—the protracted war of attrition rather than the initial shock or final victory."
   },
   "draft": {
-    "sha256": "c3ca944bcb88aca70aa61005cf35193866e4fc0f0817967c1c59929285043e81",
-    "written_at": "2026-11-16T06:11:59.252088+00:00",
-    "origin": "write"
+    "sha256": "f1ae60df442d9d772420395a64732a757ccdde8fa62fe0e7e159594dc92a7695",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "24f7118766d15ae99c9ef96e0753984b3ff40bf117c5faed6b26bf41ef9d8297",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

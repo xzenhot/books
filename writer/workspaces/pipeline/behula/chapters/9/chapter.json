@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the *silent covenant*—how her vow to Likhindar transcends spoken language, existing only in the shared geography of their devotion.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter shifts from external struggle (previous chapters) to internal ontological assertion; the focus is less on *fighting* and more on *being*, making the sanctity its primary force."
   },
   "draft": {
-    "sha256": "88e5206c7de70cf9847bce02904abf3a72e8e934e7dcef466c011ac7eed94f4d",
-    "written_at": "2026-11-16T04:10:05.344687+00:00",
-    "origin": "write"
+    "sha256": "566caa0a95f52f39e9e45c36e33702b4c8a39fc86912b1cb81e649127e53de30",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "c563266017ba5f73d3a03eb8978fec1f025fc4c1c5d8db61bfaa3564e985c213",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

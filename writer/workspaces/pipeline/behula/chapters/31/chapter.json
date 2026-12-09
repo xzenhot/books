@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "আলো-ছায়ার দ্বৈরথকে একটি 'স্থায়িত্বের পরিমাপ' হিসেবে ব্যবহার করা: আলো মানে সুখ নয়, বরং টিকে থাকার শক্তি।",
@@ -111,8 +111,15 @@
     "variety_note": "পূর্ববর্তী পর্বগুলি প্রতিকূলতার বর্ণনা বা প্রতিরোধে নিবদ্ধ ছিল; এই পর্বে ফোকাস স্থানান্তরিত হচ্ছে 'মিলনের পর স্থিতাবস্থা' ও তার অন্তর্নিহিত দার্শনিক প্রশ্নাবলীর দিকে, যা আগের কোনো অধ্যায়ে আসেনি।"
   },
   "draft": {
-    "sha256": "7a69d02d4b16a763c3a05817a744c786a2eafc5b282ccbe4efc76d3deefa649a",
-    "written_at": "2026-11-16T05:14:50.736021+00:00",
-    "origin": "write"
+    "sha256": "f4a7d26ffcb0cc346cdc45112084be73339b7af72d02aaccf6fcc9bd5f10a325",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "2877c3e322f7ef7f048ef14cf581f544c1c7eaf0d6bcbb2c4d9a2a77610e314c",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

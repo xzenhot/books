@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The poem structured as a dialogue where the speaker addresses Likhindar's memory, asking him to witness her sustained effort against the household suspicion.",
@@ -112,8 +112,15 @@
     "variety_note": "Unlike the preceding chapters which focused on external assaults (social/familial), this chapter pivots inwards, concentrating on the metabolic cost—the physical and psychological labor required just to maintain her presence amid perceived rivals."
   },
   "draft": {
-    "sha256": "ed294353262ff50995c7e038871be4c86e76c6a7b9dd3167c7a4116710862d86",
-    "written_at": "2026-11-16T04:03:44.316311+00:00",
-    "origin": "write"
+    "sha256": "0515f5b8d84216f06accc770dabf89c62ea1bec09796649efe10d49ffaad74b8",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "89ef56dfe708f44ee004f8a14b08fecd8efcd82d106bd325072b469bb1bc21ec",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

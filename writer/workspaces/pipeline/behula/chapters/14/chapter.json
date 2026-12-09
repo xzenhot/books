@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the precise physiological sensation of holding one's breath during peak conviction, making it a metaphor for spiritual stasis.",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter shifts away from external confrontation (unlike others) into deep interiority, using the thread motif and physical anchors to map the process of unwavering internal resolution right before climax."
   },
   "draft": {
-    "sha256": "02beb1077ff5887e6e7f5b538fa1425518f5ed3cd642bde0a92757b83bd361ac",
-    "written_at": "2026-11-16T04:24:47.431382+00:00",
-    "origin": "write"
+    "sha256": "0deaa01fbf0ab2005758c80337ebc2b9a55caceb33dc054303a1b5d1c2ccaa26",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "e7ea34655376fddf4858ab0fcc1276ebba99de83b8a90e1f44e7650e8f274a62",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

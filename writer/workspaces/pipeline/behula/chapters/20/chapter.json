@@ -76,7 +76,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The thread metaphor: Following a single, fragile thread (perhaps spun from her own unwavering will) through the segments; it tightens during conflict and loosens slightly at reunion before being re-tensioned by unresolved doubt.",
@@ -115,8 +115,15 @@
     "variety_note": "This chapter shifts from pure ascent (Segments 1-4) to an immediate confrontation with consequence (Segments 5-8), ensuring it moves beyond mere triumphant celebration seen in prior arcs."
   },
   "draft": {
-    "sha256": "55fa32ad9cedb0cf96d368b2ac40197c2a6f353cbeb47d471fba2046bc94c798",
-    "written_at": "2026-11-16T04:43:11.141036+00:00",
-    "origin": "write"
+    "sha256": "79a7092a78186665023c0e20cf9bd5d645409d1dddd98b6ab050156a81b39d42",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "2327125a4afb20ee99d0313c3bff74eabfa4730177cbce063d995cf938b1deac",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The poem addressed not to the absence of Likhindar, but to the silence of an unseeing collective—the silent observer who refuses recognition.",
@@ -111,8 +111,15 @@
     "variety_note": "While neighbours might focus on external social pressure, this chapter delves deeper into the internal mechanics of resistance—how memory and personal ritual become acts of metaphysical survival against systemic erosion."
   },
   "draft": {
-    "sha256": "9bc0f4ccb5e9f652c5c7acbd65b970d74c2713edd4476191d59bfc77271eaa8a",
-    "written_at": "2026-11-16T04:07:58.672077+00:00",
-    "origin": "write"
+    "sha256": "feaf0de05d11a24fc37ea6d1a1536da4b7bd88fd3dddb4b5c785b9e38a9ebfd7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "32eab90bf1fb6965a6ea12563847d1eee25889daf5d1ffe5a7c953bebc59c922",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

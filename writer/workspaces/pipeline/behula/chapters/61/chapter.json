@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing entirely on the internal monologue addressed to a memory of Likhindor, using his absence as the primary catalyst for endurance.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter deliberately slows the narrative momentum compared to previous segments by foregrounding pure internal friction; where before was external conflict, here it is relentless self-erosion versus stubborn will."
   },
   "draft": {
-    "sha256": "8263ff1d19553e2390a68fbd7d08b76af644c153b723ebc1716b9e2e0dc885ef",
-    "written_at": "2026-11-16T06:43:57.758233+00:00",
-    "origin": "write"
+    "sha256": "27cd77ecfaa281f6f9d85c53a5471f77868267a0e9066da4b9043a5eebb552ce",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "469cac71390896ee639890db40cefe08d0ff0fbfc26828973536638c0300fe6c",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

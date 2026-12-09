@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "দৃষ্টিভঙ্গি পরিবর্তন: প্রত্যাবর্তনটিকে কোনো নাটকীয় 'মিলন' হিসেবে না দেখিয়ে, দুটি বিচ্ছিন্ন শক্তি কাঠামোর মধ্যে হওয়া অনিবার্য 'স্থিতিশীলতা' অর্জন হিসেবে চিত্রিত করা।",
@@ -112,8 +112,15 @@
     "variety_note": "Neighbouring chapters focused on the struggle's mechanics; this chapter must focus entirely on the philosophical weight and quiet consequence of resolution, using highly specific sensory grounding."
   },
   "draft": {
-    "sha256": "8aee476a4951e3e9fc215cb38d3762903c7d803cf356f5ab51bba7608a43040a",
-    "written_at": "2026-11-16T06:37:43.164330+00:00",
-    "origin": "write"
+    "sha256": "fc168294565feefad6cf8fd944a207b734059a6828a767382a50a64b28590e55",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "4f5e38a8f968dd05759cb08664f69b251b7610575b2e39681800e6bcb0f4552a",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

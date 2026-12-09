@@ -98,14 +98,24 @@ public static class ChatProviderRegistry
         return config;
     }
 
-    private static IReadOnlyList<IAgentTool> BuildTools(ChatAssistantSettings settings)
+    /// <summary>
+    /// The tool set for <paramref name="settings"/>, or an empty list when tools are off or no workspace is
+    /// open. Public so the pane can retarget the sandbox when the user opens another folder.
+    /// </summary>
+    public static IReadOnlyList<IAgentTool> BuildTools(ChatAssistantSettings settings)
     {
         if (!settings.ToolsEnabled)
         {
             return [];
         }
 
+        // No workspace means no file access. The tools are confined to this root, so offering them without
+        // one would let the model guess at paths anywhere on the machine.
         var root = settings.ResolveWorkspaceRoot();
+        if (root.Length == 0)
+        {
+            return [];
+        }
 
         try
         {

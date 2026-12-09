@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Addressing the silence of an unheard listener (the wall/reader) throughout, forcing a half-conversation in the poem.",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter contrasts with previous segments by emphasizing resolution rather than escalating conflict; it is about integration, not rupture. The focus shifts from struggle against external forces toward the quiet processing of their meaning."
   },
   "draft": {
-    "sha256": "01f19a9c64082952d41567580bdd83272f1a141fbfb5694937203c272a75d146",
-    "written_at": "2026-11-16T06:26:06.517399+00:00",
-    "origin": "write"
+    "sha256": "24f9e83a1bd68e6dca22a7e483b927047d3166309184f1bed9fa42f2c5cba41b",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "98cb044504e6a68a8d938a46245ee1e4181c2898f9888d98e9de782ad3807c6a",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

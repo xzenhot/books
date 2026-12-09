@@ -86,8 +86,9 @@ internal sealed class ChapterQualityReviewModel
     [JsonPropertyName("reviewed_at")]
     public string? ReviewedAt { get; set; }
 
-    /// <summary>Free-form audit notes; workspaces write them as a list of strings.</summary>
+    /// <summary>Free-form audit notes; workspaces write them as one string or as a list of strings.</summary>
     [JsonPropertyName("notes")]
+    [JsonConverter(typeof(StringOrArrayConverter))]
     public List<string> Notes { get; set; } = [];
 
     [JsonExtensionData]

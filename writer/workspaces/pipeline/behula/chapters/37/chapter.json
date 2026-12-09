@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The reunion framed as a fragile treaty between personal faith and societal inertia.",
@@ -107,8 +107,15 @@
     "variety_note": "Unlike earlier chapters focusing on conflict and suffering, this section pivots entirely toward resolution, examining not just the return itself, but what remains of the struggle when the external battle ceases."
   },
   "draft": {
-    "sha256": "efc9efe44b3e6daa88f0692ef5a2d9e52c45fc160cf0c7cd0e6fc93da0842d89",
-    "written_at": "2026-11-16T05:33:31.702789+00:00",
-    "origin": "write"
+    "sha256": "3928b7171ac1203e9624526f27947e84f62a8e1fcd9c02e2a0fb7eb23dac8a44",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5d4a7f9d49ed772bd32449265dcb8aa4b08a8d2d0aeee28bbd2543359150971d",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

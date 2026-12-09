@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the reunion not as a divine reward but as a perfectly timed catastrophic convergence of two independent spiritual forces.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter pivots from the relentless struggle (Chapters 1-7) toward crystallization, utilizing high-register language specifically to balance the existential weight with the sheer exhilaration of arrival."
   },
   "draft": {
-    "sha256": "008191665d51bb623792f1dbc90380c7461792508a900f77df4ac80e9ccf8553",
-    "written_at": "2026-11-16T04:54:36.618236+00:00",
-    "origin": "write"
+    "sha256": "c217750ff3192ce20494ff4144406e3acf8f49ed6f8822e80eaf77abcdce4e30",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5a4c45178f7feb42ec4b04650b7f7e4b445409bddc58236895308008e306a057",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

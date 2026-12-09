@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The contrast between the reunion's physical intimacy and the lingering 'performance' of societal expectation witnessed by peripheral figures.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter shifts the thematic energy from active endurance against chaos (previous chapters) to the complex, loaded silence and integration following ultimate perceived success."
   },
   "draft": {
-    "sha256": "3e85ee06cd8be5aa3eab2d3b7c38420508ecbdf8db21332ab44e4a8f8dbb2202",
-    "written_at": "2026-11-16T06:29:01.925892+00:00",
-    "origin": "write"
+    "sha256": "cd6e930802fee039fdde4d18277190c03ed407697d106b3cb35c4c134d6f8c69",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "532455b9cd813fa85961d47843d5d2de63e0b7cc35c256f71f9302e29c811bdc",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

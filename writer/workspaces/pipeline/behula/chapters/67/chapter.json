@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating the internal struggle as a negotiation with the abyss—the self is not fighting 'against' despair, but actively bargaining with it for survival.",
@@ -110,8 +110,15 @@
     "variety_note": "While neighbours explored resilience as *alchemy* or *return*, this chapter grounds its struggle in immediate corporeal weight and the fragile tension between near-collapse and stubborn continuation, ending with an unresolved ontological query."
   },
   "draft": {
-    "sha256": "9a3ed2b2f60a50dbb9435ad4747c1e90eb81e34575e8c9f5d7961f0c52ab4f95",
-    "written_at": "2026-11-16T07:01:54.444320+00:00",
-    "origin": "write"
+    "sha256": "b93a477ac49058e50a3beed46558ed532f793ee06f0491fabe71b551589c7f65",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "626c7099c0004883421570e95f4db48b643ab8ee83a534c54554186ae5e59f14",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

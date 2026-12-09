@@ -42,7 +42,9 @@ public sealed class GenAIChatProvider : IChatProvider
 
     public bool SupportsTools => _client.SupportsTools;
 
-    public IReadOnlyList<IAgentTool> Tools { get; }
+    public IReadOnlyList<IAgentTool> Tools { get; private set; }
+
+    public void ReplaceTools(IReadOnlyList<IAgentTool> tools) => Tools = tools ?? [];
 
     public async Task<IReadOnlyList<string>> GetModelsAsync(CancellationToken cancellationToken = default)
     {

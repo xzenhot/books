@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The return is experienced not as a sudden burst of light, but as the slow ingress of dawn filtering through perpetual domestic dust—a quiet accretion.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter focuses heavily on the aftermath—the texture of *being* together after extreme separation, rather than documenting the preceding trials; it embraces subtlety over declarative heroism."
   },
   "draft": {
-    "sha256": "0e85f34cabefff938fc71e262cd8cdcca06b52974e813970b63d58d2d9a1a53d",
-    "written_at": "2026-11-16T06:17:49.285263+00:00",
-    "origin": "write"
+    "sha256": "ef3e4dd1a034fa026b3439dacb9ac71d4da2af35bc9d05bb769c4bfc3003d4c2",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "4b22236f091a05f8328f8f321446c1a510000f0b5895785af70f206a1110918c",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

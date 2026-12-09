@@ -58,6 +58,7 @@ public partial class MainWindow : Window, IBookPageHost
         _viewModel.BookListRequested += ViewModel_BookListRequested;
         ThemeManager.ThemeChanged += OnThemeChanged;
         ApplyDockTheme();
+        AssistantView.ViewModel.SetWorkspace(_viewModel.FolderPath);
         Loaded += (_, _) =>
         {
             ApplyDarkTitleBar();
@@ -316,6 +317,10 @@ public partial class MainWindow : Window, IBookPageHost
                 break;
             case nameof(MainViewModel.SelectedDocument):
                 ActivateDocument(_viewModel.SelectedDocument);
+                break;
+            case nameof(MainViewModel.FolderPath):
+                // The assistant answers about the folder in front of the user, never about a previous one.
+                AssistantView.ViewModel.SetWorkspace(_viewModel.FolderPath);
                 break;
         }
     }

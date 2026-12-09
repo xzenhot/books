@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the internal struggle not as defiance against society, but as a necessary alchemical process where sorrow is transmuted into pure metallic resilience.",
@@ -110,8 +110,15 @@
     "variety_note": "Unlike its predecessors which focused on external trials (death/rejection), this chapter dives inward, mapping the topography of her sustained psychological siege against absolute despair."
   },
   "draft": {
-    "sha256": "c47ab8d34135c8f3b20b67971beaa69ca080d4582f0a861ca0d1068f2ce37675",
-    "written_at": "2026-11-16T06:53:02.183151+00:00",
-    "origin": "write"
+    "sha256": "41835edc154c73b7749d7962e0696383997c3e1ec849a17f6a09a3feed4a8f0d",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "560e6775245c260b956bcd87418243db7b83aa9864c532bb1bd2631c676431d4",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

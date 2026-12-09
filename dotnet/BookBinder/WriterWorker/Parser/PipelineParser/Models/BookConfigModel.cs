@@ -60,7 +60,8 @@ internal sealed class BookConfigModel
     public bool Published { get; set; }
 
     [JsonPropertyName("published_version")]
-    public int? PublishedVersion { get; set; }
+    [JsonConverter(typeof(StringOrNumberConverter))]
+    public string? PublishedVersion { get; set; }
 
     [JsonPropertyName("published_at")]
     public string? PublishedAt { get; set; }

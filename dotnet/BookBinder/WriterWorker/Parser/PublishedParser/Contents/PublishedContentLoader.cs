@@ -133,7 +133,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
                 WrittenChapters = chapters.Count,
                 Published = true,
                 PublishedAt = manifest?.PublishedAt ?? manifest?.UpdatedDate,
-                PublishedVersion = version > 0 ? version : null,
+                PublishedVersion = version > 0 ? version.ToString(CultureInfo.InvariantCulture) : null,
                 UpdatedBy = manifest?.UpdatedBy,
                 UpdatedDate = manifest?.UpdatedDate,
             };

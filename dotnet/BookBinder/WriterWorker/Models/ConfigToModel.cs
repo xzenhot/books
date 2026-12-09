@@ -49,7 +49,7 @@ namespace WriterWorker.Models
                 Name = content.BookName,
                 Title = content.Title ?? content.BookName,
                 // Published editions identify the version folder they were read from.
-                Version = content.Progress?.PublishedVersion?.ToString(CultureInfo.InvariantCulture),
+                Version = content.Progress?.PublishedVersion,
                 Author = content.CreatedBy,
                 Language = content.Language,
                 Form = content.Form,

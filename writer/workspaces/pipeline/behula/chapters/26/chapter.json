@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the *unspoken* societal reconciliation required for their reunion to be fully valid in their time.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter shifts focus from the internal struggle (previous chapters) to the outward declaration of synthesis; its turning point forces the reader to question if this triumph is solely personal glory or something far grander."
   },
   "draft": {
-    "sha256": "754a69d958f2188371fd3f1c99250f5994cd582d57ee4d42638fd60361e9c637",
-    "written_at": "2026-11-16T05:01:05.898672+00:00",
-    "origin": "write"
+    "sha256": "175a0d9b243cc4213462f3db806d814fbb598e24e4301ad6fa9bd48db17c8542",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "398e2469a16c6b5dac3bfe46683b5c61683dce8a0eba1e5882f5d12a811decf6",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

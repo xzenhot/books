@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Addressing the abstract silence of the 'Wall' or societal judgment itself, instead of just speaking *to* an absent figure.",
@@ -112,8 +112,15 @@
     "variety_note": "Unlike neighbour chapters focusing on the *process* of endurance, this chapter must pivot to defining the *state* achieved by that endurance, while maintaining a self-aware tension regarding its societal validity."
   },
   "draft": {
-    "sha256": "4a0d7cb5ea86ba038d55ce5193314f7caf350f5c238c95f13ee2de9ce439a7d3",
-    "written_at": "2026-11-16T05:39:15.421993+00:00",
-    "origin": "write"
+    "sha256": "8721c3ef1ec38078ce58a8fe74f257327a8578ab1998a0966c70ddbd10f2cbd3",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5a1e547ca36ea23fd223427791863c0aba1c1e8385b3a1a359f50d4ca1882ab9",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

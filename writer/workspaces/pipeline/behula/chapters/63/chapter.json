@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The volta as a reinterpretation of the entire trial: The moment of reunion is not an end, but a new beginning that forces a critical reassessment of what 'salvation' truly means in this society.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter pivots from intense internal struggle to external fulfillment; where neighbors dwelt in pressurized introspection, this segment emphasizes resonant proclamation and enduring spiritual aftermath, while incorporating a deliberate structural volta based on re-reading past experience through the lens of reunion."
   },
   "draft": {
-    "sha256": "a4c4b29df1851f3ec66316070564b74a8571e5a6c6ef7cd4819a19738db10684",
-    "written_at": "2026-11-16T06:49:40.389273+00:00",
-    "origin": "write"
+    "sha256": "dd0d8db857efd901b13cb794190480f077394f1f8d168c773cadbddc54e042ad",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "3c1d4c085da95b92185280fa9880fd1b22050e6e8b6723d83d89ec743dd5f79f",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

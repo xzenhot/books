@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Addressing a silent, unborn successor who inherits the weight of this hard-won equilibrium, making the triumph conditional on future integrity.",
@@ -110,8 +110,15 @@
     "variety_note": "Unlike preceding chapters which focused on overcoming external societal barriers (like custom or slander), this final set centers on the existential negotiation required to sustain a state of triumph against fundamental forces."
   },
   "draft": {
-    "sha256": "3021e12741fc7a16e559bd7b72044979bd5cc1110e690a7f21ed16f6d44ec21e",
-    "written_at": "2026-11-16T05:54:38.211084+00:00",
-    "origin": "write"
+    "sha256": "4a328d10bc0ec63d3db7824b2195dd7afe20df03ad44cae87c4367ed45a354d0",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "6b027a584f658828d83399fdef5fe8a819374cc5b0d545c530670a4eaab4accd",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

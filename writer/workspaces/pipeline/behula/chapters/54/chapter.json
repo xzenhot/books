@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating the returned figure (স্বামী) as a reflection of her own endurance, rather than solely as a rescue agent.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter shifts focus from the immediate trauma and struggle (previous segments) to the *aftermath*—the nuanced, complex emotional reality of sustained existence following an epic spiritual war, while challenging whether this victory is truly absolute or merely conditional."
   },
   "draft": {
-    "sha256": "dea7fee21843c0f26a405a7b291afabb00068659cdd31404a5d935674351b25b",
-    "written_at": "2026-11-16T06:23:24.907948+00:00",
-    "origin": "write"
+    "sha256": "72b266dc7023da0bb234e65f06164d0d982b1b0ca5165bd56e3c10a97b7541c6",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "66827d9de5a72152a7c84e49b15ad995ab921bc3167ce233a3c9ba6c43ad9412",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

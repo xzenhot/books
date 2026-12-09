@@ -1,6 +1,6 @@
 {
   "total_chapters": 81,
-  "completed_chapters": 0,
+  "completed_chapters": 81,
   "current_chapter": null,
   "factory": "online",
   "model": "gemma4:latest",
@@ -12,896 +12,899 @@
       "chapter_number": 1,
       "topic": "behula — পর্ব 1 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/1/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 2,
       "topic": "behula — পর্ব 2 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/2/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 3,
       "topic": "behula — পর্ব 3 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/3/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 4,
       "topic": "behula — পর্ব 4 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/4/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 5,
       "topic": "প্রতিদ্বন্দ্বিতার আবহে নিজের অবস্থান ধরে রাখা",
       "category": "",
-      "status": "written",
       "file_path": "chapters/5/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 6,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/6/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 7,
       "topic": "একাকী নারীর সংগ্রামের প্রতীক হয়ে ওঠা",
       "category": "",
-      "status": "written",
       "file_path": "chapters/7/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 8,
       "topic": "সাংস্কৃতিক ও ধর্মীয় বাধার মোকাবিলা",
       "category": "",
-      "status": "written",
       "file_path": "chapters/8/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 9,
       "topic": "সতীত্ব ও প্রেমের পরিচয়",
       "category": "",
-      "status": "written",
       "file_path": "chapters/9/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 10,
       "topic": "দশমত: শেষ পর্যন্ত সাফল্য অর্জন",
       "category": "",
-      "status": "written",
       "file_path": "chapters/10/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 11,
       "topic": "বিশ্বাস ও প্রার্থনায় অবিচল নির্ভরতা",
       "category": "",
-      "status": "written",
       "file_path": "chapters/11/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 12,
       "topic": "বেহুলার সংগ্রাম: সম্মিলিত কণ্ঠস্বর",
       "category": "",
-      "status": "written",
       "file_path": "chapters/12/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 13,
       "topic": "অন্ধকার এবং আলোর দ্বৈরথ",
       "category": "",
-      "status": "written",
       "file_path": "chapters/13/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 14,
       "topic": "চূড়ান্ত পরীক্ষার পূর্বে: সংকল্পের মুহূর্ত",
       "category": "",
-      "status": "written",
       "file_path": "chapters/14/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 15,
       "topic": "সমস্ত প্রতিকূলতা জয় করে স্বামীর প্রত্যাবর্তন",
       "category": "",
-      "status": "written",
       "file_path": "chapters/15/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 16,
       "topic": "Final Triumph and Enduring Question",
       "category": "",
-      "status": "written",
       "file_path": "chapters/16/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 17,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/17/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 18,
       "topic": "Final Triumph and Enduring Question",
       "category": "",
-      "status": "written",
       "file_path": "chapters/18/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 19,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/19/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 20,
       "topic": "Final Triumph: The Return of the Beloved",
       "category": "",
-      "status": "written",
       "file_path": "chapters/20/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 21,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/21/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 22,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/22/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 23,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/23/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 24,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/24/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 25,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/25/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 26,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/26/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 27,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/27/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 28,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/28/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 29,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/29/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 30,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/30/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 31,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/31/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 32,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/32/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 33,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/33/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 34,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/34/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 35,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/35/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 36,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/36/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 37,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/37/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 38,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/38/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 39,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/39/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 40,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/40/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 41,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/41/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 42,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/42/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 43,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/43/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 44,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/44/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 45,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/45/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 46,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/46/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 47,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/47/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 48,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/48/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 49,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/49/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 50,
       "topic": "behula — পর্ব 5 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/50/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 51,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/51/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 52,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/52/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 53,
       "topic": "behula — পর্ব 5 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/53/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 54,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/54/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 55,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/55/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 56,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/56/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 57,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/57/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 58,
       "topic": "Chapter 58: The Unwavering Flame Amidst the Abyss",
       "category": "",
-      "status": "written",
       "file_path": "chapters/58/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 59,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/59/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 60,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/60/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 61,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/61/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 62,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/62/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 63,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/63/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 64,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/64/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 65,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/65/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 66,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/66/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 67,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/67/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 68,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/68/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 69,
       "topic": "behula — পর্ব 6 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/69/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 70,
       "topic": "বেহুলার সংগ্রাম: নারীর প্রতীক হয়ে ওঠা",
       "category": "",
-      "status": "written",
       "file_path": "chapters/70/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 71,
       "topic": "behula — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/71/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 72,
       "topic": "behula — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/72/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 73,
       "topic": "behula — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/73/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 74,
       "topic": "behula — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/74/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 75,
       "topic": "behula — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/75/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 76,
       "topic": "বেহুলা — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/76/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 77,
       "topic": "বেহুলার সংগ্রাম: নারীর প্রতীক",
       "category": "",
-      "status": "written",
       "file_path": "chapters/77/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 78,
       "topic": "behula — পর্ব 8 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/78/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 79,
       "topic": "বেহুলা — পর্ব 7 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/79/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 80,
       "topic": "behula — পর্ব 8 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/80/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     },
     {
       "chapter_number": 81,
       "topic": "behula — পর্ব 15 — behula",
       "category": "",
-      "status": "written",
       "file_path": "chapters/81/chapter.md",
-      "completed_date": null,
+      "completed_date": "2026-12-09T17:46:36Z",
       "written": true,
-      "validated": false,
-      "published": false
+      "validated": true,
+      "published": true,
+      "status": "published"
     }
   ],
   "written_chapters": 81,
-  "published": false,
-  "updated_by": "scaffold",
-  "updated_date": "2026-11-16T03:14:00Z"
+  "published": true,
+  "published_at": "2026-12-09T18:04:13Z",
+  "published_version": "version2",
+  "published_language": "বাংলা",
+  "updated_by": "publish",
+  "updated_date": "2026-12-09T18:04:13Z"
 }

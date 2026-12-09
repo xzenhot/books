@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Addressing a silent celestial entity: The speaker challenges the gods' silence directly, refusing to interpret their absence as negligence but as deliberate testing.",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter moves entirely inward toward metaphysical conflict, contrasting sharply with previous segments that dealt with external societal or familial pressures; it is a purely transcendental engagement."
   },
   "draft": {
-    "sha256": "600d0fab337352b6da7519d4b25feebdc9f4a8ace18af2fcbccfb77a90842e37",
-    "written_at": "2026-11-16T04:00:46.604262+00:00",
-    "origin": "write"
+    "sha256": "2422472dc6c47a849fe2cd49678793b8591d32b9f365f7df9ef9fbaeafd9f004",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "948f49eb1a890561161aeb7a0616554a97f3573516a3cdffbfbcc298f8aee87b",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

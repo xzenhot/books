@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the reunion not as a dramatic convergence, but as an almost geological pressure release—the settling of forces after immense tectonic spiritual upheaval.",
@@ -111,8 +111,15 @@
     "variety_note": "Unlike earlier segments which detailed specific hardships, this concluding section focuses almost entirely on the resulting *state* of being after the struggle; it emphasizes stillness and metaphysical consequence over action."
   },
   "draft": {
-    "sha256": "e0de345ae92560569c02aca494e29cd2bcd11e91818de65fe6c68f0ae752dec4",
-    "written_at": "2026-11-16T06:31:50.722941+00:00",
-    "origin": "write"
+    "sha256": "1f4988553a173047f603c42e78656bd9128406c5d98b77e0b03c901099929189",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "67b7b70de2e8261a6d425a4ad3741c15824467d9c609a077a279916c292dacae",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

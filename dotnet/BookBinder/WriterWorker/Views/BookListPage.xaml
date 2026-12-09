@@ -103,6 +103,79 @@
                 </Grid>
             </TabItem>
 
+            <TabItem Header="Backlog">
+                <Grid Margin="0,6,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource BookToolbarStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Backlog folder"
+                                       Style="{StaticResource BookLabelStyle}"
+                                       Margin="0,0,10,0" />
+
+                            <TextBox Grid.Column="1"
+                                     x:Name="BacklogRootBox"
+                                     Style="{StaticResource BookInputStyle}"
+                                     Text="{Binding BacklogRootFolderText, UpdateSourceTrigger=PropertyChanged}"
+                                     KeyDown="BacklogRootBox_KeyDown" />
+
+                            <Button Grid.Column="2"
+                                    Content="Browse..."
+                                    Style="{StaticResource BookButtonStyle}"
+                                    Click="BacklogBrowse_Click" />
+                            <Button Grid.Column="3"
+                                    Content="Refresh"
+                                    Style="{StaticResource BookButtonStyle}"
+                                    Click="BacklogRefresh_Click" />
+                            <Button Grid.Column="4"
+                                    Content="Open"
+                                    Style="{StaticResource BookButtonStyle}"
+                                    Click="BacklogOpen_Click" />
+                        </Grid>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              x:Name="BacklogGrid"
+                              Style="{StaticResource BookDataGridStyle}"
+                              ItemsSource="{Binding BacklogReader.Books}"
+                              SelectedItem="{Binding BacklogReader.SelectedBook, Mode=TwoWay}"
+                              MouseDoubleClick="BacklogGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Book" Binding="{Binding DisplayName}" Width="*" />
+                            <DataGridTextColumn Header="Folder" Binding="{Binding FolderName}" Width="130" />
+                            <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="110" />
+                            <DataGridTextColumn Header="Form" Binding="{Binding Form}" Width="110" />
+                            <DataGridTextColumn Header="Chapters" Binding="{Binding ChapterCount}" Width="80" />
+                            <DataGridTextColumn Header="Segments" Binding="{Binding SegmentCount}" Width="80" />
+                            <DataGridTextColumn Header="Plan" Binding="{Binding PlanState}" Width="70" />
+                            <DataGridTextColumn Header="Error" Binding="{Binding Error}" Width="200" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Style="{StaticResource BookStatusBarStyle}">
+                        <Grid>
+                            <TextBlock Text="{Binding BacklogReader.Status}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
+                            <TextBlock Text="Double-click a backlog book to open it"
+                                       Style="{StaticResource BookLabelStyle}"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
             <TabItem Header="Published">
                 <Grid Margin="0,6,0,0">
                     <Grid.RowDefinitions>

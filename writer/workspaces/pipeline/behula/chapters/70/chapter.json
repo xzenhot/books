@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the material reality of her patience: Treating endurance not as a spirit, but as solidified substance—a metal hammered into form by disdain.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter consciously moves away from descriptive tragedy (previous chapters) toward analytical metamorphosis—treating endurance as an active philosophical state rather than just surviving hardship."
   },
   "draft": {
-    "sha256": "d774128279e91ea63da3fc354245f8ed88dfbd47dcaa3f07e70d6ba3682ec410",
-    "written_at": "2026-11-16T07:10:52.083815+00:00",
-    "origin": "write"
+    "sha256": "0e89f086088e518b6cc89da23248ab5fcb7449be935dd71dc6c45fa67566c545",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "c217e933be62a403d2a69bdefc92497c7bebb036832e97b0a9f85d3b335558ad",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

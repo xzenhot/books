@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the suffering not as a wound, but as crystallized resilience—a permanent state of being rather than an event.",
@@ -109,8 +109,15 @@
     "variety_note": "This chapter moves beyond the initial shock (Chapter 1) by rigorously examining *how* that shock is processed and transformed, focusing heavily on the societal friction points rather than just the internal resolve."
   },
   "draft": {
-    "sha256": "7271b235a7c236a1c1b206a011cb4e82d8f5830063a9e42ce6ecc0b470d0d20e",
-    "written_at": "2026-11-16T07:21:56.946886+00:00",
-    "origin": "write"
+    "sha256": "88b2a343e2ca9a19c7649ce7104798a5a1843f04a7f9222f6cc2e46accd823b3",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "4e540b33d4ee40dc6463ee6d33d9bd168698a065e02127d414a4f9f79b89a2a5",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating the cultural mandate as a specific, tangible physical entity—a heavy chain made of whispered pronouncements and unspoken duties.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter moves away from pure grief or external defiance (as seen previously) to a deep dive into the *structural* battleground—the collision between deeply ingrained societal programming and irreducible spiritual selfhood."
   },
   "draft": {
-    "sha256": "b0e4164df64497d6d5d2811e3ba7623e85d4a602f575810f49cca3dd587bbb99",
-    "written_at": "2026-11-16T07:38:21.229305+00:00",
-    "origin": "write"
+    "sha256": "210fce1e36289ded57f7c8c6f560bbc668c1210b0cb8821c072a1137857e4177",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "dc6137ea30443500e0a1df8fcff966e3f2ba728d4971a52460ee71b706e8db1e",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

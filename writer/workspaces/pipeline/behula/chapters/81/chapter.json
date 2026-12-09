@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The moment of reunion is rendered not as ecstatic joy, but as a profound, exhausted silence—the residue of battle.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter focuses exclusively on the aftermath: the echo of victory rather than the violent struggle itself, employing a lingering, almost suspended tone to contrast with earlier battles."
   },
   "draft": {
-    "sha256": "d2ed33493457b2d8178362495ee2a3462827d35bf6e9f108806c0adf4e24d0a6",
-    "written_at": "2026-11-16T07:41:20.667663+00:00",
-    "origin": "write"
+    "sha256": "fc3206ac6c9c98f912af79cd2eb59cc0b23b9dd65275a225b36337c7bcb406f1",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "d55618cb4b4f3e46a686838445b5d0c68f25fa84f1d192523de97cfc0e7a75b4",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

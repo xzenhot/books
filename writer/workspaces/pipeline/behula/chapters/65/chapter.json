@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the aftermath silence: How does the reunion soundless, or resonate only as a profound internal shift rather than an audible celebration?",
@@ -109,8 +109,15 @@
     "variety_note": "This chapter shifts focus entirely from the external battle against societal cruelty to the internal resonance of achieved resolution, demanding a lyrical quietude following previous high-intensity struggle segments."
   },
   "draft": {
-    "sha256": "9ce73a9782ff84745f394bc7f694682840056c33520777e14777a4bd5d302dea",
-    "written_at": "2026-11-16T06:55:53.834338+00:00",
-    "origin": "write"
+    "sha256": "003a7810fb758354a0af74108179b48691bb29b747fc7d694a2a228de75ec04c",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "eaac0d4c6f705c7cb25ffc9e8487eaefb455299676a571706016d879c0c374d3",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

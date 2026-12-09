@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing the shift: Treating the moment of symbolic transformation not as a gradual realization, but as a singular catastrophic internal rupture (volta).",
@@ -109,8 +109,15 @@
     "variety_note": "This chapter moves away from narrative action (like initial tragedy or final triumph) into sustained philosophical exploration, focusing on *how* the inner state transforms external pressure into symbolic power, unlike adjacent chapters that focus on specific events."
   },
   "draft": {
-    "sha256": "50e51d713a03a1794a46681bcc0bb88f7d11ab02199f3a985a3ed5d4173463fe",
-    "written_at": "2026-11-16T07:13:39.918170+00:00",
-    "origin": "write"
+    "sha256": "f9f2da98159a46e23f38c4dcefd40fbe09bd1295881637dd988c054013aad60b",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5c0132b53f47bc82d3a08b86597b1045173a80c3d4ca2e1392ba47ae916c7883",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

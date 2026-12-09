@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating cultural norms not as static rules, but as living, parasitic entities that attempt to drain the internal fire.",
@@ -112,8 +112,15 @@
     "variety_note": "Unlike the initial plunge into personal loss (Chapter 1), this chapter focuses entirely outward, engaging directly with external socio-cultural pressures and translating them into internal philosophical assertion."
   },
   "draft": {
-    "sha256": "78122f9c9a696981644ccc6df61a5f80ec0073e890ab7776281ff72d1347c33e",
-    "written_at": "2026-11-16T07:32:13.993578+00:00",
-    "origin": "write"
+    "sha256": "3e7978bd4e20d5014643315a630d82eed3958dbd05926ce83ba33b3004ab59e7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "e1006c9c74db2527edfb086bf36bae1bb65a5280bb9d75d15e7b4f7d443cbc8e",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

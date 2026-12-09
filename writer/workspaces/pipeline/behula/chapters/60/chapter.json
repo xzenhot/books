@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "বিশুদ্ধ শারীরিক কষ্টকে (যেমন পেশীর টান বা হাড়ের ব্যথা) ধরে মানসিক অবসাদকে চিত্রায়িত করা, যেখানে হতাশা যেন এক স্থির, অসহনীয় কাঠামোর মতো শরীরে চেপে বসেছে।",
@@ -107,8 +107,15 @@
     "variety_note": "এই পর্বটি পূর্ববর্তী অধ্যায়গুলির ট্রাজেডি-কেন্দ্রিক আবেগের পরিবর্তে, 'অস্তিত্ব টিকিয়ে রাখার যান্ত্রিক প্রক্রিয়া' এবং তার অভ্যন্তরীণ দৃঢ়তার উপর আলোকপাত করে। এটি সরাসরি মহাকাব্যিক বিজয়ের দিকে না তাকিয়ে, সংগ্রামশীল মানসিক স্থিতাবস্থা (Enduring State)-কে প্রধান লেন্স হিসেবে গ্রহণ করেছে।"
   },
   "draft": {
-    "sha256": "1dd8b5cf5015794c9316de09beca25f2f097bad5b985537c4730190e7a1af23b",
-    "written_at": "2026-11-16T06:40:41.810687+00:00",
-    "origin": "write"
+    "sha256": "a4deeddd67adacbfb07bb7fc9e59888189d7dc5032aaf6e53f7b1848e759fb3a",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "9d8ff2dff6605862b692066f5083f4d5c1927c032db94f0a013e6d81b22b4c49",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

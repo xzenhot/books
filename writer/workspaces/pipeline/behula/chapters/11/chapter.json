@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating divine questioning (the 'why') not as seeking an answer, but as a deliberate act of self-suffering that sharpens the soul's resilience.",
@@ -113,8 +113,15 @@
     "variety_note": "Unlike earlier segments focused on external societal confrontation, this chapter centers entirely inward, mapping the geography of resilient spiritual concentration through acts of intense prayer and unwavering self-belief."
   },
   "draft": {
-    "sha256": "1914c03ec889e9072353e82bb328e8b359347577c214ff7300e1bd034af6d725",
-    "written_at": "2026-11-16T04:16:17.179859+00:00",
-    "origin": "write"
+    "sha256": "2658320552e56eb392622da56ba7be5f869caee803ff43b0511ee1d7d1b575d4",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "011d53800f75290febb14f55c6fe602ab32d0a599355263433f561478e432b26",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

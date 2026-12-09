@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the silence *after* the reunion—the exhaustion of profound endurance, rather than the joy.",
@@ -113,8 +113,15 @@
     "variety_note": "Unlike previous chapters which focused on specific trials, this chapter must shift entirely to the aftermath—the complex texture of maintaining victory and answering the residual questions it raises."
   },
   "draft": {
-    "sha256": "7ea79a1b561cc34f9b3d7cee9cee2c6eb958243fef1634126f15e380f87b4e85",
-    "written_at": "2026-11-16T05:57:46.502906+00:00",
-    "origin": "write"
+    "sha256": "b0d07b80a5121de898776c9f4d36829fb8a47a318b894791280f0c7b5b088aee",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "7dc14628a47240caab8c3c93891769523acabeb7210e05cf769d2a9e667bee12",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

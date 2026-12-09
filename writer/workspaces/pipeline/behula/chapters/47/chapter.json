@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "বিশুদ্ধ বস্তুনিষ্ঠতা (Thingness): ঘটনাপ্রবাহের চেয়ে কেবল 'বস্তু'র স্থিতিশীলতার উপর জোর দেওয়া—যেমন, ফিরে আসা স্পর্শে ধুলোবিন্দুর বিন্যাস বা ঘরের প্রাচীন কাঠামোর কম্পন।",
@@ -112,8 +112,15 @@
     "variety_note": "পূর্ববর্তী পর্বগুলির যেখানে তীব্র উত্থান ছিল, এখানে সেই উত্থানের পর অর্জিত স্থিতিশীলতার গভীরতা এবং তার অন্তর্নিহিত দার্শনিক ভারকেই নতুন আঙ্গিকে ফুটিয়ে তোলা হয়েছে।"
   },
   "draft": {
-    "sha256": "d67f87b41be58aa3d1348e78592b08d59d6459d9399da98f6b942957cc567e13",
-    "written_at": "2026-11-16T06:04:02.058620+00:00",
-    "origin": "write"
+    "sha256": "05838bb0f88b7ccc1df8c796486b35b69e7226e7fb5acd4bab3eba1c50016518",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5fd2dcc6d1425fd448d9d0d41f8ab3e17d9761c3c106d8c1d31e4ecbdb1aac68",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

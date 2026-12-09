@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the physical weight of silence: How emptiness manifests as a tangible pressure, like dense monsoon air.",
@@ -111,8 +111,15 @@
     "variety_note": "Unlike chapters focusing on external pressure or cosmic testing, this piece centers entirely on the *internal physics* of resilience—the sheer mechanics of continuing when all evidence suggests collapse is inevitable. It pivots from 'trial' to 'tenacity'."
   },
   "draft": {
-    "sha256": "3832ce245d38453964aec1078fb7d3b1ef15bb1f9d4ff55cace4bda3f937f472",
-    "written_at": "2026-11-16T04:06:44.610563+00:00",
-    "origin": "write"
+    "sha256": "a3cdfb9e7e0c2e15b724dff997c0e83fda0015eb7f17f7a340c959beac06c9d7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "4f187112d9a2b28f343e0900793f7171ddb5ae872f4e405a687498d6b86b6066",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

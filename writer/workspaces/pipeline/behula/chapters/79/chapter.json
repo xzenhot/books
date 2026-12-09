@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the tactile sensation of internalized judgment—how societal contempt manifests as a physical weight pressing down upon her chest.",
@@ -109,8 +109,15 @@
     "variety_note": "Unlike previous segments that focused on external pressure, this chapter rotates inward, using internal sensations and abstract philosophical framing to describe how a private agony transmutes into an unavoidable social commentary."
   },
   "draft": {
-    "sha256": "26c461ed557325ebbde22f9b96d68dbc260f3bbdf2cc1d3d2c342951c9a226dc",
-    "written_at": "2026-11-16T07:35:19.426815+00:00",
-    "origin": "write"
+    "sha256": "2c503950975af849debfd6aadec904e2ac8fc895a04a0ab07abbd87fee04a3e8",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "fc80fc1d23a27dbbaccc99077e3c805f3f172c5e2c4e54fda66c0d29f38dcdaa",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

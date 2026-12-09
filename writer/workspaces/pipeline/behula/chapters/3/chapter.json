@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "বেহুলার প্রতিরোধকে সরাসরি বিদ্রোহের বদলে নীরব, প্রতীকী আত্ম-সংরক্ষণ হিসেবে দেখানো",
@@ -108,8 +108,15 @@
     "variety_note": "পূর্ববর্তী অধ্যায়গুলি বাহ্যিক দ্বন্দ্ব বা সংঘাতকে তুলে ধরে; এই অধ্যায়টি সম্পূর্ণভাবে অভ্যন্তরীণ মনস্তাত্ত্বিক ক্ষয় এবং নিঃশব্দ প্রতিরোধকৌশলের ওপর মনোনিবেশ করবে।"
   },
   "draft": {
-    "sha256": "9d93193c259f153ba0376b031978225cf9f90cfb3e96ae9b5fbf84079d089df3",
-    "written_at": "2026-11-16T03:58:06.447855+00:00",
-    "origin": "write"
+    "sha256": "593bb355d76052497ed8f63d52b8f68cacd27977dc7f0d9d14be0189383b8a69",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5c5d4a6d5b0865616641a8ea1f901c7237f0433240cf18c44f6f3298f026f7d9",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

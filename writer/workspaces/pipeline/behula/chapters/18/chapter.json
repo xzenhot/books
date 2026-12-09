@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The light shift angle (Primary Lens): Structuring the entire piece so that the reunion starts in a harsh, high-contrast daylight (external scrutiny), and progresses through phases of deep twilight until settling into a transcendent, internal dawn.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter contrasts with earlier struggles by focusing not on *achieving* the state of peace, but on the *philosophical examination* required once that hard-won state is attained, maintaining critical distance even in victory."
   },
   "draft": {
-    "sha256": "0a24a1271e04b678dff72cba6a57879fd0380fc73c5fa292c6b1a3021a95a8d2",
-    "written_at": "2026-11-16T04:36:47.574964+00:00",
-    "origin": "write"
+    "sha256": "868f2e1294c007b935e40331761863020affdd150f247d0a2bca8a2a244d23f7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "3929dc7e7e8dde164e17429c2258061ba5134f5f5985033b4c5e1f020187e063",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

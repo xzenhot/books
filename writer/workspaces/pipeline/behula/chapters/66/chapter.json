@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Framing her resolve not as a defiance against society, but as an internal, necessary *alchemy* where pure grief is transmuted into unyielding spiritual metal.",
@@ -111,8 +111,15 @@
     "variety_note": "This chapter deepens the psychological terrain established earlier, focusing entirely on the *internal mechanics* of sustained suffering and resolve, rather than external conflict or momentary bursts of hope."
   },
   "draft": {
-    "sha256": "9100cc21336082d90a379058048af0d2ecfa9d49c761f447d35cffc70a004ee8",
-    "written_at": "2026-11-16T06:58:53.470219+00:00",
-    "origin": "write"
+    "sha256": "a1ad9f48e107e7f2e7d74ff95374951dbfb785e361a1b428e7f4a7475293c0cb",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "0bd823542f1dbd4ccfb2c34704494ac202864e6a5c9da59927669d0208fc7d49",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

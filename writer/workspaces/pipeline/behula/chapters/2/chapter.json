@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the precise vocabulary of social disdain used by the community (e.g., using terms that denote pity mixed with judgment).",
@@ -112,8 +112,15 @@
     "variety_note": "Unlike the first chapter which dealt with sharp shock, this piece must dwell in a sustained state of abrasive tension—the slow weariness of being continuously judged rather than abruptly struck."
   },
   "draft": {
-    "sha256": "3d2cfb991f9e29a932de1b17fe2c9932999c5538a72c68a01a3cca6c8527f3d7",
-    "written_at": "2026-11-16T03:54:51.869525+00:00",
-    "origin": "write"
+    "sha256": "63a01d989fa32ca69711b399d246f5b04db37cbfd8f2633650707702efc40153",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "443140defcc160c76f031a731b58bdb7c052b155125f90b19cd326330a73b7b2",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "বর্ণের পরিবর্তন: প্রত্যাবর্তনকে কেবল আলো বা অন্ধকারের দ্বৈরথ না রেখে, গোধূলি লগ্নের নির্দিষ্ট কোন রঞ্জক (রঙ) দ্বারা সংজ্ঞায়িত করা—যেখানে সংগ্রাম ও শান্তি মিশে যায়।",
@@ -112,8 +112,15 @@
     "subsonic_twist_focus": "The primary focus must rest on a persistent, low-frequency auditory echo (the 'twisting sound') that underlies the achievement of reunion."
   },
   "draft": {
-    "sha256": "978bd3bb0a7ca508e25ef1ac26fd7b313103f0f122ce1bde069ed4c7d0454549",
-    "written_at": "2026-11-16T05:42:07.535105+00:00",
-    "origin": "write"
+    "sha256": "957aaae3bfceb5863d5aab5b2f1d919db1e0844d09238799870800059a0ffa63",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "b328668b7390f942680e7dccdb811dc8f93300f4b89ead695169acf186d946ce",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

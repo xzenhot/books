@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "অস্তিত্বের ভারকে নিছক যন্ত্রণা না রেখে, তাকে মহাজাগতিক সময়ের ফাটল হিসেবে দেখা—যেখানে বেহুলা স্থিরতার মধ্য দিয়ে সময়ের গতিবিধির প্রতি抗 করছে।",
@@ -108,8 +108,15 @@
     "variety_note": "এই পর্বটি পূর্ববর্তী অধ্যায়গুলির আকস্মিক বিপর্যয় বা বাহ্যিক সংগ্রামের থেকে সরে এসে বেহুলার অভ্যন্তরীণ স্থিতিস্থাপকতা এবং মানসিক প্রতিরোধের গভীর স্তরকে সূক্ষ্মভাবে অনুসন্ধান করে, যা চরম নীরবতার মাধ্যমে প্রকাশ পায়।"
   },
   "draft": {
-    "sha256": "f2bd8ab98cd0f2378a27f8eb59b7df94a3f6df4da410f23b9034cf56c68d0faa",
-    "written_at": "2026-11-16T06:46:35.071645+00:00",
-    "origin": "write"
+    "sha256": "2540b815b4c7410d08bd2484df27f3488fb94cf5cd43bb09fd1ef145bbb75d5b",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "34df4ecfaa567430054e13e414617f032433af208bf9cef92d7894959343b01d",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

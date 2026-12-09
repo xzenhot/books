@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the physical weight of the 'milestone' object (the secondary twist) as a metaphor for accumulated suffering, rather than focusing only on the reunion itself.",
@@ -113,8 +113,15 @@
     "variety_note": "This chapter moves beyond the specific emotional turmoil of earlier arcs to focus on existential resolution, using newly employed imagery (like texture and subsonic sound) that previous segments avoided for thematic weight."
   },
   "draft": {
-    "sha256": "215c710b967f3297b893a37dc60de26efa30a5f43a2c2550917c1f0657d7e8a3",
-    "written_at": "2026-11-16T05:36:14.006006+00:00",
-    "origin": "write"
+    "sha256": "76af288419f401db1353ad913411917453d41a4300a940d429a4fb8156869c63",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "ba8bf05fdf8296133110ef8c820a710fb97d9013308df0d474236fb7a2bf13fc",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

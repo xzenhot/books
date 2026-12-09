@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the silence *after* the peak of conflict—the exhausting quiet that follows a spiritual battle.",
@@ -110,8 +110,15 @@
     "variety_note": "This chapter moves beyond description; it forces an active dialectic between internal illumination and external negation, employing the aftermath lens suggested by the variation brief."
   },
   "draft": {
-    "sha256": "fad7dc8e0012829a79eecea2d50aa4674c0ce09ece8b0baf01e95764227ff9da",
-    "written_at": "2026-11-16T04:21:31.872945+00:00",
-    "origin": "write"
+    "sha256": "afa97cbd16f89e4a8739a0253a57ca355d58d2e9c5b785990621c252f9dbaec2",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "81770d18ed827e4f8b771e117760ce992320db9ef5f70ae7ba5750c7716b2240",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -57,8 +57,13 @@ internal sealed class ProgressModel
     [JsonPropertyName("published_at")]
     public string? PublishedAt { get; set; }
 
+    /// <summary>
+    /// Version folder the book was published as. The pipeline writes a label
+    /// (<c>"version1"</c>) while older files wrote a number, so both are read as text.
+    /// </summary>
     [JsonPropertyName("published_version")]
-    public int? PublishedVersion { get; set; }
+    [JsonConverter(typeof(StringOrNumberConverter))]
+    public string? PublishedVersion { get; set; }
 
     [JsonPropertyName("updated_by")]
     public string? UpdatedBy { get; set; }

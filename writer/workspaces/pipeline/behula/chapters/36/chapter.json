@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The static reflection: Freezing the moment of reunion by fixing the poet’s gaze on a single feature of the returned beloved (e.g., a weathered hand, an eye) and deriving all emotional weight from that stillness.",
@@ -111,8 +111,15 @@
     "variety_note": "Unlike earlier segments focusing on external struggle (societal bias, gods), these final eight parts prioritize an intense inward focus—the quiet ontology of reunion and the complex dialogue with what remains unspoken even in victory."
   },
   "draft": {
-    "sha256": "aa713bd0c0761d48e38ce2a1220ab771050a36a4fbf128fad8df75553af66dc7",
-    "written_at": "2026-11-16T05:30:30.204655+00:00",
-    "origin": "write"
+    "sha256": "5a95e7be1a6a187ae4f53efec61d47ef693b8892e91e0c0df9d0975ccc66e5a7",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "8d78bf8666ce8cfa7f096cc2d0c5eb8a289e8d0383dd301ca31e946e32802e62",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -41,6 +41,9 @@ public sealed class ChatSession
 
     public string SystemPrompt { get; set; } = string.Empty;
 
+    /// <summary>Folder the assistant was confined to for this session, empty when none was open.</summary>
+    public string Workspace { get; set; } = string.Empty;
+
     /// <summary>The protocol history, including tool calls and their results.</summary>
     public List<ChatMessage> Messages { get; set; } = [];
 

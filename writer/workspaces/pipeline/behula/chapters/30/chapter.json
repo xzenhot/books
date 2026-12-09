@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The aftermath: Focusing purely on the silence following reunion—the echoes of struggle remaining after the triumph.",
@@ -111,8 +111,15 @@
     "variety_note": "This chapter shifts focus entirely to the enduring resonance *after* the triumphant moment, using stillness and residual imagery rather than depicting the dynamic action of the return itself. It prioritizes reflection over spectacle."
   },
   "draft": {
-    "sha256": "722c8c93bccd3a6a44104a261af8d30f53da3d4b84ea862e2e23169b859b630a",
-    "written_at": "2026-11-16T05:12:05.134832+00:00",
-    "origin": "write"
+    "sha256": "69c848ffac16e90641ef8f28fd200b2aeafb171d5793ccf102646162aca61d49",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "d5c40d45d15c928a3fb0f9c5ba85b9b76df697106f346f9212097bc8390d204d",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

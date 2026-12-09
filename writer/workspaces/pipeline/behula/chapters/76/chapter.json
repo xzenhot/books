@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the micro-rituals of defiance: Detailing small, almost invisible acts (like arranging a wilted flower with precise geometry) that assert personal sovereignty against overwhelming social decree.",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter moves beyond describing pain (as seen in earlier segments) to actively theorizing its function: how personal anguish morphs into a durable, systemic critique articulated through endurance itself. It focuses on the transition from 'I suffer' to 'We are defined by this suffering.'"
   },
   "draft": {
-    "sha256": "21cf826b05f70d00c10559799a642bbcb8969aa74ab8ccbd64a36896f20de5dc",
-    "written_at": "2026-11-16T07:26:48.755304+00:00",
-    "origin": "write"
+    "sha256": "52d77a1bff5b60b090472e776606144be27e2fc300ac497b833608d0f98436d4",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "a0c353596c196077654eca7c9829bb2a08f7f7a4cb1843091c48f5078883a21f",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

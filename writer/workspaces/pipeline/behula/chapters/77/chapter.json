@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Treating her silence not as a void, but as an active acoustic pressure capable of fracturing the external noise (Acoustic Dissonance)",
@@ -110,8 +110,15 @@
     "variety_note": "Unlike previous chapters that focused on specific obstacles or moments of crisis, this chapter elevates the *state* of being—the sustained act of embodying resilience itself."
   },
   "draft": {
-    "sha256": "e74769db3a008ee7c333cbce98665da3495f7b13e368e739016cb8c3b06d9e52",
-    "written_at": "2026-11-16T07:29:26.598811+00:00",
-    "origin": "write"
+    "sha256": "17e4e13bee80807ce5f21e5465af8dbc0edf4928a07224640775243cc0d74f7d",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "b8fff5967d3c0c12e3ca56432bcc960ece46f482ecac551885396efceac2c963",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

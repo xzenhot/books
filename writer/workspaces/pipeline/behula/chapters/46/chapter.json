@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing entirely on the sensory experience of reintegration—the tactile memory of absence meeting tangible presence.",
@@ -111,8 +111,15 @@
     "variety_note": "This chapter shifts from recounting the struggle to describing its irreducible consequence, prioritizing existential density over narrative momentum, unlike earlier chapters."
   },
   "draft": {
-    "sha256": "24ec07ad3e6e9306b1ee2665f76e1343beb6688803e813601bc18d789d8c9e2e",
-    "written_at": "2026-11-16T06:00:47.196934+00:00",
-    "origin": "write"
+    "sha256": "0d5f53a6ba2204e5788059476b5d8b619ca1b0c69dd31e788abeaca6bcfb8819",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5f8a66da1d7537e28bbfa1679f97720dd18f601c21c1bcfd95006af9836bda5e",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "The 'Turning Point' Volta: Re-framing the return not as a happy ending, but as the point where her solitary struggle shifts into teaching/embodying endurance for others (a didactic shift).",
@@ -112,8 +112,15 @@
     "variety_note": "This chapter pivots from the raw agony and struggle found in earlier segments (like those dealing with societal friction) to focus entirely on transcendent closure, using a structural volta to redefine that finality."
   },
   "draft": {
-    "sha256": "59d56591cbc063e8eed8a825599f48f038393d48a87f720bb3916db7b6560474",
-    "written_at": "2026-11-16T04:27:29.038311+00:00",
-    "origin": "write"
+    "sha256": "8b0e914cdc28bf8f05b93d9b4c55065c116f51005e27156477104c1eb9e7c6cd",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "a0bc188f1a2bc6d9632b7cd0bf251acc633464cca3942093e4f7c2980047c10e",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

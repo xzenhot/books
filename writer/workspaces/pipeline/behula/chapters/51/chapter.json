@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing on the non-verbal communication between the reunited couple—the lingering question remains unanswered by either party.",
@@ -108,8 +108,15 @@
     "variety_note": "Unlike earlier chapters focusing on struggle or doubt, this section is dedicated to the silence *after* victory—examining what that stillness costs and entails."
   },
   "draft": {
-    "sha256": "103c588d32f06c7f8c3820476b3d26c4f84f49f5d5cc35c43fc782c0515e8c2d",
-    "written_at": "2026-11-16T06:14:41.286694+00:00",
-    "origin": "write"
+    "sha256": "26b46daa98993486f3776946d395da5cb3a77add743b012d01e8b1df8b66eb27",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "5025f2f1478f6db6885703b0c758dbf83d743bdbfa37458f4005f8067e9eb43b",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

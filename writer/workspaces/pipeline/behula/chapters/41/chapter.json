@@ -84,7 +84,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "Focusing entirely on the acoustic texture of the reunion—the way sound behaves in a space saturated with past silence, using harsh consonants (যেমন 'ক', 'ট') against long vowels.",
@@ -118,8 +118,15 @@
     "variety_note": "Unlike prior segments that focused on building tension or articulating suffering, this chapter focuses on the dynamic *aftermath* of conflict, using concentrated physical imagery to convey abstract triumph."
   },
   "draft": {
-    "sha256": "9ceea58e167be8606fa36f1a4f996c59624b1fe2b68cf800c7a3c47934b2f8b7",
-    "written_at": "2026-11-16T05:45:45.890716+00:00",
-    "origin": "write"
+    "sha256": "f2d0393254018955df0541b8f0ac664ab69ca543ba4bc78c50995768430b33ac",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "fd821b8e7d9686e6443714b640f37f29bd8cf15aa99868a2fdac37800b0fad05",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }

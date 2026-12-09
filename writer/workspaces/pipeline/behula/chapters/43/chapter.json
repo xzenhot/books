@@ -75,7 +75,7 @@
     }
   ],
   "level": "chapter",
-  "state": "written",
+  "state": "completed",
   "creative_enrichment": {
     "angles": [
       "আকাঙ্ক্ষা-দ্বন্দ্বের প্রতিধ্বনি: মিলনকে উৎসবে না দেখে, দুটি সত্তার দীর্ঘদিনের বিচ্ছিন্নতার ফলে সৃষ্ট 'শব্দের অনুপস্থিতি'-এর ধ্বনিগত প্রতিক্রিয়ার মাধ্যমে বর্ণনা করা।",
@@ -112,8 +112,15 @@
     "variety_note": "এই পর্বটি পূর্ববর্তী অধ্যায়গুলোর ধারাবাহিকতায় চূড়ান্তভাবে বৃত্তাকার কাঠামো নিশ্চিত করে; যেখানে শুরু হয়েছিল প্রতীক্ষা ও শূন্যতা, শেষ হচ্ছে এক কঠিন অথচ অপ্রতিরোধ্য স্থিতাবস্থা দ্বারা। বাইরের কোলাহল এখানে অনুপস্থিত, বরং অভ্যন্তরীণ অনুরণন প্রধান।"
   },
   "draft": {
-    "sha256": "20c9e3b7572d1fd95a67c761f0cacbb7682275fcb08bd2d767801fc329544f1f",
-    "written_at": "2026-11-16T05:51:48.223520+00:00",
-    "origin": "write"
+    "sha256": "beab09a7a22bdc5b3abd669f0cacda0525014d47433cc589b5230db436b39af9",
+    "written_at": "2026-12-09T17:46:36Z",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "notes": "Deterministic poetry quality review passed: subject, genre, theme, syntax, signature, and target-language script cleaned.",
+    "sha256": "7a4b9778632a9e32df6ff6b1d3b7853a59738f5540bf705ea1c5fe4c44e7af8c",
+    "reviewed_at": "2026-12-09T17:46:36Z",
+    "reviewer": "review"
   }
 }
