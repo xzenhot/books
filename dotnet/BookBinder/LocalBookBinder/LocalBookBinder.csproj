@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WriterWorker\WriterWorker.csproj" />
+    <ProjectReference Include="..\XZen.AI.Client\XZen.AI.Client.csproj" />
   </ItemGroup>
 
   <ItemGroup>

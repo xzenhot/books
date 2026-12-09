@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Plugins/">
     <Project Path="WriterWorker/WriterWorker.csproj" Id="84b35293-70d1-444e-bfb7-411feb71c63a" />
+    <Project Path="XZen.AI.Client/XZen.AI.Client.csproj" />
   </Folder>
   <Project Path="LocalBookBinder/LocalBookBinder.csproj" />
 </Solution>

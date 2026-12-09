@@ -17,4 +17,8 @@
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\XZen.AI.Client\XZen.AI.Client.csproj" />
+  </ItemGroup>
+
 </Project>
