@@ -4,22 +4,30 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
 
+using XZen.AI.Workflows.genai.models;
+
 namespace WriterWorker.Assistant;
 
 /// <summary>
-/// Drives the assistant pane: keeps the conversation, talks to the configured model host and streams the
-/// reply into the last <see cref="ChatMessage"/> so the bubble grows while the model writes.
+/// Drives the assistant pane. The transcript is a list of <see cref="ChatBubble"/> rows the view can render,
+/// while the conversation actually sent back to the model is the XZen <see cref="ChatMessage"/> list kept
+/// alongside it — the two are appended together so a bubble can be restyled without losing protocol fidelity.
 /// </summary>
-public sealed class ChatAssistantViewModel : INotifyPropertyChanged
+public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 {
     private readonly ChatAssistantSettings _settings;
-    private readonly IChatProvider _provider;
+    private readonly List<ChatMessage> _conversation = [];
+    private readonly StringBuilder _pendingThinking = new();
+
+    private IChatProvider _provider;
 
     private CancellationTokenSource? _cancellation;
+    private ChatBubble? _reply;
     private string _input = string.Empty;
     private string? _selectedModel;
     private string _status = string.Empty;
     private bool _isBusy;
+    private bool _disposed;
 
     public ChatAssistantViewModel()
         : this(ChatAssistantSettings.Load())
@@ -29,7 +37,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged
     public ChatAssistantViewModel(ChatAssistantSettings settings)
     {
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
-        _provider = ChatProviderRegistry.Create(settings.Provider, settings.Endpoint);
+        _provider = ChatProviderRegistry.Create(settings);
         _selectedModel = string.IsNullOrWhiteSpace(settings.Model) ? null : settings.Model;
         _status = $"Connecting to {_provider.DisplayName}…";
 
@@ -50,7 +58,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged
     /// <summary>Raised whenever the conversation grows, so the view can keep the newest turn in sight.</summary>
     public event EventHandler? ContentChanged;
 
-    public ObservableCollection<ChatMessage> Messages { get; } = [];
+    public ObservableCollection<ChatBubble> Messages { get; } = [];
 
     /// <summary>Models installed on the host, in host order.</summary>
     public ObservableCollection<string> Models { get; } = [];
@@ -91,6 +99,23 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged
             RelayCommand.RaiseCanExecuteChanged();
         }
     }
+
+    /// <summary>Lets the model read the workspace while answering.</summary>
+    public bool ToolsEnabled
+    {
+        get => _settings.ToolsEnabled;
+        set
+        {
+            if (_settings.ToolsEnabled == value) return;
+            _settings.ToolsEnabled = value;
+            _settings.Save();
+            RebuildProvider();
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>True when the bound backend can actually run tools, so the toggle can be disabled.</summary>
+    public bool CanUseTools => _provider.SupportsTools;
 
     /// <summary>One line describing what the pane is doing or why it is idle.</summary>
     public string Status
@@ -168,59 +193,118 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged
         }
 
         Input = string.Empty;
-        Messages.Add(new ChatMessage(ChatRole.User, text));
 
-        var reply = new ChatMessage(ChatRole.Assistant, string.Empty);
-        Messages.Add(reply);
+        Messages.Add(new ChatBubble(ChatBubbleKind.User, text));
+        _conversation.Add(new ChatMessage { Role = "user", Content = text });
+
+        _reply = new ChatBubble(ChatBubbleKind.Assistant);
+        Messages.Add(_reply);
+        _pendingThinking.Clear();
         ContentChanged?.Invoke(this, EventArgs.Empty);
-
-        var history = new List<ChatMessage>(Messages.Count);
-        foreach (var message in Messages)
-        {
-            if (!ReferenceEquals(message, reply))
-            {
-                history.Add(message);
-            }
-        }
 
         _cancellation = new CancellationTokenSource();
         IsBusy = true;
         Status = $"Waiting for {_selectedModel}…";
 
         var builder = new StringBuilder();
+        var usage = new ChatUsage();
+        var steps = 0;
 
         try
         {
-            var request = new ChatRequest(_selectedModel!, history, _settings.SystemPrompt);
+            var request = new ChatRequest(_selectedModel!, _conversation.ToList(), _settings.SystemPrompt);
+            var stream = _settings.ToolsEnabled && _provider.SupportsTools && _provider.Tools.Count > 0
+                ? _provider.StreamAgentAsync(request, _settings.MaxAgentSteps, _cancellation.Token)
+                : _provider.StreamAsync(request, _cancellation.Token);
 
-            await foreach (var chunk in _provider.StreamAsync(request, _cancellation.Token))
+            await foreach (var evt in stream.ConfigureAwait(true))
             {
-                builder.Append(chunk);
-                reply.Text = builder.ToString();
+                if (evt is null) continue;
+
+                switch (evt.Kind)
+                {
+                    case ChatStreamKind.Delta:
+                        AppendReply(builder, evt.Text);
+                        break;
+
+                    case ChatStreamKind.Thinking:
+                        if (!string.IsNullOrEmpty(evt.Thinking))
+                        {
+                            _pendingThinking.Append(evt.Thinking);
+                            if (_reply is not null)
+                            {
+                                _reply.Detail = _pendingThinking.ToString();
+                            }
+                        }
+
+                        break;
+
+                    case ChatStreamKind.ToolCall:
+                        AppendToolCall(evt.ToolCall, evt.Step);
+                        // The next step's prose belongs in its own bubble.
+                        _reply = null;
+                        break;
+
+                    case ChatStreamKind.Usage:
+                        if (evt.Usage is not null)
+                        {
+                            usage = evt.Usage;
+                        }
+
+                        break;
+
+                    case ChatStreamKind.Done:
+                        steps = evt.Step;
+                        if (evt.Usage is not null)
+                        {
+                            usage = evt.Usage;
+                        }
+
+                        break;
+
+                    case ChatStreamKind.Error:
+                        Messages.Add(new ChatBubble(ChatBubbleKind.Error, evt.Error ?? "The model returned an error."));
+                        Status = "Request failed.";
+                        break;
+                }
+
                 ContentChanged?.Invoke(this, EventArgs.Empty);
+            }
+
+            if (builder.Length > 0)
+            {
+                _conversation.Add(new ChatMessage
+                {
+                    Role = "assistant",
+                    Content = builder.ToString(),
+                    Thinking = _pendingThinking.Length > 0 ? _pendingThinking.ToString() : null
+                });
             }
 
             Status = builder.Length == 0
                 ? "The model returned an empty reply."
-                : $"{_selectedModel} · {builder.Length} characters";
+                : DescribeUsage(_selectedModel!, builder.Length, steps, usage);
         }
         catch (OperationCanceledException)
         {
-            reply.Text = builder.Length == 0 ? "(cancelled)" : builder + Environment.NewLine + Environment.NewLine + "(cancelled)";
+            FinishInterrupted(builder, "(cancelled)");
             Status = "Cancelled.";
+        }
+        catch (ChatProviderException ex)
+        {
+            FinishInterrupted(builder, ex.Message);
+            Status = "Request failed.";
         }
         catch (Exception ex)
         {
-            var message = ex is ChatProviderException ? ex.Message : $"Request failed: {ex.Message}";
-            reply.Text = builder.Length == 0
-                ? message
-                : builder + Environment.NewLine + Environment.NewLine + message;
+            FinishInterrupted(builder, $"Request failed: {ex.Message}");
             Status = "Request failed.";
         }
         finally
         {
             _cancellation?.Dispose();
             _cancellation = null;
+            _reply = null;
             IsBusy = false;
             ContentChanged?.Invoke(this, EventArgs.Empty);
         }
@@ -248,13 +332,126 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged
         }
 
         Messages.Clear();
+        _conversation.Clear();
+        _pendingThinking.Clear();
+        _reply = null;
+
         Status = Models.Count == 0
             ? Status
             : $"Connected to {_provider.DisplayName} at {_provider.Endpoint}";
+
         ContentChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+
+        Stop();
+        _provider.Dispose();
+        _cancellation?.Dispose();
+        _cancellation = null;
+    }
+
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void AppendReply(StringBuilder builder, string chunk)
+    {
+        if (string.IsNullOrEmpty(chunk)) return;
+
+        builder.Append(chunk);
+
+        // The first delta after a tool call opens a fresh bubble.
+        if (_reply is null)
+        {
+            _reply = new ChatBubble(ChatBubbleKind.Assistant);
+            Messages.Add(_reply);
+        }
+
+        _reply.Text = builder.ToString();
+    }
+
+    private void AppendToolCall(ToolCall? call, int step)
+    {
+        if (call is null) return;
+
+        var bubble = new ChatBubble(ChatBubbleKind.Tool, call.ToString())
+        {
+            Detail = string.IsNullOrWhiteSpace(call.Arguments) ? string.Empty : call.Arguments
+        };
+
+        if (step > 0)
+        {
+            bubble.Detail = bubble.Detail.Length == 0
+                ? $"step {step}"
+                : $"step {step} · {bubble.Detail}";
+        }
+
+        Messages.Add(bubble);
+    }
+
+    private void FinishInterrupted(StringBuilder builder, string note)
+    {
+        if (_reply is null)
+        {
+            Messages.Add(new ChatBubble(ChatBubbleKind.Error, note));
+            return;
+        }
+
+        _reply.Text = builder.Length == 0
+            ? note
+            : builder + Environment.NewLine + Environment.NewLine + note;
+    }
+
+    private static string DescribeUsage(string model, int characters, int steps, ChatUsage usage)
+    {
+        var builder = new StringBuilder();
+        builder.Append(model).Append(" · ").Append(characters).Append(" characters");
+
+        if (usage is not null && usage.TotalTokens > 0)
+        {
+            builder.Append(" · ").Append(usage.TotalTokens).Append(" tokens");
+        }
+
+        if (steps > 1)
+        {
+            builder.Append(" · ").Append(steps).Append(" steps");
+        }
+
+        return builder.ToString();
+    }
+
+    private void RebuildProvider()
+    {
+        if (IsBusy) return;
+
+        try
+        {
+            _provider.Dispose();
+        }
+        catch (Exception)
+        {
+            // Disposal is best effort; a new provider replaces this one either way.
+        }
+
+        try
+        {
+            _provider = ChatProviderRegistry.Create(_settings);
+        }
+        catch (ChatProviderException ex)
+        {
+            Status = ex.Message;
+            OnPropertyChanged(nameof(ProviderName));
+            OnPropertyChanged(nameof(Endpoint));
+            OnPropertyChanged(nameof(CanUseTools));
+            return;
+        }
+
+        OnPropertyChanged(nameof(ProviderName));
+        OnPropertyChanged(nameof(Endpoint));
+        OnPropertyChanged(nameof(CanUseTools));
+    }
 
     private bool Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
     {

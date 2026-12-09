@@ -26,10 +26,28 @@ public partial class ChatAssistantView : UserControl
         DataContext = ViewModel;
 
         ViewModel.ContentChanged += ViewModel_ContentChanged;
-        Unloaded += (_, _) => ViewModel.ContentChanged -= ViewModel_ContentChanged;
+        Unloaded += OnUnloaded;
+        Loaded += OnLoaded;
+        Dispatcher.ShutdownStarted += OnShutdownStarted;
     }
 
     public ChatAssistantViewModel ViewModel { get; }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        // AvalonDock unloads a pane when its tab is detached; re-subscribe so auto-scroll keeps working.
+        ViewModel.ContentChanged -= ViewModel_ContentChanged;
+        ViewModel.ContentChanged += ViewModel_ContentChanged;
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+        => ViewModel.ContentChanged -= ViewModel_ContentChanged;
+
+    private void OnShutdownStarted(object? sender, EventArgs e)
+    {
+        ViewModel.ContentChanged -= ViewModel_ContentChanged;
+        ViewModel.Dispose();
+    }
 
     /// <summary>Puts the caret in the composer, e.g. when the pane is activated from the activity bar.</summary>
     public void FocusComposer()

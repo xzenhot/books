@@ -1,40 +1,60 @@
+using XZen.AI.Workflows.genai.agent;
+using XZen.AI.Workflows.genai.models;
+
 namespace WriterWorker.Assistant;
 
-/// <summary>One request to a model host.</summary>
-/// <param name="Model">Model name as the host knows it, e.g. <c>llama3.2:latest</c>.</param>
-/// <param name="Messages">Conversation so far, oldest first.</param>
-/// <param name="SystemPrompt">Optional instruction prepended to the conversation.</param>
-public sealed record ChatRequest(string Model, IReadOnlyList<ChatMessage> Messages, string? SystemPrompt = null);
+/// <summary>
+/// One turn of a conversation handed to a provider. The provider prepends
+/// <see cref="SystemPrompt"/> and forwards the rest to the model backend.
+/// </summary>
+public sealed record ChatRequest(
+    string Model,
+    IReadOnlyList<ChatMessage> Messages,
+    string? SystemPrompt = null);
 
 /// <summary>
-/// A model host the assistant can talk to. Implementations translate <see cref="ChatRequest"/> into the
-/// host's wire format; the view model only sees text chunks.
+/// A model host the assistant pane can talk to. The implementation lives on top of
+/// <c>XZen.AI.Client</c>, so the pane never parses a wire protocol itself.
 /// </summary>
-public interface IChatProvider
+public interface IChatProvider : IDisposable
 {
     /// <summary>Stable identifier used in settings, e.g. <c>ollama</c>.</summary>
     string Id { get; }
 
-    /// <summary>Name shown in the UI, e.g. <c>Ollama</c>.</summary>
+    /// <summary>Name shown in the pane header.</summary>
     string DisplayName { get; }
 
-    /// <summary>Base address the provider talks to.</summary>
+    /// <summary>Base address the provider is bound to.</summary>
     string Endpoint { get; }
 
-    /// <summary>Models currently installed on the host, in host order.</summary>
+    /// <summary>True when the backend accepts <see cref="ToolDefinition"/>s.</summary>
+    bool SupportsTools { get; }
+
+    /// <summary>Tools handed to the model when the agent loop is enabled. May be empty.</summary>
+    IReadOnlyList<IAgentTool> Tools { get; }
+
+    /// <summary>Lists the models installed on the host.</summary>
     Task<IReadOnlyList<string>> GetModelsAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>
-    /// Streams the reply as text deltas. The enumerable completes when the model stops writing; cancelling
-    /// <paramref name="cancellationToken"/> aborts the HTTP request.
-    /// </summary>
-    IAsyncEnumerable<string> StreamAsync(ChatRequest request, CancellationToken cancellationToken = default);
+    /// <summary>Streams a single model turn (no tool execution).</summary>
+    IAsyncEnumerable<ChatStreamEvent> StreamAsync(ChatRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>Streams a full agent loop: model turn, tool execution, follow-up turn.</summary>
+    IAsyncEnumerable<ChatStreamEvent> StreamAgentAsync(ChatRequest request, int maxSteps, CancellationToken cancellationToken = default);
 }
 
-/// <summary>A provider failure whose message is safe and useful to show to the user.</summary>
+/// <summary>
+/// A failure the user can act on. The message is shown verbatim in the transcript, so it must never
+/// carry a stack trace or a raw payload.
+/// </summary>
 public sealed class ChatProviderException : Exception
 {
-    public ChatProviderException(string message, Exception? innerException = null)
+    public ChatProviderException(string message)
+        : base(message)
+    {
+    }
+
+    public ChatProviderException(string message, Exception innerException)
         : base(message, innerException)
     {
     }

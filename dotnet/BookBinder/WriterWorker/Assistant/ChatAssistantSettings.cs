@@ -23,17 +23,56 @@ public sealed class ChatAssistantSettings
     public string Provider { get; set; } = ChatProviderRegistry.DefaultProviderId;
 
     /// <summary>Base address of the model host.</summary>
-    public string Endpoint { get; set; } = OllamaChatProvider.DefaultEndpoint;
+    public string Endpoint { get; set; } = ChatProviderRegistry.DefaultEndpoint(ChatProviderRegistry.DefaultProviderId);
 
     /// <summary>Last model used, empty until one is chosen.</summary>
     public string Model { get; set; } = string.Empty;
+
+    /// <summary>Key for the hosted backends (OpenAI, OpenRouter, NVIDIA). Ignored by Ollama.</summary>
+    public string ApiKey { get; set; } = string.Empty;
 
     /// <summary>Optional instruction prepended to every conversation.</summary>
     public string SystemPrompt { get; set; } =
         "You are the writing assistant inside LocalBookBinder, a tool for laying out and printing books. " +
         "Answer concisely and help with the book's text, structure, page setup and PDF export.";
 
+    /// <summary>Sampling temperature forwarded to the backend.</summary>
+    public double Temperature { get; set; } = 0.7;
+
+    /// <summary>Context window requested from Ollama.</summary>
+    public int NumCtx { get; set; } = 8192;
+
+    /// <summary>Upper bound on the reply length.</summary>
+    public int MaxTokens { get; set; } = 2048;
+
+    /// <summary>When true the assistant may call tools (read files, list the workspace, …).</summary>
+    public bool ToolsEnabled { get; set; }
+
+    /// <summary>When true the <c>write_file</c> tool is offered as well.</summary>
+    public bool AllowFileWrite { get; set; }
+
+    /// <summary>Folder the file tools are sandboxed to. Empty means the user's Documents folder.</summary>
+    public string WorkspaceRoot { get; set; } = string.Empty;
+
+    /// <summary>How many model turns a single agent request may take.</summary>
+    public int MaxAgentSteps { get; set; } = 6;
+
     public static string FilePath => AppStorage.PathFor(AppStorage.AssistantFileName);
+
+    /// <summary>Absolute, existing folder the tools operate in.</summary>
+    public string ResolveWorkspaceRoot()
+    {
+        var candidate = string.IsNullOrWhiteSpace(WorkspaceRoot)
+            ? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+            : WorkspaceRoot.Trim();
+
+        if (string.IsNullOrWhiteSpace(candidate))
+        {
+            candidate = AppStorage.Folder;
+        }
+
+        return candidate;
+    }
 
     public static ChatAssistantSettings Load()
     {
@@ -81,6 +120,8 @@ public sealed class ChatAssistantSettings
             Provider = ChatProviderRegistry.DefaultProviderId;
         }
 
+        Provider = Provider.Trim().ToLowerInvariant();
+
         if (string.IsNullOrWhiteSpace(Endpoint))
         {
             Endpoint = ChatProviderRegistry.DefaultEndpoint(Provider);
@@ -88,5 +129,27 @@ public sealed class ChatAssistantSettings
 
         Model ??= string.Empty;
         SystemPrompt ??= string.Empty;
+        ApiKey ??= string.Empty;
+        WorkspaceRoot ??= string.Empty;
+
+        if (double.IsNaN(Temperature) || Temperature < 0 || Temperature > 2)
+        {
+            Temperature = 0.7;
+        }
+
+        if (NumCtx < 512)
+        {
+            NumCtx = 8192;
+        }
+
+        if (MaxTokens < 64)
+        {
+            MaxTokens = 2048;
+        }
+
+        if (MaxAgentSteps < 1 || MaxAgentSteps > 24)
+        {
+            MaxAgentSteps = 6;
+        }
     }
 }

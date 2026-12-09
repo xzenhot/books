@@ -1,32 +1,123 @@
+using XZen.AI.Workflows.genai;
+using XZen.AI.Workflows.genai.agent;
+using XZen.AI.Workflows.genai.models;
+
 namespace WriterWorker.Assistant;
 
 /// <summary>
-/// Creates the provider named in the assistant settings. New hosts (OpenAI-compatible endpoints, a local
-/// Codex CLI bridge, …) plug in here without touching the view or the view model.
+/// Maps the provider ids the pane understands onto <c>XZen.AI.Client</c> SDK types and builds the
+/// matching <see cref="GenAIChatProvider"/>. Adding a backend means adding one entry here, nothing else.
 /// </summary>
 public static class ChatProviderRegistry
 {
-    public const string DefaultProviderId = OllamaChatProvider.ProviderId;
+    public const string DefaultProviderId = "ollama";
 
-    /// <summary>Provider ids the settings file may contain, in menu order.</summary>
-    public static IReadOnlyList<string> KnownProviders { get; } = [OllamaChatProvider.ProviderId];
+    private static readonly string[] Ids = ["ollama", "openai", "openrouter", "nvidia", "localai"];
 
-    /// <summary>Default endpoint used when the settings file does not name one.</summary>
-    public static string DefaultEndpoint(string providerId) => providerId switch
+    public static IReadOnlyList<string> KnownProviders => Ids;
+
+    public static string DisplayName(string? providerId) => Normalize(providerId) switch
     {
-        OllamaChatProvider.ProviderId => OllamaChatProvider.DefaultEndpoint,
-        _ => OllamaChatProvider.DefaultEndpoint
+        "openai" => "OpenAI",
+        "openrouter" => "OpenRouter",
+        "nvidia" => "NVIDIA NIM",
+        "localai" => "LocalAI",
+        _ => "Ollama"
     };
 
-    public static IChatProvider Create(string? providerId, string? endpoint)
+    public static string DefaultEndpoint(string? providerId) => Normalize(providerId) switch
     {
-        var id = string.IsNullOrWhiteSpace(providerId) ? DefaultProviderId : providerId.Trim();
-        var address = string.IsNullOrWhiteSpace(endpoint) ? DefaultEndpoint(id) : endpoint.Trim();
+        "openai" => "https://api.openai.com",
+        "openrouter" => "https://openrouter.ai/api",
+        "nvidia" => "https://integrate.api.nvidia.com",
+        _ => "http://localhost:11434"
+    };
 
-        return id.ToLowerInvariant() switch
+    public static bool RequiresApiKey(string? providerId)
+        => Normalize(providerId) is "openai" or "openrouter" or "nvidia";
+
+    /// <summary>Builds the provider described by <paramref name="settings"/>.</summary>
+    public static GenAIChatProvider Create(ChatAssistantSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        var id = Normalize(settings.Provider);
+        var endpoint = string.IsNullOrWhiteSpace(settings.Endpoint)
+            ? DefaultEndpoint(id)
+            : settings.Endpoint.Trim();
+
+        var credential = new GenAICredential
         {
-            OllamaChatProvider.ProviderId => new OllamaChatProvider(address),
-            _ => new OllamaChatProvider(address)
+            Name = $"writer-assistant-{id}",
+            SdkType = id,
+            Model = settings.Model,
+            Url = endpoint,
+            ApiKey = string.IsNullOrWhiteSpace(settings.ApiKey) ? null : settings.ApiKey.Trim(),
+            TimeoutSeconds = 900,
+            Config = BuildConfig(id, settings)
         };
+
+        GenAIClient client;
+        try
+        {
+            client = GenAIFactory.CreateClientFromCredential(credential, $"assistant-{id}");
+        }
+        catch (Exception ex)
+        {
+            throw new ChatProviderException($"{DisplayName(id)} is not available: {ex.Message}", ex);
+        }
+
+        return new GenAIChatProvider(
+            client,
+            id,
+            DisplayName(id),
+            endpoint,
+            settings.Model,
+            BuildTools(settings));
     }
+
+    private static Dictionary<string, string> BuildConfig(string id, ChatAssistantSettings settings)
+    {
+        var config = new Dictionary<string, string>
+        {
+            ["temperature"] = settings.Temperature.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
+            ["num_ctx"] = settings.NumCtx.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["num_predict"] = settings.MaxTokens.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["max_tokens"] = settings.MaxTokens.ToString(System.Globalization.CultureInfo.InvariantCulture)
+        };
+
+        if (id == "openai")
+        {
+            config["path"] = "/v1/chat/completions";
+        }
+        else if (id == "openrouter")
+        {
+            config["path"] = "/v1/chat/completions";
+        }
+
+        return config;
+    }
+
+    private static IReadOnlyList<IAgentTool> BuildTools(ChatAssistantSettings settings)
+    {
+        if (!settings.ToolsEnabled)
+        {
+            return [];
+        }
+
+        var root = settings.ResolveWorkspaceRoot();
+
+        try
+        {
+            return new FileSystemTools(root, settings.AllowFileWrite).Create();
+        }
+        catch (Exception)
+        {
+            // A missing workspace must not take the whole pane down; the assistant simply runs without tools.
+            return [];
+        }
+    }
+
+    private static string Normalize(string? providerId)
+        => string.IsNullOrWhiteSpace(providerId) ? DefaultProviderId : providerId.Trim().ToLowerInvariant();
 }

@@ -129,17 +129,44 @@
                             BorderBrush="{DynamicResource PanelBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="6">
-                        <TextBlock Foreground="{DynamicResource TextBrush}"
-                                   Text="{Binding Text}"
-                                   TextWrapping="Wrap" />
+                        <StackPanel>
+                            <TextBlock Foreground="{DynamicResource TextBrush}"
+                                       Text="{Binding Text}"
+                                       TextWrapping="Wrap" />
+                            <!-- Reasoning text, or the arguments of a tool call. -->
+                            <TextBlock x:Name="DetailLine"
+                                       MaxHeight="96"
+                                       Margin="0,6,0,0"
+                                       FontFamily="Consolas"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource MutedTextBrush}"
+                                       Text="{Binding Detail}"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed" />
+                        </StackPanel>
                     </Border>
                 </StackPanel>
                 <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding HasDetail}" Value="True">
+                        <Setter TargetName="DetailLine" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding IsUser}" Value="True">
                         <Setter TargetName="Row" Property="HorizontalAlignment" Value="Right" />
                         <Setter TargetName="AuthorLabel" Property="HorizontalAlignment" Value="Right" />
                         <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource SelectionBrush}" />
                         <Setter TargetName="Bubble" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    </DataTrigger>
+                    <!-- Tool / thinking rows read as a muted strip, not as a chat bubble. -->
+                    <DataTrigger Binding="{Binding IsAuxiliary}" Value="True">
+                        <Setter TargetName="Bubble" Property="Background" Value="Transparent" />
+                        <Setter TargetName="Bubble" Property="Padding" Value="8,4" />
+                        <Setter TargetName="Bubble" Property="CornerRadius" Value="3" />
+                        <Setter TargetName="AuthorLabel" Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsError}" Value="True">
+                        <Setter TargetName="Bubble" Property="Background" Value="Transparent" />
+                        <Setter TargetName="Bubble" Property="BorderBrush" Value="#C0504D" />
+                        <Setter TargetName="AuthorLabel" Property="Foreground" Value="#E06C6C" />
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
@@ -256,10 +283,18 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="0"
-                               VerticalAlignment="Center"
-                               Style="{StaticResource BookLabelStyle}"
-                               Text="Enter sends · Shift+Enter adds a line" />
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource BookLabelStyle}"
+                                   Text="Enter sends · Shift+Enter adds a line" />
+                        <CheckBox Margin="12,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Content="Tools"
+                                  Foreground="{DynamicResource MutedTextBrush}"
+                                  FontSize="11"
+                                  IsChecked="{Binding ToolsEnabled, Mode=TwoWay}"
+                                  IsEnabled="{Binding CanUseTools}"
+                                  ToolTip="Let the model read files in the workspace while it answers" />
+                    </StackPanel>
 
                     <Button Grid.Column="1"
                             Command="{Binding StopCommand}"
