@@ -22,6 +22,9 @@ public sealed class AppState
     public bool IsSideBarVisible { get; set; } = true;
     public double SideBarWidth { get; set; } = 260;
 
+    /// <summary>Geometry of the dockable panes (explorer, assistant), see <see cref="DockPaneState"/>.</summary>
+    public List<DockPaneState> DockPanes { get; set; } = new();
+
     private static string FilePath => AppStorage.PathFor(AppStorage.StateFileName);
 
     public static AppState Load()

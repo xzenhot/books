@@ -6,6 +6,7 @@
         xmlns:models="clr-namespace:LocalBookBinder.Models"
         xmlns:infra="clr-namespace:LocalBookBinder.Infrastructure"
         xmlns:views="clr-namespace:LocalBookBinder.Views"
+        xmlns:avalonDock="https://github.com/Dirkster99/AvalonDock"
         mc:Ignorable="d"
         Title="{Binding WindowTitle}"
         Icon="pack://application:,,,/ImageResources/Logo.ico"
@@ -36,23 +37,6 @@
                            TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </HierarchicalDataTemplate>
-
-        <DataTemplate x:Key="TabHeaderTemplate" DataType="{x:Type models:DocumentTab}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{Binding Glyph}"
-                           FontFamily="Segoe MDL2 Assets"
-                           FontSize="12"
-                           Foreground="{DynamicResource IconBrush}"
-                           VerticalAlignment="Center"
-                           Margin="0,0,8,0" />
-                <TextBlock Text="{Binding DisplayTitle}" VerticalAlignment="Center" />
-                <Button Style="{StaticResource TabCloseButtonStyle}"
-                        Margin="10,0,0,0"
-                        ToolTip="Close (Ctrl+W)"
-                        Command="{Binding DataContext.CloseDocumentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                        CommandParameter="{Binding}" />
-            </StackPanel>
-        </DataTemplate>
 
         <DataTemplate x:Key="DocumentContentTemplate" DataType="{x:Type models:DocumentTab}">
             <Grid Background="{DynamicResource EditorBackgroundBrush}">
@@ -154,8 +138,6 @@
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="48" />
-                <ColumnDefinition x:Name="SideBarColumn" Width="260" />
-                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -195,12 +177,25 @@
                 </DockPanel>
             </Border>
 
-            <!-- Side bar -->
-            <Border Grid.Column="1"
-                    Background="{DynamicResource SideBarBrush}"
-                    BorderBrush="{DynamicResource PanelBorderBrush}"
-                    BorderThickness="0,0,1,0"
-                    Visibility="{Binding IsSideBarVisible, Converter={StaticResource BoolToVis}}">
+            <!-- Docking shell: explorer | documents | assistant -->
+            <avalonDock:DockingManager x:Name="DockManager"
+                                       Grid.Column="1"
+                                       AllowFloatingWindows="True"
+                                       ActiveContentChanged="DockManager_ActiveContentChanged"
+                                       DocumentClosing="DockManager_DocumentClosing"
+                                       PreviewMouseDown="DockManager_PreviewMouseDown">
+                <avalonDock:LayoutRoot>
+                    <avalonDock:LayoutPanel Orientation="Horizontal">
+
+                        <avalonDock:LayoutAnchorablePane x:Name="ExplorerPane" DockWidth="260" DockMinWidth="180">
+                            <avalonDock:LayoutAnchorable x:Name="ExplorerAnchorable"
+                                                         ContentId="explorer"
+                                                         Title="Explorer"
+                                                         CanClose="False"
+                                                         CanHide="False">
+                <Border Background="{DynamicResource SideBarBrush}"
+                        BorderBrush="{DynamicResource PanelBorderBrush}"
+                        BorderThickness="0,0,1,0">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" Margin="16,10,8,6">
                         <TextBlock Text="EXPLORER"
@@ -256,35 +251,16 @@
                         </StackPanel>
                     </Grid>
                 </DockPanel>
-            </Border>
+                </Border>
+                            </avalonDock:LayoutAnchorable>
+                        </avalonDock:LayoutAnchorablePane>
 
-            <GridSplitter Grid.Column="2"
-                          Width="4"
-                          HorizontalAlignment="Stretch"
-                          VerticalAlignment="Stretch"
-                          Background="Transparent"
-                          ResizeBehavior="PreviousAndNext"
-                          ResizeDirection="Columns"
-                          Visibility="{Binding IsSideBarVisible, Converter={StaticResource BoolToVis}}" />
-
-            <!-- Documents -->
-            <Grid Grid.Column="3">
-                <TabControl x:Name="DocumentTabs"
-                            Style="{StaticResource VsTabControlStyle}"
-                            ItemsSource="{Binding Documents}"
-                            SelectedItem="{Binding SelectedDocument, Mode=TwoWay}"
-                            ItemTemplate="{StaticResource TabHeaderTemplate}"
-                            PreviewMouseDown="DocumentTabs_PreviewMouseDown">
-                    <TabControl.ItemContainerStyle>
-                        <Style TargetType="TabItem" BasedOn="{StaticResource VsTabItemStyle}">
-                            <Setter Property="Content" Value="{Binding}" />
-                            <Setter Property="ContentTemplate" Value="{StaticResource DocumentContentTemplate}" />
-                        </Style>
-                    </TabControl.ItemContainerStyle>
-                </TabControl>
-
-                <Grid Background="{DynamicResource EditorBackgroundBrush}"
-                      Visibility="{Binding HasDocuments, Converter={StaticResource InverseBoolToVis}}">
+                        <avalonDock:LayoutDocumentPane x:Name="DocumentPane">
+                            <avalonDock:LayoutDocument x:Name="WelcomeDocument"
+                                                       ContentId="welcome"
+                                                       Title="Welcome"
+                                                       CanClose="False">
+                <Grid Background="{DynamicResource EditorBackgroundBrush}">
                     <StackPanel Width="560" VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="Local Book Binder"
                                    FontSize="32"
@@ -318,7 +294,39 @@
                         </Grid>
                     </StackPanel>
                 </Grid>
-            </Grid>
+                            </avalonDock:LayoutDocument>
+                        </avalonDock:LayoutDocumentPane>
+
+                        <avalonDock:LayoutAnchorablePane x:Name="AssistantPane" DockWidth="320" DockMinWidth="220">
+                            <avalonDock:LayoutAnchorable x:Name="AssistantAnchorable"
+                                                         ContentId="assistant"
+                                                         Title="Assistant"
+                                                         CanClose="False"
+                                                         CanHide="True">
+                                <Grid Background="{DynamicResource SideBarBrush}">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                                        <TextBlock Text="&#xE99A;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="36"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource PlaceholderGlyphBrush}" />
+                                        <TextBlock Text="Assistant"
+                                                   FontSize="15"
+                                                   Margin="0,12,0,6"
+                                                   HorizontalAlignment="Center" />
+                                        <TextBlock Text="Chat panes dock here. Drag the pane header to float it."
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   MaxWidth="230" />
+                                    </StackPanel>
+                                </Grid>
+                            </avalonDock:LayoutAnchorable>
+                        </avalonDock:LayoutAnchorablePane>
+
+                    </avalonDock:LayoutPanel>
+                </avalonDock:LayoutRoot>
+            </avalonDock:DockingManager>
         </Grid>
 
         <!-- Status bar -->

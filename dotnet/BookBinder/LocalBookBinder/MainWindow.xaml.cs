@@ -1,3 +1,5 @@
+using System.Collections.Specialized;
+using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -6,7 +8,12 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using AvalonDock;
+using AvalonDock.Controls;
+using AvalonDock.Layout;
+using AvalonDock.Themes;
 using LocalBookBinder.Infrastructure;
+using ThemeManager = LocalBookBinder.Infrastructure.ThemeManager;
 using LocalBookBinder.Models;
 using LocalBookBinder.ViewModels;
 using WriterWorker.Controller;
@@ -17,11 +24,15 @@ namespace LocalBookBinder;
 
 public partial class MainWindow : Window, IBookPageHost
 {
+    private const string ExplorerContentId = "explorer";
+    private const string AssistantContentId = "assistant";
+
     private readonly MainViewModel _viewModel;
     private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(15) };
     private readonly AppState _state;
     private ExplorerNode? _contextNode;
     private string? _lastPageKey;
+    private bool _syncingActiveDocument;
 
     public MainViewModel ViewModel => _viewModel;
 
@@ -32,9 +43,10 @@ public partial class MainWindow : Window, IBookPageHost
         DataContext = _viewModel;
 
         _state = AppState.Load();
-        ApplyState();
+        _viewModel.Documents.CollectionChanged += Documents_CollectionChanged;
         if (restoreLastSession && _state.LastFolder is { } lastFolder)
             _viewModel.LoadFolder(lastFolder);
+        ApplyState();
         if (restoreLastSession)
             RestoreLastPage();
 
@@ -45,11 +57,17 @@ public partial class MainWindow : Window, IBookPageHost
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         _viewModel.BookListRequested += ViewModel_BookListRequested;
         ThemeManager.ThemeChanged += OnThemeChanged;
-        Loaded += (_, _) => ApplyDarkTitleBar();
+        ApplyDockTheme();
+        Loaded += (_, _) =>
+        {
+            ApplyDarkTitleBar();
+            RestoreFloatingPanes();
+        };
         Closing += (_, _) => SaveState();
         Closed += (_, _) =>
         {
             ThemeManager.ThemeChanged -= OnThemeChanged;
+            _viewModel.Documents.CollectionChanged -= Documents_CollectionChanged;
             _clockTimer.Stop();
         };
     }
@@ -73,10 +91,73 @@ public partial class MainWindow : Window, IBookPageHost
         if (_state.IsMaximized)
             WindowState = WindowState.Maximized;
 
-        SideBarColumn.Width = _viewModel.IsSideBarVisible
-            ? new GridLength(_viewModel.SideBarWidth)
-            : new GridLength(0);
+        SetExplorerPaneVisible(_viewModel.IsSideBarVisible);
+        ApplyDockedPaneWidths();
     }
+
+    /// <summary>
+    /// Shows or hides the Explorer pane by detaching it from the root panel. Detaching instead of toggling
+    /// <see cref="LayoutAnchorable.IsVisible"/> keeps the pane instance alive: AvalonDock converts a hidden
+    /// anchorable into an auto-hide tab strip, which a second toggle cannot turn back into a docked pane.
+    /// </summary>
+    private void SetExplorerPaneVisible(bool visible)
+    {
+        if (!visible)
+        {
+            if (ExplorerPane.Parent is LayoutGroup<ILayoutPanelElement> host)
+                host.RemoveChild(ExplorerPane);
+            return;
+        }
+
+        if (ExplorerPane.Parent is LayoutPanel) return;
+
+        if (DockManager.Layout?.RootPanel is { } rootPanel)
+            rootPanel.InsertChildAt(0, ExplorerPane);
+    }
+
+    /// <summary>Applies the persisted dock widths; floating state is restored after the window is loaded.</summary>
+    private void ApplyDockedPaneWidths()
+    {
+        ApplyDockedPaneWidth(ExplorerPane, ExplorerContentId);
+        ApplyDockedPaneWidth(AssistantPane, AssistantContentId);
+    }
+
+    private void ApplyDockedPaneWidth(LayoutAnchorablePane pane, string contentId)
+    {
+        var saved = FindPaneState(contentId);
+        if (saved is not { DockWidth: > 40 }) return;
+        pane.DockWidth = new GridLength(saved.DockWidth);
+    }
+
+    /// <summary>
+    /// Re-floats the panes that were floating when the window closed. Deferred to <see cref="FrameworkElement.Loaded"/>
+    /// because AvalonDock can only create floating windows once the manager is loaded.
+    /// </summary>
+    private void RestoreFloatingPanes()
+    {
+        if (ExplorerPane.Parent is not null)
+            RestoreFloatingPane(ExplorerAnchorable, ExplorerContentId);
+        if (AssistantPane.Parent is not null)
+            RestoreFloatingPane(AssistantAnchorable, AssistantContentId);
+    }
+
+    private void RestoreFloatingPane(LayoutAnchorable anchorable, string contentId)
+    {
+        var saved = FindPaneState(contentId);
+        if (saved is not { IsFloating: true }) return;
+        if (saved.FloatingWidth < 120 || saved.FloatingHeight < 120) return;
+        if (!IsOnScreen(saved.FloatingLeft, saved.FloatingTop, saved.FloatingWidth, saved.FloatingHeight)) return;
+
+        anchorable.FloatingWidth = saved.FloatingWidth;
+        anchorable.FloatingHeight = saved.FloatingHeight;
+        anchorable.FloatingLeft = saved.FloatingLeft;
+        anchorable.FloatingTop = saved.FloatingTop;
+        anchorable.Float();
+    }
+
+    private DockPaneState? FindPaneState(string contentId)
+        => _state.DockPanes.FirstOrDefault(candidate =>
+            string.Equals(candidate.ContentId, contentId, StringComparison.Ordinal));
 
     public void PersistState() => SaveState();
 
@@ -86,8 +167,13 @@ public partial class MainWindow : Window, IBookPageHost
         _state.LastFolder = _viewModel.FolderPath;
         _state.LastPage = CurrentPageKey();
         _state.IsSideBarVisible = _viewModel.IsSideBarVisible;
-        _state.SideBarWidth = _viewModel.SideBarWidth;
+        _state.SideBarWidth = CurrentExplorerWidth();
         _state.IsMaximized = WindowState == WindowState.Maximized;
+        _state.DockPanes = new List<DockPaneState>
+        {
+            CapturePaneState(ExplorerPane, ExplorerAnchorable, ExplorerContentId),
+            CapturePaneState(AssistantPane, AssistantAnchorable, AssistantContentId)
+        };
 
         var bounds = WindowState == WindowState.Normal
             ? new Rect(Left, Top, Width, Height)
@@ -100,6 +186,24 @@ public partial class MainWindow : Window, IBookPageHost
 
         _state.Save();
     }
+
+    private double CurrentExplorerWidth()
+        => ExplorerPane.DockWidth.IsAbsolute && ExplorerPane.DockWidth.Value > 40
+            ? ExplorerPane.DockWidth.Value
+            : _viewModel.SideBarWidth;
+
+    private static DockPaneState CapturePaneState(
+        LayoutAnchorablePane pane, LayoutAnchorable anchorable, string contentId)
+        => new()
+        {
+            ContentId = contentId,
+            DockWidth = pane.DockWidth.IsAbsolute ? pane.DockWidth.Value : 0,
+            IsFloating = anchorable.IsFloating,
+            FloatingLeft = anchorable.FloatingLeft,
+            FloatingTop = anchorable.FloatingTop,
+            FloatingWidth = anchorable.FloatingWidth,
+            FloatingHeight = anchorable.FloatingHeight
+        };
 
     private static bool IsOnScreen(double left, double top, double width, double height)
     {
@@ -203,14 +307,167 @@ public partial class MainWindow : Window, IBookPageHost
     public void UpdatePageTitle(FrameworkElement page, string title)
         => _viewModel.UpdatePageTitle(page, title);
 
-    private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(MainViewModel.IsSideBarVisible)) return;
-
-        SideBarColumn.Width = _viewModel.IsSideBarVisible
-            ? new GridLength(_viewModel.SideBarWidth)
-            : new GridLength(0);
+        switch (e.PropertyName)
+        {
+            case nameof(MainViewModel.IsSideBarVisible):
+                SetExplorerPaneVisible(_viewModel.IsSideBarVisible);
+                break;
+            case nameof(MainViewModel.SelectedDocument):
+                ActivateDocument(_viewModel.SelectedDocument);
+                break;
+        }
     }
+
+    // ----- Docking shell -------------------------------------------------------------------
+
+    /// <summary>Mirrors <see cref="MainViewModel.Documents"/> into AvalonDock's document pane.</summary>
+    private void Documents_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
+            foreach (var document in TabDocuments().ToList())
+            {
+                document.Content = null;
+                DocumentPane.Children.Remove(document);
+            }
+
+            SyncWelcomeDocument();
+            return;
+        }
+
+        foreach (var tab in e.OldItems?.OfType<DocumentTab>() ?? [])
+            RemoveDocument(tab);
+
+        foreach (var tab in e.NewItems?.OfType<DocumentTab>() ?? [])
+            AddDocument(tab);
+
+        SyncWelcomeDocument();
+    }
+
+    private IEnumerable<LayoutDocument> TabDocuments()
+        => DocumentPane.Children.OfType<LayoutDocument>().Where(document => TabOf(document.Content) is not null);
+
+    private void AddDocument(DocumentTab tab)
+    {
+        var document = new LayoutDocument
+        {
+            Title = tab.DisplayTitle,
+            ContentId = tab.PageKey ?? Guid.NewGuid().ToString("N"),
+            Content = new ContentControl
+            {
+                Content = tab,
+                ContentTemplate = (DataTemplate)FindResource("DocumentContentTemplate"),
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalContentAlignment = VerticalAlignment.Stretch
+            }
+        };
+
+        DocumentPane.Children.Add(document);
+        document.IsSelected = true;
+        document.IsActive = true;
+        tab.PropertyChanged += DocumentTab_PropertyChanged;
+    }
+
+    private void RemoveDocument(DocumentTab tab)
+    {
+        var document = DocumentPane.Children.OfType<LayoutDocument>()
+            .FirstOrDefault(candidate => ReferenceEquals(TabOf(candidate.Content), tab));
+        if (document is null) return;
+
+        tab.PropertyChanged -= DocumentTab_PropertyChanged;
+        document.Content = null;
+        DocumentPane.Children.Remove(document);
+    }
+
+    private void DocumentTab_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(DocumentTab.DisplayTitle)) return;
+        if (sender is not DocumentTab tab) return;
+
+        var document = DocumentPane.Children.OfType<LayoutDocument>()
+            .FirstOrDefault(candidate => ReferenceEquals(TabOf(candidate.Content), tab));
+        if (document is not null)
+            document.Title = tab.DisplayTitle;
+    }
+
+    /// <summary>Shows the welcome document only while no real document is open.</summary>
+    private void SyncWelcomeDocument()
+    {
+        var hasDocuments = _viewModel.Documents.Count > 0;
+        var isAttached = DocumentPane.Children.Contains(WelcomeDocument);
+
+        if (hasDocuments && isAttached)
+            DocumentPane.Children.Remove(WelcomeDocument);
+        else if (!hasDocuments && !isAttached)
+            DocumentPane.Children.Insert(0, WelcomeDocument);
+    }
+
+    private void ActivateDocument(DocumentTab? tab)
+    {
+        if (tab is null || _syncingActiveDocument) return;
+
+        var document = DocumentPane.Children.OfType<LayoutDocument>()
+            .FirstOrDefault(candidate => ReferenceEquals(TabOf(candidate.Content), tab));
+        if (document is null) return;
+
+        _syncingActiveDocument = true;
+        try
+        {
+            document.IsSelected = true;
+            document.IsActive = true;
+        }
+        finally
+        {
+            _syncingActiveDocument = false;
+        }
+    }
+
+    private void DockManager_ActiveContentChanged(object? sender, EventArgs e)
+    {
+        if (_syncingActiveDocument) return;
+        if (TabOf(DockManager.ActiveContent) is not { } tab) return;
+        if (ReferenceEquals(_viewModel.SelectedDocument, tab)) return;
+
+        _syncingActiveDocument = true;
+        try
+        {
+            _viewModel.SelectedDocument = tab;
+        }
+        finally
+        {
+            _syncingActiveDocument = false;
+        }
+    }
+
+    /// <summary>AvalonDock closes the tab first; the view model owns the collection, so cancel and let it drive.</summary>
+    private void DockManager_DocumentClosing(object? sender, DocumentClosingEventArgs e)
+    {
+        if (TabOf(e.Document.Content) is not { } tab) return;
+
+        e.Cancel = true;
+        // Closing is deferred: removing the document from the pane while AvalonDock is iterating it would throw.
+        Dispatcher.BeginInvoke(() => _viewModel.CloseDocument(tab));
+    }
+
+    private void DockManager_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton != MouseButton.Middle) return;
+
+        var tabItem = FindAncestor<LayoutDocumentTabItem>(e.OriginalSource as DependencyObject);
+        if (TabOf(tabItem?.Model?.Content) is not { } tab) return;
+
+        _viewModel.CloseDocument(tab);
+        e.Handled = true;
+    }
+
+    private static DocumentTab? TabOf(object? content) => content switch
+    {
+        DocumentTab tab => tab,
+        ContentControl { Content: DocumentTab tab } => tab,
+        _ => null
+    };
 
     private void ExplorerTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
@@ -267,17 +524,6 @@ public partial class MainWindow : Window, IBookPageHost
         OpenBookPage(BookGlyphs.Book, $"book:{bookFolder}", new BookPage(bookFolder, this), node.Name);
     }
 
-    private void DocumentTabs_PreviewMouseDown(object sender, MouseButtonEventArgs e)
-    {
-        if (e.ChangedButton != MouseButton.Middle) return;
-
-        if (FindAncestor<TabItem>(e.OriginalSource as DependencyObject)?.DataContext is DocumentTab tab)
-        {
-            _viewModel.CloseDocument(tab);
-            e.Handled = true;
-        }
-    }
-
     private void Window_DragOver(object sender, DragEventArgs e)
     {
         e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop)
@@ -312,7 +558,15 @@ public partial class MainWindow : Window, IBookPageHost
         return null;
     }
 
-    private void OnThemeChanged(object? sender, EventArgs e) => ApplyDarkTitleBar();
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        ApplyDarkTitleBar();
+        ApplyDockTheme();
+    }
+
+    /// <summary>AvalonDock has its own theme; keep it in step with the light/dark palette.</summary>
+    private void ApplyDockTheme()
+        => DockManager.Theme = ThemeManager.Current.IsDark ? new Vs2013DarkTheme() : new Vs2013LightTheme();
 
     private void ApplyDarkTitleBar()
     {

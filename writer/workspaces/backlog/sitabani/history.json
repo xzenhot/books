@@ -1,0 +1,75 @@
+{
+  "region": "Sitabani and Jim Corbett National Park, Ramnagar, Uttarakhand",
+  "historical_sites": [
+    {
+      "name": "Sitavani Temple",
+      "zone": "Sitabani Zone",
+      "category": "Mythological & Archaeological Shrine",
+      "location": "Mailani Range, Ramnagar, Uttarakhand 244715",
+      "highlights": [
+        "Protected by the Archaeological Survey of India (ASI)",
+        "Believed in Ramayana tradition to be where Goddess Sita stayed with Luv and Kush during exile",
+        "Situated deep in the Sitabani buffer forest alongside an ancient Shiva temple"
+      ]
+    },
+    {
+      "name": "Sitabani Forest Rest House (Sitabani Forest Reserve)",
+      "zone": "Sitabani Zone",
+      "category": "Colonial Heritage Lodge",
+      "location": "Mailani Range, Ramnagar, Uttarakhand 244715",
+      "highlights": [
+        "Historic British-era Forest Rest House built in 1940 atop a 515-meter hill",
+        "Located along the Powalgarh road inside the buffer zone",
+        "Permits guided walking trails in addition to jeep safaris"
+      ]
+    },
+    {
+      "name": "Sitabani Conservation Reserve (Pawalgarh)",
+      "zone": "Sitabani Zone",
+      "category": "Conservation & Hunting History",
+      "location": "Pawalgarh, Ramnagar, Uttarakhand 244715",
+      "highlights": [
+        "Famous as the forest where Jim Corbett tracked and hunted the 'Bachelor of Pawalgarh' in 1930"
+      ]
+    },
+    {
+      "name": "Dhikala Forest Rest House",
+      "zone": "Dhikala Core Zone, Jim Corbett",
+      "category": "Colonial Heritage Lodge & Conservation Landmark",
+      "location": "Dhikala, Ramnagar, Uttarakhand 246142",
+      "highlights": [
+        "Over a century old, built during the British colonial era",
+        "Historic venue where India officially launched Project Tiger in 1973"
+      ]
+    },
+    {
+      "name": "Dhangarhi Gate and Museum",
+      "zone": "Dhikala Entry Gate, Jim Corbett",
+      "category": "Museum & Park Entrance",
+      "location": "NH 121, Dogadda Range, Ramnagar, Uttarakhand 244715",
+      "highlights": [
+        "Displays historical photographs, Jim Corbett memorabilia, and wildlife dioramas",
+        "Documents the park's 1936 founding as Hailey National Park"
+      ]
+    },
+    {
+      "name": "Girija Devi Mandir (Garjiya Devi Temple)",
+      "zone": "Ramnagar / Garjiya",
+      "category": "Historic Temple",
+      "location": "NH 12, Garjiya, Ramnagar, Uttarakhand 244715",
+      "highlights": [
+        "Centuries-old Shakti shrine situated atop a large rock island in the middle of the Kosi River"
+      ]
+    },
+    {
+      "name": "Jim Corbett Museum",
+      "zone": "Kaladhungi (Chhoti Haldwani)",
+      "category": "Heritage Residence & Museum",
+      "location": "Chhoti Haldwani, Kaladhungi, Uttarakhand 263140",
+      "highlights": [
+        "Jim Corbett's preserved colonial winter residence, located ~30 km from Ramnagar",
+        "Showcases his personal belongings, furniture, letters, and paintings"
+      ]
+    }
+  ]
+}

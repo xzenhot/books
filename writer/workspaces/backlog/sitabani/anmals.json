@@ -1,0 +1,101 @@
+{
+  "region": "Sitabani and Jim Corbett National Park, Ramnagar, Uttarakhand",
+  "regularly_seen_animals": [
+    {
+      "common_name": "Chital (Spotted Deer)",
+      "scientific_name": "Axis axis",
+      "category": "Mammal (Herbivore)",
+      "sighting_frequency": "Very High (Almost every safari)",
+      "common_zones": ["Sitabani", "Dhikala", "Bijrani", "Jhirna", "Dhela"],
+      "description": "The most abundant deer in the park, easily spotted in large herds grazing along grassland edges and forest clearings."
+    },
+    {
+      "common_name": "Sambar Deer",
+      "scientific_name": "Rusa unicolor",
+      "category": "Mammal (Herbivore)",
+      "sighting_frequency": "High",
+      "common_zones": ["Sitabani", "Dhikala", "Bijrani", "Durga Devi"],
+      "description": "The largest deer species in the reserve, commonly seen in dense Sal forests, hilly slopes, and near waterholes."
+    },
+    {
+      "common_name": "Barking Deer (Muntjac)",
+      "scientific_name": "Muntiacus muntjak",
+      "category": "Mammal (Herbivore)",
+      "sighting_frequency": "High",
+      "common_zones": ["Sitabani", "Bijrani", "Dhikala", "Durga Devi"],
+      "description": "A small, solitary reddish-brown deer known for its sharp, dog-like alarm call when predators are nearby."
+    },
+    {
+      "common_name": "Asiatic Elephant",
+      "scientific_name": "Elephas maximus indicus",
+      "category": "Mammal (Herbivore)",
+      "sighting_frequency": "High",
+      "common_zones": ["Dhikala", "Bijrani", "Sitabani", "Jhirna"],
+      "description": "Frequently seen moving in family herds across the Dhikala grasslands, riverbeds, and Sitabani forest corridors."
+    },
+    {
+      "common_name": "Wild Boar",
+      "scientific_name": "Sus scrofa",
+      "category": "Mammal (Omnivore)",
+      "sighting_frequency": "High",
+      "common_zones": ["Dhikala", "Bijrani", "Jhirna", "Dhela", "Sitabani"],
+      "description": "Often spotted foraging in groups along dirt safari tracks, grassland borders, and muddy depressions."
+    },
+    {
+      "common_name": "Northern Plains Gray Langur",
+      "scientific_name": "Semnopithecus entellus",
+      "category": "Mammal (Primate)",
+      "sighting_frequency": "Very High",
+      "common_zones": ["Sitabani", "Dhikala", "Bijrani", "Jhirna", "Dhela"],
+      "description": "Black-faced, silver-gray monkeys seen in large troops both in treetops and on the ground, often serving as early warning sentinels for tigers and leopards."
+    },
+    {
+      "common_name": "Rhesus Macaque",
+      "scientific_name": "Macaca mulatta",
+      "category": "Mammal (Primate)",
+      "sighting_frequency": "Very High",
+      "common_zones": ["Sitabani", "Dhangarhi Gate", "Bijrani", "Jhirna"],
+      "description": "Commonly encountered along forest entry gates, roadside trees, and buffer zones."
+    },
+    {
+      "common_name": "Golden Jackal",
+      "scientific_name": "Canis aureus",
+      "category": "Mammal (Carnivore / Scavenger)",
+      "sighting_frequency": "Moderate to High",
+      "common_zones": ["Dhikala", "Bijrani", "Jhirna", "Sitabani"],
+      "description": "Frequently spotted trotting through open grasslands and near riverbanks during early morning and late afternoon safaris."
+    },
+    {
+      "common_name": "Indian Gray Mongoose",
+      "scientific_name": "Urva edwardsii",
+      "category": "Mammal (Carnivore)",
+      "sighting_frequency": "Moderate to High",
+      "common_zones": ["Sitabani", "Jhirna", "Bijrani", "Dhela"],
+      "description": "Often seen darting quickly across dusty forest trails and scrubby undergrowth."
+    },
+    {
+      "common_name": "Royal Bengal Tiger",
+      "scientific_name": "Panthera tigris tigris",
+      "category": "Mammal (Apex Predator)",
+      "sighting_frequency": "Moderate (Zone & Season Dependent)",
+      "common_zones": ["Dhikala", "Bijrani", "Jhirna", "Dhela"],
+      "description": "The park's flagship predator; most regularly sighted in Dhikala and Bijrani grasslands during winter and summer mornings, though much rarer in dense Sitabani buffer forests."
+    },
+    {
+      "common_name": "Mugger Crocodile (Marsh Crocodile)",
+      "scientific_name": "Crocodylus palustris",
+      "category": "Reptile",
+      "sighting_frequency": "High (Near Rivers)",
+      "common_zones": ["Dhikala (Ramganga River)", "Sitabani (Kosi River fringes)"],
+      "description": "Regularly seen basking on sunny sandbanks and rocks along the Ramganga River and reservoir edges."
+    },
+    {
+      "common_name": "Bengal Monitor Lizard",
+      "scientific_name": "Varanus bengalensis",
+      "category": "Reptile",
+      "sighting_frequency": "Moderate to High",
+      "common_zones": ["Sitabani", "Bijrani", "Jhirna", "Dhela"],
+      "description": "Large terrestrial lizards frequently spotted sunning themselves on fallen logs, termite mounds, or crossing safari tracks."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "region": "Ramnagar Jungle & Jim Corbett National Park, Uttarakhand",
+  "flowers": [
+    {
+      "common_name": "Dhak / Palash",
+      "scientific_name": "Butea monosperma",
+      "plant_type": "Tree",
+      "flower_color": "Orange-Red",
+      "description": "Known as the 'Flame of the Forest,' this native tree produces striking, bright orange-red blossoms during spring."
+    },
+    {
+      "common_name": "Semal (Red Silk-Cotton Tree)",
+      "scientific_name": "Bombax ceiba",
+      "plant_type": "Tree",
+      "flower_color": "Scarlet Red",
+      "description": "Bears large, cup-shaped scarlet blooms that attract numerous birds and wildlife for nectar."
+    },
+    {
+      "common_name": "Amaltas (Golden Shower Tree)",
+      "scientific_name": "Cassia fistula",
+      "plant_type": "Tree",
+      "flower_color": "Bright Yellow",
+      "description": "Features drooping, chandelier-like clusters of bright yellow flowers."
+    },
+    {
+      "common_name": "Kachnar (Orchid Tree)",
+      "scientific_name": "Bauhinia variegata",
+      "plant_type": "Tree",
+      "flower_color": "Pink, Purple, or White",
+      "description": "Produces fragrant five-petaled flowers resembling orchids."
+    },
+    {
+      "common_name": "Madaar (Indian Coral Tree)",
+      "scientific_name": "Erythrina indica",
+      "plant_type": "Tree",
+      "flower_color": "Scarlet Red",
+      "description": "A deciduous tree known for its vivid scarlet-red flower clusters that bloom before the leaves appear."
+    },
+    {
+      "common_name": "Maror Phali (Indian Screw Tree)",
+      "scientific_name": "Helicteres isora",
+      "plant_type": "Shrub",
+      "flower_color": "Brick Red",
+      "description": "A common forest shrub with brick-red flowers that later twist into distinctive spiral seed pods."
+    },
+    {
+      "common_name": "Karaunda",
+      "scientific_name": "Carissa spinarum",
+      "plant_type": "Shrub",
+      "flower_color": "Pinkish-White",
+      "description": "An evergreen, thorny shrub growing beneath Sal trees that bears small, star-shaped flowers."
+    },
+    {
+      "common_name": "Jhau",
+      "scientific_name": "Tamarix dioica",
+      "plant_type": "Shrub",
+      "flower_color": "Pink or Purplish",
+      "description": "A riverside shrub growing along the sandy and rocky banks of the Ramganga and Kosi rivers, producing small flower spikes."
+    },
+    {
+      "common_name": "Jacaranda",
+      "scientific_name": "Jacaranda mimosifolia",
+      "plant_type": "Tree",
+      "flower_color": "Blue-Violet",
+      "description": "Introduced around forest rest houses and habitation zones, blooming with vibrant trumpet-shaped flowers."
+    },
+    {
+      "common_name": "Bottlebrush",
+      "scientific_name": "Callistemon viminalis",
+      "plant_type": "Tree / Large Shrub",
+      "flower_color": "Bright Red",
+      "description": "Found near forest rest houses inside the reserve, recognized by its cylindrical brush-like flower spikes."
+    }
+  ]
+}

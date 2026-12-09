@@ -1,0 +1,101 @@
+{
+  "region": "Sitabani and Jim Corbett National Park, Ramnagar, Uttarakhand",
+  "trees": [
+    {
+      "common_name": "Sal",
+      "scientific_name": "Shorea robusta",
+      "category": "Dominant Canopy Tree",
+      "native": true,
+      "habitat": "High-density core forests and Shivalik slopes",
+      "description": "The dominant tree species covering over 40% to 75% of the region's forest cover, prized for its dense canopy, leathery leaves, and medicinal resin."
+    },
+    {
+      "common_name": "Khair (Black Catechu)",
+      "scientific_name": "Acacia catechu",
+      "category": "Riverine Deciduous Tree",
+      "native": true,
+      "habitat": "Floodplains and riverbeds along the Ramganga and Kosi rivers",
+      "description": "A thorny deciduous tree thriving on sandy riverine belts, traditionally valued for catechu extract and medicinal uses."
+    },
+    {
+      "common_name": "Sissoo / Sheesham (Indian Rosewood)",
+      "scientific_name": "Dalbergia sissoo",
+      "category": "Riverine Deciduous Tree",
+      "native": true,
+      "habitat": "Riverbanks and moist alluvial plains",
+      "description": "A fast-growing hardwood tree commonly found alongside Khair near riverbeds, recognized by its curved trunk and durable timber."
+    },
+    {
+      "common_name": "Haldu",
+      "scientific_name": "Adina cordifolia",
+      "category": "Mixed Hardwood Tree",
+      "native": true,
+      "habitat": "Mixed deciduous forests in Sitabani and Corbett",
+      "description": "A tall, broad-leaved deciduous tree prominent in Sitabani and mixed hardwood zones, providing high canopy cover."
+    },
+    {
+      "common_name": "Rohini (Monkey Face Tree)",
+      "scientific_name": "Mallotus philippensis",
+      "category": "Understory / Mixed Forest Tree",
+      "native": true,
+      "habitat": "Moist riverine and mixed hardwood forests",
+      "description": "An evergreen tree common in Sitabani whose red fruit glands yield a traditional natural dye."
+    },
+    {
+      "common_name": "Kanju (Indian Elm)",
+      "scientific_name": "Holoptelea integrifolia",
+      "category": "Ridge & Foothill Deciduous Tree",
+      "native": true,
+      "habitat": "Forest ridges and Sitabani buffer zone",
+      "description": "A large deciduous tree scattered liberally along ridges and trails in the Sitabani forest area."
+    },
+    {
+      "common_name": "Peepal (Sacred Fig)",
+      "scientific_name": "Ficus religiosa",
+      "category": "Evergreen / Semi-Evergreen Fig",
+      "native": true,
+      "habitat": "Sitabani temple surroundings and moist forest edges",
+      "description": "A culturally revered, long-living fig tree that provides vital year-round fruit for birds and primates."
+    },
+    {
+      "common_name": "Jamun (Java Plum)",
+      "scientific_name": "Syzygium cumini",
+      "category": "Moist Riverine Evergreen Tree",
+      "native": true,
+      "habitat": "Streamsides, hill Sal forests, and moist depressions",
+      "description": "An evergreen tree bearing dark purple summer berries that attract bears, birds, and langurs."
+    },
+    {
+      "common_name": "Bael (Wood Apple)",
+      "scientific_name": "Aegle marmelos",
+      "category": "Sacred & Medicinal Tree",
+      "native": true,
+      "habitat": "Dry deciduous patches and Sitabani woodland",
+      "description": "A trifoliate, aromatic tree sacred to Lord Shiva and widely found near Sitavani Temple."
+    },
+    {
+      "common_name": "Chir Pine",
+      "scientific_name": "Pinus roxburghii",
+      "category": "Coniferous Tree",
+      "native": true,
+      "habitat": "Higher Shivalik ridges and northern hill slopes",
+      "description": "The only native conifer species in the Corbett landscape, growing along upper hilly boundaries."
+    },
+    {
+      "common_name": "Male Bamboo",
+      "scientific_name": "Dendrocalamus strictus",
+      "category": "Woody Grass / Bamboo Grove",
+      "native": true,
+      "habitat": "Slopes, ravines, and mixed forest understories",
+      "description": "Forms dense clumps across the reserve, serving as a primary food source and cover for Asiatic elephants."
+    },
+    {
+      "common_name": "Teak (Sagwan)",
+      "scientific_name": "Tectona grandis",
+      "category": "Plantation Hardwood Tree",
+      "native": false,
+      "habitat": "Sitabani periphery and plantation zones near habitation",
+      "description": "Artificially introduced in select plantation stretches around Ramnagar and Sitabani, easily identified by its massive leaves."
+    }
+  ]
+}

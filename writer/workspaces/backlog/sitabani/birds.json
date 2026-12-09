@@ -1,0 +1,95 @@
+{
+  "region": "Sitabani and Jim Corbett National Park, Ramnagar, Uttarakhand",
+  "mythological_birds": [
+    {
+      "common_name": "Indian Peafowl",
+      "scientific_name": "Pavo cristatus",
+      "sanskrit_or_local_name": "Mayura",
+      "mythological_tradition": "Hindu Mythology & Epics (Ramayana, Mahabharata)",
+      "associated_figures": ["Lord Kartikeya (Murugan)", "Lord Krishna", "Goddess Saraswati"],
+      "common_zones": ["Bijrani", "Dhikala", "Jhirna", "Dhela", "Sitabani"],
+      "mythological_significance": "Serves as the sacred mount (vahana) of Lord Kartikeya, adorns the crown of Lord Krishna, and symbolizes immortality, beauty, and divine grace across Hindu scriptures."
+    },
+    {
+      "common_name": "Indian Roller",
+      "scientific_name": "Coracias benghalensis",
+      "sanskrit_or_local_name": "Neelkanth",
+      "mythological_tradition": "Hindu Mythology (Samudra Manthan)",
+      "associated_figures": ["Lord Shiva", "Lord Vishnu"],
+      "common_zones": ["Sitabani", "Jhirna", "Bijrani", "Ramnagar Outskirts"],
+      "mythological_significance": "Named after Lord Shiva's blue throat (Neelkanth) from drinking the Halahala poison during the churning of the ocean; sighting it on Vijayadashami (Dussehra) is considered highly auspicious."
+    },
+    {
+      "common_name": "Ruddy Shelduck",
+      "scientific_name": "Tadorna ferruginea",
+      "sanskrit_or_local_name": "Chakravaka / Surkhab",
+      "mythological_tradition": "Hindu Epics (Ramayana) & Classical Sanskrit Literature",
+      "associated_figures": ["Lord Rama", "Goddess Sita"],
+      "common_zones": ["Sitabani (Kosi River)", "Dhikala (Ramganga Reservoir)"],
+      "mythological_significance": "Symbolizes eternal devotion and longing; according to legend, a pair of Chakravaka birds was cursed to separate every night and call out to each other across riverbanks until dawn."
+    },
+    {
+      "common_name": "Spotted Owlet & Fish Owls",
+      "scientific_name": "Athene brama / Ketupa zeylonensis",
+      "sanskrit_or_local_name": "Uluka",
+      "mythological_tradition": "Hindu Mythology",
+      "associated_figures": ["Goddess Lakshmi"],
+      "common_zones": ["Sitabani", "Bijrani", "Dhikala", "Forest Rest Houses"],
+      "mythological_significance": "Revered as the sacred mount (vahana) of Goddess Lakshmi, representing wisdom, nocturnal vigilance, and detachment from material blindness."
+    },
+    {
+      "common_name": "Crested Serpent Eagle & Fish Eagles",
+      "scientific_name": "Spilornis cheela / Haliaeetus leucoryphus",
+      "sanskrit_or_local_name": "Garuda / Shyena",
+      "mythological_tradition": "Hindu Mythology & Vedic Texts",
+      "associated_figures": ["Lord Vishnu", "Garuda"],
+      "common_zones": ["Sitabani", "Dhikala", "Bijrani", "Durga Devi"],
+      "mythological_significance": "Evokes Garuda, the divine eagle mount of Lord Vishnu and eternal adversary of serpents, reflected directly in the Crested Serpent Eagle's diet and behavior."
+    },
+    {
+      "common_name": "Himalayan Griffon Vulture",
+      "scientific_name": "Gyps himalayensis",
+      "sanskrit_or_local_name": "Gridhra",
+      "mythological_tradition": "Hindu Epic (Ramayana)",
+      "associated_figures": ["Jatayu", "Sampati", "Goddess Sita"],
+      "common_zones": ["Dhikala", "Bijrani", "Sitabani"],
+      "mythological_significance": "Associated with Jatayu and Sampati, the noble vulture brothers in the Ramayana who aided Lord Rama in his search for Goddess Sita, holding special resonance near Sitabani."
+    },
+    {
+      "common_name": "Asian Koel",
+      "scientific_name": "Eudynamys scolopaceus",
+      "sanskrit_or_local_name": "Kokila",
+      "mythological_tradition": "Vedic & Bhakti Literature",
+      "associated_figures": ["Kamadeva", "Lord Krishna"],
+      "common_zones": ["Sitabani", "Ramnagar", "Bijrani"],
+      "mythological_significance": "Celebrated in classical poetry as the herald of spring and companion of Kamadeva (the deity of love), with its voice symbolizing divine longing."
+    },
+    {
+      "common_name": "Asian Emerald Dove",
+      "scientific_name": "Chalcophaps indica",
+      "sanskrit_or_local_name": "Kapota",
+      "mythological_tradition": "Hindu Epics (Mahabharata) & Vedic Tradition",
+      "associated_figures": ["Agni (Fire God)", "King Shibi"],
+      "common_zones": ["Sitabani", "Durga Devi", "Bijrani"],
+      "mythological_significance": "Linked to Agni in Vedic hymns and featured in the Mahabharata tale of King Shibi as a symbol of righteousness, refuge, and self-sacrifice."
+    },
+    {
+      "common_name": "Spot-bellied Eagle-Owl",
+      "scientific_name": "Bubo nipalensis",
+      "sanskrit_or_local_name": "Forest Ghost Bird (Kumaoni Folklore)",
+      "mythological_tradition": "Local Kumaoni & Himalayan Jungle Folklore",
+      "associated_figures": ["Bana Devta / Forest Spirits"],
+      "common_zones": ["Sitabani", "Dhikala"],
+      "mythological_significance": "Known in local Uttarakhand folklore for its eerie, human-like nocturnal shrieks, historically believed by villagers to be the cries of forest spirits."
+    },
+    {
+      "common_name": "Common Hoopoe",
+      "scientific_name": "Upupa epops",
+      "sanskrit_or_local_name": "Hudhud",
+      "mythological_tradition": "Indo-Persian & Near Eastern Folklore",
+      "associated_figures": ["King Solomon (Sulaiman)"],
+      "common_zones": ["Dhikala", "Bijrani", "Jhirna", "Sitabani"],
+      "mythological_significance": "Revered across regional folklore and literature as a royal messenger bird symbolizing wisdom, loyalty, and discernment."
+    }
+  ]
+}
