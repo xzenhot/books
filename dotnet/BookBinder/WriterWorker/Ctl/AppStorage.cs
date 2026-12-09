@@ -26,13 +26,40 @@ public static class AppStorage
     /// <summary>Settings file of the assistant pane (model host, endpoint, model).</summary>
     public const string AssistantFileName = "assistant.json";
 
+    /// <summary>Folder holding one sub-folder per assistant session.</summary>
+    public const string HistoryFolderName = "_history";
+
     private static string? _folder;
+    private static string? _historyFolder;
 
     /// <summary>The settings folder, created on first use. Falls back to the roaming application data folder when the profile cannot be resolved.</summary>
     public static string Folder => _folder ??= Prepare(ResolveFolder());
 
+    /// <summary>Root of the stored assistant sessions, created on first use.</summary>
+    public static string HistoryFolder => _historyFolder ??= PrepareHistory(Path.Combine(Folder, HistoryFolderName));
+
     /// <summary>Full path of <paramref name="fileName"/> inside <see cref="Folder"/>.</summary>
     public static string PathFor(string fileName) => Path.Combine(Folder, fileName);
+
+    /// <summary>Creates the settings folder and the session history root. Called once during startup.</summary>
+    public static void EnsureCreated()
+    {
+        _ = Folder;
+        _ = HistoryFolder;
+    }
+
+    private static string PrepareHistory(string folder)
+    {
+        try
+        {
+            Directory.CreateDirectory(folder);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+        }
+
+        return folder;
+    }
 
     private static string ResolveFolder()
     {

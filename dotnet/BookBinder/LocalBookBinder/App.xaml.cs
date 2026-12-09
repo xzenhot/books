@@ -13,6 +13,8 @@ public partial class App : Application
 
         if (WriterWorker.Ctl.PageSetupHarness.TryRunFromEnvironment()) { Shutdown(); return; }
 
+        WriterWorker.Ctl.AppStorage.EnsureCreated();
+
         var state = AppState.Load();
         ThemeManager.Apply(ThemeManager.Get(state.Theme));
 

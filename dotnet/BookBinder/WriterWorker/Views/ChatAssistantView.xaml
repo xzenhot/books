@@ -16,6 +16,113 @@
 
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
+            <!-- Slim scrollbars: the stock template paints a light track that clashes with the dark palette. -->
+            <Style TargetType="ScrollBar">
+                <Setter Property="Width" Value="8" />
+                <Setter Property="MinWidth" Value="8" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid Background="Transparent">
+                                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate TargetType="RepeatButton">
+                                                    <Border Background="Transparent" />
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb MinHeight="18">
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border x:Name="ThumbBd"
+                                                            Margin="1,0"
+                                                            Background="#48566B"
+                                                            CornerRadius="3" />
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="ThumbBd" Property="Background" Value="#6B7B92" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsDragging" Value="True">
+                                                            <Setter TargetName="ThumbBd" Property="Background" Value="#8B9CB3" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate TargetType="RepeatButton">
+                                                    <Border Background="Transparent" />
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="Orientation" Value="Horizontal">
+                        <Setter Property="Width" Value="Auto" />
+                        <Setter Property="MinWidth" Value="0" />
+                        <Setter Property="Height" Value="8" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ScrollBar">
+                                    <Grid Background="Transparent">
+                                        <Track x:Name="PART_Track">
+                                            <Track.DecreaseRepeatButton>
+                                                <RepeatButton Command="ScrollBar.PageLeftCommand" Focusable="False">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate TargetType="RepeatButton">
+                                                            <Border Background="Transparent" />
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.DecreaseRepeatButton>
+                                            <Track.Thumb>
+                                                <Thumb MinWidth="18">
+                                                    <Thumb.Template>
+                                                        <ControlTemplate TargetType="Thumb">
+                                                            <Border x:Name="ThumbBd"
+                                                                    Margin="0,1"
+                                                                    Background="#48566B"
+                                                                    CornerRadius="3" />
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="ThumbBd" Property="Background" Value="#6B7B92" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Thumb.Template>
+                                                </Thumb>
+                                            </Track.Thumb>
+                                            <Track.IncreaseRepeatButton>
+                                                <RepeatButton Command="ScrollBar.PageRightCommand" Focusable="False">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate TargetType="RepeatButton">
+                                                            <Border Background="Transparent" />
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.IncreaseRepeatButton>
+                                        </Track>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <!-- The default ComboBox template paints a white popup, which is unreadable on the dark palette. -->
             <Style x:Key="AssistantComboItemStyle" TargetType="ComboBoxItem">
                 <Setter Property="Padding" Value="8,5" />
@@ -133,22 +240,33 @@
                             <TextBlock Foreground="{DynamicResource TextBrush}"
                                        Text="{Binding Text}"
                                        TextWrapping="Wrap" />
-                            <!-- Reasoning text, or the arguments of a tool call. -->
-                            <TextBlock x:Name="DetailLine"
-                                       MaxHeight="96"
-                                       Margin="0,6,0,0"
-                                       FontFamily="Consolas"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource MutedTextBrush}"
-                                       Text="{Binding Detail}"
-                                       TextWrapping="Wrap"
-                                       Visibility="Collapsed" />
+                            <!-- Reasoning text, or the arguments of a tool call. Scrolls, so a long trace
+                                 stays readable instead of being clipped. -->
+                            <Border x:Name="DetailPanel"
+                                    Margin="0,6,0,0"
+                                    Background="{DynamicResource EditorBackgroundBrush}"
+                                    BorderBrush="{DynamicResource PanelBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="3"
+                                    Visibility="Collapsed">
+                                <ScrollViewer MaxHeight="150"
+                                              Padding="6,4"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <TextBlock assistant:AutoScroll.IsEnabled="True"
+                                               FontFamily="Consolas"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               Text="{Binding Detail}"
+                                               TextWrapping="Wrap" />
+                                </ScrollViewer>
+                            </Border>
                         </StackPanel>
                     </Border>
                 </StackPanel>
                 <DataTemplate.Triggers>
                     <DataTrigger Binding="{Binding HasDetail}" Value="True">
-                        <Setter TargetName="DetailLine" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="DetailPanel" Property="Visibility" Value="Visible" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding IsUser}" Value="True">
                         <Setter TargetName="Row" Property="HorizontalAlignment" Value="Right" />
@@ -189,6 +307,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Grid.Column="0"
@@ -218,9 +337,19 @@
                         Margin="6,0,0,0"
                         Padding="0"
                         Command="{Binding ClearCommand}"
-                        ToolTip="Clear the conversation">
+                        ToolTip="Clear this session">
                     <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" />
                 </Button>
+
+                <Button Grid.Column="4"
+                        Width="26"
+                        MinWidth="0"
+                        Margin="6,0,0,0"
+                        Padding="0"
+                        Command="{Binding NewSessionCommand}"
+                        Content="+"
+                        FontSize="14"
+                        ToolTip="Start a new session" />
             </Grid>
         </Border>
 
@@ -229,7 +358,8 @@
             <ScrollViewer x:Name="Transcript"
                           Padding="0,10,0,0"
                           HorizontalScrollBarVisibility="Disabled"
-                          VerticalScrollBarVisibility="Auto">
+                          VerticalScrollBarVisibility="Auto"
+                          ScrollChanged="Transcript_ScrollChanged">
                 <ItemsControl ItemTemplate="{StaticResource ChatMessageTemplate}" ItemsSource="{Binding Messages}" />
             </ScrollViewer>
 
@@ -311,9 +441,26 @@
 
         <!-- Status -->
         <Border Grid.Row="3" Style="{StaticResource BookStatusBarStyle}" Padding="10,5">
-            <TextBlock Style="{StaticResource BookLabelStyle}"
-                       Text="{Binding Status}"
-                       TextTrimming="CharacterEllipsis" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Style="{StaticResource BookLabelStyle}"
+                           Text="{Binding Status}"
+                           TextTrimming="CharacterEllipsis" />
+
+                <TextBlock Grid.Column="1"
+                           Margin="10,0,0,0"
+                           FontFamily="Consolas"
+                           FontSize="10"
+                           Foreground="{DynamicResource MutedTextBrush}"
+                           Text="{Binding SessionName}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding SessionFolder}" />
+            </Grid>
         </Border>
     </Grid>
 </UserControl>

@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 using XZen.AI.Workflows.genai.models;
 
@@ -17,12 +18,23 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 {
     private readonly ChatAssistantSettings _settings;
     private readonly List<ChatMessage> _conversation = [];
-    private readonly StringBuilder _pendingThinking = new();
+
+    // A local model can emit hundreds of chunks per second. Re-laying out a wrapping TextBlock per chunk is
+    // what froze the pane, so the loop only appends to these buffers and the render timer pushes them to the
+    // bound bubbles at a rate the UI can actually keep up with.
+    private readonly StringBuilder _turnText = new();
+    private readonly StringBuilder _turnThinking = new();
+    private readonly StringBuilder _replyText = new();
+    private readonly StringBuilder _thinkingText = new();
+    private readonly DispatcherTimer _renderTimer;
 
     private IChatProvider _provider;
 
+    private ChatSession _session;
     private CancellationTokenSource? _cancellation;
     private ChatBubble? _reply;
+    private bool _replyTextDirty;
+    private bool _thinkingDirty;
     private string _input = string.Empty;
     private string? _selectedModel;
     private string _status = string.Empty;
@@ -41,9 +53,20 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         _selectedModel = string.IsNullOrWhiteSpace(settings.Model) ? null : settings.Model;
         _status = $"Connecting to {_provider.DisplayName}…";
 
+        // Every launch starts its own session, so a conversation is never mixed into an earlier one.
+        _session = new ChatSession { Name = ChatHistoryStore.CreateSession() };
+
+        // Background priority means the flush only runs once input and rendering have been serviced.
+        _renderTimer = new DispatcherTimer(DispatcherPriority.Background)
+        {
+            Interval = TimeSpan.FromMilliseconds(60)
+        };
+        _renderTimer.Tick += (_, _) => FlushStreaming();
+
         SendCommand = new RelayCommand(() => _ = SendAsync(), () => CanSend);
         StopCommand = new RelayCommand(Stop, () => IsBusy);
         ClearCommand = new RelayCommand(Clear, () => HasMessages);
+        NewSessionCommand = new RelayCommand(NewSession, () => !IsBusy);
         RefreshModelsCommand = new RelayCommand(() => _ = RefreshModelsAsync(), () => !IsBusy);
 
         Messages.CollectionChanged += (_, _) =>
@@ -69,7 +92,15 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 
     public ICommand ClearCommand { get; }
 
+    public ICommand NewSessionCommand { get; }
+
     public ICommand RefreshModelsCommand { get; }
+
+    /// <summary>Name of the current session, which is also the name of its folder under the history root.</summary>
+    public string SessionName => _session.Name;
+
+    /// <summary>Folder the current session is written to.</summary>
+    public string SessionFolder => ChatHistoryStore.FolderOf(_session.Name);
 
     public string ProviderName => _provider.DisplayName;
 
@@ -161,9 +192,9 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
                 return;
             }
 
-            if (_selectedModel is null || !Models.Contains(_selectedModel))
+            if (_selectedModel is null || !Models.Contains(_selectedModel) || ShouldUpgradeGemma(_selectedModel))
             {
-                SelectedModel = Models[0];
+                SelectedModel = PreferredModel();
             }
 
             Status = $"Connected to {_provider.DisplayName} at {_provider.Endpoint}";
@@ -178,6 +209,46 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
             Models.Clear();
             Status = $"{_provider.DisplayName} unavailable: {ex.Message}";
         }
+    }
+
+    /// <summary>The newest gemma generation installed, falling back to the first model the host lists.</summary>
+    private string PreferredModel() => NewestGemma() ?? Models[0];
+
+    /// <summary>True when the saved model is a gemma that is not the newest gemma the host offers.</summary>
+    private bool ShouldUpgradeGemma(string model)
+    {
+        var newest = NewestGemma();
+        return newest is not null && GemmaVersion(model) > 0 && !string.Equals(model, newest, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Highest gemma generation in <see cref="Models"/>. Within a generation a local tag wins over a
+    /// <c>:cloud</c> one and the <c>:latest</c> tag wins over a sized variant, so <c>gemma4:latest</c> beats
+    /// <c>gemma4:12b</c>.
+    /// </summary>
+    private string? NewestGemma() => Models
+        .Where(m => GemmaVersion(m) > 0)
+        .OrderByDescending(GemmaVersion)
+        .ThenBy(m => m.EndsWith(":cloud", StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+        .ThenBy(m => m.EndsWith(":latest", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+        .ThenBy(m => m, StringComparer.OrdinalIgnoreCase)
+        .FirstOrDefault();
+
+    /// <summary>Generation parsed from a tag such as <c>gemma4:12b</c>; 0 when the name is not a gemma model.</summary>
+    private static int GemmaVersion(string model)
+    {
+        const string prefix = "gemma";
+
+        if (!model.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return 0;
+
+        var start = prefix.Length;
+        var end = start;
+        while (end < model.Length && char.IsAsciiDigit(model[end])) end++;
+
+        if (end == start) return 0;
+        if (end < model.Length && model[end] is not (':' or '-' or '.')) return 0;
+
+        return int.TryParse(model.AsSpan(start, end - start), out var version) ? version : 0;
     }
 
     /// <summary>Sends the composer text and streams the reply into the transcript.</summary>
@@ -199,14 +270,21 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 
         _reply = new ChatBubble(ChatBubbleKind.Assistant);
         Messages.Add(_reply);
-        _pendingThinking.Clear();
+
+        _turnText.Clear();
+        _turnThinking.Clear();
+        _replyText.Clear();
+        _thinkingText.Clear();
+        _replyTextDirty = false;
+        _thinkingDirty = false;
+        SaveSession();
         ContentChanged?.Invoke(this, EventArgs.Empty);
 
         _cancellation = new CancellationTokenSource();
         IsBusy = true;
         Status = $"Waiting for {_selectedModel}…";
+        _renderTimer.Start();
 
-        var builder = new StringBuilder();
         var usage = new ChatUsage();
         var steps = 0;
 
@@ -224,25 +302,23 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
                 switch (evt.Kind)
                 {
                     case ChatStreamKind.Delta:
-                        AppendReply(builder, evt.Text);
+                        AppendDelta(evt.Text);
                         break;
 
                     case ChatStreamKind.Thinking:
-                        if (!string.IsNullOrEmpty(evt.Thinking))
-                        {
-                            _pendingThinking.Append(evt.Thinking);
-                            if (_reply is not null)
-                            {
-                                _reply.Detail = _pendingThinking.ToString();
-                            }
-                        }
-
+                        AppendThinking(evt.Thinking);
                         break;
 
                     case ChatStreamKind.ToolCall:
+                        FlushStreaming();
                         AppendToolCall(evt.ToolCall, evt.Step);
                         // The next step's prose belongs in its own bubble.
                         _reply = null;
+                        _replyText.Clear();
+                        _thinkingText.Clear();
+                        _replyTextDirty = false;
+                        _thinkingDirty = false;
+                        ContentChanged?.Invoke(this, EventArgs.Empty);
                         break;
 
                     case ChatStreamKind.Usage:
@@ -263,49 +339,55 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
                         break;
 
                     case ChatStreamKind.Error:
+                        FlushStreaming();
                         Messages.Add(new ChatBubble(ChatBubbleKind.Error, evt.Error ?? "The model returned an error."));
                         Status = "Request failed.";
+                        ContentChanged?.Invoke(this, EventArgs.Empty);
                         break;
                 }
-
-                ContentChanged?.Invoke(this, EventArgs.Empty);
             }
 
-            if (builder.Length > 0)
+            FlushStreaming();
+
+            if (_turnText.Length > 0)
             {
                 _conversation.Add(new ChatMessage
                 {
                     Role = "assistant",
-                    Content = builder.ToString(),
-                    Thinking = _pendingThinking.Length > 0 ? _pendingThinking.ToString() : null
+                    Content = _turnText.ToString(),
+                    Thinking = _turnThinking.Length > 0 ? _turnThinking.ToString() : null
                 });
             }
 
-            Status = builder.Length == 0
+            Status = _turnText.Length == 0
                 ? "The model returned an empty reply."
-                : DescribeUsage(_selectedModel!, builder.Length, steps, usage);
+                : DescribeUsage(_selectedModel!, _turnText.Length, steps, usage);
         }
         catch (OperationCanceledException)
         {
-            FinishInterrupted(builder, "(cancelled)");
+            FinishInterrupted("(cancelled)");
             Status = "Cancelled.";
         }
         catch (ChatProviderException ex)
         {
-            FinishInterrupted(builder, ex.Message);
+            FinishInterrupted(ex.Message);
             Status = "Request failed.";
         }
         catch (Exception ex)
         {
-            FinishInterrupted(builder, $"Request failed: {ex.Message}");
+            FinishInterrupted($"Request failed: {ex.Message}");
             Status = "Request failed.";
         }
         finally
         {
+            _renderTimer.Stop();
+            FlushStreaming();
+
             _cancellation?.Dispose();
             _cancellation = null;
             _reply = null;
             IsBusy = false;
+            SaveSession();
             ContentChanged?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -323,7 +405,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
-    /// <summary>Empties the transcript; the model selection is kept.</summary>
+    /// <summary>Empties the transcript of the current session and rewrites it on disk; the model selection is kept.</summary>
     public void Clear()
     {
         if (IsBusy)
@@ -331,16 +413,71 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
             Stop();
         }
 
-        Messages.Clear();
-        _conversation.Clear();
-        _pendingThinking.Clear();
-        _reply = null;
+        ResetTranscript();
 
         Status = Models.Count == 0
             ? Status
             : $"Connected to {_provider.DisplayName} at {_provider.Endpoint}";
 
+        SaveSession();
         ContentChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Archives the current session and starts a new one. The previous conversation keeps its folder, so
+    /// starting over never loses what was already stored.
+    /// </summary>
+    public void NewSession()
+    {
+        if (IsBusy) return;
+
+        ResetTranscript();
+
+        _session = new ChatSession { Name = ChatHistoryStore.CreateSession() };
+        OnPropertyChanged(nameof(SessionName));
+        OnPropertyChanged(nameof(SessionFolder));
+
+        Status = Models.Count == 0
+            ? Status
+            : $"New session {SessionName}";
+
+        SaveSession();
+        ContentChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void ResetTranscript()
+    {
+        Messages.Clear();
+        _conversation.Clear();
+        _turnText.Clear();
+        _turnThinking.Clear();
+        _replyText.Clear();
+        _thinkingText.Clear();
+        _replyTextDirty = false;
+        _thinkingDirty = false;
+        _reply = null;
+    }
+
+    /// <summary>Snapshots the current state of the pane into the session folder.</summary>
+    private void SaveSession()
+    {
+        _session.Provider = _provider.DisplayName;
+        _session.Endpoint = _provider.Endpoint;
+        _session.Model = _selectedModel ?? string.Empty;
+        _session.SystemPrompt = _settings.SystemPrompt;
+        _session.Messages = [.. _conversation];
+        _session.Transcript =
+        [
+            .. Messages.Select(row => new ChatSessionRow
+            {
+                Kind = row.Kind.ToString(),
+                Text = row.Text,
+                Detail = row.Detail,
+                Created = row.CreatedAt
+            })
+        ];
+
+        ChatHistoryStore.Save(_session);
     }
 
     public void Dispose()
@@ -349,6 +486,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         _disposed = true;
 
         Stop();
+        _renderTimer.Stop();
         _provider.Dispose();
         _cancellation?.Dispose();
         _cancellation = null;
@@ -356,20 +494,77 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void AppendReply(StringBuilder builder, string chunk)
+    private void AppendDelta(string chunk)
     {
         if (string.IsNullOrEmpty(chunk)) return;
 
-        builder.Append(chunk);
+        _turnText.Append(chunk);
 
         // The first delta after a tool call opens a fresh bubble.
-        if (_reply is null)
+        var bubble = EnsureReply();
+        _replyText.Append(chunk);
+        _replyTextDirty = true;
+
+        if (bubble is not null)
         {
-            _reply = new ChatBubble(ChatBubbleKind.Assistant);
-            Messages.Add(_reply);
+            ContentChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    private void AppendThinking(string chunk)
+    {
+        if (string.IsNullOrEmpty(chunk)) return;
+
+        _turnThinking.Append(chunk);
+
+        var bubble = EnsureReply();
+        _thinkingText.Append(chunk);
+        _thinkingDirty = true;
+
+        if (bubble is not null)
+        {
+            ContentChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>Creates the reply bubble when there is none and reports it so the view can realise the row.</summary>
+    private ChatBubble? EnsureReply()
+    {
+        if (_reply is not null) return null;
+
+        _reply = new ChatBubble(ChatBubbleKind.Assistant);
+        _replyText.Clear();
+        _thinkingText.Clear();
+        Messages.Add(_reply);
+        return _reply;
+    }
+
+    /// <summary>Copies the streaming buffers onto the bound bubble. Called by the render timer and on completion.</summary>
+    private void FlushStreaming()
+    {
+        if (!_replyTextDirty && !_thinkingDirty) return;
+
+        var bubble = _reply;
+        if (bubble is null)
+        {
+            _replyTextDirty = false;
+            _thinkingDirty = false;
+            return;
         }
 
-        _reply.Text = builder.ToString();
+        if (_replyTextDirty)
+        {
+            _replyTextDirty = false;
+            bubble.Text = _replyText.ToString();
+        }
+
+        if (_thinkingDirty)
+        {
+            _thinkingDirty = false;
+            bubble.Detail = _thinkingText.ToString();
+        }
+
+        ContentChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void AppendToolCall(ToolCall? call, int step)
@@ -391,7 +586,7 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
         Messages.Add(bubble);
     }
 
-    private void FinishInterrupted(StringBuilder builder, string note)
+    private void FinishInterrupted(string note)
     {
         if (_reply is null)
         {
@@ -399,9 +594,14 @@ public sealed class ChatAssistantViewModel : INotifyPropertyChanged, IDisposable
             return;
         }
 
-        _reply.Text = builder.Length == 0
+        var text = _replyText.Length == 0
             ? note
-            : builder + Environment.NewLine + Environment.NewLine + note;
+            : _replyText + Environment.NewLine + Environment.NewLine + note;
+
+        _replyText.Clear();
+        _replyText.Append(text);
+        _replyTextDirty = false;
+        _reply.Text = text;
     }
 
     private static string DescribeUsage(string model, int characters, int steps, ChatUsage usage)

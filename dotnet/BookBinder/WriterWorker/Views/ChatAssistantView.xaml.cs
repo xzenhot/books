@@ -33,6 +33,9 @@ public partial class ChatAssistantView : UserControl
 
     public ChatAssistantViewModel ViewModel { get; }
 
+    private bool _scrollQueued;
+    private bool _stickToBottom = true;
+
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         // AvalonDock unloads a pane when its tab is detached; re-subscribe so auto-scroll keeps working.
@@ -57,9 +60,33 @@ public partial class ChatAssistantView : UserControl
     }
 
     private void ViewModel_ContentChanged(object? sender, EventArgs e)
-        => Dispatcher.BeginInvoke(new Action(ScrollToEnd), DispatcherPriority.Background);
+    {
+        // Streaming fires this many times a second; queue at most one scroll and only while the reader is
+        // still at the bottom of the transcript.
+        if (!_stickToBottom || _scrollQueued) return;
 
-    private void ScrollToEnd() => Transcript.ScrollToEnd();
+        _scrollQueued = true;
+        Dispatcher.BeginInvoke(
+            new Action(() =>
+            {
+                _scrollQueued = false;
+
+                if (_stickToBottom)
+                {
+                    Transcript.ScrollToEnd();
+                }
+            }),
+            DispatcherPriority.Background);
+    }
+
+    private void Transcript_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        // Extent and viewport changes come from streaming, not from the reader; ignore them so a scroll
+        // upwards is not undone by the next chunk.
+        if (e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0) return;
+
+        _stickToBottom = Transcript.VerticalOffset + Transcript.ViewportHeight >= Transcript.ExtentHeight - 24;
+    }
 
     private void Composer_KeyDown(object sender, KeyEventArgs e)
     {
