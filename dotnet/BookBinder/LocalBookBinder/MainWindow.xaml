@@ -6,6 +6,7 @@
         xmlns:models="clr-namespace:LocalBookBinder.Models"
         xmlns:infra="clr-namespace:LocalBookBinder.Infrastructure"
         xmlns:views="clr-namespace:LocalBookBinder.Views"
+        xmlns:writerViews="clr-namespace:WriterWorker.Views;assembly=WriterWorker"
         xmlns:avalonDock="https://github.com/Dirkster99/AvalonDock"
         mc:Ignorable="d"
         Title="{Binding WindowTitle}"
@@ -303,24 +304,7 @@
                                                          Title="Assistant"
                                                          CanClose="False"
                                                          CanHide="True">
-                                <Grid Background="{DynamicResource SideBarBrush}">
-                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
-                                        <TextBlock Text="&#xE99A;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="36"
-                                                   HorizontalAlignment="Center"
-                                                   Foreground="{DynamicResource PlaceholderGlyphBrush}" />
-                                        <TextBlock Text="Assistant"
-                                                   FontSize="15"
-                                                   Margin="0,12,0,6"
-                                                   HorizontalAlignment="Center" />
-                                        <TextBlock Text="Chat panes dock here. Drag the pane header to float it."
-                                                   Foreground="{DynamicResource MutedTextBrush}"
-                                                   TextWrapping="Wrap"
-                                                   TextAlignment="Center"
-                                                   MaxWidth="230" />
-                                    </StackPanel>
-                                </Grid>
+                                <writerViews:ChatAssistantView x:Name="AssistantView" />
                             </avalonDock:LayoutAnchorable>
                         </avalonDock:LayoutAnchorablePane>
 

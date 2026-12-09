@@ -23,6 +23,9 @@ public static class AppStorage
     /// <summary>Settings file of the shared PDF setup.</summary>
     public const string PdfSetupFileName = "pdf-setup.json";
 
+    /// <summary>Settings file of the assistant pane (model host, endpoint, model).</summary>
+    public const string AssistantFileName = "assistant.json";
+
     private static string? _folder;
 
     /// <summary>The settings folder, created on first use. Falls back to the roaming application data folder when the profile cannot be resolved.</summary>
@@ -69,7 +72,7 @@ public static class AppStorage
             return;
         }
 
-        foreach (var name in new[] { StateFileName, LayoutsFileName, PdfSetupFileName })
+        foreach (var name in new[] { StateFileName, LayoutsFileName, PdfSetupFileName, AssistantFileName })
         {
             var from = Path.Combine(source, name);
             var to = Path.Combine(target, name);
