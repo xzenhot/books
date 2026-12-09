@@ -109,6 +109,26 @@ namespace XZen.AI.Workflows.genai
 
             var sdk = (chosenCred.SdkType ?? "ollama").Trim();
             Logger.LogInformation($"Creating GenAI client: sdk='{sdk}', credential='{chosenCred.Name}', friendlyName='{friendlyName}'", "GenAIFactory");
+            return CreateForSdk(chosenCred, sdk, friendlyName);
+        }
+
+        /// <summary>
+        /// Creates a client straight from a credential, without a loaded configuration. This is how
+        /// in-process hosts (the writer assistant pane, tooling) bind to a model they configured themselves.
+        /// </summary>
+        public static GenAIClient CreateClientFromCredential(GenAICredential credential, string friendlyName)
+        {
+            if (credential == null)
+            {
+                throw new ArgumentNullException(nameof(credential));
+            }
+
+            var sdk = (credential.SdkType ?? "ollama").Trim();
+            return CreateForSdk(credential, sdk, friendlyName);
+        }
+
+        private static GenAIClient CreateForSdk(GenAICredential chosenCred, string sdk, string friendlyName)
+        {
             switch (sdk.ToLowerInvariant())
             {
                 case "ollama":
@@ -126,7 +146,7 @@ namespace XZen.AI.Workflows.genai
                     return new CommandLineClient(friendlyName, chosenCred);
                 case "copilot":
                 case "copilotcli":
-                    return new CopilotClient(friendlyName, chosenCred);             
+                    return new CopilotClient(friendlyName, chosenCred);
                 default:
                     throw new NotSupportedException($"GenAI SDK type '{sdk}' is not supported. Supported types: ollama, openai, openrouter, nvidia, localai, geminicli, copilot, google, gemini.");
             }

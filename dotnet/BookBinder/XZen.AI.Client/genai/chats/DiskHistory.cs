@@ -12,12 +12,28 @@ namespace XZen.AI.Workflows.genai.models
         public string Role { get; set; }
         public string Content { get; set; }
         public DateTime Created { get; set; } = DateTime.Now;
+
+        /// <summary>
+        /// Reasoning text emitted by thinking models (e.g. <c>deepseek-r1</c>). Kept apart from
+        /// <see cref="Content"/> so it is never sent back as an answer.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string Thinking { get; set; }
+
+        /// <summary>Tools the assistant turn wants executed. Null for ordinary turns.</summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public List<ToolCall> ToolCalls { get; set; }
+
+        /// <summary>Set on <c>role:"tool"</c> messages: the call this message answers.</summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string ToolCallId { get; set; }
     }
     public enum MessageRole
     {
         System,
         User,
-        Assistant
+        Assistant,
+        Tool
     }
     public class ObjectKeyValue
     {
