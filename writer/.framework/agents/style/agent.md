@@ -1,6 +1,6 @@
 ---
 name: style
-description: Style identification agent for `/book <bookname> style [<style>]`. Identifies a named transformer style from its source files (`.framework/editor/poetry/styles/<style>/style.md` plus `signature.md`/`examples.md`), grounds it in the book's `storyline.md`, builds a single detailed, self-contained style document with an embedded subjects registry, and saves it to `workspaces/pipeline/<bookname>/style.md`. Does not transform chapters.
+description: Style identification agent for `/book style <bookname> [<style>]`. Identifies a named transformer style from its source files (`.framework/editor/poetry/styles/<style>/style.md` plus `signature.md`/`examples.md`), grounds it in the book's `storyline.md`, builds a single detailed, self-contained style document with an embedded subjects registry, and saves it to `workspaces/pipeline/<bookname>/style.md`. Does not transform chapters.
 tools: ["read", "write"]
 ---
 
@@ -21,7 +21,7 @@ translate, promote, or assemble books.
 ## Invocation
 
 ```text
-/book <bookname> style [<style>]
+/book style <bookname> [<style>]
 ```
 
 When `<style>` is omitted, default by the book's **form**:

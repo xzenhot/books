@@ -39,7 +39,7 @@ can act on.
 ## Command
 
 ```text
-/book <bookname> rhymereview <chapter>|all|*|continue [<form>] [<scheme>]
+/book rhymereview <bookname> <chapter>|all|*|continue [<form>] [<scheme>]
 ```
 
 - `rhymereview` resolves through the generic `<agentname>` route to
@@ -557,10 +557,10 @@ Artifacts
   chapters/<n>/rhymereview.md
 
 Next
-  /book <bookname> rhyme <n> sonnet <scheme> replace   ← fix rhyme/akshar (sonnet)
-  /book <bookname> write <n>                           ← re-compose stanza/continuity
-  /book <bookname> review <n>                          ← quality gate (unchanged)
-  /book <bookname> rhymereview <n>                     ← re-score after fixes
+  /book rhyme <bookname> <n> sonnet <scheme> replace   ← fix rhyme/akshar (sonnet)
+  /book write <bookname> <n>                           ← re-compose stanza/continuity
+  /book review <bookname> <n>                          ← quality gate (unchanged)
+  /book rhymereview <bookname> <n>                     ← re-score after fixes
 ```
 
 `rhymereview` is a diagnostic, **not** a pipeline validation filter. It never

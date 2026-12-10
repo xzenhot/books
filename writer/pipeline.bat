@@ -8,23 +8,23 @@ rem  command (or its Python CLI equivalent), in order.
 rem
 rem  EXAMPLE (the "haveli" book, 60 poems):
 rem
-rem    /book haveli init                      -> backlog: gist.md (seed idea)
-rem    /book haveli layout 60 poetry          -> backlog: storyline.md + book.json
-rem    /book haveli scaffold 60 poetry        -> pipeline tree + progress.json
-rem    /book haveli enrich *                  -> fuse filters into one pass
-rem    /book haveli write all                 -> write every poem
-rem    /book haveli review *                  -> quality gate
-rem    /book haveli publish                   -> workspaces/published/haveli/versionN/
+rem    /book init haveli                      -> backlog: gist.md (seed idea)
+rem    /book layout haveli 60 poetry          -> backlog: storyline.md + book.json
+rem    /book scaffold haveli 60 poetry        -> pipeline tree + progress.json
+rem    /book enrich haveli *                  -> fuse filters into one pass
+rem    /book write haveli all                 -> write every poem
+rem    /book review haveli *                  -> quality gate
+rem    /book publish haveli                   -> workspaces/published/haveli/versionN/
 rem
 rem  The same commands as the PowerShell wrapper:
 rem
-rem    .\book.ps1 haveli init
-rem    .\book.ps1 haveli layout 60 poetry
-rem    .\book.ps1 haveli scaffold 60 poetry
-rem    .\book.ps1 haveli enrich all
-rem    .\book.ps1 haveli write all
-rem    .\book.ps1 haveli review all
-rem    .\book.ps1 haveli publish
+rem    .\book.ps1 init haveli
+rem    .\book.ps1 layout haveli 60 poetry
+rem    .\book.ps1 scaffold haveli 60 poetry
+rem    .\book.ps1 enrich haveli all
+rem    .\book.ps1 write haveli all
+rem    .\book.ps1 review haveli all
+rem    .\book.ps1 publish haveli
 rem
 rem  Usage:  pipeline.bat <bookname> <form> <count>
 rem          e.g.   pipeline.bat matima poetry 5
@@ -64,31 +64,31 @@ echo Count  : %COUNT%
 
 echo.
 echo === 1. layout  (storyline.md + book.json) ===
-rem python tools/book.py %BOOK% layout %COUNT% %FORM%
+rem python tools/book.py layout %BOOK% %COUNT% %FORM%
 
 echo.
 echo === 2. scaffold  (pipeline tree + progress.json) ===
-python tools/book.py %BOOK% scaffold %COUNT% %FORM%
+python tools/book.py scaffold %BOOK% %COUNT% %FORM%
 
 echo.
 echo === 3. config  (per-chapter word target) ===
-python tools/config.py %BOOK% chapter all word_target=110
+python tools/config.py chapter %BOOK% all word_target=110
 
 echo.
 echo === 4. enrich  (fuse active filters) ===
-python tools/book.py %BOOK% enrich all
+python tools/book.py enrich %BOOK% all
 
 echo.
 echo === 5. write  (compose chapters) ===
-python tools/book.py %BOOK% write all
+python tools/book.py write %BOOK% all
 
 echo.
 echo === 6. review  (quality gate) ===
-python tools/book.py %BOOK% review all
+python tools/book.py review %BOOK% all
 
 echo.
 echo === 7. publish  (promote to workspaces/published) ===
-python tools/book.py %BOOK% publish
+python tools/book.py publish %BOOK%
 
 echo.
 echo Pipeline complete for "%BOOK%".

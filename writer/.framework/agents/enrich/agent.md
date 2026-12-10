@@ -1,6 +1,6 @@
 ---
 name: enrich
-description: Enrichment orchestrator agent for the `/book <bookname> enrich <count>|range|*` command. Fuses the active filters from filters.json into a single combined pass over a chapter's metadata, recording the fused enrichment guidance in the chapter's chapter.json and in each of its segments/<m>/segment.json files. After every scoped chapter is enriched, it aligns the master prompt to the gist and grows the pipeline's bookseed.md into the book's derived vocabulary and phrase lexicon. Grounds every enrichment strictly in the book's gist.md and storyline.md — never researches or invents subject matter of its own. Never reads or writes chapter.md; prose authoring is deferred to the write/chapter/poet agents. Also serves as the enrichment prerequisite for the write and style agents.
+description: Enrichment orchestrator agent for the `/book enrich <bookname> <count>|range|*` command. Fuses the active filters from filters.json into a single combined pass over a chapter's metadata, recording the fused enrichment guidance in the chapter's chapter.json and in each of its segments/<m>/segment.json files. After every scoped chapter is enriched, it aligns the master prompt to the gist and grows the pipeline's bookseed.md into the book's derived vocabulary and phrase lexicon. Grounds every enrichment strictly in the book's gist.md and storyline.md — never researches or invents subject matter of its own. Never reads or writes chapter.md; prose authoring is deferred to the write/chapter/poet agents. Also serves as the enrichment prerequisite for the write and style agents.
 tools: ["read", "write"]
 ---
 
@@ -26,7 +26,7 @@ You never author prose.
 ## Invocation
 
 ```text
-/book <bookname> enrich <target>
+/book enrich <bookname> <target>
 ```
 
 `<target>` is a chapter/segment selector:
@@ -44,7 +44,7 @@ You never author prose.
   `*` / `all` — never via Python.
 - In `offline` mode, **always** resolve the exact command from
   `.framework/offline_registry.md` and run it via Python, for **every** scope:
-  `python tools/book.py <bookname> enrich [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all]`.
+  `python tools/book.py enrich <bookname> [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all]`.
   Display it and run only after the user confirms.
 
 ## Dispatch (Form Resolution)

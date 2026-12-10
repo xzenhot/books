@@ -30,7 +30,7 @@ clusters (যুক্তব্যঞ্জন) make visual counting unreliable;
 ## Invocation
 
 ```text
-/book <bookname> haiku <chapter> [replace]
+/book haiku <bookname> <chapter> [replace]
 ```
 
 This skill is never executed directly by a workflow. It is reached through the
@@ -172,5 +172,5 @@ Summary:
   Exact      : <n>/3
 
 Next steps:
-  /book <bookname> write <n>      # promote to chapter output
+  /book write <bookname> <n>      # promote to chapter output
 ```

@@ -6,12 +6,13 @@ Sets top-level attributes on the book plan and per-chapter attributes on the
 
 USAGE
 -----
-    python tools/config.py <bookname> book <attr>=<value> [<attr>=<value> ...]
-    python tools/config.py <bookname> chapter <range> <attr>=<value> [<attr>=<value> ...]
+    python tools/config.py book <bookname> <attr>=<value> [<attr>=<value> ...]
+    python tools/config.py chapter <bookname> <range> <attr>=<value> [<attr>=<value> ...]
 
-The two clauses may be combined in one invocation:
+The two clauses may be combined in one invocation, and the retired
+`<bookname> <clause> ...` order is still accepted with a deprecation warning:
 
-    python tools/config.py <bookname> book <attr>=<value> chapter <range> <attr>=<value>
+    python tools/config.py book <bookname> <attr>=<value> chapter <range> <attr>=<value>
 
 <bookname>  Logical book name, e.g. `fresco`.
 <range>     `*` | `all` | `<n>` | `<n>-<m>` | `<n>,<m>,...` — selects chapters by name.
@@ -21,9 +22,9 @@ The two clauses may be combined in one invocation:
 
 EXAMPLES
 --------
-    python tools/config.py fresco book form=novel language=Bengali
-    python tools/config.py fresco chapter 1-5 word_target=800
-    python tools/config.py fresco chapter all chapter_title="The Wall"
+    python tools/config.py book fresco form=novel language=Bengali
+    python tools/config.py chapter fresco 1-5 word_target=800
+    python tools/config.py chapter fresco all chapter_title="The Wall"
 """
 
 from __future__ import annotations
@@ -64,7 +65,7 @@ def resolve_book_json(bookname: str) -> Path:
             return candidate
     raise FileNotFoundError(
         f"No book.json found for {bookname!r} in pipeline or backlog.\n"
-        "Run scaffold first: python tools/book.py <bookname> scaffold"
+        "Run scaffold first: python tools/book.py scaffold <bookname>"
     )
 
 
@@ -181,13 +182,33 @@ def sync_chapter_models(bookname: str, chapters: list[dict], indices: list[int],
 def parse_args(argv: list[str]) -> tuple[str, list[tuple[str, object]]]:
     """Parse the argument sequence into (bookname, clauses).
 
+    Canonical form is `<clause> <bookname> ...` — the clause keyword (`book` or
+    `chapter`) leads and the book name follows. The retired
+    `<bookname> <clause> ...` order is still accepted with a deprecation warning.
+
     A clause is ("book", [assignments...]) or ("chapter", range, [assignments...]).
     """
-    if not argv:
+    tokens = list(argv)
+    if not tokens:
         raise ValueError("Missing bookname")
 
-    bookname = validate_bookname(argv[0])
-    tokens = argv[1:]
+    if tokens[0] in {"book", "chapter"}:
+        if len(tokens) < 2:
+            raise ValueError(f"'{tokens[0]}' clause requires a book name")
+        clause_keyword = tokens[0]
+        bookname = validate_bookname(tokens[1])
+        # Re-prepend the clause keyword: the loop below still starts at a clause.
+        tokens = [clause_keyword, *tokens[2:]]
+    else:
+        print(
+            f"DEPRECATED: 'config.py {tokens[0]} {tokens[1] if len(tokens) > 1 else '<clause>'}' "
+            "was replaced by 'config.py <clause> <bookname>'. "
+            f"Running 'config.py {tokens[1] if len(tokens) > 1 else '<clause>'} {tokens[0]} ...' instead.",
+            file=sys.stderr,
+        )
+        bookname = validate_bookname(tokens[0])
+        tokens = tokens[1:]
+
     clauses: list[tuple[str, object]] = []
 
     i = 0
@@ -254,6 +275,11 @@ def main() -> int:
         return 0
     except (FileNotFoundError, RuntimeError, ValueError, KeyError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        print(
+            "Usage: python tools/config.py book|chapter <bookname> [<range>] "
+            "<attr>=<value> ...",
+            file=sys.stderr,
+        )
         return 1
 
 

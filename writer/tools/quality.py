@@ -8,7 +8,9 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 import hashlib
+import sys
 import json
 import os
 import re
@@ -554,7 +556,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Register existing chapter drafts without rewriting their text.")
     parser.add_argument("bookname")
     parser.add_argument("command", choices=("register-existing",))
-    args = parser.parse_args()
+    args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"quality"}, tool="quality.py"))
     root = Path(__file__).resolve().parent.parent
     pipeline = root / "workspaces" / "pipeline" / args.bookname
     try:

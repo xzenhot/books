@@ -15,6 +15,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 from quality import audit_timestamp, stamp_json
 import json
 import os
@@ -200,10 +201,10 @@ def add_chapters(bookname: str) -> None:
                 "total_segments": segment_count,
             }
             if segment_index <= len(plan_segments):
-                plan = plan_segments[segment_index - 1]
+                segment_plan = plan_segments[segment_index - 1]
                 for key in ("segment_title", "segment_summary", "name", "word_target"):
-                    if key in plan:
-                        sm[key] = plan[key]
+                    if key in segment_plan:
+                        sm[key] = segment_plan[key]
             with open(os.path.join(seg, "segment.json"), "w", encoding="utf-8") as f:
                 json.dump(sm, f, indent=2, ensure_ascii=False)
 
@@ -211,6 +212,7 @@ def add_chapters(bookname: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python tools/add_chapters.py <bookname>")
-    add_chapters(sys.argv[1])
+    _argv = _normalize_arg_order(sys.argv[1:], {"add"}, tool="add_chapters.py")
+    if len(_argv) != 1 or _argv[0].startswith("-") or _argv[0] == "":
+        sys.exit("Usage: python tools/add_chapters.py add <bookname>")
+    add_chapters(_argv[0])

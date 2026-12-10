@@ -27,6 +27,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 import argparse
 import copy
 import json
@@ -258,7 +259,7 @@ def load_book_sources(bookname):
 
     if missing:
         vlog(f"[sources] pipeline is missing {', '.join(missing)} — "
-             "re-run `/book <bookname> scaffold` to snapshot them from the backlog")
+             "re-run `/book scaffold <bookname>` to snapshot them from the backlog")
     return resolved["gist.md"], resolved["storyline.md"], resolved["override.md"]
 
 
@@ -1210,6 +1211,7 @@ def enrich_chapter(model_file, book, models, show_prompt=False, seed=None, lens_
 def main():
     global VERBOSE, DRY_RUN
     parser = argparse.ArgumentParser(
+        prog="enrich.py enrich",
         description="Enrich chapter model.json with book-aware, variety-driven tags via Ollama.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
@@ -1244,10 +1246,11 @@ Writes:  only the target model.json; chapter.md is never read or written.
                         help="Report the additions without writing anything.")
     parser.add_argument("--list-lenses", action="store_true",
                         help="List the variation lenses and exit.")
-    if sys.argv[1:] == ["help"]:
+    argv = _normalize_arg_order(sys.argv[1:], {"enrich"}, tool="enrich.py")
+    if argv == ["help"]:
         parser.print_help()
         return 0
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     VERBOSE = args.verbose
     DRY_RUN = args.dry_run
 

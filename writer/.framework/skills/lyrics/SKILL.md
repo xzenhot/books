@@ -37,7 +37,7 @@ calibrate it.
 ## Invocation
 
 ```text
-/book <bookname> lyrics <chapter> [<target_syllables>] [replace]
+/book lyrics <bookname> <chapter> [<target_syllables>] [replace]
 ```
 
 This skill is never executed directly by a workflow. It is reached through the
@@ -341,5 +341,5 @@ Summary:
   Needs review   : <lines>
 
 Next steps:
-  /book <bookname> write <n>      # promote to chapter output
+  /book write <bookname> <n>      # promote to chapter output
 ```

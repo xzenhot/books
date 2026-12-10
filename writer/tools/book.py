@@ -8,55 +8,55 @@ dedicated engine modules (enrich.py, write.py, publish.py).
 
 USAGE
 -----
-    python tools/book.py <bookname> <verb> [options...]
+    python tools/book.py <verb> <bookname> [options...]
 
 VERBS
 -----
     init      Create backlog artifacts (gist.md, storyline.md, book.json) then
               generate book.json layout via Ollama.
 
-              python tools/book.py <bookname> init ["seed text"] [novel|poetry]
+              python tools/book.py init <bookname> ["seed text"] [novel|poetry]
 
-              python tools/book.py <bookname> init idea   # rewrite the gist with AI
+              python tools/book.py init <bookname> idea   # rewrite the gist with AI
 
     build     Alias for init with an optional chapter count as the first
               positional argument after the verb.
 
-              python tools/book.py <bookname> build 20 novel
+              python tools/book.py build <bookname> 20 novel
 
     layout    Regenerate book.json from an existing storyline.md via Ollama.
               Does not touch gist.md or storyline.md.
 
-              python tools/book.py <bookname> layout [novel|poetry]
+              python tools/book.py layout <bookname> [novel|poetry]
 
     scaffold  Build the pipeline folder structure (workspaces/pipeline/<bookname>/)
               from the backlog book.json. Requires init to have run first.
 
-              python tools/book.py <bookname> scaffold [count] [novel|poetry]
+              python tools/book.py scaffold <bookname> [count] [novel|poetry]
 
     enrich    Run the enrich engine (enrich.py) on selected chapters.
 
-              python tools/book.py <bookname> enrich [all|1|1-5|continue]
+              python tools/book.py enrich <bookname> [all|1|1-5|continue]
 
     write     Run the chapter writer (write.py) on selected chapters.
 
-              python tools/book.py <bookname> write [all|1|1-5|continue]
+              python tools/book.py write <bookname> [all|1|1-5|continue]
 
     publish   Promote pipeline segments to workspaces/published/ via publish.py.
 
-              python tools/book.py <bookname> publish
+              python tools/book.py publish <bookname>
 
     preview   Assemble the same output as publish, but skip the quality gate
               and review. Equivalent to publish --draft.
 
-              python tools/book.py <bookname> preview
+              python tools/book.py preview <bookname>
 
     cleanup   Reset selected pipeline chapters back to their scaffolded
               baseline: delete chapter.md/context.md, clear history/ and
               segment output folders, and reinitialize chapter.json +
               segment.json from the book plan.
 
-              python tools/book.py <bookname> cleanup [all|1|1-5|continue]
+              python tools/book.py cleanup <bookname> [all|1|1-5|continue]
 
 COMMON FLAGS
 ------------
@@ -67,18 +67,18 @@ COMMON FLAGS
 EXAMPLES
 --------
     # Create a Bengali poetry book from scratch
-    python tools/book.py cosmos init "মহাবিশ্বের অসীম রহস্য" poetry
+    python tools/book.py init cosmos "মহাবিশ্বের অসীম রহস্য" poetry
 
     # Regenerate layout from an existing epic (large book, batched)
-    python tools/book.py cosmos layout 30 poetry
+    python tools/book.py layout cosmos 30 poetry
 
     # Scaffold novel pipeline then enrich all chapters
-    python tools/book.py mynovel scaffold 15 novel
-    python tools/book.py mynovel enrich all
+    python tools/book.py scaffold mynovel 15 novel
+    python tools/book.py enrich mynovel all
 
     # Write chapters 1–5 then publish
-    python tools/book.py mynovel write 1-5
-    python tools/book.py mynovel publish
+    python tools/book.py write mynovel 1-5
+    python tools/book.py publish mynovel
 """
 
 from __future__ import annotations
@@ -1324,7 +1324,7 @@ def generate_layout(
     if not epic_file.exists():
         raise FileNotFoundError(
             f"Epic not found: {epic_file}\n"
-            "Create the backlog first with: python tools/book.py <bookname> init"
+            "Create the backlog first with: python tools/book.py init <bookname>"
         )
     if not BOOK_TEMPLATE.exists():
         raise FileNotFoundError(f"Book template not found: {BOOK_TEMPLATE}")
@@ -1563,8 +1563,8 @@ def create_gist(bookname: str, gist: str | None, form: str, refresh: bool) -> No
     print(f"Gist written → {gist_file}")
     print(f"  gist: {resolved_gist}")
     print("  Note: storyline.md and book.json are unchanged. "
-          "Run `/book <bookname> layout` to derive them, "
-          "or `/book <bookname> init ... refresh` to regenerate the full backlog.")
+          "Run `/book layout <bookname>` to derive them, "
+          "or `/book init <bookname> ... refresh` to regenerate the full backlog.")
 
 
 def create_backlog(
@@ -1776,7 +1776,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     if not plan_file.exists():
         raise FileNotFoundError(
             f"Backlog book plan not found: {plan_file}\n"
-            "Run init first: python tools/book.py <bookname> init"
+            "Run init first: python tools/book.py init <bookname>"
         )
 
     plan = json.loads(plan_file.read_text(encoding="utf-8-sig"))
@@ -1787,7 +1787,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     if plan.get("form") != "novel":
         raise ValueError(
             "scaffold_novel requires form='novel' in book.json. "
-            "For poetry use: python tools/book.py <bookname> scaffold [count] poetry"
+            "For poetry use: python tools/book.py scaffold <bookname> [count] poetry"
         )
     style = plan.get("style") or "dialogue"
     if (
@@ -2028,8 +2028,8 @@ def positional_target(args: argparse.Namespace, default: str = "all") -> str:
 
     Skips known keyword values (form names, structural keywords, and the
     `offline`/`online` execution-mode tokens) so that
-    'python book.py mybook write all novel' correctly resolves target='all',
-    and 'python book.py mybook enrich * offline' resolves target='*'.
+    'python book.py write mybook all novel' correctly resolves target='all',
+    and 'python book.py enrich mybook * offline' resolves target='*'.
     """
     reserved = {"gist", "epic", "count", "chapter-count", "poetry", "novel",
                 "offline", "online"}
@@ -2323,16 +2323,21 @@ def _review_target_and_language(args: argparse.Namespace) -> tuple[str, str | No
 
 
 def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
-    """Split the write target from an optional 'style <nickname>' modifier.
+    """Split the write target from an optional trailing style nickname.
 
-    ``/book <book> write * style desh`` puts ``*`` in ``objective``,
-    ``style`` in ``option``, and ``desh`` in ``range``. This returns the
-    effective chapter target plus the style nickname when present.
+    Both documented shapes are accepted:
+
+    - `/book write <book> <n>|all|continue [<style>]` — a trailing token that is
+      not a chapter scope is the style nickname.
+    - `/book write <book> <n> style <nickname>` — the literal `style` keyword.
+
+    Returns the effective chapter target plus the style nickname when present.
     """
     style = None
     target = positional_target(args)
     slots = [args.objective, args.option, args.range, *args.extra]
     lowered = [s.lower() if s else s for s in slots]
+
     if "style" in lowered:
         idx = lowered.index("style")
         if idx + 1 < len(slots) and slots[idx + 1]:
@@ -2346,6 +2351,25 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
             if value in {"all", "*"}:
                 target = value
                 break
+        return target, style
+
+    # Bare `[<style>]` form: the chapter scope resolves first, then whatever
+    # follows it is the style nickname.
+    scopes = {"all", "*", "continue"}
+    scope_index = next(
+        (i for i, value in enumerate(slots)
+         if value and (value in scopes or re.fullmatch(r"[\d.,-]+", value))),
+        None,
+    )
+    if scope_index is not None:
+        for value in slots[scope_index + 1:]:
+            if not value or value in {"offline", "online", "refresh"}:
+                continue
+            if value.lower() in {"novel", "poetry"}:
+                continue
+            style = value
+            break
+        target = slots[scope_index]
     return target, style
 
 
@@ -2402,11 +2426,21 @@ def humanize_workflow(bookname: str, target: str) -> None:
 # Argument parser
 # ---------------------------------------------------------------------------
 
+# Every verb the unified engine routes. Kept in one place so the parser choices
+# and the legacy-order rewrite can never drift apart.
+VERBS = (
+    "build", "layout", "backlog", "init", "scaffold", "filter", "enrich",
+    "review", "humanize", "eval", "write", "chapter", "story", "publish",
+    "preview", "cleanup", "style", "translate", "form", "config", "add",
+    "poet", "poetry", "poem", "poyar", "payar", "amitra", "line", "rhyme",
+    "lyrics", "limerick", "limeric", "haiku",
+)
+
 def build_parser() -> argparse.ArgumentParser:
     """Build and return the CLI argument parser.
 
-    The parser uses a uniform positional command shape:
-        book.py <bookname> <verb> <objective> <option> <range> [extra...]
+    The parser uses a uniform positional command shape with the verb first:
+        book.py <verb> <bookname> <objective> <option> <range> [extra...]
 
     Named flags (--gist, --type, --refresh, --layout) are available for
     cases where positional disambiguation is ambiguous.
@@ -2416,27 +2450,28 @@ def build_parser() -> argparse.ArgumentParser:
         description="Unified book workflow CLI for the writer agentic framework.",
         epilog=(
             "Uniform command shape:\n"
-            "  book.py <bookname> <verb> <objective> <option> <range>\n\n"
+            "  book.py <verb> <bookname> <objective> <option> <range>\n\n"
             "Quick examples:\n"
-            "  python tools/book.py cosmos init \"মহাবিশ্বের রহস্য\" poetry\n"
-            "  python tools/book.py cosmos layout 30 poetry\n"
-            "  python tools/book.py mynovel scaffold 15 novel\n"
-            "  python tools/book.py mynovel enrich all\n"
-            "  python tools/book.py mynovel write 1-5\n"
-            "  python tools/book.py mynovel publish\n\n"
+            "  python tools/book.py init cosmos \"মহাবিশ্বের রহস্য\" poetry\n"
+            "  python tools/book.py layout cosmos 30 poetry\n"
+            "  python tools/book.py scaffold mynovel 15 novel\n"
+            "  python tools/book.py enrich mynovel all\n"
+            "  python tools/book.py write mynovel 1-5\n"
+            "  python tools/book.py publish mynovel\n\n"
             "Run 'python tools/book.py help' to show full usage."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
-        "bookname",
-        help="Book folder name under workspaces/backlog/ (no path separators).",
-    )
-    parser.add_argument(
         "verb",
         nargs="?",
-        choices=("build", "layout", "backlog", "init", "scaffold", "filter", "enrich", "review", "humanize", "write", "publish", "preview", "cleanup", "style", "poet", "poetry", "poem", "line", "rhyme", "lyrics", "limerick", "limeric", "haiku"),
-        help="Workflow action to perform.",
+        choices=VERBS,
+        help="Workflow action to perform (the first positional argument).",
+    )
+    parser.add_argument(
+        "bookname",
+        nargs="?",
+        help="Book folder name under workspaces/backlog/ (no path separators).",
     )
     parser.add_argument(
         "objective",
@@ -2464,7 +2499,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Explicit seed text for gist.md and storyline.md (alternative to positional argument).",
     )
     parser.add_argument(
-        "-t", "--type",
+        "-t", "--type", "--form",
         dest="book_type",
         choices=("poetry", "novel"),
         default=None,
@@ -2530,7 +2565,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
                 "Supply it as a positional argument or ensure book.json has 'chapter_count'."
             )
         if form == "poetry":
-            tool_args = [bookname, "--count", str(count), "--form", form]
+            tool_args = ["scaffold", bookname, "--count", str(count), "--form", form]
             if args.gist:
                 tool_args += ["--gist", args.gist]
             run_tool("scaffold.py", tool_args)
@@ -2571,8 +2606,69 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
             "Invoke the registered filter agent through /book or run the filter agent directly."
         )
 
+    if verb == "add":
+        # `add <bookname> <count> filter <filter>`: append chapters from the tool's
+        # NEW_CHAPTERS list, then hand the filter name to the caller, which runs it
+        # through the filter agent. The count is reported, not silently discarded.
+        slots = [args.objective, args.option, args.range, *args.extra]
+        filter_index = next((i for i, value in enumerate(slots) if value == "filter"), None)
+        filter_name = None
+        count = None
+        if filter_index is not None:
+            if filter_index + 1 < len(slots):
+                filter_name = slots[filter_index + 1]
+            count = next((v for v in slots[:filter_index] if v), None)
+        print("Appending chapters via tools/add_chapters.py (the NEW_CHAPTERS list)")
+        if count:
+            print(f"  requested chapter count: {count}")
+        run_tool("add_chapters.py", ["add", bookname])
+        if filter_name:
+            print(
+                f"Filter '{filter_name}' runs through the filter agent "
+                "(.framework/agents/filter/agent.md) - no standalone CLI."
+            )
+        return
+
+    if verb == "eval":
+        run_tool("verify_pipeline.py", ["eval", bookname])
+        return
+
+    if verb in {"form", "config"}:
+        if verb == "form":
+            form_value = next(
+                (value for value in (args.objective, args.option, args.range)
+                 if value in {"novel", "poetry"}),
+                None,
+            )
+            if not form_value:
+                raise ValueError("form requires a value: novel or poetry")
+            run_tool("config.py", ["book", bookname, f"form={form_value}"])
+            return
+        clause = next(
+            (value for value in (args.objective, args.option, args.range)
+             if value in {"book", "chapter"}),
+            None,
+        )
+        if clause:
+            slots = [args.objective, args.option, args.range, *args.extra]
+            start = slots.index(clause)
+            run_tool("config.py", [clause, bookname, *[v for v in slots[start + 1:] if v]])
+            return
+        raise ValueError(
+            "config expects a clause: config <bookname> book <attr>=<value> ... | "
+            "config <bookname> chapter <range> <attr>=<value> ..."
+        )
+
+    if verb == "translate":
+        raise ValueError(
+            "'translate' has no standalone runner in tools/.\n"
+            "Invoke it through /book (or .framework/workflows/book.md) so the "
+            "translate agent handles the work directly."
+        )
+
     # Agentic-only verbs — no standalone Python runner. Route through their agent.
-    if verb in {"style", "poet", "poetry", "poem", "line", "rhyme", "lyrics", "limerick", "limeric", "haiku"}:
+    if verb in {"style", "poet", "poetry", "poem", "poyar", "payar", "amitra", "line", "rhyme",
+                "lyrics", "limerick", "limeric", "haiku"}:
         raise ValueError(
             f"'{verb}' has no standalone runner in tools/.\n"
             "Invoke it through /book (or .framework/workflows/book.md) so the "
@@ -2595,17 +2691,44 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
 # Entry point
 # ---------------------------------------------------------------------------
 
+def normalize_legacy_order(argv: list[str]) -> list[str]:
+    """Rewrite the retired ``<bookname> <verb>`` order to ``<verb> <bookname>``.
+
+    A leading verb is canonical and returned unchanged. When the first token is
+    not a verb but the second is, the two are swapped and a deprecation warning
+    is printed on stderr. A bare ``help`` becomes ``--help``.
+    """
+    if argv and argv[0] in {"help", "h"}:
+        return ["--help", *argv[1:]]
+    if argv and argv[0] in VERBS:
+        return argv
+    if len(argv) > 1 and argv[1] in VERBS:
+        print(
+            f"DEPRECATED: 'book.py <bookname> <verb>' was replaced by "
+            f"'book.py <verb> <bookname>'. Running '{argv[1]} {argv[0]} ...' instead.",
+            file=sys.stderr,
+        )
+        return [argv[1], argv[0], *argv[2:]]
+    return argv
+
+
 def main() -> int:
     """Parse arguments, resolve the workflow, and dispatch.
 
     Returns 0 on success, 1 on any handled error.
     """
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args(normalize_legacy_order(sys.argv[1:]))
 
-    # Allow 'python book.py help' as an alias for --help
-    if args.bookname in {"help", "--help"} and args.verb is None:
-        build_parser().print_help()
-        return 0
+    if not args.verb:
+        parser.error(
+            "a verb is required: python tools/book.py <verb> <bookname> [args...]"
+        )
+    if not args.bookname:
+        parser.error(
+            f"'{args.verb}' requires a book name: "
+            f"python tools/book.py {args.verb} <bookname> [args...]"
+        )
 
     try:
         bookname = validate_bookname(args.bookname)

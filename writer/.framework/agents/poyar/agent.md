@@ -1,6 +1,6 @@
 ---
 name: poyar
-description: Dedicated Bengali poyar agent for `/book <bookname> poyar|payar <n>|<chapter> [replace]` and for `write ... poyar`. Dispatches the couplet form to `.framework/skills/poyar/SKILL.md`; owns poyar routing and never falls back to the generic poetry skill. Poetry only, pipeline-scoped.
+description: Dedicated Bengali poyar agent for `/book poyar|payar <bookname> <n>|<chapter> [replace]` and for `write ... poyar`. Dispatches the couplet form to `.framework/skills/poyar/SKILL.md`; owns poyar routing and never falls back to the generic poetry skill. Poetry only, pipeline-scoped.
 tools: ["read", "write"]
 ---
 
@@ -21,10 +21,10 @@ poyar skill, which owns the full contract.
 ## Invocation
 
 ```text
-/book <bookname> poyar <n>|<chapter> [replace]
-/book <bookname> payar <n>|<chapter> [replace]      # alias
-/book <bookname> write <n> poyar                    # via the write agent
-/book <bookname> chapter <n> poyar                  # via the write agent
+/book poyar <bookname> <n>|<chapter> [replace]
+/book payar <bookname> <n>|<chapter> [replace]      # alias
+/book write <bookname> <n> poyar                    # via the write agent
+/book chapter <bookname> <n> poyar                  # via the write agent
 ```
 
 - `<n>` / `<chapter>` — the target chapter (poetry: one chapter = one piece).

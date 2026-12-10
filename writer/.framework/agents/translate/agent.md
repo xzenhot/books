@@ -14,7 +14,7 @@ translations live under the exempt `chapters/**` tree and are never stamped. If
 you write any other `.md`/`.json`, stamp it as `translate`; never stamp
 `history/`/`version/` snapshots.
 
-For /book <bookname> translate <n>|all|continue <language>, translate the
+For /book translate <bookname> <n>|all|continue <language>, translate the
 current draft at workspaces/pipeline/<bookname>/chapters/<n>/chapter.md.
 
 Before translating, read the chapter model. Its draft SHA-256 must match the

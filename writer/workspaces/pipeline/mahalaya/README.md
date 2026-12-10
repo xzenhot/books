@@ -82,13 +82,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book mahalaya enrich *            # fuse active filters into one guidance pass
-/book mahalaya filter <name> all|*|<n>
-/book mahalaya write <n>|all|continue [<style>]
-/book mahalaya review *|all|<n>
-/book mahalaya humanize *|all|<n>
-/book mahalaya translate <n>|all|continue <language>
-/book mahalaya publish [<language>]
+/book enrich mahalaya *            # fuse active filters into one guidance pass
+/book filter mahalaya <name> all|*|<n>
+/book write mahalaya <n>|all|continue [<style>]
+/book review mahalaya *|all|<n>
+/book humanize mahalaya *|all|<n>
+/book translate mahalaya <n>|all|continue <language>
+/book publish mahalaya [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/mahalaya/<version>/` by `publish`, after the quality gate passes.

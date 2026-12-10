@@ -18,7 +18,7 @@ This agent ensures that a chapter's draft is written entirely in the target lang
 ## Invocation
 
 ```text
-/book <bookname> humanize *|all|<n>
+/book humanize <bookname> *|all|<n>
 ```
 
 - `*` / `all` — humanize every chapter in the plan.

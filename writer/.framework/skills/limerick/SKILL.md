@@ -29,7 +29,7 @@ MCP, never the eye.
 ## Invocation
 
 ```text
-/book <bookname> limerick <chapter> [replace]
+/book limerick <bookname> <chapter> [replace]
 ```
 
 This skill is never executed directly by a workflow. It is reached through the
@@ -226,7 +226,7 @@ Summary:
   Consistent : 5/5 (longs ±10%, shorts ±10%)
 
 Next steps:
-  /book <bookname> write <n>      # promote to chapter output
+  /book write <bookname> <n>      # promote to chapter output
 ```
 Example: 
 

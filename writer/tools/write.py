@@ -21,6 +21,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
@@ -1297,6 +1298,7 @@ def _finish_chapter(chapter_dir: Path, out_file: Path, output: str, previous: by
 def main() -> int:
     global VERBOSE, SHOW_PROMPT
     parser = argparse.ArgumentParser(
+        prog="write.py write",
         description="Generate pipeline chapters via Ollama.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
@@ -1338,7 +1340,8 @@ Paths are resolved relative to the repository, regardless of your current direct
         action="store_true",
         help="Print the full prompt to stdout before invoking Ollama.",
     )
-    if sys.argv[1:] == ["help"]:
+    argv = _normalize_arg_order(sys.argv[1:], {"write", "chapter", "story"}, tool="write.py")
+    if argv == ["help"]:
         parser.print_help()
         return 0
     parser.add_argument("--segment", type=int, help="For novels, selects all segments (the whole chapter); poetry always uses 1.")
@@ -1351,7 +1354,7 @@ Paths are resolved relative to the repository, regardless of your current direct
             "If omitted, the book's style.md is used. Default fallback: pijush.md."
         ),
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     VERBOSE = args.verbose
     SHOW_PROMPT = args.show_prompt
 

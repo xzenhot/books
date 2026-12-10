@@ -82,13 +82,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book ethics enrich *            # fuse active filters into one guidance pass
-/book ethics filter <name> all|*|<n>
-/book ethics write <n>|all|continue [<style>]
-/book ethics review *|all|<n>
-/book ethics humanize *|all|<n>
-/book ethics translate <n>|all|continue <language>
-/book ethics publish [<language>]
+/book enrich ethics *            # fuse active filters into one guidance pass
+/book filter ethics <name> all|*|<n>
+/book write ethics <n>|all|continue [<style>]
+/book review ethics *|all|<n>
+/book humanize ethics *|all|<n>
+/book translate ethics <n>|all|continue <language>
+/book publish ethics [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/ethics/<version>/` by `publish`, after the quality gate passes.

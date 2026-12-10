@@ -1,6 +1,6 @@
 ---
 name: add
-description: Single-chapter add agent for the `/book <bookname> add <chapter-title> <chapter-summary-seed>` command. Appends one new chapter to an existing pipeline — understanding the given title and summary seed, expanding the seed into a full chapter_summary grounded in gist.md and storyline.md, writing the chapter entry into the pipeline book.json, creating the chapter's on-disk state, and reconciling the new chapter's pipeline stage (enriching it when the other chapters are already enriched). Online (agentic) only; no Python CLI route exists for the AI summarization step.
+description: Single-chapter add agent for the `/book add <bookname> <chapter-title> <chapter-summary-seed>` command. Appends one new chapter to an existing pipeline — understanding the given title and summary seed, expanding the seed into a full chapter_summary grounded in gist.md and storyline.md, writing the chapter entry into the pipeline book.json, creating the chapter's on-disk state, and reconciling the new chapter's pipeline stage (enriching it when the other chapters are already enriched). Online (agentic) only; no Python CLI route exists for the AI summarization step.
 tools: ["read", "write"]
 ---
 
@@ -18,7 +18,7 @@ snapshots.
 ## Invocation
 
 ```text
-/book <bookname> add <chapter-title> <chapter-summary-seed>
+/book add <bookname> <chapter-title> <chapter-summary-seed>
 ```
 
 - `<bookname>` — the existing pipeline to extend.
@@ -30,7 +30,7 @@ snapshots.
   summary.
 
 This is the **single-chapter** variant of `add`. It is distinct from
-`/book <bookname> add <chapter-count> filter <filter>` (batch append + a filter
+`/book add <bookname> <chapter-count> filter <filter>` (batch append + a filter
 run): the two are disambiguated by argument shape — this command has a
 `<chapter-title>` followed by a `<chapter-summary-seed>`, and never a `filter`
 token. It is **online-only** (agentic): the seed→summary expansion is authored,
@@ -182,7 +182,7 @@ Add Chapter Summary:
 - book.json / progress.json updated and stamped
 
 Next Steps (per .framework/rules/next-steps.md):
-- If enriched : /book <bookname> write <name> to compose the chapter
-- If scaffolded: /book <bookname> enrich <name>, then /book <bookname> write <name>
-- To verify   : /book <bookname> eval all
+- If enriched : /book write <bookname> <name> to compose the chapter
+- If scaffolded: /book enrich <bookname> <name>, then /book write <bookname> <name>
+- To verify   : /book eval <bookname> all
 ```

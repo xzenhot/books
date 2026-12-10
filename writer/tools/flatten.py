@@ -16,6 +16,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
@@ -104,7 +105,7 @@ def main() -> int:
     )
     parser.add_argument("bookname", help="Book folder under workspaces/pipeline/.")
     parser.add_argument("chapter", help="Chapter number (e.g. 1).")
-    args = parser.parse_args()
+    args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"flatten"}, tool="flatten.py"))
 
     chapter_dir = (
         REPO_ROOT / "workspaces" / "pipeline" / args.bookname

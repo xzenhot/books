@@ -81,13 +81,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book behula enrich *            # fuse active filters into one guidance pass
-/book behula filter <name> all|*|<n>
-/book behula write <n>|all|continue [<style>]
-/book behula review *|all|<n>
-/book behula humanize *|all|<n>
-/book behula translate <n>|all|continue <language>
-/book behula publish [<language>]
+/book enrich behula *            # fuse active filters into one guidance pass
+/book filter behula <name> all|*|<n>
+/book write behula <n>|all|continue [<style>]
+/book review behula *|all|<n>
+/book humanize behula *|all|<n>
+/book translate behula <n>|all|continue <language>
+/book publish behula [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/behula/<version>/` by `publish`, after the quality gate passes.

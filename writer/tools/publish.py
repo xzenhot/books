@@ -6,7 +6,9 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import split_verb as _split_verb  # noqa: E402
 import argparse
+import sys
 import os
 import re
 import shutil
@@ -283,8 +285,11 @@ if __name__ == "__main__":
         help="Publish available editor-stage segments or legacy chapter drafts, "
              "bypassing the quality-pass validation (forceful publication).",
     )
-    args = parser.parse_args()
+    # `preview` is the same run with the quality gate skipped, so the verb must
+    # survive normalization instead of being silently dropped.
+    _verb, _argv = _split_verb(sys.argv[1:], {"publish", "preview"}, tool="publish.py")
+    args = parser.parse_args(_argv)
     try:
-        publish(args.bookname, draft=args.draft)
+        publish(args.bookname, draft=args.draft or _verb == "preview")
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"ERROR: {error}\n")

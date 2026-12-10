@@ -36,26 +36,35 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 
 ```text
 
-/book <bookname> scaffold count                                                      # 1. scaffold a new book pipeline
-/book <bookname> <agentname> <chapter>|<n>|all|continue                              # 2. execute agent on each chapters in the pipeline
-/book <bookname> write <n>|range|all|continue [<style>]                               # 3. write finished chapter output (four tasks: enrich -> draft -> transform -> compose)
-/book <bookname> chapter <n>|all|continue [<style>]                                    # 3a. alias of write (routed through the write agent)
-/book <bookname> story <n>|all|continue [<style>]                                       # 3b. alias of write (routed through the write agent)
-/book <bookname> style [<style>]                                                     # 4. transform writer-stage chapters through a style template
-/book <bookname> translate <n>|all|continue <language>                               # 5. translate latest writer-stage chapter version
-/book <bookname> filter <filter> *|all|<n>                              # 6. run a single filter on a scope
-/book <bookname> enrich <count>|range|*                                              # 6a. fuse active filters into one combined agent and enrich chapters in one pass
-/book <bookname> eval all|*|<n>|<range>|continue                                     # 6b. evaluate pipeline completeness before write/publish (read-only)
-/book <bookname> review *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>                              # 6c. audit chapters against quality parameters via the review agent (quality gate), promoting reviewed segments into the editor stage
-/book <bookname> humanize *|all|<n>                            # 6d. ensure content is in the target language only; remove non-relevant characters
-/book <bookname> form <formname>                                                     # 7. set/change the book's form
-/book <bookname> config [<key> [<value>]]                                            # 8. get/set the book's model config
-/book <bookname> add <chapter-count> filter <filter>                          # 9. add chapters and run a single filter
-/book <bookname> add <chapter-title> <chapter-summary-seed>                  # 9a. add one fully-detailed chapter and reconcile its stage
+/book scaffold <bookname> count                                                      # 1. scaffold a new book pipeline
+/book <agentname> <bookname> <chapter>|<n>|all|continue                              # 2. execute agent on each chapters in the pipeline
+/book write <bookname> <n>|range|all|continue [<style>]                               # 3. write finished chapter output (four tasks: enrich -> draft -> transform -> compose)
+/book chapter <bookname> <n>|all|continue [<style>]                                    # 3a. alias of write (routed through the write agent)
+/book story <bookname> <n>|all|continue [<style>]                                       # 3b. alias of write (routed through the write agent)
+/book style <bookname> [<style>]                                                     # 4. transform writer-stage chapters through a style template
+/book translate <bookname> <n>|all|continue <language>                               # 5. translate latest writer-stage chapter version
+/book filter <bookname> <filter> *|all|<n>                              # 6. run a single filter on a scope
+/book enrich <bookname> <count>|range|*                                              # 6a. fuse active filters into one combined agent and enrich chapters in one pass
+/book eval <bookname> all|*|<n>|<range>|continue                                     # 6b. evaluate pipeline completeness before write/publish (read-only)
+/book review <bookname> *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>                              # 6c. audit chapters against quality parameters via the review agent (quality gate), promoting reviewed segments into the editor stage
+/book humanize <bookname> *|all|<n>                            # 6d. ensure content is in the target language only; remove non-relevant characters
+/book form <bookname> <formname>                                                     # 7. set/change the book's form
+/book config <bookname> book|chapter <attr>=<value> ...                                            # 8. get/set the book's model config
+/book add <bookname> <chapter-count> filter <filter>                          # 9. add chapters and run a single filter
+/book add <bookname> <chapter-title> <chapter-summary-seed>                  # 9a. add one fully-detailed chapter and reconcile its stage
 /book -o | --options | list                                                         # 10. list available books and chapters
 /book -h | --help                                                                    # 11. show usage
-/book <bookname> publish [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/published and assemble book.md
-/book <bookname> preview [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
+/book poet|poetry|poem <bookname>                                                  # 10a. produce a single finished poem
+/book poyar|payar <bookname> <n>|<chapter> [replace]                                 # 10b. fixed couplet form
+/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]                           # 10c. blank verse
+/book lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]                 # 10d. song lyrics
+/book limerick|limeric <bookname> <n>|<chapter> [replace]                            # 10e. fixed limerick
+/book haiku <bookname> <n>|<chapter> [replace]                                       # 10f. fixed haiku
+/book line <bookname> <chapter> sonnet [replace]                                     # 10g. sonnet calibration
+/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]                         # 10h. sonnet composition
+/book publish <bookname> [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/published and assemble book.md
+/book preview <bookname> [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
+/book cleanup <bookname> <n>|range|all|*|continue                                    # 14. reset selected chapters to their scaffolded baseline
 
 
 ```
@@ -73,12 +82,16 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 | `style` | Applies a transformer style to the latest writer-stage chapter versions, delegating to the enrich agent for the target chapter before falling back to chapter-root `chapter.md` when no writer-stage draft exists. Resolves `<style>` from `.framework/editor/poetry/styles/<style>/style.md`, defaults to `pijush`, and writes new writer-stage versions under `segments/1/writer/`. The enrich prerequisite may update the live draft and model after archiving; styling writes only a new writer version and does not promote output. |
 | `translate` | Translates the latest writer-stage chapter version from `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/writer/` into the requested language and writes the translated derivative to `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/translator/`. Does not modify the live draft or promote output. |
 | `poet` (aliases: `poetry`, `poem`) | Invokes the write agent (`.framework/agents/write/agent.md`) to produce a single finished poem based on the human-authored `override.md` if it exists. |
-| `filter` | Runs a single named filter inside an existing pipeline. Never scaffolds or writes finished chapters. The `*` / `all` bulk form is disabled; run each filter separately. |
+| `poyar` (alias: `payar`) | Composes the dedicated couplet form through `.framework/agents/poyar/agent.md` → `.framework/skills/poyar/SKILL.md`. Never composed through the generic poetry skill. |
+| `amitra` | Composes Bengali অমিত্রাক্ষর ছন্দ (blank verse) through `.framework/agents/amitra/agent.md` → `.framework/skills/amitra/SKILL.md`. Scheme: `blank` \| `poyar` \| `srijato`. |
+| `lyrics` / `limerick`\|`limeric` / `haiku` | Fixed poetic forms, each with its own agent and skill under `.framework/skills/<form>/SKILL.md`. |
+| `line` / `rhyme` | Sonnet calibration (`line` agent) and sonnet composition (`rhyme` agent → `.framework/skills/sonnet/SKILL.md`). |
+| `filter` | Runs a single named filter inside an existing pipeline. Never scaffolds or writes finished chapters. Accepts `*` / `all` / `<n>`; each invocation runs exactly one filter, so run the chain filter by filter. |
 | `enrich` | Fuses the active (`autorun: true`) filters from `filters.json` into one combined agent and runs it in a single pass over the selected chapters, recording the combined enrichment guidance in each chapter's `chapter.json` ready for write or publish. After the full scope completes, it re-aligns `override.md` to the gist and grows the pipeline `bookseed.md` lexicon from the enrichments. Never scaffolds, never reads or writes `chapter.md`, and never writes finished chapters. |
 | `review *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>` | Audit chapters against the seed analysis's quality parameters via the review agent at `.framework/agents/review/agent.md`; the quality gate that must pass before publish. Before auditing, review **cleans** each segment poem: it removes the `## সারাংশ` summary section and the segment title heading, strips content in a script other than the book's declared language (`book.json` → `language`), then normalizes any remaining foreign fragments. It **promotes** the cleaned poem into the editor stage (`segments/<m>/editor/segment.md`), mirrors it into `segments/<m>/latest/segment.md`, then rebuilds `chapter.md` from editor-preferred poems. Records `quality_review` result; sets state to `"completed"` only when every planned segment has a publish-stage poem. |
 | `humanize *|all|<n>` | Ensure content is in the target language only (Bengali). Remove non-relevant characters (Chinese, Urdu, Latin) embedded in Bengali text and replace with Bengali equivalents. |
 | `form` | Changes the pipeline's `form` field and reconciles form-driven settings. |
-| `config` | Reads or writes book-level configuration values in `model.json` and chapter models. Requires an existing pipeline. |
+| `config` | Reads or writes book-level and chapter-level values on the book plan (`book.json`, with legacy `model.json` still read) through `tools/config.py`. Shape: `config <bookname> book <attr>=<value> ...` or `config <bookname> chapter <range> <attr>=<value> ...`. Requires an existing pipeline. |
 | `add <chapter-count> filter <filter>` | Adds more main chapters to an existing book pipeline, then runs the requested single filter for the newly added chapters. |
 | `add <chapter-title> <chapter-summary-seed>` | Adds one fully-detailed chapter to an existing pipeline. Understands the title and seed, expands the seed into a full `chapter_summary` grounded in `gist.md`/`storyline.md`, writes the entry into `book.json`, creates the chapter's on-disk state, and reconciles its pipeline stage (enriching it when the other chapters are already enriched). Routes through the add agent (`.framework/agents/add/agent.md`). Online-only. |
 | `options` | Lists book pipelines in `workspaces/pipeline/` and their `workspaces/published/` destinations. Read-only. |
@@ -151,13 +164,13 @@ The `/book` workflow is a linear pipeline of six phases. Each phase has **one tr
 
 | Phase | Trigger command | Responsibility | Owner | Primary input | Primary output |
 |---|---|---|---|---|---|
-| 2 — Scaffold | `/book <bookname> scaffold <gist> count|chapter-count <n> [--form novel|poetry]` | Build the pipeline structure using the preset and form; copy the style signature and the backlog bookseed into the pipeline. | Scaffold agent (`.framework/agents/scaffold/agent.md`) | Epic/gist, preset, form | `workspaces/pipeline/<bookname>/` tree, including root `signature.md` and `bookseed.md` |
-| 3 — Filter chain | `/book <bookname> filter <filter>`<br>`/book <bookname> <agentname> <chapter>` | Run research/preparatory agents in strict order. No finished chapters. | Named filter/agent | Pipeline context, epic | `workspaces/pipeline/<bookname>/filters/<filter>/` |
-| 4 — Write | `/book <bookname> write <n>|range|all|continue <language>` | Turn filter outputs into finished reader-facing chapters. | Write agent (`.framework/agents/write/agent.md`) → poetry/novel skill | Filter outputs | `workspaces/published/<bookname>/<version>/chapters/<n>.md` |
-| 4a — Style | `/book <bookname> style [<style>]` | Transform latest writer-stage chapter versions through a named transformer style. | Style agent (`.framework/agents/style/agent.md`) | `.framework/editor/poetry/styles/<style>/style.md` + `segments/1/writer/` | next `segments/1/writer/chapter_v*.md` |
-| 4b — Translate | `/book <bookname> translate <n>|all|continue <language>` | Translate latest writer-stage chapter versions without changing the live draft. | Translate agent (`.framework/agents/translate/agent.md`) | `segments/1/writer/chapter_v*.md` or `chapter.md` | `segments/1/translator/<language>.md` |
-| 5 — Quality & promote | `/book <bookname> filter quality`<br>`/book <bookname> review *|all|<n>` | Final quality gate and assembly into `book.md`. | Review agent (`.framework/agents/review/agent.md`) | Completed chapters | `workspaces/published/<bookname>/<version>/book.md` |
-| 5b — Humanize | `/book <bookname> humanize *|all|<n>` | Polish chapter drafts to the target language only; remove non-relevant characters and replace with Bengali equivalents. | Humanize agent (`.framework/agents/humanize/agent.md`) | Reviewed chapters | Humanized `chapters/<n>/chapter.md` |
+| 2 — Scaffold | `/book scaffold <bookname> <gist> count|chapter-count <n> [--form novel|poetry]` | Build the pipeline structure using the preset and form; copy the style signature and the backlog bookseed into the pipeline. | Scaffold agent (`.framework/agents/scaffold/agent.md`) | Epic/gist, preset, form | `workspaces/pipeline/<bookname>/` tree, including root `signature.md` and `bookseed.md` |
+| 3 — Filter chain | `/book filter <bookname> <filter> *\|all\|<n>`<br>`/book <agentname> <bookname> <chapter>\|<n>\|all\|continue` | Run research/preparatory agents in strict order. No finished chapters. | Named filter/agent | Pipeline context, epic | `workspaces/pipeline/<bookname>/filters/<filter>/` |
+| 4 — Write | `/book write <bookname> <n>|range|all|continue <language>` | Turn filter outputs into finished reader-facing chapters. | Write agent (`.framework/agents/write/agent.md`) → poetry/novel skill | Filter outputs | `workspaces/published/<bookname>/<version>/chapters/<n>.md` |
+| 4a — Style | `/book style <bookname> [<style>]` | Transform latest writer-stage chapter versions through a named transformer style. | Style agent (`.framework/agents/style/agent.md`) | `.framework/editor/poetry/styles/<style>/style.md` + `segments/1/writer/` | next `segments/1/writer/chapter_v*.md` |
+| 4b — Translate | `/book translate <bookname> <n>|all|continue <language>` | Translate latest writer-stage chapter versions without changing the live draft. | Translate agent (`.framework/agents/translate/agent.md`) | `segments/1/writer/chapter_v*.md` or `chapter.md` | `segments/1/translator/<language>.md` |
+| 5 — Quality & promote | `/book filter <bookname> quality`<br>`/book review <bookname> *|all|<n>` | Final quality gate and assembly into `book.md`. | Review agent (`.framework/agents/review/agent.md`) | Completed chapters | `workspaces/published/<bookname>/<version>/book.md` |
+| 5b — Humanize | `/book humanize <bookname> *|all|<n>` | Polish chapter drafts to the target language only; remove non-relevant characters and replace with Bengali equivalents. | Humanize agent (`.framework/agents/humanize/agent.md`) | Reviewed chapters | Humanized `chapters/<n>/chapter.md` |
 
 ### Phase gates
 
@@ -171,7 +184,7 @@ The workflow orchestrates these phases; it **never** executes layout, research, 
 
 ## The Agent Command
 
-For `/book <bookname> <agentname> <chapter>|<n>|all|continue`:
+For `/book <agentname> <bookname> <chapter>|<n>|all|continue`:
 
 Responsibility: run one named agent against selected chapters inside an existing pipeline. Used mainly for ad-hoc filter work. The workflow routes the call to the agent; the agent may invoke its own skill.
 
@@ -193,14 +206,14 @@ The agent command is a generalization of the `filter` command: `filter` runs a n
 
 ## The Config Command
 
-For `/book <bookname> config [<key> [<value>]]`:
+For `/book config <bookname> book|chapter <attr>=<value> ...`:
 
-Responsibility: inspect or modify book-level configuration values in `model.json` and chapter models.
+Responsibility: inspect or modify book-level and chapter-level values in the book plan (`book.json`, with legacy `model.json` still read) through `tools/config.py`.
 
 1. Stop if the pipeline does not exist.
-2. With no argument, print the current `model.json` configuration (stereotype selections, form, word targets, etc.).
-3. With `<key>`, print that key's value from `model.json`.
-4. With `<key> <value>`, set the key across the root `model.json` and all chapter `model.json` files, where applicable.
+2. `book <bookname> <attr>=<value> ...` sets top-level attributes on the book plan.
+3. `chapter <bookname> <range> <attr>=<value> ...` sets attributes on the selected chapter entries, where `<range>` is `*` | `all` | `<n>` | `<n>-<m>` | `<n>,<m>,...`.
+4. Both clauses may be combined in one invocation: `/book config <bookname> book form=novel chapter all word_target=800`.
 5. Do not create chapters, run filters, or write finished output. Configuration changes are preparation only; subsequent `filter` or `chapter` commands apply them.
 
 ## The Options Command
@@ -244,13 +257,13 @@ folder, filter chain, chapter structure and word target, and source-of-truth fil
 
 ### The scaffold command
 
-For `/book <bookname> scaffold <gist> count|chapter-count <number> [--form novel|poetry]`:
+For `/book scaffold <bookname> <gist> count|chapter-count <number> [--form novel|poetry]`:
 
 Responsibility: build the pipeline structure from the backlog book plan and form. This phase is gated by configuration.
 
-> **Delegate to the repository CLI (display, don't execute).** Scaffold is a structural, repeatable operation resolved as `python tools/book.py <bookname> scaffold [count] [novel|poetry]`. In `offline` mode, **do not run Python yourself** — resolve the exact command, display it to the user, and ask whether to proceed; run it only after the user confirms. Do not hand-craft the pipeline or create new scripts inside `workspaces/pipeline/<bookname>/`.
+> **Delegate to the repository CLI (display, don't execute).** Scaffold is a structural, repeatable operation resolved as `python tools/book.py scaffold <bookname> [count] [novel|poetry]`. In `offline` mode, **do not run Python yourself** — resolve the exact command, display it to the user, and ask whether to proceed; run it only after the user confirms. Do not hand-craft the pipeline or create new scripts inside `workspaces/pipeline/<bookname>/`.
 
-1. **Book plan is mandatory.** Before scaffolding, the init agent must have been run and `workspaces/backlog/<bookname>/book.json` must exist. If it does not exist, stop and instruct the user to run `/book <bookname> init ` first. Do not silently fall back to a default template.
+1. **Book plan is mandatory.** Before scaffolding, the init agent must have been run and `workspaces/backlog/<bookname>/book.json` must exist. If it does not exist, stop and instruct the user to run `/book init <bookname> ` first. Do not silently fall back to a default template.
 2. If the pipeline already exists, skip scaffolding and work with the existing data.
 3. Read the form from the backlog book plan. If `--form` is supplied, it must match the plan; otherwise stop and require the backlog plan to be updated through `init` first. Do not infer or replace the cloned plan's form during scaffold.
 4. Read the gist and chapter count from `book.json`. Explicit gist/count arguments must agree with the plan; if they differ, stop and require `init` to update the backlog plan first. Do not silently rewrite the plan during scaffold.
@@ -262,7 +275,7 @@ Responsibility: build the pipeline structure from the backlog book plan and form
 9. Apply form-specific initialization (below).
 10. **Seed the override command file lazily.** The override command file `workspaces/pipeline/<bookname>/filters/override/filter.md` is not created at scaffold. It is seeded on first use — by the override filter, the write/poet path, or any step that needs it — with form-customized content derived from `.framework/editor/<form>/filters/override/SKILL.md` whenever `override` appears in the book plan's `filter_chain`.
 11. **Generate the dynamic master prompt.** After layout, the scaffold agent MUST invoke the layout agent (`.framework/agents/layout/agent.md`, Phase 2) to derive the pipeline's dynamic master prompt from the backlog idea (`workspaces/backlog/<bookname>/override.md) and the resolved pipeline state, writing it to `workspaces/pipeline/<bookname>/override.md This is a mandatory final step — a scaffold is not complete until the layout agent has run.
-12. **Verify the model contract before completing scaffold.** The root `book.json` must still equal the complete backlog `book.json` as parsed JSON after layout and the master prompt, ignoring `updated_by`, `updated_date`, and the synchronized legacy `updated_at` per `.framework/rules/audit-metadata.md`. Each chapter model must contain all fields from its matching plan entry with identical values and types. Missing, duplicated, or mismatched chapter identities fail validation; do not report scaffold complete until resolved. Run only the scaffold and layout agents and delegated layout work here, not filter or writing agents. After scaffold, the user must run `/book <bookname> filter <filter>` for each filter, in order, to populate filter outputs.
+12. **Verify the model contract before completing scaffold.** The root `book.json` must still equal the complete backlog `book.json` as parsed JSON after layout and the master prompt, ignoring `updated_by`, `updated_date`, and the synchronized legacy `updated_at` per `.framework/rules/audit-metadata.md`. Each chapter model must contain all fields from its matching plan entry with identical values and types. Missing, duplicated, or mismatched chapter identities fail validation; do not report scaffold complete until resolved. Run only the scaffold and layout agents and delegated layout work here, not filter or writing agents. After scaffold, the user must run `/book filter <bookname> <filter>` for each filter, in order, to populate filter outputs.
 13. Write chapters only after all filter outputs have been produced.
 
 Scaffold execution goes through `.framework/agents/scaffold/agent.md`, and that agent invokes the selected form-specific layout skill. The authoritative scaffold rules live in `.framework/skills/layout-novel/SKILL.md` for novels and `.framework/skills/layout-poetry/SKILL.md` for poetry; the scaffold agent selects the correct one by form.
@@ -361,22 +374,22 @@ chapter plan → research → workshop → chapters
 
 ## The Add Command
 
-For `/book <bookname> add <chapter-count> filter <filter>`:
+For `/book add <bookname> <chapter-count> filter <filter>`:
 
 Responsibility: extend an existing pipeline with additional main chapters and run a single named filter for only those new chapters.
 
 1. Stop if `workspaces/pipeline/<bookname>/` does not exist; use `scaffold` first.
 2. Read `model.json`, `book.json`, and the existing chapter folders to determine the current main chapter count.
 3. Treat `<chapter-count>` as the number of additional main chapters to append, not the new total.
-4. Update the backlog epic and book plan with new chapter entries that continue the existing narrative arc.
-5. Update `chapter_count` in `model.json`, `book.json`, and epic metadata to the new total.
+4. Append the new chapter entries, continuing the existing narrative arc, to the **pipeline** plan (`workspaces/pipeline/<bookname>/book.json`, the operative state). Keep the backlog plan untouched by default: a pipeline command never writes `workspaces/backlog/<bookname>/storyline.md` or `book.json` (see `.framework/rules/command-boundary.md`). Mirror the entries into the backlog plan only when the user explicitly asks the backlog to follow.
+5. Update `chapter_count` in the pipeline `book.json` (and legacy `model.json`), and in `progress.json`, to the new total.
 6. Create only the new chapter folders under `workspaces/pipeline/<bookname>/chapters/<n>/`, with `chapter.json`, form-appropriate `mood.json` handling, and canonical segment state files. For poetry, use that chapter's `segment_count` from the plan (legacy default one) and derive its inline `segments[]` plan (titles and summaries) so `chapter.json` and each `segment.json` carry the plan; enrichment only layers poetic parameters on top.
 7. Leave existing chapters, filters, source output, and human override files unchanged unless the user explicitly asks to regenerate them.
-8. Run the requested single `<filter>` only for the newly added chapters. The `*` / `all` bulk form is not accepted — report an error and instruct the user to run each filter separately by name. Do not refresh existing chapters unless the user explicitly asks to refresh the whole book.
+8. Run the requested single `<filter>` only for the newly added chapters. Each `add ... filter <filter>` invocation runs exactly one filter; to run more, invoke `filter` again by name. Do not refresh existing chapters unless the user explicitly asks to refresh the whole book.
 
 ## The Add Command — Single Chapter
 
-For `/book <bookname> add <chapter-title> <chapter-summary-seed>`:
+For `/book add <bookname> <chapter-title> <chapter-summary-seed>`:
 
 Responsibility: extend an existing pipeline with **one** new, fully-detailed
 chapter and bring it to the same pipeline stage as its peers.
@@ -411,7 +424,7 @@ the add agent (`.framework/agents/add/agent.md`), which:
 
 ## The Form Command
 
-For `/book <bookname> form <formname>`:
+For `/book form <bookname> <formname>`:
 
 Responsibility: change the form of an existing pipeline and reconcile all form-driven settings.
 
@@ -425,7 +438,7 @@ Responsibility: change the form of an existing pipeline and reconcile all form-d
 
 ## The Filter Command
 
-For `/book <bookname> filter <filter> *|all|<n>`:
+For `/book filter <bookname> <filter> *|all|<n>`:
 
 Responsibility: run exactly one named preparatory filter inside an existing pipeline, against the selected scope — `*`/`all` (every canonical chapter in order) or a single chapter `<n>`. No chapter writing happens here. Each filter must be run separately, by its own name, in chain order.
 
@@ -460,7 +473,7 @@ The filter chain depends on the form. Each filter owns a folder in the pipeline'
 | override | `.framework/editor/poetry/filters/override/SKILL.md` | Custom human-authored override instructions |
 | quality | `.framework/editor/poetry/filters/quality/SKILL.md` | Quality review |
 
-Running a filter (`/book <bookname> filter <filter> *|all|<n>`):
+Running a filter (`/book filter <bookname> <filter> *|all|<n>`):
 
 1. Stop if the pipeline does not exist; the user must run `scaffold` first.
 2. Route the work through the filter agent at `.framework/agents/filter/agent.md`. The
@@ -474,7 +487,7 @@ Running a filter (`/book <bookname> filter <filter> *|all|<n>`):
 
 ## The Enrich Command
 
-For `/book <bookname> enrich <count>|range|*`:
+For `/book enrich <bookname> <count>|range|*`:
 
 Responsibility: fuse the active filters into one combined agent and run it in a single pass over the selected chapters, recording the fused enrichment guidance in each chapter's `model.json`, ready for write or publish. This work is performed by the enrich agent at `.framework/agents/enrich/agent.md`, but **how it is executed depends on the target scope** (narrow = agentic, bulk = delegated):
 
@@ -491,7 +504,7 @@ choosing a route:
 - **`offline`**: **always** resolve the exact command from
   `.framework/offline_registry.md` and run it via Python — for **every** target,
   not just `all`/`*`. The command is
-  `python tools/book.py <bookname> enrich [<n>|range|all|continue]`. Display it and
+  `python tools/book.py enrich <bookname> [<n>|range|all|continue]`. Display it and
   ask the user to confirm before running it; do not execute Python yourself.
 
 1. Stop if the pipeline does not exist; use `scaffold` first.
@@ -513,7 +526,7 @@ The enrich command is a single-pass fusion of the active filter chain, not a rep
 
 ## The Eval Command
 
-For `/book <bookname> eval all|*|<n>|<range>|continue`:
+For `/book eval <bookname> all|*|<n>|<range>|continue`:
 
 Responsibility: evaluate whether the pipeline is complete enough to `write` and
 `publish`, and report exactly what is missing. This command is **read-only**.
@@ -528,7 +541,7 @@ Responsibility: evaluate whether the pipeline is complete enough to `write` and
 
 ## The Review Command
 
-For `/book <bookname> review *|all|<n>`:
+For `/book review <bookname> *|all|<n>`:
 
 Responsibility: audit chapters against the seed analysis's quality parameters — the
 **quality gate** before publish.
@@ -543,7 +556,7 @@ Responsibility: audit chapters against the seed analysis's quality parameters �
 
 ## The Humanize Command
 
-For `/book <bookname> humanize *|all|<n>`:
+For `/book humanize <bookname> *|all|<n>`:
 
 Responsibility: ensure the chapter draft is entirely in the target language
 (Bengali), replacing any foreign-language characters with Bengali equivalents. Runs
@@ -589,7 +602,7 @@ the full definition. Selections must be mutually consistent.
 
 ## The Poet Command
 
-For `/book <bookname> poet` (aliases: `poetry`, `poem`):
+For `/book poet <bookname>` (aliases: `poetry`, `poem`):
 
 1. Stop if the pipeline does not exist; use `scaffold` first. Stop if the form is
    not `poetry`.
@@ -600,7 +613,7 @@ For `/book <bookname> poet` (aliases: `poetry`, `poem`):
 
 ## The Poyar Command
 
-For `/book <bookname> poyar <n>|<chapter> [replace]` (alias: `payar`):
+For `/book poyar <bookname> <n>|<chapter> [replace]` (alias: `payar`):
 
 1. Stop if the pipeline does not exist; use `scaffold` first. Stop if the form is
    not `poetry`.
@@ -636,7 +649,7 @@ For `/book <bookname> poyar <n>|<chapter> [replace]` (alias: `payar`):
 
 ## The Amitra Command
 
-For `/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]`:
+For `/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]`:
 
 1. Stop if the pipeline does not exist; use `scaffold` first. Stop if the form is
    not `poetry`.
@@ -675,7 +688,7 @@ For `/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]`:
 
 ## The Style Command
 
-For `/book <bookname> style [<style>]`:
+For `/book style <bookname> [<style>]`:
 
 1. Stop if the pipeline does not exist; use `scaffold` first.
 2. Route through the style agent (`.framework/agents/style/agent.md`), which
@@ -688,7 +701,7 @@ For `/book <bookname> style [<style>]`:
 
 ## The Translate Command
 
-For `/book <bookname> translate <n>|all|continue <language>`:
+For `/book translate <bookname> <n>|all|continue <language>`:
 
 1. Stop if the pipeline does not exist; use `scaffold` first.
 2. Route through the translate agent (`.framework/agents/translate/agent.md`), which
@@ -712,7 +725,7 @@ version is one greater than the highest existing numeric folder (`1` when none).
 Existing versions are immutable snapshots.
 ## The Write Command
 
-For `/book <bookname> write <n>|range|all|continue [<style>]` (aliases: `chapter`,
+For `/book write <bookname> <n>|range|all|continue [<style>]` (aliases: `chapter`,
 `story`):
 
 Responsibility: turn the chapter model and filter outputs into a finished,
@@ -728,7 +741,7 @@ choosing a route:
 - **`offline`**: **always** resolve the exact command from
   `.framework/offline_registry.md` and run it via Python — for **every** target,
   not just `all`/`*`. The command is
-  `python tools/book.py <bookname> write [<n>|range|all|continue] [--style NICK]`.
+  `python tools/book.py write <bookname> [<n>|range|all|continue] [--style NICK]`.
   Display it and ask the user to confirm before running it; do not execute
   Python yourself until the user confirms.
 
@@ -929,29 +942,29 @@ volta handling live in `.framework/agents/line/agent.md` (**Sonnet Mode**) and
 
 After every `write` run, report next steps per `.framework/rules/next-steps.md`:
 
-- all chapters composed → `/book <bookname> review all`, then `publish`
-- some chapters need review → `/book <bookname> review all`, then re-`write`
+- all chapters composed → `/book review <bookname> all`, then `publish`
+- some chapters need review → `/book review <bookname> all`, then re-`write`
 - meter target needs adjustment → adjust the book/chapter target, then re-`write`
 - MCP errors → resolve the endpoint, then re-`write`
-- general → `/book <bookname> eval all` to check completeness before publish
+- general → `/book eval <bookname> all` to check completeness before publish
 
 ### Write Examples
 
 ```bash
-/book durga write 1                    # default style, four-task sequence
-/book durga write all online           # every chapter, agentic
-/book durga write 6 poyar              # fixed-form compose (couplets)
-/book durga write 4 srijato            # rhyme-schemed poem
-/book wife write 5 --style desh        # explicit style
+/book write durga 1                    # default style, four-task sequence
+/book write durga all online           # every chapter, agentic
+/book write durga 6 poyar              # fixed-form compose (couplets)
+/book write durga 4 srijato            # rhyme-schemed poem
+/book write wife 5 --style desh        # explicit style
 ```
 
 ## The Publish Command
 
-For `/book <bookname> publish [<language>]`:
+For `/book publish <bookname> [<language>]`:
 
 > **Delegate to the repository CLI (display, don't execute).** Publish is a
-> structural, repeatable operation resolved as `python tools/book.py <bookname>
-> publish [language]`. In `offline` mode, **do not run Python yourself** — resolve
+> structural, repeatable operation resolved as `python tools/book.py publish
+> <bookname> [language]`. In `offline` mode, **do not run Python yourself** — resolve
 > the exact command, display it to the user, and ask whether to proceed; run it only
 > after the user confirms.
 

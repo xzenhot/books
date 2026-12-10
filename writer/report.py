@@ -934,8 +934,8 @@ def has_pipeline(book):
 
 
 def run_verb(book, verb, objective):
-    """Run ``python tools/book.py <book> <verb> [objective]``, streaming output."""
-    args = [PYTHON, str(BOOK_CLI), book, verb]
+    """Run ``python tools/book.py <verb> <book> [objective]``, streaming output."""
+    args = [PYTHON, str(BOOK_CLI), verb, book]
     if objective:
         args.append(objective)
     print(f"\n{'-' * 78}")

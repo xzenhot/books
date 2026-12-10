@@ -32,14 +32,14 @@ If the user declines, stop without executing and report that the command was not
 ## Invocation
 
 ```text
-/book <bookname> config book <attr>=<value> [<attr>=<value> ...]
-/book <bookname> config chapter <range> <attr>=<value> [<attr>=<value> ...]
+/book config <bookname> book <attr>=<value> [<attr>=<value> ...]
+/book config <bookname> chapter <range> <attr>=<value> [<attr>=<value> ...]
 ```
 
 Both clauses may be combined in one invocation:
 
 ```text
-/book <bookname> config book <attr>=<value> chapter <range> <attr>=<value>
+/book config <bookname> book <attr>=<value> chapter <range> <attr>=<value>
 ```
 
 - `book <attr>=<value>` — set a top-level attribute on `book.json`.

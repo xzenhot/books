@@ -1,7 +1,7 @@
 # Pipeline — haveli
 
 - **updated_by:** scaffold
-- **updated_date:** 2026-11-16T14:15:29Z
+- **updated_date:** 2026-12-10T06:11:13Z
 
 This folder is the live **poetry pipeline** for `haveli`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/backlog/haveli/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
 
@@ -81,13 +81,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book haveli enrich *            # fuse active filters into one guidance pass
-/book haveli filter <name> all|*|<n>
-/book haveli write <n>|all|continue [<style>]
-/book haveli review *|all|<n>
-/book haveli humanize *|all|<n>
-/book haveli translate <n>|all|continue <language>
-/book haveli publish [<language>]
+/book enrich haveli *            # fuse active filters into one guidance pass
+/book filter haveli <name> all|*|<n>
+/book write haveli <n>|all|continue [<style>]
+/book review haveli *|all|<n>
+/book humanize haveli *|all|<n>
+/book translate haveli <n>|all|continue <language>
+/book publish haveli [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/haveli/<version>/` by `publish`, after the quality gate passes.

@@ -19,8 +19,8 @@ The plan is snapshotted before writing and replaced atomically, so a failure nev
 corrupts book.json.
 
 Usage:
-    python tools/expand.py <bookname> [n|range|list|all|*] [--verb summary|character|reference|update|expand]
-    python tools/expand.py <bookname> all --verb expand --model gemma4:latest
+    python tools/expand.py workshop <bookname> [n|range|list|all|*] [--verb summary|character|reference|update|expand]
+    python tools/expand.py workshop <bookname> all --verb expand --model gemma4:latest
 """
 
 # Load the workspace .env and force UTF-8 output (see tools/env.py).
@@ -28,6 +28,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
@@ -336,14 +337,19 @@ def expand_chapter(gist, chapter, quality_names, verbs):
 
 def main(argv=None):
     global VERBOSE, MODEL
-    parser = argparse.ArgumentParser(description="Expand backlog chapters (workshop expand).")
+    parser = argparse.ArgumentParser(
+        prog="expand.py workshop",
+        description="Expand backlog chapters (workshop expand).",
+    )
     parser.add_argument("bookname", help="Book folder under workspaces/backlog/.")
     parser.add_argument("scope", nargs="?", default="all", help="n, range, list, all, or '*'.")
     parser.add_argument("--verb", default="expand",
                         help="summary|character|reference|update|expand (default: expand).")
     parser.add_argument("--model", default=None, help="Ollama model (default: from book.json, else gemma4:latest).")
     parser.add_argument("-v", "--verbose", action="store_true")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(
+        _normalize_arg_order(argv if argv is not None else sys.argv[1:], {"workshop"}, tool="expand.py")
+    )
 
     VERBOSE = args.verbose
     book_dir = BACKLOG_ROOT / args.bookname

@@ -1,6 +1,6 @@
 ---
 name: filter
-description: Filter dispatcher agent for the `/book <bookname> filter <filter>` command. Resolves the named filter to its skill under `.framework/editor/<form>/filters/<filter>/SKILL.md` and runs it against the target chapter inside an existing pipeline. Never scaffolds, never writes finished chapters, and never executes a skill directly — it routes the filter work to the filter skill.
+description: Filter dispatcher agent for the `/book filter <bookname> <filter>` command. Resolves the named filter to its skill under `.framework/editor/<form>/filters/<filter>/SKILL.md` and runs it against the target chapter inside an existing pipeline. Never scaffolds, never writes finished chapters, and never executes a skill directly — it routes the filter work to the filter skill.
 tools: ["read", "write"]
 ---
 
@@ -24,7 +24,7 @@ write finished chapters, and never read or write `chapters/<n>/chapter.md`
 ## Invocation
 
 ```text
-/book <bookname> filter <filter> *|all|<n>
+/book filter <bookname> <filter> *|all|<n>
 ```
 
 - `<filter>` — the literal name of a single filter (e.g. `workshop`, `research`,

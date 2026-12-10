@@ -1,6 +1,6 @@
 ---
 name: rhyme
-description: Rhyme & Sonnet composer agent for the `/book <bookname> rhyme <chapter> sonnet [<scheme>] [replace]` command. Selects the rhyme scheme, obtains and verifies rhyme words via the MCP endpoint, composes every line of a rhymed Bengali sonnet, and calibrates each line to the 8 + 6 = 14 akshar target (band 12–16, ±10 %). All MCP traffic routes through `tools/mcpbangla/kamolika.py`.
+description: Rhyme & Sonnet composer agent for the `/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]` command. Selects the rhyme scheme, obtains and verifies rhyme words via the MCP endpoint, composes every line of a rhymed Bengali sonnet, and calibrates each line to the 8 + 6 = 14 akshar target (band 12–16, ±10 %). All MCP traffic routes through `tools/mcpbangla/kamolika.py`.
 tools: ["read", "write"]
 ---
 
@@ -44,7 +44,7 @@ sonnet mode the rhyme gate is mandatory.
 ## Command
 
 ```
-/book <bookname> rhyme <chapter> sonnet [<scheme>] [replace]
+/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]
 ```
 
 - `rhyme` is the agent name; the generic `<agentname>` route resolves it to
@@ -563,8 +563,8 @@ Summary:
   Needs review     : none
 
 Next:
-  /book <bookname> rhyme <n> sonnet replace   ← persist after review
-  /book <bookname> write <n>                  ← promote to chapter output
+  /book rhyme <bookname> <n> sonnet replace   ← persist after review
+  /book write <bookname> <n>                  ← promote to chapter output
 ```
 
 ## Constraints

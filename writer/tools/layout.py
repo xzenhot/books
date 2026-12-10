@@ -21,6 +21,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
@@ -233,6 +234,8 @@ def scaffold(book_name: str, chapter_count: int, gist: str) -> None:
 
 
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
     parser = argparse.ArgumentParser(
         description="Scaffold a novel pipeline from the canonical v1 segment-based template."
     )
@@ -241,7 +244,7 @@ def main(argv=None) -> int:
                         help="Number of chapters (default: 5)")
     parser.add_argument("--gist", default="",
                         help="Optional one-line premise of the book")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_normalize_arg_order(argv, {"layout"}, tool="layout.py"))
 
     try:
         scaffold(args.bookname, args.chapter_count, args.gist)

@@ -341,8 +341,8 @@ def run(book, chapter, dry_run=False):
         print("Done.")
         print()
         print("Next steps:")
-        print(f"  /book {book} write {chapter}    ← promote sonnet to chapter output")
-        print(f"  /book {book} eval all           ← check pipeline completeness")
+        print(f"  /book write {book} {chapter}    ← promote sonnet to chapter output")
+        print(f"  /book eval {book} all           ← check pipeline completeness")
 
     finally:
         client.close()

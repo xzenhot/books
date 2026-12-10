@@ -1,6 +1,6 @@
 ---
 name: lyrics
-description: Modern Bengali song lyrics agent for `/book <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]`. Dispatches the song-lyrics form to `.framework/skills/lyrics/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
+description: Modern Bengali song lyrics agent for `/book lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]`. Dispatches the song-lyrics form to `.framework/skills/lyrics/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
 tools: ["read", "write"]
 ---
 
@@ -20,7 +20,7 @@ the lyrics skill, which owns the full contract.
 ## Invocation
 
 ```text
-/book <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]
+/book lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]
 ```
 
 - `<n>` / `<chapter>` — the target chapter (poetry: one chapter = one piece).

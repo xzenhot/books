@@ -15,11 +15,11 @@ The primary command surface is:
 When a user invokes `/book`, parse the arguments, inspect the current repository state, then execute the matching workflow defined in one of the two start-point specs under `.framework/workflows/`:
 
 ```text
-.framework/workflows/backlog.md    # Phase 0–1: backlog creation (bare bookname + init/backlog/layout)
+.framework/workflows/backlog.md    # Phase 0–1: backlog creation (init/backlog/layout)
 .framework/workflows/pipeline.md   # Phase 2 onward: scaffold, filters, write, style, translate, publish
 ```
 
-`backlog.md` is the authoritative spec for backlog creation — the bare bookname command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). `pipeline.md` is the authoritative spec for everything after the backlog — command syntax, book lifecycle, filter order, progress tracking, form handling, and output promotion.
+`backlog.md` is the authoritative spec for backlog creation — the `init` command (create/update the backlog epic and its seed gist) and the `backlog`/`layout` commands (configure the backlog book plan and derive the ordered filter chain). `pipeline.md` is the authoritative spec for everything after the backlog — command syntax, book lifecycle, filter order, progress tracking, form handling, and output promotion.
 
 ## Strict Slash Command Protocol
 
@@ -28,29 +28,30 @@ All `/book` commands must be interpreted from left to right. Preserve user-provi
 Supported command families are defined by the two start-point specs. The backlog-creation families (below) are defined by `.framework/workflows/backlog.md`; the pipeline families are defined by `.framework/workflows/pipeline.md`. At minimum, the runtime must recognize these shapes:
 
 ```text
-/book <bookname> [<gist>] [form] [refresh]
-/book <bookname> init|backlog|layout [<gist>] [<count>] [form] [refresh]
-/book <bookname> init idea
-/book <bookname> scaffold <gist> count|chapter-count <number> [--form novel|poetry]
-/book <bookname> add <chapter-count> filter <filter>
-/book <bookname> add <chapter-title> <chapter-summary-seed>
-/book <bookname> filter <filter> *|all|<n>
-/book <bookname> <agentname> <chapter>|<n>|all|continue
-/book <bookname> enrich <count>|range|*|<n.m>|<n.m>-<n.k>
-/book <bookname> review *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>
-/book <bookname> humanize *|all|<n>
-/book <bookname> eval all|*|<n>|<range>|continue
-/book <bookname> write <n>|all|continue [<style>]        # default style: pijush
-/book <bookname> chapter <n>|all|continue [<style>]      # alias of write (routed through the write agent)
-/book <bookname> story <n>|all|continue [<style>]         # alias of write (routed through the write agent)
-/book <bookname> style [<style>]
-/book <bookname> translate <n>|all|continue <language>
-/book <bookname> publish [<language>]
-/book <bookname> form <novel|poetry>
-/book <bookname> config [<key> [<value>]]
-/book <bookname> poet|poetry|poem
-/book <bookname> poyar|payar <n>|<chapter> [replace]      # dedicated couplet form
-/book <bookname> workshop chapter <n|range|*> update <verb>   # backlog-only; verb: summary|character|reference|update|expand
+/book init <bookname> [<gist>] [form] [refresh]
+/book init <bookname> idea
+/book backlog <bookname> [<gist>] [form] [refresh]
+/book layout <bookname> [<count>] [form] [refresh]
+/book scaffold <bookname> <gist> count|chapter-count <number> [--form novel|poetry]
+/book add <bookname> <chapter-count> filter <filter>
+/book add <bookname> <chapter-title> <chapter-summary-seed>
+/book filter <bookname> <filter> *|all|<n>
+/book <agentname> <bookname> <chapter>|<n>|all|continue
+/book enrich <bookname> <count>|range|*|<n.m>|<n.m>-<n.k>
+/book review <bookname> *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>
+/book humanize <bookname> *|all|<n>
+/book eval <bookname> all|*|<n>|<range>|continue
+/book write <bookname> <n>|all|continue [<style>]        # default style: pijush
+/book chapter <bookname> <n>|all|continue [<style>]      # alias of write (routed through the write agent)
+/book story <bookname> <n>|all|continue [<style>]         # alias of write (routed through the write agent)
+/book style <bookname> [<style>]
+/book translate <bookname> <n>|all|continue <language>
+/book publish <bookname> [<language>]
+/book form <bookname> <novel|poetry>
+/book config <bookname> book|chapter <attr>=<value> ...
+/book poet|poetry|poem <bookname>
+/book poyar|payar <bookname> <n>|<chapter> [replace]      # dedicated couplet form
+/book workshop <bookname> chapter <n|range|*> update <verb>   # backlog-only; verb: summary|character|reference|update|expand
 
 /book -o | --options | list
 /book -h | --help
@@ -61,11 +62,11 @@ Do not invent alternate slash commands. Do not treat subcommand keywords as book
 
 ## Parameter Parsing
 
-When parsing `/book [args...]`, classify parameters into these slots.
+When parsing `/book [args...]`, classify parameters into these slots. **The verb is the first positional argument after `/book`; the book name is the second.**
 
 ### Target Work Or Book
 
-The first positional argument after `/book` is normally `<bookname>`.
+The second positional argument after `/book` is normally `<bookname>` (the first is always the verb; only `-o`/`-h`/`eval-judge` and other read-only flags may lead).
 
 Map it to repository paths as follows:
 
@@ -248,11 +249,11 @@ Use these framework locations as authoritative inputs.
 The `/book` command surface is split across two start-point workflow specs:
 
 ```text
-.framework/workflows/backlog.md   # backlog creation — bare bookname, init/backlog/layout
+.framework/workflows/backlog.md   # backlog creation — init/backlog/layout
 .framework/workflows/pipeline.md  # scaffold onward — filters, write, style, translate, publish
 ```
 
-`backlog.md` owns Phase 0 (Backlog) and Phase 1 (Init): the bare bookname command and the init/backlog/layout command, operating only inside `workspaces/backlog/<bookname>/`. `pipeline.md` owns Phase 2 onward: scaffold, the filter chain, write, style, translate, enrich, form, config, add, and publish, operating only inside `workspaces/pipeline/<bookname>/` and `workspaces/published/`.
+`backlog.md` owns Phase 0 (Backlog) and Phase 1 (Init): the `init`, `backlog`, and `layout` commands, operating only inside `workspaces/backlog/<bookname>/`. `pipeline.md` owns Phase 2 onward: scaffold, the filter chain, write, style, translate, enrich, form, config, add, and publish, operating only inside `workspaces/pipeline/<bookname>/` and `workspaces/published/`.
 
 ### Agents
 
@@ -270,6 +271,7 @@ The `/book` command surface is split across two start-point workflow specs:
 .framework/agents/translate/agent.md
 .framework/agents/publish/agent.md
 .framework/agents/add/agent.md
+.framework/agents/config/agent.md
 
 # Form-specific agents (fixed poetic forms)
 .framework/agents/poyar/agent.md
@@ -279,6 +281,7 @@ The `/book` command surface is split across two start-point workflow specs:
 .framework/agents/lyrics/agent.md
 .framework/agents/line/agent.md
 .framework/agents/rhyme/agent.md
+.framework/agents/rhymereview/agent.md
 
 # Filter skills — every filter lives per form under .framework/editor/<form>/filters/
 .framework/editor/poetry/filters/{workshop,research,seeds,genre,history,spatality,movement,correctness,override,quality}/SKILL.md
@@ -386,8 +389,8 @@ workspaces/pipeline/<bookname>/chapters/<chapter>/segments/<segment>/editor/
 workspaces/pipeline/<bookname>/chapters/<chapter>/segments/<segment>/translator/
 ```
 
-**Review writes only to `editor/`** (never the writer stage); **publish reads only
-from `editor/`** for per-segment chapters. Do not write unfinished drafts directly
+**Review writes only to `editor/`** (never the writer stage); **publish reads
+`latest/` first and falls back to `editor/`** for per-segment chapters. Do not write unfinished drafts directly
 to `workspaces/published/`.
 
 ### Chapter Draft Ownership
@@ -421,7 +424,7 @@ Quality dimensions write only inside the pipeline quality folders resolved by:
 workspaces/pipeline/<bookname>/qualities/qualities.json
 ```
 
-The quality registry is the qualities counterpart of `filters/filters.json`: it names the book's quality dimensions by form — **poetry**: `subject → genre → theme → style → signature`; **novel**: `genre → style → signature` — each with `order`, `name`, and `autorun`. Scaffold creates only the registry JSON; each dimension owns its `qualities/<dimension>/` folder on first use.
+The quality registry is the qualities counterpart of `filters/filters.json`: it names the book's quality dimensions by form — **poetry**: `subject → genre → theme → syntax → signature`; **novel**: `genre → theme → syntax → signature` — each with `order`, `name`, and `autorun`. Scaffold creates only the registry JSON; each dimension owns its `qualities/<dimension>/` folder on first use.
 
 ### Final Output
 
@@ -505,7 +508,7 @@ never reads or writes the pipeline.
 For every `/book` request:
 
 1. Read this `AGENTS.md` file.
-2. Read the matching start-point spec — `.framework/workflows/backlog.md` for backlog creation (bare bookname, init/backlog/layout), `.framework/workflows/pipeline.md` for scaffold onward.
+2. Read the matching start-point spec — `.framework/workflows/backlog.md` for backlog creation (init/backlog/layout), `.framework/workflows/pipeline.md` for scaffold onward.
 3. Parse the target book, unit/chapter/segment, signature/persona, and stage/role from the user arguments.
 4. Inspect the relevant `workspaces/backlog/`, `workspaces/pipeline/`, and `workspaces/published/` paths before writing.
 5. Select the responsible agent from `.framework/agents/`.

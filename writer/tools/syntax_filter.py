@@ -16,6 +16,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
@@ -151,7 +152,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Apply the syntax filter to a pipeline.")
     parser.add_argument("bookname")
     parser.add_argument("target", nargs="?", default="all")
-    args = parser.parse_args()
+    args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"syntax"}, tool="syntax_filter.py"))
 
     form = load_book_form(args.bookname)
     chapters_root = resolve_chapters_root(args.bookname)

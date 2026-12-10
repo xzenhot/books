@@ -19,7 +19,7 @@ This agent is only a dispatcher. It must not apply the quality review directly; 
 ## Invocation
 
 ```text
-/book <bookname> review <target> [<language>]
+/book review <bookname> <target> [<language>]
 ```
 
 `<target>` is a chapter/segment selector:

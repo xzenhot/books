@@ -4,18 +4,18 @@
 
 .DESCRIPTION
     book.ps1 mirrors the command surface defined in .framework/workflows/book.md.
-    It parses the same arguments as `/book <bookname> <subcommand> ...` and forwards
+    It parses the same arguments as `/book <subcommand> <bookname> ...` and forwards
     each command to the appropriate Python tool under tools/. It defines no workflow
     behavior of its own - it only routes, exactly like the Markdown registry.
 
     The command is split into two phases, matching the two workflow specs:
 
     Backlog creation (Phase 0-1, owned by .framework/workflows/backlog.md):
-      - Bare <bookname>            create/update the backlog gist.md only
-      - <bookname> init|backlog    create/update gist.md (alias of the bare form)
-      - <bookname> layout          rewrite storyline.md from gist + materials,
+      - init <bookname>            create/update the backlog gist.md only
+      - backlog <bookname>         create/update gist.md (alias of init)
+      - layout <bookname>          rewrite storyline.md from gist + materials,
                                    then derive book.json (the chapter plan)
-      - <bookname> init idea       rewrite the gist with AI assistance
+      - init <bookname> idea       rewrite the gist with AI assistance
 
     Pipeline (Phase 2 onward, owned by .framework/workflows/pipeline.md):
       - scaffold                   build the pipeline tree from the backlog plan
@@ -33,21 +33,24 @@
       - -h | --help                show usage
       - eval-judge                 read-only framework completeness/effectiveness check
 
-    Routing model: each subcommand belongs to a verb group that selects the Python
-    entry point. No subcommand keyword is ever treated as a book name, chapter,
-    filter, or prose.
+    Routing model: the VERB is the first positional argument and the book name is
+    the second. Each verb belongs to a group that selects the Python entry point.
+    No verb keyword is ever treated as a book name, chapter, filter, or prose.
+    A book name given FIRST (the retired `book <bookname> <verb>` order) is still
+    accepted, but rewrites the arguments and prints a deprecation warning.
 
     pyinstaller --onefile -w 'filename.py'
 
+.PARAMETER verb
+    The command family (the first positional argument): init, backlog, layout,
+    scaffold, add, filter, enrich, review, humanize, write, chapter, story, style,
+    translate, publish, preview, form, config, poet, poetry, poem, eval, cleanup,
+    workshop, or a read-only flag.
+
 .PARAMETER bookname
-    The logical book name (the first positional argument). Maps to
+    The logical book name (the second positional argument). Maps to
     workspaces/backlog/<bookname>/, workspaces/pipeline/<bookname>/, and
     workspaces/published/<bookname>/<version>/.
-
-.PARAMETER subcommand
-    The command family: init, backlog, layout, scaffold, add, filter, enrich,
-    review, humanize, write, chapter, story, style, translate, publish, form,
-    config, poet, poetry, poem, eval, or a read-only flag.
 
 .INPUTS
     None. All arguments are positional strings read from the automatic $args.
@@ -56,23 +59,23 @@
     None (this wrapper forwards to Python tools; it writes status to the host).
 
 .EXAMPLE
-    .\book.ps1 haveli scaffold 60 poetry
+    .\book.ps1 scaffold haveli 60 poetry
     Scaffold a 60-topic poetry pipeline for 'haveli'.
 
 .EXAMPLE
-    .\book.ps1 haveli layout 60 poetry online
+    .\book.ps1 layout haveli 60 poetry online
     Regenerate the backlog layout (storyline.md + book.json) in online mode.
 
 .EXAMPLE
-    .\book.ps1 haveli enrich all
+    .\book.ps1 enrich haveli all
     Fuse the active filters and enrich every chapter in one pass.
 
 .EXAMPLE
-    .\book.ps1 haveli write 1
+    .\book.ps1 write haveli 1
     Write a single finished chapter.
 
 .EXAMPLE
-    .\book.ps1 haveli publish
+    .\book.ps1 publish haveli
     Promote the latest writer-stage segments to a new versioned output.
 
 .EXAMPLE
@@ -127,7 +130,6 @@ $Remaining = @($args | ForEach-Object { [string]$_ })
 
 # Backlog subcommands owned by backlog.md (Phase 0-1).
 $BacklogVerbs = @('init', 'backlog', 'layout')
-
 # Pipeline subcommands owned by pipeline.md that book.py dispatches directly.
 # (book.py's argparse 'verb' choices include these.)
 $BookPyVerbs = @('scaffold', 'enrich', 'review', 'humanize', 'write', 'publish', 'preview', 'cleanup')
@@ -143,7 +145,7 @@ $ConfigVerbs = @('form', 'config')
 
 # Agentic-only commands (no standalone Python CLI): filter, style, translate,
 # poet/poetry/poem, and the fixed-form poetry verbs (line, rhyme, lyrics, limerick, haiku).
-$AgenticVerbs = @('filter', 'style', 'translate', 'poet', 'poetry', 'poem', 'line', 'rhyme', 'lyrics', 'limerick', 'limeric', 'haiku')
+$AgenticVerbs = @('filter', 'style', 'translate', 'poet', 'poetry', 'poem', 'poyar', 'payar', 'amitra', 'line', 'rhyme', 'lyrics', 'limerick', 'limeric', 'haiku')
 
 # Read-only commands.
 $ReadOnlyFlags = @('-o', '--options', 'list', '-h', '--help', 'help')
@@ -154,42 +156,48 @@ function Write-Usage {
 book.ps1 - PowerShell wrapper for the /book command registry.
 
 Usage:
-  .\book.ps1 <bookname> <subcommand> [args...]
+  .\book.ps1 <verb> <bookname> [args...]
   .\book.ps1 -o | --options | list     list books across backlog, pipeline, published
   .\book.ps1 -h | --help               show this usage
 
 Backlog (owned by backlog.md):
-  <bookname> init [<gist>] [form] [refresh]
-  <bookname> layout [<count>] [form] [offline|online]
-  <bookname> init idea
+  init <bookname> [<gist>] [form] [refresh]
+  backlog <bookname> [<gist>] [form] [refresh]
+  layout <bookname> [<count>] [form] [offline|online]
+  init <bookname> idea
 
 Pipeline (owned by pipeline.md):
-  <bookname> scaffold <count> [form] [offline|online]
-  <bookname> add <count> filter <filter>
-  <bookname> filter <filter> *|all|<n>
-  <bookname> enrich <count>|range|*
-  <bookname> review *|all|<n>
-  <bookname> humanize *|all|<n>
-  <bookname> eval all|*|<n>|<range>|continue
-  <bookname> write <n>|all|continue [style <nickname>]   (aliases: chapter, story)
-  <bookname> cleanup <n>|range|all|*|continue
-  <bookname> style [<style>]
-  <bookname> translate <n>|all|continue <language>
-  <bookname> publish [<language>]
-  <bookname> form <novel|poetry>
-  <bookname> config [<key> [<value>]]
-  <bookname> poet|poetry|poem
-  <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]
-  <bookname> limerick|limeric <n>|<chapter> [replace]
-  <bookname> haiku <n>|<chapter> [replace]
-  <bookname> line <chapter> sonnet [replace]
-  <bookname> rhyme <chapter> sonnet [<scheme>] [replace]
-  <bookname> workshop chapter <n|range|*> update summary|character|reference|update|expand
+  scaffold <bookname> <count> [form] [offline|online]
+  add <bookname> <count> filter <filter>
+  filter <bookname> <filter> *|all|<n>
+  enrich <bookname> <count>|range|*
+  review <bookname> *|all|<n>
+  humanize <bookname> *|all|<n>
+  eval <bookname> all|*|<n>|<range>|continue
+  write <bookname> <n>|all|continue [style <nickname>]   (aliases: chapter, story)
+  cleanup <bookname> <n>|range|all|*|continue
+  style <bookname> [<style>]
+  translate <bookname> <n>|all|continue <language>
+  publish <bookname> [<language>]
+  form <bookname> <novel|poetry>
+  config <bookname> book|chapter <attr>=<value> ...
+  poet|poetry|poem <bookname>
+  poyar|payar <bookname> <n>|<chapter> [replace]
+  amitra <bookname> <n>|<chapter> [<scheme>] [replace]
+  lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]
+  limerick|limeric <bookname> <n>|<chapter> [replace]
+  haiku <bookname> <n>|<chapter> [replace]
+  line <bookname> <chapter> sonnet [replace]
+  rhyme <bookname> <chapter> sonnet [<scheme>] [replace]
+  workshop <bookname> chapter <n|range|*> update summary|character|reference|update|expand
 
 Read-only (owned by pipeline.md / eval-judge.md):
   -o | --options | list
   -h | --help
   eval-judge [--completeness] [--effectiveness] [--book <bookname>] [--all]
+
+Note: the retired '<bookname> <verb>' order still runs, but prints a
+deprecation warning and is rewritten to '<verb> <bookname>' internally.
 "@
 }
 
@@ -238,10 +246,14 @@ function Get-BookList {
 # Main dispatch
 # ---------------------------------------------------------------------------
 # The remainder of this script is a single left-to-right parser:
-#   first arg  -> book name (or a read-only flag / eval-judge)
-#   second arg -> the subcommand verb, routed through a switch to its tool group
+#   first arg  -> the verb (or a read-only flag / eval-judge)
+#   second arg -> the book name
 #   remaining  -> verb-specific arguments, forwarded verbatim to the Python tool.
-# No subcommand keyword is reinterpreted as a book name, chapter, filter, or prose.
+# No verb keyword is reinterpreted as a book name, chapter, filter, or prose.
+#
+# Backward compatibility: the retired `<bookname> <verb>` order is still
+# accepted. When the first token is not a recognized verb but the second token
+# is, the two are swapped and a deprecation warning is printed.
 if ($Remaining.Count -eq 0) {
     Write-Usage
     exit 0
@@ -271,36 +283,59 @@ if ($first -eq 'eval-judge') {
     exit 0
 }
 
-$bookname = $first
-if ($rest.Count -eq 0) {
-    # Bare bookname -> same as init (gist-only).
-    Invoke-Python @('tools/book.py', $bookname, 'init')
-    exit 0
+# --- Verb-first resolution with a legacy-order shim ------------------------
+$AllVerbs = @($BacklogVerbs + $BookPyVerbs + $WriteAliases + $ConfigVerbs + $AgenticVerbs + @('add', 'eval', 'workshop'))
+$verb = $null
+$verbRest = @()
+
+if ($first -in $AllVerbs) {
+    # Canonical order: <verb> <bookname> [args...]
+    $verb = $first
+    $verbRest = $rest
+}
+elseif (($rest | Measure-Object).Count -gt 0 -and $rest[0] -in $AllVerbs) {
+    # Retired order: <bookname> <verb> [args...]
+    $legacyBook = $first
+    $verb = $rest[0]
+    $verbRest = @($legacyBook) + @($rest | Select-Object -Skip 1)
+    Write-Host "DEPRECATED: '.\book.ps1 <bookname> <verb>' was replaced by '.\book.ps1 <verb> <bookname>'." -ForegroundColor Yellow
+    Write-Host "            Running '$verb $legacyBook ...' instead." -ForegroundColor Yellow
+}
+else {
+    # Bare bookname (no verb) is no longer a command: a verb is required.
+    Write-Host "A verb is required: .\book.ps1 <verb> <bookname> [args...]" -ForegroundColor Red
+    Write-Host "For example: .\book.ps1 init $first" -ForegroundColor Red
+    Write-Usage
+    exit 1
 }
 
-$verb = $rest[0]
-# Same safe slice for the verb's trailing arguments.
-$verbRest = @($rest | Select-Object -Skip 1)
+if ($verbRest.Count -eq 0) {
+    Write-Host "'$verb' requires a book name: .\book.ps1 $verb <bookname> [args...]" -ForegroundColor Red
+    Write-Usage
+    exit 1
+}
+$bookname = $verbRest[0]
+$verbRest = @($verbRest | Select-Object -Skip 1)
 
 switch ($verb) {
     { $_ -in $BacklogVerbs } {
         # init [gist] [form] [refresh]; init idea; layout [count] [form] [offline|online]
         if ($verb -eq 'init' -and $verbRest.Count -gt 0 -and $verbRest[0] -eq 'idea') {
-            Invoke-Python @('tools/book.py', $bookname, 'init', 'idea')
+            Invoke-Python @('tools/book.py', 'init', $bookname, 'idea')
         }
         else {
-            $pyArgs = @('tools/book.py', $bookname, $verb) + $verbRest
+            $pyArgs = @('tools/book.py', $verb, $bookname) + $verbRest
             Invoke-Python $pyArgs
         }
     }
     { $_ -in $BookPyVerbs } {
         # scaffold/enrich/review/humanize/write/publish/preview -> book.py
-        $pyArgs = @('tools/book.py', $bookname, $verb) + $verbRest
+        $pyArgs = @('tools/book.py', $verb, $bookname) + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $WriteAliases } {
         # chapter/story are aliases of write.
-        $pyArgs = @('tools/book.py', $bookname, 'write') + $verbRest
+        $pyArgs = @('tools/book.py', 'write', $bookname) + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $ConfigVerbs } {
@@ -310,41 +345,60 @@ switch ($verb) {
                 throw "form requires a value: novel or poetry"
             }
             $formValue = $verbRest[0]
-            Invoke-Python @('tools/config.py', $bookname, 'book', "form=$formValue")
+            Invoke-Python @('tools/config.py', 'book', $bookname, "form=$formValue")
         }
         else {
-            # config [key [value]] -> pass through to config.py
+            # config [<clause> ...] -> pass through to config.py, which expects
+            # `<clause> <bookname> ...`. With no clause, show the book-level plan.
             if ($verbRest.Count -eq 0) {
-                Invoke-Python @('tools/config.py', $bookname)
+                throw "config requires a clause: config <bookname> book <attr>=<value> | config <bookname> chapter <range> <attr>=<value>"
+            }
+            elseif ($verbRest[0] -in @('book', 'chapter')) {
+                $pyArgs = @('tools/config.py', $verbRest[0], $bookname) + @($verbRest | Select-Object -Skip 1)
+                Invoke-Python $pyArgs
             }
             else {
-                $pyArgs = @('tools/config.py', $bookname) + $verbRest
-                Invoke-Python $pyArgs
+                throw "config expects 'book <attr>=<value>' or 'chapter <range> <attr>=<value>': config <bookname> book ... | chapter ..."
             }
         }
     }
     'add' {
-        # add <count> filter <filter> -> append chapters (add_chapters.py), then run the filter agent.
+        # Two shapes:
+        #   add <bookname> <chapter-count> filter <filter>   -> append + run one filter
+        #   add <bookname> <chapter-title> <summary-seed>    -> add one detailed chapter
         if ($verbRest.Count -eq 0) {
-            throw "add requires a chapter count: add <count> filter <filter>"
+            throw "add requires a chapter count or a chapter title: add <bookname> <count> filter <filter> | add <bookname> <title> <summary-seed>"
         }
-        Write-Host "Appending chapters via tools/add_chapters.py" -ForegroundColor Yellow
-        Invoke-Python @('tools/add_chapters.py', $bookname)
         $filterIdx = [Array]::IndexOf($verbRest, 'filter')
-        if ($filterIdx -ge 0 -and $filterIdx + 1 -lt $verbRest.Count) {
-            $filterName = $verbRest[$filterIdx + 1]
-            Write-Host "Filter '$filterName' runs through the filter agent (.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
+        if ($filterIdx -ge 0) {
+            $count = if ($filterIdx -gt 0) { $verbRest[0] } else { $null }
+            if (-not $count) {
+                throw "add requires a chapter count before 'filter': add <bookname> <count> filter <filter>"
+            }
+            $filterName = if ($filterIdx + 1 -lt $verbRest.Count) { $verbRest[$filterIdx + 1] } else { $null }
+            Write-Host "Appending chapters via tools/add_chapters.py (the NEW_CHAPTERS list; requested: $count)" -ForegroundColor Yellow
+            Invoke-Python @('tools/add_chapters.py', 'add', $bookname)
+            if ($filterName) {
+                Write-Host "Filter '$filterName' runs through the filter agent (.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
+            }
+        }
+        else {
+            # Single fully-detailed chapter: the add agent owns this path.
+            Write-Host "Adding one chapter through the add agent (.framework/agents/add/agent.md)" -ForegroundColor Yellow
+            Write-Host "  book   : $bookname"
+            Write-Host "  title  : $($verbRest[0])"
+            Write-Host "  seed   : $($verbRest[1])"
+            Write-Host "  No standalone CLI: the add agent expands the seed and reconciles the chapter stage." -ForegroundColor Yellow
         }
     }
     'eval' {
         # eval (read-only) -> verify_pipeline.py
-        Invoke-Python @('tools/verify_pipeline.py', $bookname)
+        Invoke-Python @('tools/verify_pipeline.py', 'eval', $bookname)
     }
     'workshop' {
-        # workshop chapter <n|range|*> update <verb> -> tools/expand.py
-        # Syntax: <bookname> workshop chapter <scope> update summary|character|reference|update|expand
+        # workshop <bookname> chapter <n|range|*> update <verb> -> tools/expand.py
         $scope = 'all'
-        $verb = 'expand'
+        $updateVerb = 'expand'
         # Find the scope token after the literal 'chapter' keyword.
         $chapterIdx = [Array]::IndexOf($verbRest, 'chapter')
         if ($chapterIdx -ge 0 -and $chapterIdx + 1 -lt $verbRest.Count) {
@@ -353,18 +407,22 @@ switch ($verb) {
         # Find the verb token after the literal 'update' keyword.
         $updateIdx = [Array]::IndexOf($verbRest, 'update')
         if ($updateIdx -ge 0 -and $updateIdx + 1 -lt $verbRest.Count) {
-            $verb = $verbRest[$updateIdx + 1]
+            $updateVerb = $verbRest[$updateIdx + 1]
         }
-        Invoke-Python @('tools/expand.py', $bookname, $scope, '--verb', $verb)
+        Invoke-Python @('tools/expand.py', 'workshop', $bookname, $scope, '--verb', $updateVerb)
     }
     { $_ -in $AgenticVerbs } {
         $agent = $_
         Write-Host "'$agent' is agent-driven (no standalone Python CLI)." -ForegroundColor Yellow
+        Write-Host "  Book: $bookname" -ForegroundColor Yellow
         Write-Host "  filter    -> .framework/agents/filter/agent.md"
         Write-Host "  style     -> .framework/agents/style/agent.md"
         Write-Host "  translate -> .framework/agents/translate/agent.md"
         Write-Host "  poet      -> .framework/agents/write/agent.md (single finished poem)"
         switch ($agent) {
+            'poyar'     { Write-Host "  poyar     -> .framework/agents/poyar/agent.md -> .framework/skills/poyar/SKILL.md" -ForegroundColor Cyan }
+            'payar'     { Write-Host "  payar     -> alias of poyar" -ForegroundColor Cyan }
+            'amitra'    { Write-Host "  amitra    -> .framework/agents/amitra/agent.md -> .framework/skills/amitra/SKILL.md" -ForegroundColor Cyan }
             'line'      { Write-Host "  line      -> .framework/agents/line/agent.md -> .framework/skills/sonnet/SKILL.md (calibration)" -ForegroundColor Cyan }
             'rhyme'     { Write-Host "  rhyme     -> .framework/agents/rhyme/agent.md -> .framework/skills/sonnet/SKILL.md (composition)" -ForegroundColor Cyan }
             'lyrics'     { Write-Host "  lyrics     -> .framework/agents/lyrics/agent.md -> .framework/skills/lyrics/SKILL.md" -ForegroundColor Cyan }
@@ -374,7 +432,7 @@ switch ($verb) {
         }
     }
     default {
-        Write-Host "Unknown subcommand '$verb'." -ForegroundColor Red
+        Write-Host "Unknown verb '$verb'." -ForegroundColor Red
         Write-Usage
         exit 1
     }

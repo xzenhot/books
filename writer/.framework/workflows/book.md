@@ -8,7 +8,7 @@ description: The authoritative command registry for the /book surface. Enumerate
 This file is the **single command surface** for `/book`. It lists every supported command, maps each command to its owning workflow, and delegates detailed behavior to the two start-point workflows. It defines **no command behavior of its own** — it only routes.
 
 ```text
-.framework/workflows/backlog.md   # Phase 0–1: backlog creation (bare bookname, init/backlog/layout)
+.framework/workflows/backlog.md   # Phase 0–1: backlog creation (init/backlog/layout)
 .framework/workflows/pipeline.md  # Phase 2 onward: scaffold, filters, write, style, translate, publish
 ```
 
@@ -19,15 +19,15 @@ This file is the **single command surface** for `/book`. It lists every supporte
 For every `/book [args...]` request, follow this procedure:
 
 1. Parse the arguments left to right, preserving user text exactly unless a workflow normalizes it.
-2. Classify the first positional argument:
+2. Classify the first positional argument. **The verb always comes first**, immediately after `/book`:
    - `-o` / `--options` / `list` → **Options** (read-only), delegated to `pipeline.md`.
    - `-h` / `--help` → **Help** (read-only), delegated to `pipeline.md`.
    - `eval-judge` → **Eval-Judge** (read-only), delegated to `eval-judge.md`.
-   - A subcommand keyword in the first argument → the matching family below.
-   - Otherwise it is `<bookname>`; continue classifying the next argument.
-3. Classify the subcommand (second argument when a `<bookname>` leads):
-   - `init`, `backlog`, `layout`, `idea`, or a bare `<bookname>` with no subcommand → **backlog.md**.
-   - `scaffold`, `add`, `filter`, `enrich`, `eval`, `review`, `write`, `chapter`, `story`, `style`, `translate`, `publish`, `form`, `config`, `poet`/`poetry`/`poem`, `line`/`rhyme`/`sonnet`, `lyrics`, `limerick`/`limeric`, `haiku`, or a `<filter>`/`<agentname>` → **pipeline.md**.
+   - A subcommand keyword in the first argument → that verb's family below; the **next** argument is `<bookname>`.
+   - Anything else → an unknown verb. Stop and show the usage surface; do not guess a book name.
+3. Classify the verb (the first argument):
+   - `init`, `backlog`, `layout`, `workshop` → **backlog.md**.
+   - `scaffold`, `add`, `filter`, `enrich`, `eval`, `review`, `write`, `chapter`, `story`, `style`, `translate`, `publish`, `preview`, `cleanup`, `form`, `config`, `poet`/`poetry`/`poem`, `poyar`/`payar`, `amitra`, `line`/`rhyme`/`sonnet`, `lyrics`, `limerick`/`limeric`, `haiku`, or a `<filter>`/`<agentname>` → **pipeline.md**.
 4. Read the delegated workflow spec and execute its matching section.
 5. Stamp every `.md`/`.json` file written under `workspaces/` with `updated_by` and `updated_date`, per `.framework/rules/audit-metadata.md` — except the pipeline chapter tree and history/archive snapshots.
 6. Append the **Next Steps** section per `.framework/rules/next-steps.md` after **every** command (including read-only, no-op, and error stops).
@@ -37,38 +37,42 @@ For every `/book [args...]` request, follow this procedure:
 ### Backlog creation — owned by `backlog.md`
 
 ```text
-/book <bookname> init [<gist>] [form] [refresh]      # gist.md only; refresh → full bootstrap
-/book <bookname> layout [<count>] [form] [offline|online]  # rewrite storyline.md from gist + materials, then derive book.json
-/book <bookname> init idea
+/book init <bookname> [<gist>] [form] [refresh]      # gist.md only; refresh → full bootstrap
+/book layout <bookname> [<count>] [form] [offline|online]  # rewrite storyline.md from gist + materials, then derive book.json
+/book init <bookname> idea
+/book workshop <bookname> chapter <n|range|*> update <verb>   # backlog-only; verb: summary|character|reference|update|expand
 ```
 
 ### Pipeline — owned by `pipeline.md`
 
 ```text
-/book <bookname> scaffold <gist> count|chapter-count <number> [--form novel|poetry] [offline|online]
-/book <bookname> add <chapter-count> filter <filter>
-/book <bookname> add <chapter-title> <chapter-summary-seed>
-/book <bookname> filter <filter> *|all|<n>
-/book <bookname> <agentname> <chapter>|<n>|all|continue
-/book <bookname> enrich <count>|range|*
-/book <bookname> review *|all|<n> [<language>]   # default language: bengali (bn)
-/book <bookname> humanize *|all|<n>
-/book <bookname> eval all|*|<n>|<range>|continue
-/book <bookname> write <n>|all|continue [<style>]        # four tasks: enrich -> draft -> transform -> compose
-/book <bookname> chapter <n>|all|continue [<style>]      # alias of write (four-task sequence)
-/book <bookname> story <n>|all|continue [<style>]         # alias of write (four-task sequence)
-/book <bookname> style [<style>]
-/book <bookname> translate <n>|all|continue <language>
-/book <bookname> publish [<language>]
-/book <bookname> form <novel|poetry>
-/book <bookname> config [<key> [<value>]]
-/book <bookname> poet|poetry|poem
-/book <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]   # modern song lyrics (lyrics agent → skills/lyrics)
-/book <bookname> limerick|limeric <n>|<chapter> [replace]         # fixed limerick (limerick agent → skills/limerick)
-/book <bookname> haiku <n>|<chapter> [replace]                    # fixed haiku (haiku agent → skills/haiku)
-/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]        # blank verse (amitra agent → skills/amitra)
-/book <bookname> line <chapter> sonnet [replace]                  # sonnet calibration (line agent)
-/book <bookname> rhyme <chapter> sonnet [<scheme>] [replace]      # sonnet composition (rhyme agent → skills/sonnet)
+/book scaffold <bookname> <gist> count|chapter-count <number> [--form novel|poetry] [offline|online]
+/book add <bookname> <chapter-count> filter <filter>
+/book add <bookname> <chapter-title> <chapter-summary-seed>
+/book filter <bookname> <filter> *|all|<n>
+/book <agentname> <bookname> <chapter>|<n>|all|continue
+/book enrich <bookname> <count>|range|*
+/book review <bookname> *|all|<n> [<language>]   # default language: bengali (bn)
+/book humanize <bookname> *|all|<n>
+/book eval <bookname> all|*|<n>|<range>|continue
+/book write <bookname> <n>|all|continue [<style>]        # four tasks: enrich -> draft -> transform -> compose
+/book chapter <bookname> <n>|all|continue [<style>]      # alias of write (four-task sequence)
+/book story <bookname> <n>|all|continue [<style>]         # alias of write (four-task sequence)
+/book style <bookname> [<style>]
+/book translate <bookname> <n>|all|continue <language>
+/book publish <bookname> [<language>]
+/book preview <bookname> [<language>]                             # draft preview (skips the quality gate)
+/book cleanup <bookname> <n>|range|all|*|continue                 # reset chapters to their scaffolded baseline
+/book form <bookname> <novel|poetry>
+/book config <bookname> book|chapter <attr>=<value> ...
+/book poet|poetry|poem <bookname>
+/book poyar|payar <bookname> <n>|<chapter> [replace]              # dedicated couplet form (poyar agent → skills/poyar)
+/book lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]   # modern song lyrics (lyrics agent → skills/lyrics)
+/book limerick|limeric <bookname> <n>|<chapter> [replace]         # fixed limerick (limerick agent → skills/limerick)
+/book haiku <bookname> <n>|<chapter> [replace]                    # fixed haiku (haiku agent → skills/haiku)
+/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]        # blank verse (amitra agent → skills/amitra)
+/book line <bookname> <chapter> sonnet [replace]                  # sonnet calibration (line agent)
+/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]      # sonnet composition (rhyme agent → skills/sonnet)
 ```
 
 ### Read-only — owned by `pipeline.md`
@@ -86,8 +90,8 @@ For every `/book [args...]` request, follow this procedure:
 invocation:
 
 ```text
-/book <bookname> layout <count> <form> offline   # display the CLI command, await "go / don't go"
-/book <bookname> layout <count> <form> online    # agentic — the agent does the work directly, no Python
+/book layout <bookname> <count> <form> offline   # display the CLI command, await "go / don't go"
+/book layout <bookname> <count> <form> online    # agentic — the agent does the work directly, no Python
 ```
 
 When the token is omitted, the mode resolves from the book plan's `factory`
@@ -98,34 +102,37 @@ never be treated as a chapter count, form, gist, or prose.
 
 | Command | Family | Owning workflow | What it does |
 |---------|--------|-----------------|--------------|
-| `<bookname>` (bare) | Backlog | `backlog.md` | Same as `init` — create/edit `gist.md`. No pipeline. |
-| `<bookname> init` / `backlog` | Backlog | `backlog.md` | Create/edit **`gist.md` only** (no `storyline.md`/`book.json`). With `refresh`, full bootstrap: `gist.md` + `storyline.md` + `book.json`, grounded in `materials/`. |
-| `<bookname> layout [<count>] [<form>] [offline\|online]` | Backlog | `backlog.md` | Rewrite `storyline.md` from `gist.md` + `materials/`, then derive `book.json`. The trailing `offline\|online` token sets the execution mode for that invocation (see *Execution Mode* below). |
-| `<bookname> init idea` | Backlog | `backlog.md` | Rewrite the gist with AI assistance. |
-| `<bookname> scaffold` | Pipeline | `pipeline.md` | Build/repair the pipeline tree from the backlog book plan. |
-| `<bookname> add ... filter` | Pipeline | `pipeline.md` | Add chapters and run one filter on the new chapters. |
-| `<bookname> add <chapter-title> <chapter-summary-seed>` | Pipeline | `pipeline.md` | Add one fully-detailed chapter (title + seed → full summary), create its state, and reconcile its stage. Routes through the add agent (`.framework/agents/add/agent.md`). |
-| `<bookname> filter` | Pipeline | `pipeline.md` | Run a single named filter against `*`/`all` chapters or one chapter `<n>`. |
-| `<bookname> <agentname>` | Pipeline | `pipeline.md` | Run a registered agent against selected chapters. |
-| `<bookname> enrich` | Pipeline | `pipeline.md` | Fuse active filters into one combined pass. |
-| `<bookname> review [<language>]` | Pipeline | `pipeline.md` | Audit chapters against quality parameters via the review agent; also normalize language — transform any foreign-language fragments (words/phrases) into the given `<language>` (default: Bengali). The review agent rewrites such fragments in-place, then runs the final quality gate before publish. |
-| `<bookname> humanize` | Pipeline | `pipeline.md` | Ensure content is in the target language only; remove non-relevant characters and replace with Bengali equivalents. |
-| `<bookname> eval` | Pipeline | `pipeline.md` | Evaluate pipeline completeness before write/publish. Read-only. |
-| `<bookname> write` | Pipeline | `pipeline.md` | Write finished chapters via the write agent (→ poetry/novel skill). |
-| `<bookname> chapter` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
-| `<bookname> story` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
-| `<bookname> style` | Pipeline | `pipeline.md` | Transform writer-stage chapters through a style template. |
-| `<bookname> translate` | Pipeline | `pipeline.md` | Translate latest writer-stage chapter versions. |
-| `<bookname> publish` | Pipeline | `pipeline.md` | Promote segments to `workspaces/published/<bookname>/<version>/` and assemble `book.md`. |
-| `<bookname> form` | Pipeline | `pipeline.md` | Set/change the book's form. |
-| `<bookname> config` | Pipeline | `pipeline.md` | Get/set book-level config in `model.json`. |
-| `<bookname> poet` | Pipeline | `pipeline.md` | Produce a single finished poem (aliases: `poetry`, `poem`). |
-| `<bookname> lyrics` | Pipeline | `pipeline.md` | Compose a modern Bengali song lyrics via the lyrics agent → `.framework/skills/lyrics/SKILL.md`. |
-| `<bookname> limerick` / `limeric` | Pipeline | `pipeline.md` | Compose a 5-line AABBA Bengali limerick via the limerick agent → `.framework/skills/limerick/SKILL.md`. |
-| `<bookname> haiku` | Pipeline | `pipeline.md` | Compose a 5-7-5 akshar Bengali haiku via the haiku agent → `.framework/skills/haiku/SKILL.md`. |
-| `<bookname> amitra <n> [<scheme>] [replace]` | Pipeline | `pipeline.md` | Compose Bengali অমিত্রাক্ষর ছন্দ (blank verse) via the amitra agent → `.framework/skills/amitra/SKILL.md`. Scheme: `blank` (no rhyme) \| `poyar` (couplets) \| `srijato` (quatrains). |
-| `<bookname> line ... sonnet` | Pipeline | `pipeline.md` | Calibrate a 14-line Bengali sonnet via the line agent. |
-| `<bookname> rhyme ... sonnet` | Pipeline | `pipeline.md` | Compose a rhymed Bengali sonnet via the rhyme agent → `.framework/skills/sonnet/SKILL.md`. |
+| `init <bookname>` / `backlog <bookname>` | Backlog | `backlog.md` | Create/edit **`gist.md` only** (no `storyline.md`/`book.json`). With `refresh`, full bootstrap: `gist.md` + `storyline.md` + `book.json`, grounded in `materials/`. |
+| `layout <bookname> [<count>] [<form>] [offline\|online]` | Backlog | `backlog.md` | Rewrite `storyline.md` from `gist.md` + `materials/`, then derive `book.json`. The trailing `offline\|online` token sets the execution mode for that invocation (see *Execution Mode* below). |
+| `init <bookname> idea` | Backlog | `backlog.md` | Rewrite the gist with AI assistance. |
+| `workshop <bookname> chapter <n\|range\|*> update <verb>` | Backlog | `backlog.md` | Enrich the backlog plan (backlog-only; never touches the pipeline). Verb: `summary`\|`character`\|`reference`\|`update`\|`expand`. |
+| `scaffold <bookname> [<count>] [<form>]` | Pipeline | `pipeline.md` | Build/repair the pipeline tree from the backlog book plan. |
+| `add <bookname> ... filter` | Pipeline | `pipeline.md` | Add chapters and run one filter on the new chapters. |
+| `add <bookname> <chapter-title> <chapter-summary-seed>` | Pipeline | `pipeline.md` | Add one fully-detailed chapter (title + seed → full summary), create its state, and reconcile its stage. Routes through the add agent (`.framework/agents/add/agent.md`). |
+| `filter <bookname> <filter> *\|all\|<n>` | Pipeline | `pipeline.md` | Run a single named filter against `*`/`all` chapters or one chapter `<n>`. |
+| `<agentname> <bookname> <chapter>\|<n>\|all\|continue` | Pipeline | `pipeline.md` | Run a registered agent against selected chapters. |
+| `enrich <bookname> <count>\|range\|*` | Pipeline | `pipeline.md` | Fuse active filters into one combined pass. |
+| `review <bookname> [<language>]` | Pipeline | `pipeline.md` | Audit chapters against quality parameters via the review agent; also normalize language — transform any foreign-language fragments (words/phrases) into the given `<language>` (default: Bengali). The review agent rewrites such fragments in-place, then runs the final quality gate before publish. |
+| `humanize <bookname>` | Pipeline | `pipeline.md` | Ensure content is in the target language only; remove non-relevant characters and replace with Bengali equivalents. |
+| `eval <bookname>` | Pipeline | `pipeline.md` | Evaluate pipeline completeness before write/publish. Read-only. |
+| `write <bookname>` | Pipeline | `pipeline.md` | Write finished chapters via the write agent (→ poetry/novel skill). |
+| `chapter <bookname>` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
+| `story <bookname>` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
+| `style <bookname>` | Pipeline | `pipeline.md` | Transform writer-stage chapters through a style template. |
+| `translate <bookname>` | Pipeline | `pipeline.md` | Translate latest writer-stage chapter versions. |
+| `publish <bookname>` | Pipeline | `pipeline.md` | Promote segments to `workspaces/published/<bookname>/<version>/` and assemble `book.md`. |
+| `preview <bookname> [<language>]` | Pipeline | `pipeline.md` | Assemble `book.md` from current drafts and skip the quality gate (draft preview). |
+| `cleanup <bookname> <n>\|range\|all\|*\|continue` | Pipeline | `pipeline.md` | Reset selected chapters to their scaffolded baseline (destructive). |
+| `form <bookname>` | Pipeline | `pipeline.md` | Set/change the book's form. |
+| `config <bookname> book\|chapter <attr>=<value> ...` | Pipeline | `pipeline.md` | Get/set book-level and chapter-level config on the book plan (`book.json`). |
+| `poet <bookname>` | Pipeline | `pipeline.md` | Produce a single finished poem (aliases: `poetry`, `poem`). |
+| `poyar\|payar <bookname> <n>\|<chapter> [replace]` | Pipeline | `pipeline.md` | Compose the dedicated couplet form via the poyar agent → `.framework/skills/poyar/SKILL.md`. |
+| `lyrics <bookname>` | Pipeline | `pipeline.md` | Compose a modern Bengali song lyrics via the lyrics agent → `.framework/skills/lyrics/SKILL.md`. |
+| `limerick|limeric <bookname>` | Pipeline | `pipeline.md` | Compose a 5-line AABBA Bengali limerick via the limerick agent → `.framework/skills/limerick/SKILL.md`. |
+| `haiku <bookname>` | Pipeline | `pipeline.md` | Compose a 5-7-5 akshar Bengali haiku via the haiku agent → `.framework/skills/haiku/SKILL.md`. |
+| `amitra <bookname> <n> [<scheme>] [replace]` | Pipeline | `pipeline.md` | Compose Bengali অমিত্রাক্ষর ছন্দ (blank verse) via the amitra agent → `.framework/skills/amitra/SKILL.md`. Scheme: `blank` (no rhyme) \| `poyar` (couplets) \| `srijato` (quatrains). |
+| `line <bookname> ... sonnet` | Pipeline | `pipeline.md` | Calibrate a 14-line Bengali sonnet via the line agent. |
+| `rhyme <bookname> ... sonnet` | Pipeline | `pipeline.md` | Compose a rhymed Bengali sonnet via the rhyme agent → `.framework/skills/sonnet/SKILL.md`. |
 | `-o` / `--options` / `list` | Read-only | `pipeline.md` | List books across backlog, pipeline, and `workspaces/published`. |
 | `-h` / `--help` | Read-only | `pipeline.md` | Show usage and phase overview. |
 | `eval-judge` | Read-only | `eval-judge.md` | Test framework completeness (via `self-eval`) and effectiveness (routing, boundary, lifecycle). |

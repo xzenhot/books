@@ -105,7 +105,7 @@ They are allowed to create, read, or modify only the backlog files:
 - `storyline.md`
 - `book.json`
 - `gist.md`
-- `override.md`
+- `bookseed.md` (staged by `layout`/`refresh`)
 - `override.md`
 
 `bookseed.md` is a layout-staged backlog artifact; `signature.md` is copied by
@@ -116,9 +116,10 @@ The backlog commands are:
 
 | # | Command | Responsibility |
 |---|---|---|
-| 1 | `/book <bookname>` | Create backlog epic if missing |
-| 2 | `/book <bookname> gist [<gist>]` | Create, update, or rewrite backlog epic |
-| 3 | `/book <bookname> init [<preset>] [form]` | Select preset and derive filter chain in backlog |
+| 1 | `/book init <bookname> [<gist>] [form] [refresh]` | Create or edit `gist.md` (with `refresh`: full bootstrap) |
+| 2 | `/book layout <bookname> [<count>] [<form>]` | Rewrite `storyline.md`, then derive `book.json` |
+| 3 | `/book init <bookname> idea` | Rewrite the gist with AI assistance |
+| 4 | `/book workshop <bookname> chapter <n|range|*> update <verb>` | Enrich the backlog plan only |
 
 ### Invariants
 
@@ -140,13 +141,22 @@ The pipeline commands are:
 
 | # | Command | Responsibility |
 |---|---|---|
-| 4 | `/book <bookname> scaffold count|chapter-count <n> [--form novel|poetry]` | Build pipeline structure only |
-| 5 | `/book <bookname> <agentname> <chapter>|<n>|all|continue` | Run a registered agent on pipeline chapters |
-| 6 | `/book <bookname> filter <filter> *\|all\|<n>` | Run one filter on all chapters or one chapter |
-| 7 | `/book <bookname> form <novel|poetry>` | Change pipeline form |
-| 8 | `/book <bookname> config [<key> [<value>]]` | Inspect or modify pipeline configuration |
-| 9 | `/book <bookname> add <chapter-count> filter <filter>|*|all` | Add chapters and run filters on them |
-| 10 | `/book <bookname> write <n>|all|continue` | Write finished reader-facing chapters |
+| 5 | `/book scaffold <bookname> count|chapter-count <n> [--form novel|poetry]` | Build pipeline structure only |
+| 6 | `/book <agentname> <bookname> <chapter>|<n>|all|continue` | Run a registered agent on pipeline chapters |
+| 7 | `/book filter <bookname> <filter> *\|all\|<n>` | Run one filter on all chapters or one chapter |
+| 8 | `/book form <bookname> <novel|poetry>` | Change pipeline form |
+| 9 | `/book config <bookname> book|chapter <attr>=<value> ...` | Inspect or modify pipeline configuration |
+| 10 | `/book add <bookname> <chapter-count> filter <filter>|*|all` | Add chapters and run filters on them |
+| 11 | `/book write <bookname> <n>|all|continue` | Write finished reader-facing chapters |
+| 12 | `/book enrich <bookname> <count>|range|*` | Fuse active filters into one pass |
+| 13 | `/book style <bookname> [<style>]` | Transform writer-stage chapters |
+| 14 | `/book translate <bookname> <n>|all|continue <language>` | Translate writer-stage chapters |
+| 15 | `/book review <bookname> *|all|<n>` | Quality gate; clean and promote to the editor stage |
+| 16 | `/book humanize <bookname> *|all|<n>` | Target-language-only polish |
+| 17 | `/book eval <bookname> all|*|<n>|<range>|continue` | Evaluate pipeline completeness (read-only) |
+| 18 | `/book publish <bookname> [<language>]` | Promote to `workspaces/published/` |
+| 19 | `/book preview <bookname> [<language>]` | Draft preview (skips the quality gate) |
+| 20 | `/book cleanup <bookname> <n>|range|all|*|continue` | Reset chapters to their scaffolded baseline |
 
 ### Invariants
 
@@ -179,7 +189,7 @@ Pipeline command `<command>` must not modify the backlog outside the scaffold ex
 If a required prior phase is missing:
 
 ```text
-<phase> required first. Run: /book <bookname> <required-command>
+<phase> required first. Run: /book <required-command> <bookname>
 ```
 
 where `<phase>` is one of `init`, `scaffold`, `filters`.

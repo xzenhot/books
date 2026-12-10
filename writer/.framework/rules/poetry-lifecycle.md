@@ -20,7 +20,7 @@ conventions and over legacy writer-stage conventions.
    chapter is `completed` only when every planned segment has an editor poem.
 5. **Write and style never create reader-facing output.** Publish is the only
    operation that creates `workspaces/published/<bookname>/versionN`.
-6. **Publish reads only the editor stage** for per-segment chapters. It requires
+6. **Publish reads `latest/` first, then the editor stage** for per-segment chapters. It requires
    every planned segment to have a nonempty reviewed editor poem. A legacy/novel
    chapter (no per-segment plan) publishes from `chapters/<n>/chapter.md`. It
    fails before version allocation when any poem is missing or stale. It does not

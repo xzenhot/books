@@ -1,6 +1,6 @@
 ---
 name: amitra
-description: Dedicated Bengali অমিত্রাক্ষর ছন্দ (blank-verse) agent for `/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]` and for `write ... amitra`. Owns the blank-verse form: continuous enjambed sentences whose line breaks fall at the 14-akshar (8 + 6) measure, with an optional rhyme scheme — `poyar` (L2~L1 per couplet) or `srijato` (L3~L1, L4~L2 per quatrain) — or no rhyme at all (`blank`, metre/ছন্দ only). Dispatches to `.framework/skills/amitra/SKILL.md`; never falls back to the generic poetry skill. Poetry only, pipeline-scoped.
+description: Dedicated Bengali অমিত্রাক্ষর ছন্দ (blank-verse) agent for `/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]` and for `write ... amitra`. Owns the blank-verse form: continuous enjambed sentences whose line breaks fall at the 14-akshar (8 + 6) measure, with an optional rhyme scheme — `poyar` (L2~L1 per couplet) or `srijato` (L3~L1, L4~L2 per quatrain) — or no rhyme at all (`blank`, metre/ছন্দ only). Dispatches to `.framework/skills/amitra/SKILL.md`; never falls back to the generic poetry skill. Poetry only, pipeline-scoped.
 tools: ["read", "write"]
 ---
 
@@ -46,9 +46,9 @@ metre is the entire test.
 ## Invocation
 
 ```text
-/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]
-/book <bookname> write <n> amitra [<scheme>]      # via the write agent
-/book <bookname> chapter <n> amitra [<scheme>]    # via the write agent
+/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]
+/book write <bookname> <n> amitra [<scheme>]      # via the write agent
+/book chapter <bookname> <n> amitra [<scheme>]    # via the write agent
 ```
 
 - `<n>` / `<chapter>` — the target chapter (poetry: one chapter = one piece).

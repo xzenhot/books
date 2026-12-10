@@ -21,6 +21,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 import json
 import os
 import sys
@@ -240,6 +241,7 @@ def verify(bookname: str) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python tools/verify_pipeline.py <bookname>")
-    sys.exit(verify(sys.argv[1]))
+    _argv = _normalize_arg_order(sys.argv[1:], {"eval", "verify_pipeline"}, tool="verify_pipeline.py")
+    if len(_argv) != 1 or _argv[0].startswith("-"):
+        sys.exit("Usage: python tools/verify_pipeline.py eval <bookname>")
+    sys.exit(verify(_argv[0]))

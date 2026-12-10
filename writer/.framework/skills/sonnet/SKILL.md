@@ -35,8 +35,8 @@ The agent must trust the MCP count, never its own visual estimate.
 ## Invocation
 
 ```text
-/book <bookname> line <chapter> sonnet [replace]        # calibration path (line agent)
-/book <bookname> rhyme <chapter> sonnet [<scheme>] [replace]  # composition path (rhyme agent)
+/book line <bookname> <chapter> sonnet [replace]        # calibration path (line agent)
+/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]  # composition path (rhyme agent)
 ```
 
 This skill is never executed directly by a workflow. It is reached through the
@@ -181,6 +181,6 @@ Summary:
   Needs review : none
 
 Next steps:
-  /book <bookname> write <n>      # promote to chapter output
-  /book <bookname> publish         # after write completes
+  /book write <bookname> <n>      # promote to chapter output
+  /book publish <bookname>         # after write completes
 ```

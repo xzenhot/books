@@ -81,13 +81,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book chand enrich *            # fuse active filters into one guidance pass
-/book chand filter <name> all|*|<n>
-/book chand write <n>|all|continue [<style>]
-/book chand review *|all|<n>
-/book chand humanize *|all|<n>
-/book chand translate <n>|all|continue <language>
-/book chand publish [<language>]
+/book enrich chand *            # fuse active filters into one guidance pass
+/book filter chand <name> all|*|<n>
+/book write chand <n>|all|continue [<style>]
+/book review chand *|all|<n>
+/book humanize chand *|all|<n>
+/book translate chand <n>|all|continue <language>
+/book publish chand [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/chand/<version>/` by `publish`, after the quality gate passes.

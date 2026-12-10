@@ -1,6 +1,6 @@
 ---
 name: haiku
-description: Fixed-form Bengali haiku agent for `/book <bookname> haiku <n>|<chapter> [replace]`. Dispatches the 5-7-5 akshar haiku form to `.framework/skills/haiku/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
+description: Fixed-form Bengali haiku agent for `/book haiku <bookname> <n>|<chapter> [replace]`. Dispatches the 5-7-5 akshar haiku form to `.framework/skills/haiku/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
 tools: ["read", "write"]
 ---
 
@@ -20,7 +20,7 @@ haiku skill, which owns the full contract.
 ## Invocation
 
 ```text
-/book <bookname> haiku <n>|<chapter> [replace]
+/book haiku <bookname> <n>|<chapter> [replace]
 ```
 
 - `<n>` / `<chapter>` — the target chapter (poetry: one chapter = one piece).

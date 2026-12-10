@@ -27,13 +27,13 @@ Before any scaffolding work, verify that `workspaces/backlog/<bookname>/book.jso
 ```text
 ERROR: Backlog book plan is missing for '<bookname>'.
 You must run the init agent first:
-  /book <bookname> init [<preset>]
+  /book init <bookname> [<preset>]
 Then retry the scaffold command.
 ```
 
 ## Execution Mode (factory)
 
-> **IMPORTANT — RESOLVE THE MODE EXPLICITLY, OR ASK.** In `offline` mode, **do not execute Python and do not hand-craft the pipeline tree.** Resolve the exact `python tools/book.py <bookname> scaffold ...` command from `.framework/offline_registry.md` (do not re-scan the `tools/` folder), display it to the user, and ask whether to proceed. Only run it after the user says go. Use agentic file writes only when the mode resolves to `online`.
+> **IMPORTANT — RESOLVE THE MODE EXPLICITLY, OR ASK.** In `offline` mode, **do not execute Python and do not hand-craft the pipeline tree.** Resolve the exact `python tools/book.py scaffold <bookname> ...` command from `.framework/offline_registry.md` (do not re-scan the `tools/` folder), display it to the user, and ask whether to proceed. Only run it after the user says go. Use agentic file writes only when the mode resolves to `online`.
 
 Scaffold accepts an optional execution-mode argument `[offline|online]`. Resolve it in this order:
 
@@ -43,7 +43,7 @@ Scaffold accepts an optional execution-mode argument `[offline|online]`. Resolve
 
 | Mode | Behavior |
 |------|----------|
-| `offline` | **Display, don't execute.** Resolve the exact repository Python CLI command (`python tools/book.py <bookname> scaffold <count> <form>`), present it, and ask the user to confirm before running anything. |
+| `offline` | **Display, don't execute.** Resolve the exact repository Python CLI command (`python tools/book.py scaffold <bookname> <count> <form>`), present it, and ask the user to confirm before running anything. |
 | `online` | Do not use Python at all; perform every step agentically through direct file reads/writes. |
 
 In offline mode: resolve the command → display it → ask "go / don't go" → run only on explicit confirmation. Never run Python silently, and never hand-write folders or files as a substitute. When the mode cannot be resolved from an argument or the `factory` field, stop and ask the user to choose before proceeding.
@@ -60,7 +60,7 @@ In offline mode: resolve the command → display it → ask "go / don't go" → 
 5. If the form is `poetry`, read and follow `.framework/skills/layout-poetry/SKILL.md`.
 6. If the form cannot be determined, infer conservatively: a narrative premise is `novel`; a topic/term list is `poetry`.
 7. Record the chosen form in the pipeline root `book.json` during scaffolding.
-8. Create or update `workspaces/pipeline/<bookname>/filters/filters.json` from the book plan's ordered `filter_chain` list. The book plan is the sole source for this registry. Each registry entry carries an `autorun` flag (boolean, default `true`); the human may set any filter to `false` to skip it, and `/book <bookname> filter *` / `filter all` runs only the `autorun: true` filters in order. A single named filter still runs explicitly regardless of its flag.
+8. Create or update `workspaces/pipeline/<bookname>/filters/filters.json` from the book plan's ordered `filter_chain` list. The book plan is the sole source for this registry. Each registry entry carries an `autorun` flag (boolean, default `true`); the human may set any filter to `false` to skip it, and `/book filter <bookname> *` / `filter all` runs only the `autorun: true` filters in order. A single named filter still runs explicitly regardless of its flag.
 9. Create or update `workspaces/pipeline/<bookname>/qualities/qualities.json` from the book's **form** — the quality-dimension registry, the qualities counterpart of `filters.json`. Poetry gets `subject → genre → theme → syntax → signature`; novel gets `genre → theme → syntax → signature`. Scaffold creates only this registry JSON (like `filters.json`); each quality dimension owns a folder under `qualities/` that is created on first use by its owning agent. Do not pre-create the folders.
 10. Do not run any filter agent or skill during scaffold. Create only structure and the `filters/filters.json` + `qualities/qualities.json` registries; do not create per-filter or per-quality folders (each owns its folder on first run). Leave all runtime outputs empty.
 11. **Seed the override command file lazily.** If the book plan's `filter_chain` includes `override`, the command file `workspaces/pipeline/<bookname>/filters/override/filter.md` is created on first use — by the override filter or the write/poet path — with form-customized content derived from `.framework/editor/<form>/filters/override/SKILL.md` (see *Override Command File Seeding*). Scaffold does not pre-create it.

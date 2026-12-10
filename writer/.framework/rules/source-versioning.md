@@ -4,7 +4,7 @@ Reader-facing output is always versioned. The workflow must never write finished
 chapters directly under `workspaces/published/<bookname>/` or an unversioned
 `workspaces/published/<bookname>/chapters/` folder.
 
-For every `/book <bookname> write <n>|range|all|continue <language>` invocation:
+For every `/book write <bookname> <n>|range|all|continue <language>` invocation:
 
 1. Resolve the final output root as `workspaces/published/<bookname>/`.
 2. Inspect existing numeric child folders under that root.

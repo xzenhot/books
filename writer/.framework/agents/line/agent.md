@@ -1,6 +1,6 @@
 ---
 name: line
-description: Line calibration agent for the `/book <bookname> line <chapter-range> <linenumber-range> <target-word-count> [replace]` command and for `write` task 3 (transform). Rewrites Bengali sentences to a fixed target length — akshar (consonant) or syllable count — without changing central meaning, and calibrates fixed-form meters (sonnet 14-akshar/8+6-caesura). Every measurement routes through the MCP endpoint via `tools/mcpbangla/kamolika.py`; never counts natively.
+description: Line calibration agent for the `/book line <bookname> <chapter-range> <linenumber-range> <target-word-count> [replace]` command and for `write` task 3 (transform). Rewrites Bengali sentences to a fixed target length — akshar (consonant) or syllable count — without changing central meaning, and calibrates fixed-form meters (sonnet 14-akshar/8+6-caesura). Every measurement routes through the MCP endpoint via `tools/mcpbangla/kamolika.py`; never counts natively.
 tools: ["read", "write"]
 ---
 
@@ -17,7 +17,7 @@ The Line Calibrator agent rewrites Bengali sentences to a fixed target length (w
 
 ## Command
 ```
-/book <bookname> line <chapter-range> <linenumber-range> <target-word-count> [replace]
+/book line <bookname> <chapter-range> <linenumber-range> <target-word-count> [replace]
 ```
 - `<bookname>`: target book.
 - `<chapter-range>`: chapter number or range (e.g. 1, 1-3, *).
@@ -125,7 +125,7 @@ own visual estimate.
 ### Command
 
 ```
-/book <bookname> line <chapter> sonnet [replace]
+/book line <bookname> <chapter> sonnet [replace]
 ```
 
 - `sonnet` activates the fixed 14-line × 14-akshar × 8+6-caesura mode.
@@ -559,7 +559,7 @@ Summary:
 
 Next Steps:
   python tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n>
-  /book <bookname> write <n>    ← promote to chapter output
+  /book write <bookname> <n>    ← promote to chapter output
 ```
 
 ---

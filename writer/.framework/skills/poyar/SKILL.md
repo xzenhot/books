@@ -60,9 +60,9 @@ line. Python only measures, describes, and returns a verdict.
 ## Invocation
 
 ```text
-/book <bookname> write <n>|all|continue poyar
-/book <bookname> poyar <n>|<chapter> [replace]
-/book <bookname> payar <n>|<chapter> [replace]   # alias
+/book write <bookname> <n>|all|continue poyar
+/book poyar <bookname> <n>|<chapter> [replace]
+/book payar <bookname> <n>|<chapter> [replace]   # alias
 ```
 
 Reached through the **poyar agent** (`.framework/agents/poyar/agent.md`), which is

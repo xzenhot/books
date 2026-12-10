@@ -17,6 +17,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import hashlib
 import json
@@ -247,7 +248,7 @@ def run_humanize(bookname: str, target: str) -> None:
     if not chapters_root.exists():
         raise FileNotFoundError(
             f"Pipeline not found: {chapters_root}\n"
-            "Run scaffold first: python tools/book.py <bookname> scaffold"
+            "Run scaffold first: python tools/book.py scaffold <bookname>"
         )
 
     # Load book model
@@ -350,12 +351,13 @@ def run_humanize(bookname: str, target: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python tools/humanize.py <bookname> [all|*|<n>|<range>|continue|scan]", file=sys.stderr)
+    _argv = _normalize_arg_order(sys.argv[1:], {"humanize"}, tool="humanize.py")
+    if len(_argv) < 1 or _argv[0].startswith("-"):
+        print("Usage: python tools/humanize.py humanize <bookname> [all|*|<n>|<range>|continue|scan]", file=sys.stderr)
         sys.exit(1)
 
-    bookname = sys.argv[1]
-    target = sys.argv[2] if len(sys.argv) > 2 else "all"
+    bookname = _argv[0]
+    target = _argv[1] if len(_argv) > 1 else "all"
 
     try:
         if target == "scan":

@@ -4,18 +4,18 @@
 
 .DESCRIPTION
     book.ps1 mirrors the command surface defined in .framework/workflows/book.md.
-    It parses the same arguments as `/book <bookname> <subcommand> ...` and forwards
+    It parses the same arguments as `/book <subcommand> <bookname> ...` and forwards
     each command to the appropriate Python tool under tools/. It defines no workflow
     behavior of its own - it only routes, exactly like the Markdown registry.
 
     The command is split into two phases, matching the two workflow specs:
 
     Backlog creation (Phase 0-1, owned by .framework/workflows/backlog.md):
-      - Bare <bookname>            create/update the backlog gist.md only
-      - <bookname> init|backlog    create/update gist.md (alias of the bare form)
-      - <bookname> layout          rewrite storyline.md from gist + materials,
+      - init <bookname>            create/update the backlog gist.md only
+      - backlog <bookname>         create/update gist.md (alias of init)
+      - layout <bookname>          rewrite storyline.md from gist + materials,
                                    then derive book.json (the chapter plan)
-      - <bookname> init idea       rewrite the gist with AI assistance
+      - init <bookname> idea       rewrite the gist with AI assistance
 
     Pipeline (Phase 2 onward, owned by .framework/workflows/pipeline.md):
       - scaffold                   build the pipeline tree from the backlog plan
@@ -34,21 +34,24 @@
       - eval-judge                 read-only framework completeness/effectiveness check
       - --all-backlog              run scaffold, enrich, write, and publish for each complete backlog book
 
-    Routing model: each subcommand belongs to a verb group that selects the Python
-    entry point. No subcommand keyword is ever treated as a book name, chapter,
-    filter, or prose.
+    Routing model: the VERB is the first positional argument and the book name is
+    the second. Each verb belongs to a group that selects the Python entry point.
+    No verb keyword is ever treated as a book name, chapter, filter, or prose.
+    A book name given FIRST (the retired `book <bookname> <verb>` order) is still
+    accepted, but rewrites the arguments and prints a deprecation warning.
 
     pyinstaller --onefile -w 'filename.py'
 
+.PARAMETER verb
+    The command family (the first positional argument): init, backlog, layout,
+    scaffold, add, filter, enrich, review, humanize, write, chapter, story,
+    style, translate, publish, form, config, poet, poetry, poem, eval, or a
+    read-only flag.
+
 .PARAMETER bookname
-    The logical book name (the first positional argument). Maps to
+    The logical book name (the second positional argument). Maps to
     workspaces/backlog/<bookname>/, workspaces/pipeline/<bookname>/, and
     workspaces/published/<bookname>/<version>/.
-
-.PARAMETER subcommand
-    The command family: init, backlog, layout, scaffold, add, filter, enrich,
-    review, humanize, write, chapter, story, style, translate, publish, form,
-    config, poet, poetry, poem, eval, or a read-only flag.
 
 .INPUTS
     None. All arguments are positional strings read from the automatic $args.
@@ -159,38 +162,39 @@ function Write-Usage {
 book.ps1 - PowerShell wrapper for the /book command registry.
 
 Usage:
-  .\book.ps1 <bookname> <subcommand> [args...]
+  .\book.ps1 <verb> <bookname> [args...]
   .\book.ps1 -o | --options | list     list books across backlog, pipeline, published
   .\book.ps1 -h | --help               show this usage
   .\rewrite.ps1 --all-backlog          scaffold, enrich, write, and publish complete backlog books
 
 Backlog (owned by backlog.md):
-  <bookname> init [<gist>] [form] [refresh]
-  <bookname> layout [<count>] [form] [offline|online]
-  <bookname> init idea
+  init <bookname> [<gist>] [form] [refresh]
+  backlog <bookname> [<gist>] [form] [refresh]
+  layout <bookname> [<count>] [form] [offline|online]
+  init <bookname> idea
 
 Pipeline (owned by pipeline.md):
-  <bookname> scaffold <count> [form] [offline|online]
-  <bookname> add <count> filter <filter>
-  <bookname> filter <filter> *|all|<n>
-  <bookname> enrich <count>|range|*
-  <bookname> review *|all|<n>
-  <bookname> humanize *|all|<n>
-  <bookname> eval all|*|<n>|<range>|continue
-  <bookname> write <n>|all|continue [style <nickname>]   (aliases: chapter, story)
-  <bookname> cleanup <n>|range|all|*|continue
-  <bookname> style [<style>]
-  <bookname> translate <n>|all|continue <language>
-  <bookname> publish [<language>]
-  <bookname> form <novel|poetry>
-  <bookname> config [<key> [<value>]]
-  <bookname> poet|poetry|poem
-  <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]
-  <bookname> limerick|limeric <n>|<chapter> [replace]
-  <bookname> haiku <n>|<chapter> [replace]
-  <bookname> line <chapter> sonnet [replace]
-  <bookname> rhyme <chapter> sonnet [<scheme>] [replace]
-  <bookname> workshop chapter <n|range|*> update summary|character|reference|update|expand
+  scaffold <bookname> <count> [form] [offline|online]
+  add <bookname> <count> filter <filter>
+  filter <bookname> <filter> *|all|<n>
+  enrich <bookname> <count>|range|*
+  review <bookname> *|all|<n>
+  humanize <bookname> *|all|<n>
+  eval <bookname> all|*|<n>|<range>|continue
+  write <bookname> <n>|all|continue [style <nickname>]   (aliases: chapter, story)
+  cleanup <bookname> <n>|range|all|*|continue
+  style <bookname> [<style>]
+  translate <bookname> <n>|all|continue <language>
+  publish <bookname> [<language>]
+  form <bookname> <novel|poetry>
+  config <bookname> [<key> [<value>]]
+  poet|poetry|poem <bookname>
+  lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]
+  limerick|limeric <bookname> <n>|<chapter> [replace]
+  haiku <bookname> <n>|<chapter> [replace]
+  line <bookname> <chapter> sonnet [replace]
+  rhyme <bookname> <chapter> sonnet [<scheme>] [replace]
+  workshop <bookname> chapter <n|range|*> update summary|character|reference|update|expand
 
 Read-only (owned by pipeline.md / eval-judge.md):
   -o | --options | list
@@ -292,10 +296,10 @@ function Invoke-AllBacklogBooks {
         foreach ($book in $books) {
             Write-Host "`n== $($book.Name) ==" -ForegroundColor Yellow
             try {
-                Invoke-BookCommand @($book.Name, 'scaffold')
-                Invoke-BookCommand @($book.Name, 'enrich', 'all')
-                Invoke-BookCommand @($book.Name, 'write', 'all')
-                Invoke-BookCommand @($book.Name, 'publish')
+                Invoke-BookCommand @('scaffold', $book.Name)
+                Invoke-BookCommand @('enrich', $book.Name, 'all')
+                Invoke-BookCommand @('write', $book.Name, 'all')
+                Invoke-BookCommand @('publish', $book.Name)
                 Write-Host "Completed all stages for $($book.Name)." -ForegroundColor Green
             }
             catch {
@@ -431,7 +435,7 @@ switch ($verb) {
     }
     'workshop' {
         # workshop chapter <n|range|*> update <verb> -> tools/expand.py
-        # Syntax: <bookname> workshop chapter <scope> update summary|character|reference|update|expand
+        # Syntax: workshop <bookname> chapter <scope> update summary|character|reference|update|expand
         $scope = 'all'
         $verb = 'expand'
         # Find the scope token after the literal 'chapter' keyword.

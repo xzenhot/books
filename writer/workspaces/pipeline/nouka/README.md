@@ -81,13 +81,13 @@ Every chapter owns at least one segment folder. Poetry creates the configured `s
 ## Command surface for this pipeline
 
 ```text
-/book nouka enrich *            # fuse active filters into one guidance pass
-/book nouka filter <name> all|*|<n>
-/book nouka write <n>|all|continue [<style>]
-/book nouka review *|all|<n>
-/book nouka humanize *|all|<n>
-/book nouka translate <n>|all|continue <language>
-/book nouka publish [<language>]
+/book enrich nouka *            # fuse active filters into one guidance pass
+/book filter nouka <name> all|*|<n>
+/book write nouka <n>|all|continue [<style>]
+/book review nouka *|all|<n>
+/book humanize nouka *|all|<n>
+/book translate nouka <n>|all|continue <language>
+/book publish nouka [<language>]
 ```
 
 Outputs never become reader-facing here: finished text is promoted only into `workspaces/published/nouka/<version>/` by `publish`, after the quality gate passes.

@@ -62,9 +62,9 @@ line. Python only measures, describes, and returns a verdict.
 ## Invocation
 
 ```text
-/book <bookname> amitra <n>|<chapter> [<scheme>] [replace]
-/book <bookname> write <n> amitra [<scheme>]
-/book <bookname> chapter <n> amitra [<scheme>]
+/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]
+/book write <bookname> <n> amitra [<scheme>]
+/book chapter <bookname> <n> amitra [<scheme>]
 ```
 
 - `<scheme>` (optional): `blank` (default), `poyar`, or `srijato`.
@@ -484,6 +484,6 @@ Summary:
   Flow          : <the through-line the poem follows>
 
 Next:
-  /book <bookname> amitra <n> <scheme> replace   ← persist after review
-  /book <bookname> write <n>                      ← promote to chapter output
+  /book amitra <bookname> <n> <scheme> replace   ← persist after review
+  /book write <bookname> <n>                      ← promote to chapter output
 ```

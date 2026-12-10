@@ -3,7 +3,7 @@
 A multi-agent literary engine for writing **poetry** and **novels** in a configured authorial voice, grounded in a reference work and a stereotype (signature, reference, theme set, syntax sample). The whole system is driven by a single slash command:
 
 ```text
-/book <bookname> ...
+/book <verb> <bookname> ...
 ```
 
 The system is split into two layers:
@@ -39,46 +39,47 @@ writer/
 `/book` is the primary command surface. It is interpreted left-to-right, and its full specification lives in `.framework/workflows/pipeline.md`. The command families are:
 
 ```text
-/book <bookname> [<gist>] [form] [refresh]                          # create/update the backlog epic
-/book <bookname> init|backlog|layout [<gist>] [<count>] [form]      # configure the backlog book plan
-/book <bookname> init idea                                          # rewrite the gist with AI assistance
-/book <bookname> scaffold <gist> count|chapter-count <n> [--form]   # build the pipeline structure
-/book <bookname> <agentname> <chapter>|<n>|all|continue             # run an agent on chapters
-/book <bookname> filter <filter> *|all|<n>                        # run a filter on a scope
-/book <bookname> enrich <count>|range|*                             # fuse active filters into one pass
-/book <bookname> eval all|*|<n>|<range>|continue                    # evaluate pipeline completeness (read-only)
-/book <bookname> review *|all|<n>                                  # quality gate before publish
-/book <bookname> humanize *|all|<n>                               # target-language-only polish
-/book <bookname> write <n>|all|continue [<style>]                   # write finished chapters
-/book <bookname> chapter <n>|all|continue [<style>]                 # alias of write
-/book <bookname> story <n>|all|continue [<style>]                   # alias of write
-/book <bookname> style [<style>]                                    # transform writer-stage chapters
-/book <bookname> translate <n>|all|continue <language>              # translate writer-stage chapters
-/book <bookname> poet|poetry|poem                                   # produce a single finished poem
-/book <bookname> lyrics <n>|<chapter> [<target_syllables>] [replace]    # modern Bengali song lyrics
-/book <bookname> limerick|limeric <n>|<chapter> [replace]          # 5-line AABBA limerick
-/book <bookname> haiku <n>|<chapter> [replace]                     # 5-7-5 akshar haiku
-/book <bookname> line <chapter> sonnet [replace]                   # sonnet calibration (line agent)
-/book <bookname> rhyme <chapter> sonnet [<scheme>] [replace]       # sonnet composition (rhyme agent)
-/book <bookname> publish [<language>]                               # promote segments to workspaces/published
-/book <bookname> preview [<language>]                               # draft preview (skips quality gate)
-/book <bookname> form <formname>                                    # set/change the book's form
-/book <bookname> config [<key> [<value>]]                           # get/set book config
-/book <bookname> add <chapter-count> filter <filter>                # append chapters and run a filter
-/book -o | --options | list                                       # list books and chapters
-/book -h | --help                                                   # show usage
+/book init <bookname> [<gist>] [form] [refresh]                    # create/update the backlog epic
+/book backlog <bookname> [<gist>] [form] [refresh]                 # alias of init
+/book layout <bookname> [<count>] [form]                           # derive storyline.md + book.json
+/book init <bookname> idea                                         # rewrite the gist with AI assistance
+/book scaffold <bookname> <gist> count|chapter-count <n> [--form]  # build the pipeline structure
+/book <agentname> <bookname> <chapter>|<n>|all|continue            # run an agent on chapters
+/book filter <bookname> <filter> *|all|<n>                         # run a filter on a scope
+/book enrich <bookname> <count>|range|*                            # fuse active filters into one pass
+/book eval <bookname> all|*|<n>|<range>|continue                   # evaluate pipeline completeness (read-only)
+/book review <bookname> *|all|<n>                                  # quality gate before publish
+/book humanize <bookname> *|all|<n>                                # target-language-only polish
+/book write <bookname> <n>|all|continue [<style>]                  # write finished chapters
+/book chapter <bookname> <n>|all|continue [<style>]                # alias of write
+/book story <bookname> <n>|all|continue [<style>]                  # alias of write
+/book style <bookname> [<style>]                                   # transform writer-stage chapters
+/book translate <bookname> <n>|all|continue <language>             # translate writer-stage chapters
+/book poet|poetry|poem <bookname>                                  # produce a single finished poem
+/book lyrics <bookname> <n>|<chapter> [<target_syllables>] [replace]   # modern Bengali song lyrics
+/book limerick|limeric <bookname> <n>|<chapter> [replace]          # 5-line AABBA limerick
+/book haiku <bookname> <n>|<chapter> [replace]                     # 5-7-5 akshar haiku
+/book line <bookname> <chapter> sonnet [replace]                   # sonnet calibration (line agent)
+/book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]       # sonnet composition (rhyme agent)
+/book publish <bookname> [<language>]                              # promote segments to workspaces/published
+/book preview <bookname> [<language>]                              # draft preview (skips quality gate)
+/book form <bookname> <formname>                                   # set/change the book's form
+/book config <bookname> book|chapter <attr>=<value> ...            # get/set book config
+/book add <bookname> <chapter-count> filter <filter>               # append chapters and run a filter
+/book -o | --options | list                                        # list books and chapters
+/book -h | --help                                                  # show usage
 /book eval-judge [--completeness] [--effectiveness] [--book <n>] [--all]  # framework self-judge
 ```
 
 ### The lifecycle
 
 ```text
-/book <bookname> <gist>   →  backlog epic (gist.md, storyline.md)
-/book <bookname> init     →  book.json (chapter plan + filter chain)
-/book <bookname> scaffold →  workspaces/pipeline/<bookname>/ (structure)
-/book <bookname> filter * →  run the filter chain (or enrich)
-/book <bookname> write    →  workspaces/published/<bookname>/<version>/
-/book <bookname> publish  →  workspaces/published/<bookname>/version<k>/
+/book init <bookname> <gist>   →  backlog epic (gist.md, storyline.md)
+/book layout <bookname>      →  book.json (chapter plan + filter chain)
+/book scaffold <bookname>    →  workspaces/pipeline/<bookname>/ (structure)
+/book filter <bookname> *    →  run the filter chain (or enrich)
+/book write <bookname>       →  workspaces/published/<bookname>/<version>/
+/book publish <bookname>     →  workspaces/published/<bookname>/version<k>/
 ```
 
 ---
@@ -219,13 +220,13 @@ server process itself.
 ## Quick Start
 
 ```text
-/book behula "Bengali mythology of Behula..."          # create the backlog epic
-/book behula init poetry                               # configure the book plan
-/book behula scaffold                                  # build the pipeline
-/book behula enrich                                    # fuse active filters into one pass
-/book behula write                                     # write finished chapters
-/book behula translate bengali                         # translate to Bengali
-/book behula publish bengali                           # promote to workspaces/published
+/book init behula "Bengali mythology of Behula..."    # create the backlog epic
+/book layout behula poetry                             # configure the book plan
+/book scaffold behula                                  # build the pipeline
+/book enrich behula                                    # fuse active filters into one pass
+/book write behula                                     # write finished chapters
+/book translate behula bengali                         # translate to Bengali
+/book publish behula bengali                           # promote to workspaces/published
 ```
 
 See `AGENTS.md` for the runtime steering contract, `.framework/workflows/book.md` for the command registry, and `.framework/workflows/pipeline.md` for the full pipeline specification — including *The Write Command*, which owns the four-task compose sequence (enrich → draft → transform → compose).

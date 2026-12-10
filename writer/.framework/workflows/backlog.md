@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the bare bookname command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). Operates only in workspaces/backlog/<bookname>/; never scaffolds a pipeline or writes finished chapters.
+description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the init command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). Operates only in workspaces/backlog/<bookname>/; never scaffolds a pipeline or writes finished chapters.
 ---
 
 # The Backlog Workflow (Backlog Creation)
@@ -8,9 +8,9 @@ description: Backlog creation and book-plan workflow. Owns the backlog-creation 
 This workflow owns the **backlog-creation phase** of the `/book` pipeline. It handles the commands that build and configure the backlog folder before any pipeline exists:
 
 ```text
-/book <bookname> init [<gist>] [form] [refresh]          # gist.md only; with refresh: full bootstrap (gist + storyline + book.json)
-/book <bookname> layout [<count>] [form]                 # rewrite storyline.md from gist + materials, then derive book.json (default count: 4 chapters; poetry chapters default to 8 segments each)
-/book <bookname> init idea                               # rewrite the gist with AI assistance
+/book init <bookname> [<gist>] [form] [refresh]          # gist.md only; with refresh: full bootstrap (gist + storyline + book.json)
+/book layout <bookname> [<count>] [form]                 # rewrite storyline.md from gist + materials, then derive book.json (default count: 4 chapters; poetry chapters default to 8 segments each)
+/book init <bookname> idea                               # rewrite the gist with AI assistance
 ```
 
 These are **Phase 0 (Backlog)** and **Phase 1 (Init)** of the overall `/book` workflow. The full `/book` lifecycle lives in `.framework/workflows/pipeline.md`; this file is the authoritative spec for the backlog-creation half of that lifecycle. `scaffold` and everything after it is owned by `pipeline.md`.
@@ -60,16 +60,16 @@ The backlog is **metadata**; the pipeline is **execution state**. Commands here 
 
 | Command | What it does |
 |---------|--------------|
-| `<bookname> init [<gist>] [form]` | Creates or edits **only `gist.md`** — the seed idea. Does **not** create `storyline.md` or `book.json`. Use `layout` to derive them, or `init ... refresh` to regenerate the full backlog. |
-| `<bookname> init ... refresh` | Full bootstrap: regenerates `gist.md`, `storyline.md`, and `book.json` from the premise (grounded in `materials/`). |
-| `<bookname> layout [<count>] [form]` | Rewrites `storyline.md` from `gist.md` plus any research materials in `materials/`, then derives `book.json` (the layout). An explicit `<count>` and `form` control the resulting plan. When `<count>` is omitted, the plan defaults to **4 chapters** (`chapter_count: 4`); for poetry, each chapter defaults to **8 segments** (`segment_count: 8`). |
-| `<bookname> init idea` | Rewrites the book's gist with AI assistance — reads the existing `gist.md` (or the book name if absent), generates a stronger, more dramatically charged one-line premise, and writes it back to `gist.md` (updating its expansion to match). Never touches `storyline.md`, `book.json`, the pipeline, or `workspaces/published/`. |
+| `init <bookname> [<gist>] [form]` | Creates or edits **only `gist.md`** — the seed idea. Does **not** create `storyline.md` or `book.json`. Use `layout` to derive them, or `init ... refresh` to regenerate the full backlog. |
+| `init <bookname> ... refresh` | Full bootstrap: regenerates `gist.md`, `storyline.md`, and `book.json` from the premise (grounded in `materials/`). |
+| `layout <bookname> [<count>] [form]` | Rewrites `storyline.md` from `gist.md` plus any research materials in `materials/`, then derives `book.json` (the layout). An explicit `<count>` and `form` control the resulting plan. When `<count>` is omitted, the plan defaults to **4 chapters** (`chapter_count: 4`); for poetry, each chapter defaults to **8 segments** (`segment_count: 8`). |
+| `init <bookname> idea` | Rewrites the book's gist with AI assistance — reads the existing `gist.md` (or the book name if absent), generates a stronger, more dramatically charged one-line premise, and writes it back to `gist.md` (updating its expansion to match). Never touches `storyline.md`, `book.json`, the pipeline, or `workspaces/published/`. |
 
 Every subcommand keyword is literal and unambiguous. `backlog` is a synonym of `init`. `idea` is a subcommand of `init`. `layout` is its own command — not an alias of `init`.
 
 ## The Init Command (gist-only by default)
 
-For `/book <bookname> init [<gist>] [<form>] [refresh]`:
+For `/book init <bookname> [<gist>] [<form>] [refresh]`:
 
 Responsibility: create or edit **only `gist.md`** — the seed idea. This is the
 gist-only boundary. Without `refresh`, init writes `gist.md` and nothing else; it
@@ -87,7 +87,7 @@ switches to **full bootstrap** (gist + storyline + book.json, grounded in
 
 ## The Layout Command
 
-For `/book <bookname> layout [<count>] [<form>]`:
+For `/book layout <bookname> [<count>] [<form>]`:
 
 Responsibility: rewrite `storyline.md` from the gist (grounded in `materials/`),
 then derive `book.json`. `layout` is its own command, not an alias of `init`.
@@ -105,7 +105,7 @@ then derive `book.json`. `layout` is its own command, not an alias of `init`.
 
 ## The Idea Command
 
-For `/book <bookname> init idea`:
+For `/book init <bookname> idea`:
 
 Responsibility: rewrite the book's **gist** with AI assistance — a stronger,
 dramatically charged one-line premise (plus matching expansion). Operates only on

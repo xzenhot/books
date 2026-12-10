@@ -1,6 +1,6 @@
 ---
 name: limerick
-description: Fixed-form Bengali limerick agent for `/book <bookname> limerick|limeric <n>|<chapter> [replace]`. Dispatches the 5-line AABBA limerick form to `.framework/skills/limerick/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
+description: Fixed-form Bengali limerick agent for `/book limerick|limeric <bookname> <n>|<chapter> [replace]`. Dispatches the 5-line AABBA limerick form to `.framework/skills/limerick/SKILL.md`; never writes chapter content directly. Poetry only, pipeline scoped.
 tools: ["read", "write"]
 ---
 
@@ -20,8 +20,8 @@ request to the limerick skill, which owns the full contract.
 ## Invocation
 
 ```text
-/book <bookname> limerick <n>|<chapter> [replace]
-/book <bookname> limeric   <n>|<chapter> [replace]   # alias
+/book limerick <bookname> <n>|<chapter> [replace]
+/book limeric <bookname>   <n>|<chapter> [replace]   # alias
 ```
 
 - `<n>` / `<chapter>` — the target chapter (poetry: one chapter = one piece).

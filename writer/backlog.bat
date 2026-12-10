@@ -8,13 +8,13 @@ rem  /book command (or its Python CLI equivalent), in order.
 rem
 rem  EXAMPLE (the "haveli" book, 60 poems):
 rem
-rem    /book haveli init                      -> backlog: gist.md (seed idea)
-rem    /book haveli layout 60 poetry          -> backlog: storyline.md + book.json
+rem    /book init haveli                      -> backlog: gist.md (seed idea)
+rem    /book layout haveli 60 poetry          -> backlog: storyline.md + book.json
 rem
 rem  The same commands as the PowerShell wrapper:
 rem
-rem    .\book.ps1 haveli init
-rem    .\book.ps1 haveli layout 60 poetry
+rem    .\book.ps1 init haveli
+rem    .\book.ps1 layout haveli 60 poetry
 rem
 rem  For Phase 2 onward (scaffold, enrich, write, review, publish),
 rem  see pipeline.bat.
@@ -49,11 +49,11 @@ if "%FORM%"==""  set FORM=poetry
 
 echo.
 echo === 0. init  (gist.md seed idea) ===
-python tools/book.py %BOOK% init "%GIST%"
+python tools/book.py init %BOOK% "%GIST%"
 
 echo.
 echo === 1. layout  (storyline.md + book.json) ===
-python tools/book.py %BOOK% layout %COUNT% %FORM%
+python tools/book.py layout %BOOK% %COUNT% %FORM%
 
 echo.
 echo Backlog complete for "%BOOK%". See pipeline.bat for scaffold onward.

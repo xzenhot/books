@@ -6,7 +6,9 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+from argorder import normalize as _normalize_arg_order  # noqa: E402
 import argparse
+import sys
 import shutil
 from pathlib import Path
 from quality import (read_json, write_json, atomic_bytes, canonical_names, sync_progress,
@@ -346,7 +348,7 @@ if __name__ == "__main__":
                         help="Per-poem word target (default: from book.json).")
     parser.add_argument("--filter-chain", nargs="*", default=None,
                         help="Ordered filter chain (default: from book.json).")
-    args = parser.parse_args()
+    args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"scaffold"}, tool="scaffold.py"))
     try:
         scaffold(args.bookname, chapter_count=args.count, form=args.form,
                  gist=args.gist, word_target=args.word_target,

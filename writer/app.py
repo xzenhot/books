@@ -6,7 +6,7 @@ provides a tkinter desktop UI that:
 
   * lists books across workspaces/backlog, workspaces/pipeline, workspaces/published;
   * selects a book, a verb, and free-form arguments;
-  * runs the command through `python tools/book.py <bookname> <verb> [args...]`;
+  * runs the command through `python tools/book.py <verb> <bookname> [args...]`;
   * streams stdout/stderr into a console pane (non-blocking).
 
 No third-party packages are required — it uses only the Python standard library
@@ -992,7 +992,7 @@ class WriterApp(tk.Tk):
         if verb in CHAPTER_VERBS:
             self.hint_var.set(
                 f"Args for '{verb}': a chapter scope — 'all', '1-5', '2', or '*' "
-                f"(e.g. {book} {verb} all)"
+                f"(e.g. {verb} {book} all)"
             )
         elif verb == "scaffold":
             self.hint_var.set(
@@ -1025,7 +1025,7 @@ class WriterApp(tk.Tk):
             return
 
         args = [t for t in args_text.split() if t]
-        self._launch([book, verb, *args])
+        self._launch([verb, book, *args])
 
     def create(self):
         """Open a single form (name, gist textarea, form), then run `init`."""
@@ -1045,7 +1045,7 @@ class WriterApp(tk.Tk):
             args.append(gist)
         args.append(form)
         self.book_var.set(name)
-        self._launch([name, "init", *args], refresh_books=True)
+        self._launch(["init", name, *args], refresh_books=True)
 
     def adhoc_write(self):
         """Open the ad-hoc write dialog (pipeline book + chapter title + new gist)."""

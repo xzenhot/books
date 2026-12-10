@@ -1,7 +1,7 @@
 ---
 description: "Run the pipeline workflow (Phase 2 onward). Reads .framework/workflows/pipeline.md and executes scaffold, filters, write, style, translate, enrich, review, humanize, publish, form, config, add, and poet."
 agent: "agent"
-argument-hint: "<bookname> <scaffold|write|chapter|story|style|translate|publish|filter|enrich|review|humanize|form|config|add|poet|...>"
+argument-hint: "<scaffold|write|chapter|story|style|translate|publish|filter|enrich|review|humanize|form|config|add|poet|...> <bookname>"
 ---
 
 Read `.framework/workflows/pipeline.md` in full and execute it as the authoritative spec for everything after the backlog (Phase 2 onward).
@@ -13,6 +13,6 @@ This workflow owns:
 - `style`, `translate`, `publish`, `preview`
 - `form`, `config`, `poet`/`poetry`/`poem`
 
-Operate only inside `.space/pipeline/<bookname>/` and `workspaces/published/`. Route every skill-backed operation through an agent (`workflow → agent → skill`); never execute a skill directly.
+Operate only inside `workspaces/pipeline/<bookname>/` and `workspaces/published/`. Route every skill-backed operation through an agent (`workflow → agent → skill`); never execute a skill directly.
 
 Follow the command-boundary and next-steps rules as that workflow directs, and append the **Next Steps** section after every command.

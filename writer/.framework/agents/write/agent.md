@@ -1,6 +1,6 @@
 ---
 name: write
-description: Form-aware write dispatcher for the `/book <bookname> write <n>|all|continue [<style>]` command. Owns the four-task composition sequence — enrich (gated), draft (gated), transform (line calibration via MCP), compose (fixed form) — resolving the pipeline's form and routing each stage to its owning agent and skill. For a multi-segment poetry chapter, composes one complete, standalone poem per segment (every segment is its own poem) deterministically from the segment plan, and assembles chapter.md as the ordered anthology; a single-segment chapter is written as one poem. Honors the chapter metadata, the resolved style (a preset when `<style>` is given, else the book's `style.md`; form-bound default fallback — `pijush` for poetry, `dialogue` for novel), and any human override instructions.
+description: Form-aware write dispatcher for the `/book write <bookname> <n>|all|continue [<style>]` command. Owns the four-task composition sequence — enrich (gated), draft (gated), transform (line calibration via MCP), compose (fixed form) — resolving the pipeline's form and routing each stage to its owning agent and skill. For a multi-segment poetry chapter, composes one complete, standalone poem per segment (every segment is its own poem) deterministically from the segment plan, and assembles chapter.md as the ordered anthology; a single-segment chapter is written as one poem. Honors the chapter metadata, the resolved style (a preset when `<style>` is given, else the book's `style.md`; form-bound default fallback — `pijush` for poetry, `dialogue` for novel), and any human override instructions.
 tools: ["read", "write"]
 ---
 
@@ -95,7 +95,7 @@ book's style and composed directly under the style contract.
 ## Invocation
 
 ```text
-/book <bookname> write <target> [<style>]
+/book write <bookname> <target> [<style>]
 ```
 
 `<target>` is a chapter/segment selector:
@@ -126,7 +126,7 @@ target — `all`, `*`, a chapter, a float-segment, a range, a list, or `continue
   `.framework/offline_registry.md` and run it via Python, for **every** target —
   a chapter, a float-segment (`3.2`), a range, a list, `continue`, or `all`/`*`.
   The command is
-  `python tools/book.py <bookname> write [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all|continue] [--style NICK]`.
+  `python tools/book.py write <bookname> [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all|continue] [--style NICK]`.
   Display it to the user and ask "go / don't go" before running it; do not
   execute Python yourself until the user confirms.
 

@@ -25,7 +25,7 @@ You are not a user-facing slash command; you are invoked by the scaffold agent. 
 ## Execution Mode (offline | online)
 
 Layout work accepts an optional execution-mode token `offline` or `online`,
-carried through from the invoking command (`/book <bookname> layout <count>
+carried through from the invoking command (`/book layout <bookname> <count>
 <form> [offline|online]`, or the scaffold agent's delegation). It is resolved in
 this order and must never be treated as a count, form, gist, or prose:
 
@@ -35,7 +35,7 @@ this order and must never be treated as a count, form, gist, or prose:
 
 | Mode | Behavior |
 |------|----------|
-| `offline` | **Display, don't execute.** Resolve the exact `python tools/book.py <bookname> layout ...` command, present it, and ask "go / don't go" before running. |
+| `offline` | **Display, don't execute.** Resolve the exact `python tools/book.py layout <bookname> ...` command, present it, and ask "go / don't go" before running. |
 | `online` | **Agentic — no Python.** The agent performs the layout itself through direct file reads/writes (rewrite `storyline.md`, derive `book.json`, seed `progress.json`); it never shells out to `python tools/book.py` for the layout loop. |
 
 ## Invocation
@@ -54,7 +54,7 @@ This agent is invoked by the scaffold agent in two places:
 1. The scaffold agent has verified the book plan gate (`workspaces/backlog/<bookname>/book.json` exists).
 2. The layout skill has **not** yet been invoked.
 
-If the book plan is missing, do not proceed — report the missing book plan and instruct the caller to run `/book <bookname> init [<preset>]` first.
+If the book plan is missing, do not proceed — report the missing book plan and instruct the caller to run `/book init <bookname> [<preset>]` first.
 
 ## What to Read (in order)
 
