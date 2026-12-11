@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "The sensory experience of the oil transition viewed from a third-person perspective (the food itself).",
-      "Focusing on the dialectical relationship between 'hot' (আঁচ) and 'cold/neutral' (শীতলতা), using physical temperature shifts as metaphor.",
-      "A rapid montage sequence alternating between the aggressive, vibrant color palette of mustard oil vs. the flat greys and whites of imported oil."
-    ],
-    "story_options": [
-      "Setting: A specific street corner where foreign vendors sell generic snacks; Desire: To smell one drop of genuine *sorsher tel* rising from a hidden source; Obstacle: The surrounding cacophony drowning out any olfactory clue; Turn: 'I' realize the scent must be conjured internally, not found externally.",
-      "Setting: A dimly lit, solitary kitchen workspace after midnight; Desire: To recreate the specific sound of *tala* hitting oil in rhythmic succession; Obstacle: Modern cookware lacks the necessary patina and resonance of old brass/iron; Turn: The memory manifests as a phantom vibration felt through the counter.",
-      "Setting: Standing near a port or border, where spices are being unloaded; Desire: To catch an authentic whiff of spice bloom trapped within cargo; Obstacle: Industrial fumes overwhelming any delicate aroma; Turn: The traveler recognizes that authenticity is not in the object, but in the *intention* to remember."
-    ],
-    "subject_rotations": [
-      "Treating oil as a measure of cultural 'density'—high density (mustard) vs. low density (neutral).",
-      "Exploring the difference between 'cooking medium' and 'memory carrier' within the context of fat.",
-      "Analyzing the concept of flavor loss not as decay, but as *translation error* in a culinary language."
-    ],
-    "sensory_details": [
-      "The sharp, almost stinging sensation on the nostrils upon inhaling hot mustard oil vapor.",
-      "The slick, uniform glide of neutral oil across an unseasoned surface.",
-      "The specific warmth (উষ্ণতা) that radiates from newly heated ghee versus modern refined oils."
-    ],
-    "research_questions": [
-      "What archaic Bengali vocabulary describes the pungent quality (*teekha*) unique to high-quality *sorsher tel* in a way that differentiates it from general 'sharpness'?",
-      "How can word stress and syllable count be manipulated in Bengali poetry to mimic the rush of an intense, brief aroma versus a slow, pervasive one?"
-    ],
-    "structural_variants": [
-      "A cyclical structure where Segment 8 forces a return not just to the beginning (Segment 1), but to the state before the migration began.",
-      "An escalating intensity: starting with subtle notes in Segments 1-3, moving into emotional dissonance in Segments 4-6, and concluding with philosophical resignation in 7-8."
-    ],
-    "unused_angles": [
-      "The physical geography of where different types of cooking oil are historically harvested or refined (linking soil/climate to flavor).",
-      "Comparing the required skill set for grinding spices by hand vs. using a modern electric grinder—the loss of human mediation."
-    ],
-    "variety_note": "This chapter shifts focus from the object's transformation in transit (neighboring chapters) to the *medium* itself—the cooking oil—as the primary carrier and casualty of cultural displacement, providing an intensified sensory contrast."
-  },
   "draft": {
     "sha256": "779bbe5accd67ebaa2d139bfc5657ca58c420f9b9cc7511298bf57ffb1a793ba",
     "written_at": "2026-11-16T21:19:18.054785+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The volta where the speaker realizes that trying to replicate the *smell* perfectly is impossible because scent, unlike taste, is rooted in environmental memory (weather, home sounds) not just chemical compounds.",
+      "Framing the narrative through a cyclical motion: starting with the final oil residue and tracing its molecular path backward to the initial mustard seed crushing sound, only to find that pathway broken at the 'border' of flavor recognition.",
+      "Shifting perspective entirely into the *oil itself*—treating it as an entity that carries memory; how does it feel trapped between two incompatible chemical realities (Mustard vs. Neutral Oil)?"
+    ],
+    "story_options": [
+      "Setting: A dimly lit, industrial-style flat kitchen in a foreign city; Desire: To find the *exact* degree of heat (*achh*) that makes the mustard seeds pop with nostalgic violence; Obstacle: The modern stove's calibrated, predictable flame.",
+      "Setting: Beside an old, cracked travel bag containing heirloom spices; Desire: To force the dormant, non-active fat in the sealed container to momentarily emit the original 'jorbana'/earthy scent of home; Obstacle: The sealing mechanism that preserves inertia.",
+      "Setting: Standing before a large metal *tawa* coated with two distinct residues (Mustard vs. Neutral); Desire: To visually map the chemical boundary between the two fats, treating it as a symbolic geopolitical fault line on the surface of memory."
+    ],
+    "subject_rotations": [
+      "Focusing less on the sensory description and more on the *socio-economic* power dynamic inherent in ingredient substitution—how global supply chains dictate nostalgic erosion.",
+      "Treating 'oil' not as a carrier, but as an active protagonist that judges the quality of memory it absorbs; is one oil purer/more 'honorable' than the other?",
+      "An academic meditation presented poetically: deconstructing the chemical composition of mustard oils versus refined seed oils to demonstrate how science fails to capture emotional depth."
+    ],
+    "sensory_details": [
+      "Sight: The sharp, yellow-ochre stain of authentic mustard oil contrasted against the dull, colorless grey sheen of processed cooking fat on metal surfaces.",
+      "Sound: The high-frequency, aggressive *fizz* and *pop* of seeds hitting proper heat versus the low, viscous *glop* sound when neutral fat is heated.",
+      "Touch: The heavy, almost syrupy viscosity ('adhik gurth') of mustard oil residue versus the slick, non-gripping slipperiness of modern substitutes."
+    ],
+    "research_questions": [
+      "What archaic Bengali culinary vocabulary best describes a flavor that exists in memory but not on the tongue?",
+      "Can I find poetic precedents where chemical degradation (like oxidation) is used metaphorically to describe cultural loss, matching the required diction?"
+    ],
+    "structural_variants": [
+      "A heavily fragmented structure wherein each line begins with a sensory trigger ('Jhal...', 'Shital...'), followed by a single word abstraction.",
+      "Starting the poem entirely from the perspective of the *utensil* (koraai/tawa), observing the residue change over time."
+    ],
+    "unused_angles": [
+      "A direct confrontation between the consumer's scientific understanding of lipids versus their inherited, instinctual knowledge of flavor.",
+      "Exploring the concept of 'flavor debt'—the cultural cost incurred every time a foreign oil is used instead of the traditional one."
+    ],
+    "variety_note": "This chapter deliberately deepens the theme established in earlier sections by isolating the *medium* (oil) as the primary vector for thematic erosion, moving beyond mere ingredient substitution to explore its symbolic weight against memory."
   }
 }

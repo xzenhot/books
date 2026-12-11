@@ -76,43 +76,45 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "উপাদানগুলোর পারস্পরিক ক্রিয়াকে একটি রাসায়নিক সমীকরণের দার্শনিক রূপে উপস্থাপন করা (Ingredient-as-Equation)",
-      "ভাজার উষ্ণতার বিপরীতে ঘরের শীতল কাঠামোর মধ্যেকার মানসিক দ্বন্দ্বর উপর জোর দেওয়া",
-      "আলুর পুরের 'নিঃশব্দে থাকা ইতিহাস'কে প্রধান চরিত্র হিসেবে প্রতিষ্ঠা করা, যেখানে স্বাদ হলো সেই ইতিহাসের গোপন নথি।"
-    ],
-    "story_options": [
-      "একটি ঠান্ডা তাওয়ার ওপর সদ্য তৈরি সিঙ্গাড়া রাখা আছে; আমি স্থির হয়ে দেখি তার সোনালী আবরণ কীভাবে পারিপার্শ্বিকের অচেনা আলো শুষছে এবং কেমন যেন 'ব্যর্থতার' পূর্বাভাস দিচ্ছে।",
-      "রান্নাঘরের একটি ভাঙা বাসন বা কড়াইর দিকে দৃষ্টিপাত—যা সেই আদিম ভাজার প্রতিটি স্পন্দন নীরবে ধারণ করে রেখেছে; আমি হাত দিয়ে আলতো করে তা ছুঁই, যেন অতীতকে স্পর্শ করতে পারি।",
-      "আমি নিজেই নিজেকে একটি 'অর্ধেক খাওয়া খোলস' হিসেবে কল্পনা করি—সম্পূর্ণ না হলেও তার গন্ধ এখনও শক্তিশালী; এই অসম্পূর্ণতাই বর্তমানের প্রতীক হয়ে ওঠে।"
-    ],
-    "subject_rotations": [
-      "এই পর্বটিকে সম্পূর্ণরূপে ভাজার শব্দের (শব্দ-চিত্রায়ন) ওপর ভিত্তি করে লেখা, যেখানে স্বাদের বিবরণ গৌণ থাকবে।",
-      "সিঙ্গাড়া তৈরি করার প্রক্রিয়াকে একটি 'স্মৃতি তৈরির কারিগরী প্রক্রিয়া' হিসেবে দেখানো এবং প্রতিটি পদক্ষেপকে পূর্বপুরুষদের নির্দেশনার অংশ হিসেবে চিত্রিত করা।",
-      "উপাদানগুলির (তেল, মশলা, আলু) মধ্যে অভ্যন্তরীণ কথোপকথন ঘটানো—যেন তারা নিজেদের পরিচিতির নিখুঁত বর্ণনা দিচ্ছে।"
-    ],
-    "sensory_details": [
-      "সরিষার তেলের ভাপের তীব্র ঝাঁঝালো ঘ্রাণ যা নাকে ঢুকে মস্তিষ্কের গভীরতম অংশে জমাট বাঁধছে।",
-      "গরম তেলে খোলসের গায়ে পড়ার সময় সৃষ্ট ক্ষুদ্র, স্ফুরণশীল 'খচখচ' শব্দটির তীক্ষ্ণতা।"
-    ],
-    "research_questions": [
-      "বাংলা সাহিত্যে খাদ্যের প্রতীকী ব্যবহার (স্বাদ ও স্মৃতি) কীভাবে নব্য-আধুনিক দৃষ্টিভঙ্গি গ্রহণ করেছে?",
-      "তৎসম বা পুরানো বাংলা শব্দের ব্যবহার করে কিভাবে ইন্দ্রিয়গ্রাহ্য বর্ণনাকে দার্শনিক স্তরে উন্নীত করা যায়?"
-    ],
-    "structural_variants": [
-      "একটি একক, দীর্ঘ প্রবাহমান পংক্তি কাঠামো (Prose Poem) অনুসরণ করা যেখানে লাইনের ভাঙন কেবল শ্বাস-প্রশ্বাসের জন্য ব্যবহৃত হয়।",
-      "প্রতিটি উপাদান (তেল, মশলা, আলু) আলাদা স্তবক আকারে বর্ণনা করা এবং শেষে তাদের মিলনকে একটি চূড়ান্ত 'বিস্ফোরণ'-এর মতো উপস্থাপন করা।"
-    ],
-    "unused_angles": [
-      "সিঙ্গাড়ার ভেতরের আলুর গঠন কেমনভাবে সময়ের সাথে পরিবর্তিত হয়—এটি ভবিষ্যতের অধ্যায়ের জন্য সংরক্ষিত (পুর/সত্তা পরিবর্তন)।",
-      "'অদৃশ্য প্রাচীর' কীভাবে বাইরের পরিবেশকে প্রভাবিত করে না, বরং তার অস্তিত্বই একটি অভ্যন্তরীণ বিচ্ছিন্নতা সৃষ্টি করে (এই পর্বের মূল ফোকাস ঘরোয়া উষ্ণতা হওয়া উচিত)।"
-    ],
-    "variety_note": "পূর্ববর্তী অধ্যায়গুলোর তুলনায় এই সূচনাটি সম্পূর্ণভাবে 'গঠন ও স্থায়িত্ব'-এর উপর আলোকপাত করছে; এটি এখনও সেই স্বাদের পরিপূর্ণতাকে প্রতিষ্ঠা করছে, যা পরবর্তীকালে ভাঙতে চলেছে।"
-  },
   "draft": {
     "sha256": "9be5ae31500914b773ab73369c58777d7895c6a72a5c81b22ddeae61dfc0d187",
     "written_at": "2026-11-16T19:15:44.931906+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Focusing the entire segment solely on thermodynamics: how heat, oil absorption, and evaporation create a transient structure of flavor.",
+      "The 'I' as an observer who is simultaneously part of the process—the hand that dips the pastry in the hot ghee/oil, becoming inextricably linked to its material state.",
+      "Employing synesthesia by describing taste using strictly visual language (e.g., the spice blend having a specific 'ochre saturation')."
+    ],
+    "story_options": [
+      "Setting: The rim of the *koraai* (wok); Desire: To capture the precise sound frequency of the oil beginning to bubble; Obstacle: The ambient noise outside threatening to distort this fragile resonance.",
+      "Setting: A specific, aged piece of wooden counter in the kitchen; Desire: For the wood itself to retain the memory of the first few batches' heat signature; Obstacle: The modern tools replacing traditional implements that carry no historical warmth.",
+      "Setting: Immediately after removing a fresh batch from the oil and placing it on a cooling rack made of woven bamboo (a specific domestic detail); Desire: To arrest its state before any microscopic cooling change alters its integrity; Obstacle: The inevitable atmospheric pressure changing within the enclosed room."
+    ],
+    "subject_rotations": [
+      "Treating the process as alchemical—the transformation of mundane ingredients into a highly codified cultural artifact.",
+      "Shifting focus from *smell* to *texture*—specifically, the initial snap of the crust before it softens upon biting.",
+      "Framing the entire chapter not around taste memory, but around structural integrity: how perfectly aligned are the components before collapse?"
+    ],
+    "sensory_details": [
+      "Visual: The precise hue of saffron bleeding into the oil droplets as they first hit the hot surface.",
+      "Auditory: A high-pitched, sustained 'hiss' unique to mustard oil when it reaches its peak temperature in a specific type of pan.",
+      "Tactile: The slight resistance or stiffening felt on the dough immediately after being withdrawn from the heat."
+    ],
+    "research_questions": [
+      "What is the accepted poetic rendering for 'perfect state' in Bengali, avoiding purely religious or overly solemn diction?",
+      "Can I find vocabulary that describes an aroma as having a measurable 'density' within the enclosed kitchen space?"
+    ],
+    "structural_variants": [
+      "A slow-motion stanza structure where each line details one atomic interaction (oil/dough contact, spice bloom).",
+      "Using imperative commands directed at the ingredients themselves—as if directing an orchestra of domestic elements.",
+      "Alternating between ultra-close macro descriptions (a grain of salt) and wide environmental shots (the whole kitchen)."
+    ],
+    "unused_angles": [
+      "A specific focus on the *shadow* cast by the steaming food, positioning it as a tangible anchor to Bengal.",
+      "The fleeting moment where the cook briefly pauses, overwhelmed by sensory perfection before resuming work."
+    ],
+    "variety_note": "This chapter anchors the piece firmly in domestic ritual and absolute origin—it is the antithesis of the subsequent explorations into displacement; it establishes the flawless 'before' state for contrast against all future loss."
   }
 }

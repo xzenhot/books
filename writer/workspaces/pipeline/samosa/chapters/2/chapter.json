@@ -76,44 +76,43 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "The object as a pivot: Focusing entirely on a single, small token (e.g., a cracked piece of dried spice residue from the journey) that embodies all lost essence.",
-      "Shifting perspective to an inanimate object (the dust/wind itself) narrating its encounter with the residual flavor memory.",
-      "Framing the entire experience as a failed attempt at cartography—trying to map back the taste onto the original geography."
-    ],
-    "story_options": [
-      "Setting: A dimly lit, generic transport station; Desire: To find one single lingering scent of mustard oil; Obstacle: The overwhelming smell of diesel and industrial grime; Turn: Recognizing that the absence of odor *is* the defining new flavor.",
-      "Setting: A desolate stretch of border road (metaphorical); Desire: To re-calibrate the tongue to a 'home dialect' of taste; Obstacle: Constant bombardment by loud, unfamiliar city sounds; Turn: Accepting the noise as a permanent companion to the quiet memory.",
-      "Setting: Inside an old suitcase/bag; Desire: The bag itself to hold enough residual warmth from Bengal; Obstacle: The cold humidity of the new locale seeping through the seams; Turn: The realization that the bag is now merely a container for dried, flavorless remnants."
-    ],
-    "subject_rotations": [
-      "Focusing purely on the texture (খোলস/skin) as the only reliable constant while everything else deteriorates.",
-      "Treating the 'taste' not as absence, but as an overpowering phantom sensation that distorts perception of reality around it.",
-      "Investigating the physical mechanisms—the tongue/teeth—as corrupted receptors failing to translate old signals."
-    ],
-    "sensory_details": [
-      "The specific metallic tang on the lips after inhaling industrial exhaust, juxtaposed with the imagined sweetness of cardamom.",
-      "The grainy grit (dhul) feeling lodged beneath the fingernails from a journey too long and dry.",
-      "A low-frequency drone or hum from unfamiliar machinery that vibrates in the chest cavity rather than being heard."
-    ],
-    "research_questions": [
-      "How can I phrase the transition from the specific 'sorsher tel' (mustard oil) scent to a generalized, odorless 'departure' without resorting to cliché?",
-      "What is the precise vocabulary in Bangla/Tatsama that conveys flavor loss as an architectural or structural failure?"
-    ],
-    "structural_variants": [
-      "Employing stanzas that cyclically return to the physical action of swallowing/chewing, while the mental landscape shifts outwards.",
-      "A deliberately fragmented structure where each segment uses a distinct meter (though maintaining thematic unity), reflecting shattered recollection."
-    ],
-    "unused_angles": [
-      "The role of light itself—how the foreign sunlight is harsher and less nuanced than the diffused light in Bengali homes.",
-      "Exploration of 'hunger' not as physical need, but as a chronic ontological state induced by memory displacement."
-    ],
-    "variety_note": "Where Chapter 1 focused on the perfect composition at home (the start), this chapter shifts to the disintegration process during transit and arrival; it is defined by absence rather than presence."
-  },
   "draft": {
     "sha256": "af812b654ccdac76cc65ce9f4106b7f30ae6f297d23314dd72f8c67c2c4d6015",
     "written_at": "2026-11-16T19:18:48.608702+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The poem insists on a silence where the reader expects a statement, focusing only on the ambient *lack* of scent rather than detailing what is present.",
+      "Framing the journey not as travel between two points, but as an internal migration within one’s own memory map.",
+      "Shifting perspective entirely to the act of swallowing—the momentary containment of foreignness before it dissipates."
+    ],
+    "story_options": [
+      "Setting: A sparsely furnished apartment window facing a grey industrial expanse; Desire: To catch a phantom scent trace blowing from an unseen, distant Bengali farm; Obstacle: The air is too heavy with petroleum vapor.",
+      "Setting: Crossing the border marker line (metaphorical or literal); Desire: For the familiar texture of the soil beneath the feet to instantaneously shift back to Bengal’s loam; Obstacle: The new pavement feels unnaturally hard and sterile.",
+      "Setting: At a roadside stall where generic, mass-produced snacks are sold; Desire: To find one single element—a grain of turmeric dust—that carries the precise memory of the old *koraai* oil bath; Obstacle: Every ingredient seems diluted by industrial process."
+    ],
+    "subject_rotations": [
+      "Treating 'distance' not as space, but as a chronological gap where certain sensory memories are permanently archived out of reach.",
+      "Focusing solely on the acoustic dissonance of arrival—the soundscape of the new place actively drowning out internal Bengali auditory cues.",
+      "Analyzing the physical sensation of dehydration/thirst as an emotional metaphor for longing."
+    ],
+    "sensory_details": [
+      "A brittle, dry crackle underfoot from unfamiliar gravel instead of soft earth.",
+      "The metallic tang in the air that catches in the back of the throat like burnt iron."
+    ],
+    "research_questions": [
+      "What specific non-place geography can be evoked using only terms related to urban blight or vast emptiness, staying within Bengali diction?",
+      "How can I articulate a flavor deficit without resorting to abstract metaphors of 'missingness'?"
+    ],
+    "structural_variants": [
+      "A cyclical structure where the poem begins and ends with a sound of heavy, labored breathing, punctuated by brief, sharp descriptions.",
+      "Alternating stanzas: one describing physical travel (movement, vibration); the next focusing on internal physiological reaction to foreign stimuli."
+    ],
+    "unused_angles": [
+      "Deep dive into the political implications of 'border' not as a line on a map, but as an osmotic membrane that fails.",
+      "A sudden appearance of a single item—a crumpled jute bag from Bengal—and its immediate dissolution upon being held in the new environment."
+    ],
+    "variety_note": "Unlike Chapter 1 which was steeped in domestic heat and flavor precision, this chapter emphasizes coldness, vast empty space, and sensory negation (what is absent)."
   }
 }

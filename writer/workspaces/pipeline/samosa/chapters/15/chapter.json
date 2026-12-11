@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Speaking to a non-human entity (like the cold metal of an unfamiliar serving plate) about the impossibility of replicating flavor.",
-      "Framing the sensory experience around the shift from artificial light in the foreign market to natural, fading daylight/moonlight as memory strengthens or dissolves.",
-      "Using the 'I' perspective but shifting focus internally—from physical hunger pangs to a more abstract ache in the temporal sense (time itself feeling incomplete)."
-    ],
-    "story_options": [
-      "Setting: A starkly lit, late-night street corner where vendors hawk their goods; Desire: To whisper the recipe's specific measurement of ghee into the steam rising off another vendor's oil; Obstacle: The indifferent rush of passing strangers who do not share this memory.",
-      "Setting: Sitting alone near a window as twilight bleeds over the urban landscape; Desire: For the memory of 'দিদা'-র হাতের মাপ to become palpably real, something one could reach out and touch; Obstacle: The encroaching darkness that absorbs all specific aroma into generalized smog.",
-      "Setting: Inside an empty travel bag packed after a long journey; Desire: To find a single spice particle from the original preparation, which acts as a 'key' to unlock the lost taste; Obstacle: The dust of transit has settled over everything, rendering every particle inert."
-    ],
-    "subject_rotations": [
-      "Focusing on the *sound* associated with the perfect bite—the crisp snap versus the dull chew in a different setting.",
-      "Treating the lingering taste not as sadness, but as a kind of internalized, gentle rebellion against assimilation.",
-      "Exploring the idea that the 'ultimate flavor' is perhaps not achieved by eating, but by remembering the moment *before* it was consumed."
-    ],
-    "sensory_details": [
-      "The brittle sound of flaky dough shattering under pressure in a silent room.",
-      "The faint, lingering metallic scent of old street lamp oil mixing with phantom mustard seed aroma.",
-      "The cool, smooth resistance of the exterior shell against an open palm."
-    ],
-    "research_questions": [
-      "How can the cadence mimic both the sharp 'snap' of frying and the slow, dragging rhythm of melancholic recollection?",
-      "What specific archaic Bengali descriptor perfectly captures the simultaneous existence of yearning and satiation?"
-    ],
-    "structural_variants": [
-      "A strict adherence to an AABB CCDD rhyme-like structure (in sound/rhythm) even if the diction is complex.",
-      "An intentional fragmentation where each segment ends with a single, repeated onomatopoeic word related to cooking ('চট', 'ভাজা', 'গোঁস')."
-    ],
-    "unused_angles": [
-      "A comparison between the physical texture of the pastry and the political fragility of cultural borders.",
-      "Introducing a brief motif of light reflection off oil droplets, suggesting momentary clarity before diffusion."
-    ],
-    "variety_note": "This chapter shifts focus from the journey/material transformation (previous chapters) to the internal aftermath—the philosophical residue left after consumption, using silence and memory as its primary substance."
-  },
   "draft": {
     "sha256": "b35115a3c0b029057e0a7863ac5e543c0995a296bc89c463f8553b92a5b0c4b8",
     "written_at": "2026-11-16T19:44:13.076378+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Framing the residual taste not as a memory of flavor, but as an unrecognized dialect spoken only by the nerves.",
+      "Focusing on the texture of 'emptiness' in the mouth after eating—a tactile vacuum that actively resists modern satiety.",
+      "The speaker becoming a reluctant custodian of flavors past, viewing his palate itself as a fragile museum exhibit."
+    ],
+    "story_options": [
+      "Setting: Deep into the pre-dawn hours, alone by a cold stove (or its stand-in); Desire: To conjure not the food, but the *ritual* of making it—the specific scraping sound on an aged metal surface; Obstacle: The modern, sterile environment refusing to accommodate such ancient ceremony; Turn: A single drop of memory oil somehow stains the contemporary countertop.",
+      "Setting: At a bus stop just before dawn in a strange city (a threshold space); Desire: To catch sight of another person with a similar vacant expression while eating their food; Obstacle: The universal facade of indifference among strangers masking shared grief; Turn: That stranger momentarily offers the speaker a recognizable, unspoken nod.",
+      "Setting: Staring at the cross-section of dried dough left from previous attempts (a geological study); Desire: To find within the crystallized starch some perfect micro-pattern matching an ancestral village's landscape; Obstacle: The harsh, unforgiving clarity of industrial light revealing only imperfections; Turn: A subtle vibration, perhaps a tremor in the ground, seems to resonate with a forgotten sizzle."
+    ],
+    "subject_rotations": [
+      "Shifting focus from the *loss* of taste to the active, internal *labor* required to maintain the memory against cultural entropy.",
+      "Treating the residual sensation as a form of passive resistance—a quiet refusal by the body to fully integrate into the new place.",
+      "Personifying the gap between expectation and reality: the final moments are fought not with nostalgia, but with fierce, silent negotiation."
+    ],
+    "sensory_details": [
+      "Sound: The faint, irregular *thump* of a distant city mechanism that mimics the rhythm of hand-rolling dough.",
+      "Sight: The way the meager light catches the subtle oil film on the inner rim of a ceramic dish after consumption, mimicking a faded river sheen.",
+      "Touch: The phantom coolness spreading across the tongue even when expecting warmth."
+    ],
+    "research_questions": [
+      "How does one articulate 'deep-seated yearning' in Bengali diction that avoids becoming mere dramatic complaint?",
+      "What is the optimal cadence to suggest a nocturnal, overheard quality of speech (night-voice) without sacrificing poetic force?"
+    ],
+    "structural_variants": [
+      "A spiraling structure where each segment briefly revisits a core image from Segment 1, but with increasingly distorted semantic weight.",
+      "Alternating between the first-person 'I' experiencing hunger and the second-person address to the memory itself ('You who cooked it')."
+    ],
+    "unused_angles": [
+      "A detailed meditation on how digital connectivity (WhatsApp/phone calls) actively *inhibits* the authentic transmission of deep, untranslatable flavors.",
+      "Exploring the concept of 'culinary inheritance' when the recipes themselves become corrupted or illegible over time."
+    ],
+    "variety_note": "Unlike earlier chapters focusing on process or distance, this chapter is purely internal—it explores the aftermath: the silent residue left behind after the sensory event concludes."
   }
 }

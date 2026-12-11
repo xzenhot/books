@@ -76,44 +76,43 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "The speaker speaks to a non-existent entity—the ancestral hands that mixed the original dough, forcing an unheard reply.",
-      "The focus shifts entirely onto a single, tangible remnant (e.g., a tiny flake of spice stuck in the seam) as the sole proxy for the lost essence.",
-      "Adopting the voice of the *teel* or plate itself—an inanimate object that has witnessed the consumption and retains the lingering trace."
-    ],
-    "story_options": [
-      "Setting: A worn, cold steel *tawa* in a modern kitchen; Desire: To coax the phantom warmth back into it by remembering the specific heat of Bengal's afternoon sun; Obstacle: The uniformity of current stovetops.",
-      "Setting: Leaning against a stark concrete pillar in an unfamiliar transit area; Desire: For the brief shadow that falls across the surface to perfectly capture the geometric imperfection of home-made crust; Obstacle: Blinding, indifferent urban lighting.",
-      "Setting: Holding one discarded wrapper/paper segment after consumption; Desire: To find within its creases a map leading back to a specific scent or sound from Bengal; Obstacle: The paper having become chemically inert in the new environment."
-    ],
-    "subject_rotations": [
-      "Treating the 'void' not as absence, but as potential—the space where all lost possibilities of flavor reside.",
-      "Analyzing the act of swallowing this final taste-ghost as a ritualistic offering to memory itself.",
-      "Shifting focus from *what* is missing (taste/smell) to *how* the self has been altered by the constant state of seeking."
-    ],
-    "sensory_details": [
-      "The sensation of fine, dry powder residue—like crumbled earth—on the tongue after the oil coating has dissipated.",
-      "A deep, internal chill that seems disproportionate to the ambient temperature, signifying emotional lack.",
-      "The brittle snap of the husk against the molars in a way that sounds 'wrong' compared to the soft crunch expected."
-    ],
-    "research_questions": [
-      "What specific Bengali verb exists to describe the lingering flavor sensation that is neither wholly present nor entirely gone?",
-      "How can I utilize diction related to physical erosion or decay (e.g., rust, crumbling) metaphorically applied to memory?"
-    ],
-    "structural_variants": [
-      "A descent structure: starting vast and expansive (the whole missing life), shrinking down to the infinitesimal point of residue on the tongue.",
-      "An oscillating structure: rapidly alternating between a dense, high-register reflection on cultural loss and starkly simple, low-register descriptions of the physical aftermath."
-    ],
-    "unused_angles": [
-      "The possibility that the void itself is what becomes the new 'taste'—a purely existential flavor.",
-      "Using highly specific culinary terminology from Bengali to describe a generic absence (e.g., naming an intangible sensation after a forgotten spice blend)."
-    ],
-    "variety_note": "Unlike earlier chapters focused on external market chaos, this chapter plunges entirely inward, using the remnants of the food item as a catalyst for intense psychological archaeology."
-  },
   "draft": {
     "sha256": "ca34ed4ba86c57e9b88cc1a243a8860eaaf32a0d77cf41442e3150ff05d53d44",
     "written_at": "2026-11-16T21:00:10.375719+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The 'unnamed essence': Focusing the entire chapter on a residual, unidentifiable flavor or texture that defies description, making the *absence* of name the primary subject.",
+      "Acoustic haunting: Utilizing a single, subtle sound (e.g., the quiet sizzle of fat when cooling) as an obsessive leitmotif throughout all segments to represent cyclical memory.",
+      "The materiality of 'nothingness': Treating the void left by consumption not as emptiness, but as a physically dense substance—a compressed geography that remains in the mouth."
+    ],
+    "story_options": [
+      "Setting: A deserted kitchen counter in an unfamiliar city apartment; Desire: The speaker attempts to isolate and trap the spectral aroma of mustard oil using only thin cloth barriers; Obstacle: Every attempt results in only generic chemical smells.",
+      "Setting: An old photograph of a village hearth (a memory trigger); Desire: To project the warmth and flavor of that single image onto the cool, metallic surface of a modern steel plate; Obstacle: The photographic light fails to carry the heat/flavor.",
+      "Setting: A quiet moment before sleep, staring at the residue on one's own tongue; Desire: The speaker mentally reconstructs the precise firing temperature ('আঁচ') required for that flavor; Obstacle: The memory of the exact temperature is perpetually fuzzy and contradictory."
+    ],
+    "subject_rotations": [
+      "Treating the lingering taste as a form of quiet resistance—a stubborn biological insistence against cultural erasure.",
+      "Focusing on the 'weight' or *ভর* (bhor) of memory, not just its flavor profile; how nostalgia manifests physically in the body after eating.",
+      "Exploring the metaphysical idea that identity is less about what one consumes and more about what remains un-consumed—the potential held in suspension."
+    ],
+    "sensory_details": [
+      "Taste: A phantom sensation of burnt sugar clinging subtly to the back palate, unrelated to anything eaten.",
+      "Sound: The near-silent, high-frequency *whine* associated with extreme concentration or sensory overload, replacing the expected crunch.",
+      "Sight: How microscopic oil droplets refract ambient light into colors that do not belong in the original cooking environment."
+    ],
+    "research_questions": [
+      "How can Bengali phonetic structure be utilized to imply a lingering, unspoken flavor profile without resorting to direct descriptive nouns?"
+    ],
+    "structural_variants": [
+      "Employing heavy anaphora across segments to build repetitive psychological pressure on the residual taste.",
+      "Structuring segments as nested questions and answers—where the answer always leads back to the initial, unanswerable question of essence."
+    ],
+    "unused_angles": [
+      "A detailed meditation on the geometry of silence immediately following a loud sensory event (like frying).",
+      "Using the concept of 'time dilation' within memory—how a single bite stretches into an eternity of anticipation/recollection."
+    ],
+    "variety_note": "Unlike segments focused on market noise or physical packaging, this chapter dwells entirely in the post-consumption vacuum; it is dedicated to the philosophical weight of what *remains* after the food has vanished."
   }
 }

@@ -77,47 +77,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "The speaker speaks directly to the absent hand that first fried the original সিঙ্গাড়া, asking if it remembers the specific humidity of Bengal's air.",
-      "Framing the final taste as a kind of 'emotional density'—how intense feeling can crystallize into a non-chemical residue on the palate.",
-      "The narrative employs strict rhythmic repetition (a litany) concerning the texture of the imperfectly crisp shell, making that physical failure itself the poem’s central, unchanging truth."
-    ],
-    "story_options": [
-      "Setting: A worn ceramic plate left half-empty on a foreign table; Desire: To recapture the precise moment before the final bite, where 'আকাঙ্ক্ষা' peaked against material absence; Obstacle: The encroaching grey uniformity of modern dining landscapes.",
-      "Setting: Near a window catching weak morning light in an unfamiliar city apartment; Desire: For the *dhul* (dust) particles collected on the sill to carry the scent profile of home; Obstacle: The inability to distinguish between dust and flavor residue.",
-      "Setting: In a quiet moment after finishing a packet, with only a faint wrapper crease remaining; Desire: To find a single spot where the original সরিষার তেল smell resists dilution by foreign cooking odors; Obstacle: The overpowering ambient smells of the local street market."
-    ],
-    "subject_rotations": [
-      "Treating the flavor memory as an inherited, almost genetic trait—a phantom taste passed down through generations despite geographical distance.",
-      "Examining the texture ('খোলস') not just visually, but sonically: the difference between a 'crisp' crunch and a hollow, yielding snap in foreign preparation.",
-      "Focusing on 'mudrar ekadhik' (unresolved longing) as a necessary friction; suggesting that this internal tension is what allows the soul to remain recognizably Bengali."
-    ],
-    "sensory_details": [
-      "The dry, almost chalky feeling of residual flour settling against the roof of the mouth.",
-      "A faint warmth that seems trapped *inside* the bones rather than radiating from any external heat source.",
-      "The visual contrast between the uniform golden-brown achieved under pressure versus the uneven, imperfect char marks of 'আঁচ' (heat) at home."
-    ],
-    "research_questions": [
-      "How can I articulate the specific linguistic concept for a sensory memory that is persistently present but never fully realized or tasted?",
-      "What rhythm best mimics the cyclical nature of craving—a pattern of intensification followed by inevitable recession?",
-      "Are there diction choices available in বাংলা to describe an 'untranslated' cultural experience applied to gustatory perception?"
-    ],
-    "structural_variants": [
-      "A form where each segment begins with a variation of 'আমি খুঁজছি...' (I am searching for...) followed by the object sought.",
-      "An interweaving structure where sensory detail from one segment interrupts the philosophical exposition of the next, like flavor flares across thought.",
-      "Employing stark minimalism in certain stanzas, reducing lines to just three words that carry disproportionate weight."
-    ],
-    "unused_angles": [
-      "A direct comparison between the perceived value (market price) and the inherent cultural value of the food item; using economic language abstractly.",
-      "Exploring the role of sleep/wake cycles in flavor memory retrieval—when is the mind most receptive to these phantom tastes?",
-      "Interweaving a specific, forgotten piece of advice given by an elder about spices or frying techniques as a structural motif."
-    ],
-    "variety_note": "Unlike earlier segments which focused on external contrasts (market vs. home), this chapter plunges inward, using the post-consumption void to explore metaphysical states like persistence and cultural inheritance."
-  },
   "draft": {
     "sha256": "bd2d70c644da5ac094e763a705d53aa91dd0c5bc84ffb84cf6ccfed920347348",
     "written_at": "2026-11-16T20:50:35.140613+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Framing the 'unobtainable taste' as a form of necessary, perpetual psychic sustenance—the spiritual energy derived from yearning itself.",
+      "Presenting the speaker not as the consumer experiencing the loss, but as an intermediary archive keeper who guards the *potential* flavor between generations.",
+      "Using the concept of thermodynamic entropy: the fading flavor is the inevitable dispersal of perfect molecular arrangement into chaotic ambient air."
+    ],
+    "story_options": [
+      "Scene Seed: The speaker holds a photograph—not of food, but of an old cooking setup (কড়াই/তাওয়া)—and attempts to mentally overlay the phantom smell onto the still image; Desire: To achieve perfect temporal fusion between sight and scent.",
+      "Scene Seed: An unexpected visitor mentions tasting something 'exactly like that' from decades ago in a foreign land; Obstacle: The speaker immediately dismisses this as coincidence, yet feels a tremor of recognition that defies logic.",
+      "Scene Seed: Focusing intensely on the texture of the *teel* (oil) residue left on their finger after touching an empty container; Desire: To discover if the residual microscopic oil structure still retains any trace element signature of 'sorisha'."
+    ],
+    "subject_rotations": [
+      "Shifting the focus from the final act of eating to the moment *after* deciding not to eat, when the anticipation itself becomes overwhelmingly powerful.",
+      "Treating the memory as a physical entity that moves within the body—a migrating heat or pressure that settles in the diaphragm rather than remaining on the tongue.",
+      "Exploring the notion of 'flavor archaeology': digging through modern sensory input to unearth ancient culinary syntax."
+    ],
+    "sensory_details": [
+      "Sight: The way faint, warm sepia tones bleed into the vision when memory peaks—a visual distortion caused by olfactory recall.",
+      "Sound: A soft, almost subsonic vibration felt in the sternum every time a specific phantom note of deep-fried spice is recalled.",
+      "Touch: The feeling of dry static clinging to the tongue after attempting to summon moisture from nostalgia."
+    ],
+    "research_questions": [
+      "How can Bengali vocabulary be used to describe the 'texture' of memory itself—is it brittle, viscous, or ephemeral?",
+      "Can any existing literary motif (external to this book) successfully map the concept of 'unrecoverable resonance' between two distinct cultural spaces?"
+    ],
+    "structural_variants": [
+      "A highly staccato structure in the early segments, mimicking the sharp, jolting moments of intense flavor recall, gradually dissolving into long, breath-drawn lines.",
+      "Using a recurring leitmotif—a specific Hindi/Urdu word for 'longing' (e.g., *veeraan* or similar)—to anchor each segment while the content shifts entirely."
+    ],
+    "unused_angles": [
+      "A deep dive into how bureaucracy and travel documentation become flavor-blockers, preventing sensory connection across borders.",
+      "Exploring if the act of teaching a child this 'failed' taste is an ultimate form of cultural submission or resistance."
+    ],
+    "variety_note": "This final collection deliberately avoids external conflict (like market chaos) and instead focuses inward, dissecting the metaphysical residue left behind after consumption has ceased, emphasizing profound quietude over narrative action."
   }
 }

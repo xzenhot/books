@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing the narrative entirely on the *molecular* journey of the oil—from raw seed in the field to neutralized vapor on the consumer's tongue, externalizing loss as a chemical failure.",
-      "The voice shifts from 'I' (the diaspora member) to the perspective of the *fat/oil itself*, narrating its forced migration and existential dissonance between two regions.",
-      "Contrasting the oil not just chemically, but temporally: the ancient, slow heat of the Bengali kitchen versus the rapid, standardized heating element of an industrial setting."
-    ],
-    "story_options": [
-      "Setting: A grimy roadside stall in a foreign city; Desire: To find one single packet of mustard seed that retains its ancestral 'zor', Obstacle: The vendor only stocks uniform, pale refined oil.",
-      "Setting: Indoors, tracing the edge of an old tiffin carrier where the residual smell lingers; Desire: To recall the precise *sound* the dripping ghee made against a hot pan back home, Obstacle: Only the dull hum of modern refrigeration remains.",
-      "Setting: The mouth, magnified—the microscopic interaction between foreign lipid molecules and memory receptors; Desire: For one molecule to trigger the full 'taste-memory' cascade, Obstacle: It only triggers vague salinity."
-    ],
-    "subject_rotations": [
-      "Treating 'তেল' (oil) as a proxy for time itself—the traditional slow time versus the compressed time of global logistics.",
-      "Exploring the concept of flavor *as* resistance; how the difference in oil constitutes an active, non-verbal protest against assimilation.",
-      "Framing the entire chapter around temperature gradients: the scorching heat required for true Bengali fry vs. the lower, manageable warmth needed elsewhere."
-    ],
-    "sensory_details": [
-      "Visual: The specific amber luminescence of pure, aged mustard oil contrasted with the colorless sheen of generic vegetable medium.",
-      "Olfactory: A detailed description of the pungent, almost acrid tang that precedes the 'sweet' flavor notes in traditional cooking.",
-      "Tactile: The residue left on the fingers after handling freshly steeped spices mixed into the old fat—a sticky, earthy film."
-    ],
-    "research_questions": [
-      "What is the specific diction in Bengali/Sanskrit that best conveys a 'pithy' or essential flavor quality beyond mere descriptors like 'spicy' or 'sweet'?",
-      "Are there established poetic devices (e.g., metonymy, synecdoche) within Bangla literature used to describe absence in sensory perception?"
-    ],
-    "structural_variants": [
-      "A highly kinetic structure where each segment rapidly shifts between the memory of Bengal and the reality of the foreign environment without a clear turning point.",
-      "Using an epistolary style where letters are exchanged *between* two pots: one old, smoky (Bengal), one new, pristine (Diaspora)."
-    ],
-    "unused_angles": [
-      "An exploration of how different types of commercial packaging subtly signal the industrial replacement of artisanal methods.",
-      "A meditation on silence—the sound of oil *not* frying correctly."
-    ],
-    "variety_note": "While Neighbour 1 focused on nomenclature and memory's word, this chapter fixes firmly onto the foundational ingredient: the medium itself (oil), treating its physical substitution as a primary act of cultural erosion."
-  },
   "draft": {
     "sha256": "9fe6bc9642787056e234a6a1eba0f0972dd36b351622e9d812e4e91f82a088cc",
     "written_at": "2026-11-16T19:27:19.029310+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The 'I' narrates the oil through an almost scientific lens, treating it as a lost chemical compound whose replacement signifies ontological drift.",
+      "Framing the act of heating the foreign oil not as cooking, but as performing a ritualistic sacrifice to dilute memory.",
+      "The shift in oil is narrated entirely from the perspective of the samosa itself—how its 'skin' detects the change in medium and registers existential discomfort."
+    ],
+    "story_options": [
+      "Setting: A kitchen counter late at night, near a cold, foreign stove; Desire: To mix the ancient mustard oil essence into the new neutral fat via sheer mental focus; Obstacle: The physical properties of the oils resist this transubstantiation.",
+      "Setting: Next to an open packet of spices in a marketplace stall; Desire: For the residue on the metal surface to somehow carry the memory imprint of the old Bengali frying process; Obstacle: The overpowering scent of unrelated processed snacks.",
+      "Setting: While peeling back a piece of crust, revealing the interior filling; Desire: To taste not just the potato/spice mix, but the infinitesimal trace of the original oil clinging beneath the surface; Obstacle: The new oil has utterly sealed off that lingering aromatic ghost."
+    ],
+    "subject_rotations": [
+      "Focusing purely on the color spectrum—the deep yellow-gold saturation of mustard oil versus the pale, uniform sheen of industrial frying oils.",
+      "Treating the 'heat' (আঁচ) itself as a mutable entity: how the different cooking mediums change the very nature of transformation and permanence.",
+      "An examination through texture alone—how the specific *crack* or *crunch* differs when fried in oil that lacks the regional character."
+    ],
+    "sensory_details": [
+      "The oily film on a spatula reflecting kitchen light with a deep, turbid amber hue (sight).",
+      "The sharp, metallic prickle against the tongue from the faint residual mustard oils even after frying (taste/touch).",
+      "The specific, low hum of an unfamiliar, non-earthen heating element in the small room (sound)."
+    ],
+    "research_questions": [
+      "Can a distinct chemical marker be associated with regional frying oil blends that persists long enough to evoke strong cultural memory?",
+      "How do high levels of saturated fats from different geographical sources alter human gustatory perception?"
+    ],
+    "structural_variants": [
+      "A fragmented structure where each segment begins and ends with a precise measurement (e.g., 'এক টেবিল চামচ', 'দশ মিলি') that is constantly being invalidated.",
+      "An extended Socratic dialogue between the 'I' and an imagined voice from Bengal, where the entire conversation revolves around describing viscosity."
+    ],
+    "unused_angles": [
+      "The role of imported containers ('packet,' plastic storage) in completely divorcing the oil from its traditional context.",
+      "The contrast between high-quality artisanal spice purchasing (old way) versus bulk commodity purchase (new way)."
+    ],
+    "variety_note": "While neighbour chapters address linguistic or market noise, this piece isolates the fundamental medium—the cooking oil itself—to explore the deepest level of sensory loss."
   }
 }

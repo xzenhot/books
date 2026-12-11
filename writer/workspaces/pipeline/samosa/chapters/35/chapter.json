@@ -76,46 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing strictly on the physical residue: treating the coating of residual oil as a geological stratum layered by travel and change.",
-      "Reframing the 'sweet melancholy' not as sorrow, but as a highly specific form of linguistic pressure—the effort to name something that defies categorization.",
-      "The final line explicitly denying any romantic or wistful conclusion, grounding it in cold, indifferent materiality (e.g., the texture of processed starch)."
-    ],
-    "story_options": [
-      "Setting: A sterile, brightly lit modern pantry; Desire: To find a single grain of rice husk from Bengal hidden amongst imported goods; Obstacle: The sheer volume and homogeny of the new inventory; Turn: Discovering only identical packaging material.",
-      "Setting: Standing in an empty transit hub at 3 AM; Desire: To hear the specific, high-pitched sound of village children laughing while preparing dough; Obstacle: The pervasive white noise of globalized travel announcements; Turn: Realizing that the laughter would have been subsumed by administrative static.",
-      "Setting: Examining a crumpled receipt from a roadside vendor in a foreign city; Desire: To trace the provenance chain—from field to fry pan to wrapper—back to the original spice merchant; Obstacle: The transaction being entirely digital and untraceable; Turn: Finding only an alphanumeric code devoid of sensory data."
-    ],
-    "subject_rotations": [
-      "Treating the flavor decay not as a memory loss, but as a chemical imperative that defies human will.",
-      "Examining the 'I' from the perspective of the wrapper itself—a transient vessel carrying competing smells.",
-      "Focusing on the contrast between the internal *pur* (stuffing) and the external *kholas* (crust), reducing both to pure structural components rather than symbolic ones."
-    ],
-    "sensory_details": [
-      "The sharp, mineral taste left by cheap table salt versus the complex earthen tang of indigenous sea-salt.",
-      "The feeling of dry friction on the tongue from overcooked flour dust that doesn't dissolve cleanly.",
-      "A specific high-frequency metallic whine audible only when chewing in a silent environment."
-    ],
-    "research_questions": [
-      "What specific texture descriptors in Bengali poetry can capture 'persistent, unresolvable lingeringness' without resorting to common metaphors?",
-      "How precisely does the shift from *sorshir tel* aroma to neutral oil influence the olfactory pathways of memory recall?"
-    ],
-    "structural_variants": [
-      "The poem should begin and end with an imperative command directed toward an inanimate object (e.g., 'Listen, Tawa').",
-      "Structure dictated by increasing levels of abstraction: starting with pigment/mass, moving through heat, ending at philosophical negation.",
-      "A strict adherence to a non-traditional meter that mimics the uneven bubbling sound of deep frying."
-    ],
-    "unused_angles": [
-      "Developing a minor character—a vendor who knows the *difference* but cannot articulate it—to serve as an imperfect mirror for 'I'.",
-      "Exploring how bureaucracy (visa stamps, customs forms) mirrors the distortion of flavor in border crossing.",
-      "A brief section where time itself is treated like improperly cooked pastry: yielding too much or not enough."
-    ],
-    "variety_note": "This final chapter pivots from melancholic acceptance toward a highly detached, almost scientific examination of persistence—challenging the romantic tendency to find ultimate meaning in the 'sweet melancholy'."
-  },
   "draft": {
     "sha256": "47c8883dbb4a05c68c027caae36b22ac8b297d6a2340b209d5e4cea9d16aadce",
     "written_at": "2026-11-16T20:40:10.535067+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Framing the 'final taste' not as a single moment, but as an infinitely repeating pattern of slight variations—a fractal flavor.",
+      "The voice shifts from first-person internal reflection ('I') to third-person objective observation of the lingering oil stain on a foreign street surface, giving it existential weight.",
+      "Treating the exhaustion after consuming the final bite not as satiety or emptiness, but as a sudden, profound *clarity*—the only true unfiltered moment in exile."
+    ],
+    "story_options": [
+      "Setting: A cold patch of concrete outside an unassuming market stall; Desire: To isolate the single micro-particle of original ghee flavor clinging to a discarded wrapper; Obstacle: The overwhelming, indifferent bustle of foreign pedestrians.",
+      "Setting: Inside a closed, unused spice tin on a high shelf; Desire: For this vessel to contain the ghost-essence of the first batch made in the ancestral kitch; Obstacle: The metallic scent of modern packaging overpowering the ancient aromatics.",
+      "Setting: A solitary window overlooking concrete sprawl at twilight; Desire: To project an imagined plume of Bengali cooking smoke against the backdrop of industrialized haze; Obstacle: The wind immediately dissipating the projection."
+    ],
+    "subject_rotations": [
+      "Focusing solely on the *negative space* within the filling—the void that resists all foreign matter, thereby defining its authenticity.",
+      "Analyzing the structural integrity of the broken crust under extreme duress (a metaphorical test mirroring societal pressure).",
+      "Treating 'hunger' not as a biological drive, but as an ontological need for temporal alignment with Bengal’s seasonal rhythm."
+    ],
+    "sensory_details": [
+      "Sound: The faint, crystalline *shatter* of dried spice adhering to the palate after swallowing.",
+      "Touch: The surprising slickness remaining on the lips from a very thin layer of foreign cooking oil that never quite heats up properly (a cool film).",
+      "Smell: The specific damp, metallic ozone scent unique to industrial urban landscapes replacing warm spices."
+    ],
+    "research_questions": [
+      "What is the most evocative Bengali descriptor for an absence that feels richly present?",
+      "Can the mandated 10-word average be maintained while consistently prioritizing sonic texture over narrative flow?"
+    ],
+    "structural_variants": [
+      "A cyclical structure where every segment briefly returns to the opening image of 'the lingering scent' before escalating into philosophical abstraction.",
+      "Using an a/b rhyme scheme across stanzas, despite the free-verse mandate, specifically for moments describing textural decay (e.g., dough hardening)."
+    ],
+    "unused_angles": [
+      "Detailed analysis of how the *visual* perfection of the shape is contradicted by its internal energetic failure.",
+      "Exploring the notion that every successful imitation (foreign samosa) becomes a shrine to the original, thus making 'Samosa' an accidental martyr."
+    ],
+    "variety_note": "This chapter moves entirely from sensory immersion into metaphysical inquiry; whereas previous parts detailed the process of loss, this section defines the nature of the enduring spiritual residue that remains."
   }
 }

@@ -11,12 +11,12 @@
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "A direct address to the cooking implement itself (e.g., 'হে তাওয়া' or 'ও কড়াই'), asking it if its memory persists despite the new substance.",
-    "story_option": "A scene where 'I' intentionally over-boil a tiny amount of oil to achieve a momentary chemical flare—a false sensory peak that immediately subsides.",
-    "subject_rotation": "Treating the act of smelling the heated oil as a momentary ritualistic performance rather than an organic experience.",
-    "sensory_detail": "The slick, almost unnatural smoothness of the neutral oil when coating a spoon.",
-    "research_question": "What is the archaic Bengali vocabulary term for 'pungent' or 'sharpness' related specifically to cooking oil that carries more cultural weight than general descriptive words?",
-    "structural_variant": "A highly segmented, almost staccato structure in Segments 1 and 2 to mimic rapid sensory intake vs. slow, dull endurance.",
-    "variety_note": "This chapter focuses intensely inward on a single sensory input—the medium itself (oil)—a precise isolation contrasting with neighbour chapters that address broader market scenes or linguistic failures."
+    "angle": "The oil as a catalyst for ritual disruption: how changing the medium invalidates traditional preparation rites associated with heritage.",
+    "story_option": "setting: A domestic kitchen sink clogged with remnants of both oils, desire: To observe the two immiscible layers—the potent mustard residue fighting against the bland slickness., obstacle: The inability to fully cleanse either oil, symbolizing a permanently unresolved duality in memory and present.",
+    "subject_rotation": "Framing the oil not as an input for flavor, but as a carrier of *dignity*—the mustard oil carries ancestral pride; the neutral oil carries necessary compromise.",
+    "sensory_detail": "Touch: The slick, strangely synthetic coating left by processed cooking oils compared to the heavy, viscous clinginess of authentic *sorsher tel*.",
+    "research_question": "What specific vocabulary exists in Bengali culinary tradition for distinguishing between 'earthy' spice notes carried by oil versus manufactured chemical smells?",
+    "structural_variant": "A segment that begins with the final, exhausted state of the old oil residue on the stove, and works backward through the memory sequence.",
+    "variety_note": "This chapter moves away from the geographical journey (Chapter 2) to focus deeply on a single, localized, tactile sensory detail—the medium of fat itself—to explore cultural displacement."
   }
 }

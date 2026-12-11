@@ -76,45 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing intensely on the geometry of heat distribution within a specific type of foreign stove versus the uneven, organic heat transfer in an earthen hearth.",
-      "Treating spices not as flavor agents but as tiny geological fragments—each one embodying a different soil memory from Bengal.",
-      "Interrogating the concept of 'perfect saturation': when is the oil sufficiently permeated by spice aroma to achieve resonance?"
-    ],
-    "story_options": [
-      "Setting: A counter top, where only three whole cardamom pods remain. Desire: To find a way to perfectly crush them without losing their internal structure. Obstacle: Only a blunt metal tool remains.",
-      "Setting: Near the gas burner of an unfamiliar kitchen range. Desire: The aroma must somehow generate its own localized pocket of Bengal air despite the sterile surroundings. Obstacle: The ventilation system pulls all scent into the exhaust.",
-      "Setting: A half-opened spice jar, dusted with residual oil residue. Desire: To coax a ghost-smell out of the dried fragments using controlled warmth. Obstacle: Any excess heat triggers only acrid burning."
-    ],
-    "subject_rotations": [
-      "Examining 'Mishran' (the blend) as an act of accidental alchemy, rather than intentional craft.",
-      "Shifting focus from *what* is being fried to the metaphysical weight carried by the dry spice mixtures before they ever touch oil.",
-      "Viewing the process entirely backward: starting with the fully flavored Samosa and tracing back the trajectory of its flavor decay through the cooling crust."
-    ],
-    "sensory_details": [
-      "The brittle, papery sound made when a dried bay leaf curls under uneven heat.",
-      "The visual contrast between the dull matte texture of ground chili powder versus the high gloss sheen on perfectly heated cumin seeds.",
-      "The specific metallic tang in the mouth that occurs immediately after the initial spice scent peaks and begins to fade."
-    ],
-    "research_questions": [
-      "What is the accepted term or metaphor in regional Bengali culinary practice for the moment a spice achieves 'full bloom' in hot fat?",
-      "Are there phonetic patterns in classical Bangla prosody that align with the repetitive, rhythmic nature of sautéing spices (e.g., percussive sounds)?"
-    ],
-    "structural_variants": [
-      "A strophic form where each stanza is dominated by one spice's narrative arc before moving to the next.",
-      "A cyclical structure where segments 1 and 8 serve as thematic mirrors, framing an intense central sequence of procedural descriptions.",
-      "Employing a fragmented list structure for the spices themselves (e.g., Cinnamon // Elaichi // Ada), punctuated by bursts of lyrical reflection."
-    ],
-    "unused_angles": [
-      "A deep dive into how 'time' itself slows down or speeds up when one is perfectly focused on a small, repetitive culinary task.",
-      "The role of domestic rituals (cleaning the utensil after frying) as part of maintaining cultural memory."
-    ],
-    "variety_note": "Where earlier chapters dealt with the *result* (the finished product/sensation), this chapter isolates the volatile, critical *process*—the friction between tradition and mechanical reality."
-  },
   "draft": {
     "sha256": "d83842724ca61fa27263689fd681d9c6529828dfaf5b9ed34210c0e119035df1",
     "written_at": "2026-11-16T19:31:33.672466+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Focusing on the *failure* of replication: treating the attempt to recreate the flavor profile as an act of cultural sabotage against tradition.",
+      "The spices as silent witnesses: personifying each spice blend within the dough, giving them a history they are unable to share with the new context.",
+      "A micro-narrative focusing solely on sound—the specific *sizzle* frequency when different spice combinations meet varying heat sources (gas vs. charcoal simulation)."
+    ],
+    "story_options": [
+      "Setting: A dimly lit, unused section of a distant provision store; Desire: To find one single grain of the exact 'কালিমাখা' chili used in Bengal; Obstacle: The local stock is homogenous and lacks any discernible regional signature.",
+      "Setting: In the shadow of an old photograph showing the original cooking hearth; Desire: To mentally overlay the scent profile from that photo onto a modern, sterile frying pan; Obstacle: The modern appliance filters out the required nuance—the smoke vs. steam difference.",
+      "Setting: While meticulously measuring powdered spices against a digital scale (precision); Desire: To find an emotional equivalent for the missing element that cannot be quantified by weight or volume; Obstacle: Realizing this mathematical precision only proves how far away the *feeling* is."
+    ],
+    "subject_rotations": [
+      "Treating 'masala' not as a mix, but as a flawed lexicon—each spice representing a word that no longer exists in modern diasporic speech.",
+      "Focusing on the temporal accumulation of flavor: how the slow burn versus immediate heat dictates whether the memory is sharp or dissolved.",
+      "The contrast between the *visual* perfection of the ground spices (uniformity) and the *inherent* chaos of their origin (natural variation)."
+    ],
+    "sensory_details": [
+      "Sight: The specific way light fractures across the finely ground, dried cumin seeds before frying.",
+      "Sound: The difference between a soft, whispering sizzle (slow infusion) versus a violent pop (over-tempering).",
+      "Touch: The granular abrasion felt when dry cardamom pods are crushed by hand against rough stone."
+    ],
+    "research_questions": [
+      "Does the cultural knowledge required to balance exotic spice profiles change fundamentally with distance, or is it merely a matter of ingredient sourcing?",
+      "How does 'aanch' (heat) function as an inherited social/culinary code that cannot be universally replicated?"
+    ],
+    "structural_variants": [
+      "A recursive structure where each stanza repeats the core idea but changes the spice mentioned, building towards a crescendo of absence.",
+      "An inverted chronology: starting from the fully flavored product and peeling back layer by layer (spice to oil) until only the inert, modern ingredients remain."
+    ],
+    "unused_angles": [
+      "The role of humidity in how different spices release their volatile compounds during frying in varied climates.",
+      "A purely linguistic digression questioning whether the word 'masala' itself implies a level of complexity that foreign contexts cannot support."
+    ],
+    "variety_note": "Unlike earlier chapters which focused on external forces (migration, name change), this chapter drills down into the microscopic alchemy—the precise *how*—of flavor creation, treating technique as mythology."
   }
 }

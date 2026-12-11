@@ -235,6 +235,17 @@
                             <TreeView.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
+                                    <Separator x:Name="BookCommandSeparator" Visibility="Collapsed" />
+                                    <MenuItem x:Name="EnrichBookMenuItem" Header="Enrich Book"
+                                              Click="EnrichBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="WriteBookMenuItem" Header="Write Book"
+                                              Click="WriteBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="PublishBookMenuItem" Header="Publish Book"
+                                              Click="PublishBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="LayoutBookMenuItem" Header="Layout Book"
+                                              Click="LayoutBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="ScaffoldBookMenuItem" Header="Scaffold Book"
+                                              Click="ScaffoldBook_Click" Visibility="Collapsed" />
                                 </ContextMenu>
                             </TreeView.ContextMenu>
                         </TreeView>

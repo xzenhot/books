@@ -76,44 +76,47 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing solely on the physical *residue*—not flavor, but texture or microscopic alteration of the tongue/lips after tasting—as proof of a metaphysical event.",
-      "Framing the 'I' as being perpetually caught in an ontological loop where every consumption instantly resets the sense of loss to its initial intensity.",
-      "The poem speaks through fragmented syntax designed specifically to mimic the halting, incomplete quality of memory recall (a linguistic stutter mirroring flavor decay)."
-    ],
-    "story_options": [
-      "Scene: The narrator pauses immediately after swallowing the last crumb; Desire: To feel a specific muscle in his hand twitch, recalling the exact pressure applied during wrapping at home; Obstacle: The sudden intrusion of external ambient noise (like traffic/machinery).",
-      "Scene: Examining the inside surface of an old metal container where the remnant pieces were held; Desire: For the cold metal to conduct the 'ghost heat' of the original frying process back into his skin; Obstacle: The container’s modern, industrial polish preventing any organic connection.",
-      "Scene: Standing motionless in a transit space (train/plane departure area); Desire: To synchronize his internal rhythm with the remembered *thump* and *crunch* of dough hitting hot oil; Obstacle: The mechanical regularity of the journey overpowering the organic sound."
-    ],
-    "subject_rotations": [
-      "Treating 'taste' not as an absence, but as a constantly negotiated tension between presence (the wrapper) and spectral quality (the inner flavor).",
-      "Shifting from focusing on the food item to focusing intensely on the *act of digestion*—how the body processes this incongruent memory.",
-      "Exploring the failure of verbal language ('Samosa') to map accurately onto the visceral, unspoken reality ('Singara')."
-    ],
-    "sensory_details": [
-      "Sight: The way residual specks of spice cling like dried, ochre dust to the folds of linen worn in travel bags.",
-      "Touch: The faint, internal ache or phantom tightness beneath the sternum when recalling the 'hotness' of a perfect batch.",
-      "Sound: A near-silent, high-frequency scraping sound—like burnt sugar crust against ceramic—which serves as the baseline noise for all reflection."
-    ],
-    "research_questions": [
-      "How can Tatsama and Hindi diction be integrated not just for vocabulary enrichment, but to create a deliberate phonetic dissonance that mirrors cultural fragmentation?",
-      "What Bengali word/phrase most closely encapsulates 'the lingering sense of something correct being inherently flawed'?"
-    ],
-    "structural_variants": [
-      "Alternating between 4-line stanzas dedicated purely to sound invocation and 4-line stanzas focused on tactile memory.",
-      "Using the structure of a fractured recipe card—listing ingredients, then inserting highly complex philosophical verse where instructions should be."
-    ],
-    "unused_angles": [
-      "A moment of sharp self-critique regarding the narrator's own indulgence in this nostalgic longing.",
-      "Comparing the 'void' left by the taste to a specific, known geological void or empty space on a map/chart (linking geographical absence to sensory absence)."
-    ],
-    "variety_note": "This chapter diverges from neighbours by prioritizing the somatic aftermath—the internal resonance and lingering physical sensation after consumption, rather than focusing externally on setting or preparation."
-  },
   "draft": {
     "sha256": "7fb4a1092a2892acd0dfe93e3272d5d5756eeb0882bb801fa1a51bbde2f6ec7a",
     "written_at": "2026-11-16T20:21:35.165446+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Focusing on the *silence* after consumption as a louder statement than any sensory description, using it to address an absent confidant.",
+      "Framing the speaker's internal state not as passive longing, but as active resistance—the palate refusing assimilation into foreign norms.",
+      "Using the contrast between the measurable physical components (oil viscosity, dough thickness) and the immeasurable emotional residue."
+    ],
+    "story_options": [
+      "Setting: A solitary kitchen counter in a small room; Desire: To speak directly to an imagined presence of home, asking them to share the *last* taste from their memory.",
+      "Setting: The edge of a crowded foreign street market after closing hours; Desire: To attempt a silent communion with any vendor who might possess knowledge of the 'original' recipe lineage.",
+      "Setting: While washing the hands after eating, watching residual spice dust run down the palm like earth runoff; Desire: To trace that grit backward through time to its point of origin in Bengal."
+    ],
+    "subject_rotations": [
+      "Treating the 'unobtainable taste' as a form of transcendent knowledge—a truth accessible only via sensory failure.",
+      "Reversing the dynamic: Letting the memory *drive* the present action, making eating an act of historical reenactment rather than simple sustenance.",
+      "Examining the role of language itself in this void: how words fail to bridge the gap between 'সিঙ্গাড়া' and its imperfect echo."
+    ],
+    "sensory_details": [
+      "The slick, cold feeling of residual oil pooling on a damp tabletop after wiping fingers; (Touch)",
+      "A faint, phantom whiff of mustard seed heat trapped in deep nasal passages even when no food is present; (Smell)",
+      "The visual impression of the last remaining particle glowing faintly under artificial light before dissolving into shadow; (Sight)"
+    ],
+    "research_questions": [
+      "What specific colloquial Bengali phrasing denotes a lingering, unsatisfied sensation after eating, beyond generic 'তৃষ্ণা'?",
+      "How can the structural rhythm mimic the uneven settling of particles/residue in food when it cools?",
+      "Are there concrete poetic devices that embody 'sweet melancholy' (মধুর বিষাদ) without naming either component?"
+    ],
+    "structural_variants": [
+      "Alternating between highly dense, polysyllabic descriptions (mimicking the complexity of memory) and extremely short, clipped fragments (mimicking the abrupt end-state).",
+      "Beginning with an invocation to a silent audience (the absent person/ancestor) before plunging into the personal sensory record.",
+      "A cyclical structure where the final segment subtly reintroduces the initial image but in a state of greater dissolution."
+    ],
+    "unused_angles": [
+      "The ethical quandary of 'authenticity' when adaptation is inevitable; how much dilution is permissible before it ceases to be relevant.",
+      "A meditation on time dilation: feeling one minute stretch into hours because the expected flavor has not arrived.",
+      "Exploring the concept of diaspora as a form of imposed, inescapable culinary exile."
+    ],
+    "variety_note": "While previous chapters focused on the physical transformation or the journey away from home, this chapter centers entirely on the aftermath—the residue of consumption and the sustained tension between what was experienced versus what is known to be possible."
   }
 }

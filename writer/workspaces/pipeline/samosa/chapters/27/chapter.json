@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing on the somatic memory: Treating the lingering taste/texture not as a flavor profile but as a specific muscular ache in the tongue.",
-      "The performative nature of remembrance: The 'আমি' meticulously recreates the ritual of making the Samosa, knowing full well the ingredients are compromised, treating this reconstruction as an act of defiance.",
-      "Inverting agency: Framing the memory itself as the active agent that judges and critiques the present physical reality of the acquired food."
-    ],
-    "story_options": [
-      "Setting: A dimly lit counter where a modern vendor serves generalized 'samosas'; Desire: To force the vendor to recall the specific, ancestral recipe; Obstacle: The vendor operates only on mass production metrics.",
-      "Setting: By the worn edges of an unused spice *packet* in luggage (a touchstone from earlier segments); Desire: To breathe life back into a single grain of ground cumin through intense focus; Obstacle: The aroma is too desiccated, clinging to modern chemical ghosts.",
-      "Setting: While observing the reflection of oneself in greasy cooking oil on a makeshift *tawa*; Desire: To see a clearer image of the self anchored by the old Bengali idiom/dialect; Obstacle: The distorted reflection shows only a generalized, foreign silhouette."
-    ],
-    "subject_rotations": [
-      "Treating the cyclical nature (the 'litany' seed) as a ritualistic mantra that starts and ends identically.",
-      "Focusing purely on the *negative space*—what is missing from the taste profile rather than what remains.",
-      "Positioning the act of naming ('Samosa') as an erasure, not just a translation."
-    ],
-    "sensory_details": [
-      "Sight: The faint ochre stain left by old turmeric spice deep within ceramic kitchenware (কড়াই).",
-      "Sound: A dry, papery rustle when the outer *khols* (husk) is cracked open during consumption.",
-      "Touch: The gritty, fine residue of unidentifiable spices clinging to fingertips after handling prepared ingredients."
-    ],
-    "research_questions": [
-      "What precise Bengali term exists that conveys 'a flavour that simultaneously tastes like something familiar and something fundamentally foreign'? (To inform diction choice)",
-      "How does the mandated repetition ('litany') interact with the instruction for a non-conclusive, counter-intuitive final line?"
-    ],
-    "structural_variants": [
-      "A structure based on extreme sensory oscillation: rapid shifts from heightened memory recall to stark present reality observation within consecutive stanzas.",
-      "Using a highly fragmented prose introduction before launching into dense verse cycles."
-    ],
-    "unused_angles": [
-      "The political geography of flavor mapping—how culinary tradition becomes a border marker without official decree.",
-      "Examining the role of *speed* in processing this food: is rushing it through (the journey) more damaging than slow cooking?"
-    ],
-    "variety_note": "This chapter leans heavily into abstraction and introspection, contrasting with previous chapters which may have been more grounded in street-level observation or material friction."
-  },
   "draft": {
     "sha256": "08bc0fe0c51397b2aaec5ba4c728f383b199f4b95bcfe3c941867bff97b0797e",
     "written_at": "2026-11-16T20:18:36.795901+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The structural volta: The speaker initially mourns the loss of flavor, but the twist is realizing that the *pursuit* of the impossible taste creates a new, resilient form of identity.",
+      "Shifting perspective from 'I' (the diaspora dweller) to the pastry itself—where its physical existence becomes a silent indictment of cultural dilution, capable of communicating without language.",
+      "Treating the lingering trace of flavor not as absence, but as an active chemical agent that subtly alters the *perceived* quality of every subsequent mundane taste."
+    ],
+    "story_options": [
+      "Setting: A specific hour just before dawn in a foreign city; Desire: To engage in a ritualistic tasting of remaining remnants to force memory into focus; Obstacle: The ambient, indifferent urban noise which drowns out the internal savoring, leading to a momentary break in rhythm.",
+      "Setting: Near a dusty window looking onto an unfamiliar landscape; Desire: For one single aromatic molecule (like distant coriander) to trigger the complex *gandha* of home; Obstacle: The memory flashes are so intense they become hyper-real illusions that immediately dissolve upon focus, creating further desolation.",
+      "Setting: In front of a plain, utilitarian stove/burner; Desire: To attempt to recreate the specific intensity of 'আঁচ' (heat) required for perfection; Obstacle: Recognizing that mechanical replication fails because the original heat source was imbued with familial presence."
+    ],
+    "subject_rotations": [
+      "Treating the flavor failure as a form of linguistic tragedy—the inability to map an ineffable sensory event onto existing Bengali vocabulary.",
+      "Focusing on texture over taste: Concentrating on the tactile sensation (মুচমুচেपन, খোলস) as the last bastion of cultural preservation when flavor has fled.",
+      "The diaspora dweller's relationship with 'authenticity': Analyzing whether the *idea* of home is more potent than any actual sensory reproduction."
+    ],
+    "sensory_details": [
+      "Sight: The way pale yellow residual oil on a cold, hard surface reflects the harsh overhead fluorescent light in a sterile, non-domestic space.",
+      "Touch: The phantom friction felt deep inside the palate—a lingering roughness that cannot be attributed to any physical remnant.",
+      "Sound: An artificially amplified, high-frequency *crack* echoing when the speaker forces attention onto an imaginary piece of crust."
+    ],
+    "research_questions": [
+      "How does Bengali poetic diction articulate sustained longing without descending into mere lamentation? What specific tonal shifts manage this balance?",
+      "What is the interplay between 'অসমাপ্ত' (uncompleted) and 'অনন্ত' (eternal) when applied to a fleeting sensory experience like flavor in literary context?"
+    ],
+    "structural_variants": [
+      "A strophic structure where each stanza begins with an image of decay or fading, building towards a sudden moment of perfect clarity before collapsing again.",
+      "An inversionary narrative: Starting at the emotional climax (the void) and moving backward through fragmented sensory triggers to arrive at the initial act of frying."
+    ],
+    "unused_angles": [
+      "The role of the second generation's clinical detachment as a necessary, if painful, form of survival mechanism.",
+      "A detailed exploration of how specific spices (like *jira* or cinnamon) function not just as flavor agents but as historical markers tied to trade routes."
+    ],
+    "variety_note": "This chapter diverges by framing the ultimate state—the void itself—as the object of intense focus, rather than using it merely as a consequence of past action, thereby pushing the philosophical inquiry further into abstraction."
   }
 }

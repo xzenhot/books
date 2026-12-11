@@ -76,41 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Framing the lingering taste not as sadness, but as a form of inherited language—the tongue recalling dialects no longer spoken.",
-      "Treating 'Taste' not as sensory input but as an ontological marker: the point where being (existence) diverges from mere having (possession).",
-      "A poem structured around escalating rhetorical questions regarding assimilation, leading to profound implication rather than answer."
-    ],
-    "story_options": [
-      "Setting: A worn wooden table in a cramped apartment; Desire: To try and physically map the memory of the original mustard oil scent onto the grain of the wood; Obstacle: The foreign environment subtly overwrites every sensory input.",
-      "Setting: Standing at a crossroads signpost overlooking an unfamiliar, endless suburban sprawl; Desire: To find a single landmark that feels like 'home' within the grid system; Obstacle: Every local marker is an accurate depiction of something completely irrelevant to memory.",
-      "Setting: Inside a closed spice tin on a dusty shelf; Desire: The memory of opening it and releasing the potent aroma into the humid air, resurrecting the past flavor profile; Obstacle: The metal lid seals not just scent, but also time itself."
-    ],
-    "subject_rotations": [
-      "Treating the void left by consumption not as lack, but as a necessary negative space—the canvas upon which all future yearning is projected.",
-      "Shifting focus entirely to the 'shell' (খোলস) after eating; observing its perfect emptiness as a mirror for spiritual evacuation rather than mere physical digestion.",
-      "Reversing the narrative: beginning with the memory of the taste in its prime, and systematically dismantling it through current sensory degradation."
-    ],
-    "sensory_details": [
-      "Sight: The way muted city smog distorts the sharp gold of remembered saffron."
-    ],
-    "research_questions": [
-      "What specific archaic Bengali descriptor perfectly captures the simultaneous existence of yearning and satiation?"
-    ],
-    "structural_variants": [
-      "A highly fragmented poem, where each segment is a single, intensely magnified sensation (e.g., only the sound of the crunch, only the color of the oil).",
-      "A cyclical structure mirroring digestion and subsequent craving—starting at consumption and ending back at anticipation."
-    ],
-    "unused_angles": [
-      "Exploring the specific relationship between the texture of the fried pastry skin versus the soft interior filling.",
-      "Analyzing how a single shared act of eating connects or isolates individuals in their disparate geographical locations."
-    ],
-    "variety_note": "This chapter moves beyond mere flavor description; it uses the residual emptiness after consumption—the savory void—as its primary emotional and philosophical texture, differentiating itself from neighbourly explorations of food preparation."
-  },
   "draft": {
     "sha256": "f08f7a75c8ba4ab5df2da41e5bf929526a9d3057be973e7ae51cf37a95601edf",
     "written_at": "2026-11-16T19:52:33.893262+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Focusing the thread metaphor specifically on the dough's molecular structure—how the original starch lattice fails to perfectly re-form in a new environment.",
+      "Treating the residual sensation not as lingering flavor, but as a form of 'lingual palimpsest' where layers of lost Bengali syntax are overwritten by alien gustatory experience.",
+      "Shifting from describing what is *missing* (the taste) to precisely detailing what *is present* in its place—a foreign metallic tang that functions as the negative space for nostalgia."
+    ],
+    "story_options": [
+      "Setting: A corner table where a single, unbroken strand of fried dough lies on a napkin; Desire: To mentally trace this thread back through time to the original mixing bowl in Bengal; Obstacle: The inability to recall the specific hand motion that formed its perfect curl.",
+      "Setting: Standing before an unfamiliar vendor's metal counter after eating the last piece; Desire: To challenge the foodstuff itself, demanding it articulate the forgotten memory of 'Shorishar Tel'; Obstacle: The vendor only speaks in contemporary trade slang (e.g., 'fast-moving item').",
+      "Setting: Late evening, holding a small packet of foreign spices mixed with residual crumbs; Desire: To perform an act of ritualistic re-blending, attempting to force the components into the forgotten ratio of *dadima's* mixture; Obstacle: The spice odor is aggressively modern and cannot be subdued."
+    ],
+    "subject_rotations": [
+      "Reframing 'void' not as absence, but as a dense state of potential energy—the space pregnant with unfulfilled meaning.",
+      "Examining the relationship between the *sound* of chewing (which is inherently local) and its subsequent silent disintegration in a new environment.",
+      "Treating the act of finishing the food not as consumption, but as a necessary sacrifice required to preserve the memory's symbolic mass."
+    ],
+    "sensory_details": [
+      "Sight: The mottled grey sheen of residual oil film on ceramic left from consuming the last bite; Sound: The sharp, singular 'tick' of cooling metal in an otherwise silent room after ingestion.",
+      "Touch: The unexpected microscopic graininess clinging to the tongue even when expecting smooth saturation; Smell: A faint scent of industrial exhaust that briefly overlaps and stifles the expected mustard oil fragrance."
+    ],
+    "research_questions": [
+      "How can I utilize 'তৎসম' words to evoke density or permanence without sounding overly academic, maintaining the mandated lyrical flow?",
+      "What concrete image can represent the failure of flavor translation—is it discoloration, chemical breakdown, or purely structural fatigue?"
+    ],
+    "structural_variants": [
+      "Employing a Mobius strip structure: the final line should loop back not to Segment 1's imagery, but to an element hinted at in Segment 3 (the 'soul' being baked).",
+      "Structuring the poem around increasing degrees of semantic occlusion; each segment uses slightly more convoluted language than the last, until total meaning dissolves into pure feeling."
+    ],
+    "unused_angles": [
+      "An extended meditation on the difference between a *known* foreign object and a *reclaimed* domestic one.",
+      "Exploring the role of light—how harsh artificial illumination strips away the golden, comforting hue inherent to the original cooking process.",
+      "Using the texture of the wrapper itself as a map: mapping geopolitical boundaries onto its crisp layers."
+    ],
+    "variety_note": "Unlike earlier segments focused on external contrasts (market vs. home), this chapter drills deep into the internal residue—the psycho-gustatory aftermath—by treating satiety failure as an existential declaration."
   }
 }

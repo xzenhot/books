@@ -33,6 +33,7 @@ public partial class MainWindow : Window, IBookPageHost
     private ExplorerNode? _contextNode;
     private string? _lastPageKey;
     private bool _syncingActiveDocument;
+    private bool _bookCommandRunning;
 
     public MainViewModel ViewModel => _viewModel;
 
@@ -498,6 +499,88 @@ public partial class MainWindow : Window, IBookPageHost
         }
 
         BindBookMenuItem.Header = $"Bind Book \"{_contextNode.Name}\"";
+
+        // The verbs follow the tree the folder lives in: a pipeline book is enriched, written and
+        // published, while a backlog plan is laid out and then scaffolded into the pipeline.
+        var source = BookWorkspaces.Detect(_contextNode.FullPath);
+        var pipeline = source == BookSource.Pipeline;
+        var backlog = source == BookSource.Backlog;
+
+        ShowMenuItem(EnrichBookMenuItem, pipeline);
+        ShowMenuItem(WriteBookMenuItem, pipeline);
+        ShowMenuItem(PublishBookMenuItem, pipeline);
+        ShowMenuItem(LayoutBookMenuItem, backlog);
+        ShowMenuItem(ScaffoldBookMenuItem, backlog);
+        BookCommandSeparator.Visibility = pipeline || backlog ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private static void ShowMenuItem(MenuItem item, bool visible) =>
+        item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
+    private async void EnrichBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("enrich", "Enriching");
+
+    private async void WriteBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("write", "Writing");
+
+    private async void PublishBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("publish", "Publishing");
+
+    private async void LayoutBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("layout", "Laying out");
+
+    private async void ScaffoldBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("scaffold", "Scaffolding");
+
+    /// <summary>
+    /// Runs one verb of <c>writer\book.ps1</c> for the folder the menu was opened on. The window shows
+    /// the command line, its progress and the console output; the status bar reports the outcome.
+    /// </summary>
+    private async Task RunBookCommandAsync(string verb, string label)
+    {
+        if (_contextNode is not { IsDirectory: true } node)
+        {
+            return;
+        }
+
+        if (_bookCommandRunning)
+        {
+            _viewModel.StatusMessage = "A writer command is already running.";
+            return;
+        }
+
+        var root = WriterCommandRunner.FindRoot(node.FullPath);
+        if (root is null)
+        {
+            _viewModel.StatusMessage = $"Writer command line not found above {node.FullPath}.";
+            return;
+        }
+
+        var book = Path.GetFileName(node.FullPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        var header = $"{char.ToUpperInvariant(verb[0])}{verb[1..]} Book";
+        var job = new WriterCommandJob(root, verb, book, header, label);
+
+        _viewModel.StatusMessage = $"{label} {book}...";
+
+        _bookCommandRunning = true;
+        try
+        {
+            var window = new Views.WriterCommandWindow(job) { Owner = this };
+            window.Show();
+
+            var exitCode = await window.RunAsync();
+            _viewModel.StatusMessage = exitCode == 0
+                ? $"{label} {book} finished."
+                : $"{label} {book} failed (exit code {exitCode}){(job.FailureMessage is { } reason ? $": {reason}" : ".")}";
+        }
+        catch (Exception ex)
+        {
+            _viewModel.StatusMessage = $"{label} {book} failed: {ex.Message}";
+        }
+        finally
+        {
+            _bookCommandRunning = false;
+        }
     }
 
     /// <summary>

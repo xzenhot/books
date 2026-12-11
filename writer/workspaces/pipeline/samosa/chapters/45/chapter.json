@@ -76,44 +76,41 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing solely on the physics of *absence*—the measurable void left by a consumed object, treated almost like an energetic residue.",
-      "Interrogating language itself: treating 'taste' not as a flavor, but as a failed linguistic translation from one cultural code to another.",
-      "Personifying the lingering sensation not as sorrow, but as stubbornness—the internal refusal of the self to accept assimilation."
-    ],
-    "story_options": [
-      "A scene where 'I' attempts to recreate the flavor using only scent memories (e.g., rubbing hands on a cloth smelling faintly of old cooking oil) in a sterile, modern space.",
-      "The moment just after swallowing: describing the physical sensation in the throat/esophagus as if absorbing not food, but displaced geography.",
-      "A hypothetical encounter where 'I' meet another stranger who claims to remember that perfect taste, creating an immediate parallel identity crisis."
-    ],
-    "subject_rotations": [
-      "Shifting from the internal void to a metaphysical exploration of how cultural memory is physically stored in the mouth/saliva.",
-      "Treating the 'unfulfilled' nature not as melancholy, but as perpetual *potential*—the possibility always waiting for its correct catalyst.",
-      "Using the empty space (silence after chewing) as the primary subject matter, detailing what noise or sensation it is deliberately excluding."
-    ],
-    "sensory_details": [
-      "The dull, pervasive metallic tang that replaces the sharp bite of *sorsher tel* (mustard oil).",
-      "The feeling of fine, dry powder adhering to the inner palate—the particulate residue of memory.",
-      "A sudden, unexpected drop in perceived temperature when focusing too deeply on the vanished warmth."
-    ],
-    "research_questions": [
-      "What precise Bengali word captures a residual taste that exists beyond simple presence or absence?",
-      "How can I structure the rhythm to mimic the pause between the last chew and the ensuing existential realization?"
-    ],
-    "structural_variants": [
-      "A highly fragmented poem, where each segment begins with an entirely different physical action (e.g., breathing out slowly, staring at a patch of light).",
-      "A circular structure beginning and ending on the sensation described in Segment 1, but with drastically altered semantic weight."
-    ],
-    "unused_angles": [
-      "How the memory functions as an active agent that resists being forgotten, rather than a passive echo.",
-      "The relationship between the *hunger* for food and the deeper hunger for recognition/belonging in migration narratives."
-    ],
-    "variety_note": "This chapter deepens the philosophical tension begun earlier by focusing entirely on the state *after* consumption—the residue, the void, and the internal debate about taste's nature."
-  },
   "draft": {
     "sha256": "02d3fe1235bafa08eb6e4b4df089332a131ee285efbf1866c12167611803841d",
     "written_at": "2026-11-16T21:05:10.549171+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Framing the lingering taste as an act of biological memory resistance—the stomach refusing to accept the new reality because the old flavor pattern is chemically lodged.",
+      "Adopting a purely physics-based description of 'aftertaste': measuring the decay rate of volatile organic compounds versus the subjective feeling of cultural loss."
+    ],
+    "story_options": [
+      "setting: একটি অচেনা ধাতব টেবিল, desire: অবিরামভাবে জিহ্বার উপর লেগে থাকা মশলার ক্ষুদ্র কণাগুলো বিশ্লেষণ করা—যেন সেগুলোর রাসায়নিক সূত্র পড়ে অতীত বোঝা যায়।, obstacle: বাইরের আলোর তীব্রতা সেই ফোঁটা-কণার অস্তিত্বকে মুহূর্তেই মুছে দেয়।, turn: 'আমি' এই ছোট কণিকাটিকে একটি প্রাচীন মানচিত্রের স্কেলার হিসেবে ব্যবহার করে তার নিজস্ব অবস্থানে স্থির থাকার চেষ্টা করি।",
+      "setting: প্রবাসের গোধূলি আকাশ, desire: এই বিষাদপূর্ণ স্বাদকে এমনভাবে ধরে রাখা যেন এটি কেবল এক মুহূর্তের ঘটনা না হয়ে এক দীর্ঘস্থায়ী আবহাওয়ার মতো বিরাজ করে।, obstacle: বাতাস ক্রমাগত পরিবর্তিত হচ্ছে—শুষ্ক থেকে স্যাঁতসেঁতে, যা স্বাদের ঘনত্ব নষ্ট করছে।, turn: আমি আকাশের রংকে তার নিজস্ব 'আঁচ'-এর উষ্ণতার বিপরীত হিসেবে দেখি এবং স্মৃতির রঙে তা রাঙানোর চেষ্টা করি।",
+      "setting: বৃদ্ধা রান্নার ঘরের স্মৃতি (মানসিক ল্যান্ডস্কেপ), desire: এই অসমাপ্ত স্বাদটিকে একটি সজীব সত্তায় পরিণত করা, যেন সে নিজে কথা বলতে পারে এবং তার হারিয়ে যাওয়া উপাদানগুলো বর্ণনা করতে পারে।, obstacle: স্মৃতিটি এতই কুয়াশাচ্ছন্ন যে কোন নির্দিষ্ট শব্দ বা গন্ধ স্পষ্ট নয়; শুধু এক মিশ্র উষ্ণতা বিদ্যমান।, turn: 'আমি' সেই স্বাদকে একটি ভাষায় রূপ দেওয়ার চেষ্টা করি, যদিও তা কোনো পরিচিত ভাষা না হয়ে একটি আদিম কম্পন হয়।"
+    ],
+    "subject_rotations": [
+      "Focusing on the *inertia* of flavor: how a taste stubbornly refuses to dissipate because it carries too much cultural momentum.",
+      "Shifting perspective from 'I' (the consumer) to the food item itself, viewing its lingering presence as a biological ghost trapped in the saliva.",
+      "Treating the 'void' not as absence, but as potential energy—all the flavor that *could* have been there but wasn't."
+    ],
+    "sensory_details": [
+      "The gritty texture of residual starch clinging to the palate like fine dust from a distant road.",
+      "A specific sound: the dry, almost silent 'shhhk' of saliva cooling after contact with intensely flavoured oil residue."
+    ],
+    "research_questions": [
+      "What is the conceptual difference between sensory memory recall and emotional resonance when applied to food artifacts across geographical boundaries?"
+    ],
+    "structural_variants": [
+      "A poem structured entirely as an escalating internal monologue/debate with 'the Void' itself.",
+      "Using a strictly cyclical structure where each segment references the opening image of the preceding one, creating a knot in time."
+    ],
+    "unused_angles": [
+      "Exploring how modern culinary preservation techniques (freezing/packaging) *fail* to capture the essence, only capturing the shape.",
+      "Contrasting the highly complex, multi-layered process of traditional spice blending versus the industrialized 'pre-mixed' packet."
+    ],
+    "variety_note": "Unlike the neighbour chapters which focus on external market chaos or oil composition, this chapter dives entirely inward, treating the leftover flavor as a persistent psychic burden rather than a transient sensory event."
   }
 }

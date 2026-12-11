@@ -76,46 +76,42 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing on the linguistic gap: How does 'Samosa' function as a failed phonetic bridge to 'Singara'? (Lexical barrier angle)",
-      "Treating the emptiness inside the husk not as lack, but as potential energy—the space awaiting the original essence.",
-      "Shifting focus from flavor loss to textural memory: Can the specific *resistance* of the wrapper recall the origin more than the taste?",
-      "Exploring how diaspora communities create 'synthetic flavors' through hyper-association with foreign elements."
-    ],
-    "story_options": [
-      "Setting: A single, unlit stove in a temporary kitchen; Desire: To mentally heat the oil to its ancestral temperature before cooking starts; Obstacle: The new burner’s inconsistent flame.",
-      "Setting: Beside an imported box of spices on a foreign shelf; Desire: To find one grain that retains the scent profile of Bihar soil; Obstacle: Cross-contamination from industrial processing.",
-      "Setting: In the quiet moments before dawn, looking at the city lights through the window; Desire: To identify a single pattern in the distant glow that mirrors the original marketplace chaos; Obstacle: The overwhelming uniformity of modern urban grids."
-    ],
-    "subject_rotations": [
-      "Analyzing the 'Samosa' as an accidental archive—a repository of cultural misfilings and necessary compromises.",
-      "Examining how sensory memory becomes a form of subtle rebellion against assimilation pressures.",
-      "A purely internal, claustrophobic meditation on the smallness of the individual taste experience versus the vastness of geographical displacement."
-    ],
-    "sensory_details": [
-      "The faint mineral tang left by the metal tray where it was placed after frying (taste/touch).",
-      "The specific sound of a single, cooling droplet hitting a damp concrete floor near the point of consumption (sound).",
-      "Sight: The particular hue of diffused sodium-vapor street lighting reflecting off residual oil on the palate.",
-      "Smell: A fleeting trace of woodsmoke that seems incongruous amidst the industrialized cooking air."
-    ],
-    "research_questions": [
-      "What ancient Bengali culinary practice, referenced in our sources, might have an exact counterpart in contemporary non-Bengali cuisine that shares a conceptual *spirit* even if not the ingredient base?",
-      "How is 'sweet melancholy' expressed structurally in classical Bengali poetry—can this sonic patterning be mimicked without resorting to cliché?"
-    ],
-    "structural_variants": [
-      "A structure based entirely on contrasting pairs (e.g., Foreign-Old, Soft-Hard, Synthetic-Authentic) for each segment.",
-      "A highly recursive structure where the last line of Segment N feeds directly into the first word/idea of Segment N+1."
-    ],
-    "unused_angles": [
-      "The political economy of flavor—who profits from standardized, altered tastes in global markets?",
-      "The role of 'language fatigue' when describing a profoundly rooted experience that has no native equivalent abroad."
-    ],
-    "variety_note": "Unlike the earlier chapters focused on concrete events (journey, name change), this chapter delves entirely into phenomenology—the state of being suspended between what was and what is, using taste as the philosophical anchor."
-  },
   "draft": {
     "sha256": "d9a50ad8e9dea2c3179d1349a921a9fb2082b485fa6fd8e296fd3c5ae4a6c2e7",
     "written_at": "2026-11-16T20:01:00.707652+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Framing the lingering taste not as a memory deficiency, but as an active, dissenting flavor entity that rejects classification by foreign palates.",
+      "Using the idea of 'texture fatigue'—the physical sensation of tasting something too many times in transit until its original textural signature breaks down completely.",
+      "Shifting the focus entirely to the internal monologue of the *absence* itself: how does a void achieve density and evoke emotion?"
+    ],
+    "story_options": [
+      "Setting: A dimly lit, shared transit room overlooking a sprawling cityscape; Desire: To convince another stranger that they share this precise 'untranslated' taste residue in their memory; Obstacle: The inability to articulate the sensation without sounding nonsensical; Turn: Silence becomes momentarily understood across the cultural divide.",
+      "Setting: Sitting alone on the edge of a balcony, watching urban lights blur below; Desire: To mentally conjure the specific smell of monsoon earth clinging to a freshly fried item; Obstacle: The overwhelming sensory input of the new environment drowns out this specific aroma; Turn: A single drop of condensation acts as a catalyst, momentarily sharpening the desired memory.",
+      "Setting: At a market stall where regional variations of a staple food are displayed; Desire: To find one vendor who accidentally achieves the ancestral flavor by mistake; Obstacle: Every attempt is a slight misinterpretation (e.g., different oil, slightly varied heat); Turn: The writer accepts that the 'perfect' version can only exist in the memory itself."
+    ],
+    "subject_rotations": [
+      "Treating the 'untranslated taste' as a metaphysical marker of diaspora—a permanent fault line between self and place.",
+      "Focusing strictly on the material components: the exact interplay of fat, spice (মশলা), oil (তেল), and grain in its degraded state.",
+      "Using the *act* of searching for this perfect taste as a narrative structure, rather than merely describing it."
+    ],
+    "sensory_details": [
+      "The specific greasy slickiness coating the tongue after an overly rich snack.",
+      "The sharp, metallic tang of cold air hitting the palate immediately after savoring deep spice."
+    ],
+    "research_questions": [
+      "Are there cultural descriptors within Bengali cuisine that specifically address the flavor profile resulting from culinary displacement or migration?"
+    ],
+    "structural_variants": [
+      "A structure based on a series of comparative vignettes—contrasting five foreign approximations with one internal, imagined benchmark.",
+      "An ergodic poem where the language itself begins to fracture as it attempts to map an untranslatable sensation."
+    ],
+    "unused_angles": [
+      "Exploring the transactional nature of food in diaspora: how is 'authentic' flavor traded or bartered?",
+      "A sustained focus on the body’s reaction—the tightness in the chest, the quickened pulse—as a somatic representation of cultural longing."
+    ],
+    "variety_note": "Unlike previous chapters which might focus on visual geography or soundscape memory, this piece drills down into the ephemeral and resistant nature of gustatory experience to signify displacement."
   }
 }

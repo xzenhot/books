@@ -76,45 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Conceptualizing the memory of a scent not as an image, but as a measurable frequency or vibration that fails to resonate in the new environment.",
-      "Personifying the 'nose' (নাক) as the reluctant cartographer of lost landscapes; it maps terrain only when stimulated by its native aroma.",
-      "Interrogating the silence *between* the scent notes: where is the unspoken history embedded if the dominant note fails to appear?"
-    ],
-    "story_options": [
-      "The 'I' stands at a window, smelling not street food below but phantom traces of Bengal clinging to the residual heat rising from an abandoned fry pan (Setting: Window ledge; Desire: To bottle the spectral aroma; Obstacle: The cold reality of glass and distance; Turn: Realizing the trap is self-imprisonment).",
-      "The 'I' holds a piece of dry dough, examining it under harsh light. The scent potential exists but cannot manifest fully—a perfect structure awaiting an unavailable catalyst (Setting: A sterile counter; Desire: For the molecular perfection to bloom; Obstacle: Inertia and foreign air quality; Turn: A moment where the desire itself becomes bitter).",
-      "The 'I' is in a marketplace, deliberately inhaling deeply near spices not related to samosa. The attempt at substitution leads only to layered dissonance rather than true immersion (Setting: Busy bazaar corner; Desire: To trick the sense into remembering Bengal; Obstacle: Overwhelming sensory noise; Turn: A sudden, sharp awareness of self-deception).",
-      "The 'I' speaks internally with a ghost scent—a projected memory smell that lasts only a millisecond before being overwritten by the present smog (Setting: Commuter train interior; Desire: To hold onto one perfect second of aroma; Obstacle: The relentless motion and pollution; Turn: Accepting that continuity is broken, moment by fragile moment)."
-    ],
-    "subject_rotations": [
-      "Treating 'ঘ্রাণ' (scent) as a form of temporal distortion—it pulls the present back to the past at an unnatural speed.",
-      "Focusing less on *what* the smell is and more on *how* the mechanism of remembering itself becomes corrupted or warped by distance.",
-      "Shifting the narrative focus from the 'I' perceiving the scent, to the scent itself possessing agency—it actively rejects its new environment."
-    ],
-    "sensory_details": [
-      "The metallic tang of unfamiliar cooking oil against the soft, dusty memory-flavor of Bengal; (Taste/Smell)",
-      "The abrasive grit left on the tongue after attempting to replicate a delicate spice blend with inferior, standardized components; (Tactile/Taste)",
-      "The way artificial light catches the residue of ghost scent on surfaces, making absence visually tangible; (Sight)"
-    ],
-    "research_questions": [
-      "What specific literary devices in Bengali poetry are used to represent sensory memory failure without resorting to pure scientific jargon?",
-      "How can the cadence and rhythm mimic the physiological action of deep inhalation and subsequent dispersal?"
-    ],
-    "structural_variants": [
-      "Alternating stanzas that strictly alternate between scientific observation (objective, cool diction) and poetic invocation (subjective, warm diction).",
-      "A structure based on sensory deconstruction: first analyzing 'what' is smelled, then 'how' the brain processes it, finally what emotion remains."
-    ],
-    "unused_angles": [
-      "The scent of *rain* falling on dust in Bengal as a counterpoint to the sterile dryness of new environments.",
-      "How humidity or climate in the new location actively sabotages the molecular structure of memory-holding food/scents."
-    ],
-    "variety_note": "Unlike adjacent chapters that focus on the ingredients (oil, potato) or the cultural transition, this chapter isolates the *mechanism* of sensory recall itself—the bridge between chemistry and soul."
-  },
   "draft": {
     "sha256": "5089f43c8b10557daea7ea43906c4aa15a10be8f86eaf2f8922c27d5e76c785a",
     "written_at": "2026-11-16T19:30:06.310385+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Presenting the science of olfaction not as objective fact but as a flawed memory mechanism that is inherently biased toward longing.",
+      "Shifting the perspective to an imagined, forgotten scent profile—a pre-industrial Bengal aroma that never truly existed outside myth.",
+      "Treating the olfactory experience as a form of linguistic translation: attempting to name the *sensation* rather than the ingredient."
+    ],
+    "story_options": [
+      "Setting: The speaker holds an old, tarnished brass bowl used for spices; Desire: To hear its metal surface resonate with the sound of frying oil from decades past; Obstacle: Only dust settles in the bowl.",
+      "Setting: Standing before a map where Bengal's geography is erased by bureaucratic lines ('border'); Desire: For one specific molecule of scent to act as an unerasable, physical pin marking a vanished spot; Turn: The scent only reveals vague shapes, not definitive locations.",
+      "Setting: A moment immediately after microwaving the samosa (artificial heat); Desire: To force the internal potato mass to release its primordial memory through vapor; Obstacle: The resulting steam smells chemically inert."
+    ],
+    "subject_rotations": [
+      "Focusing exclusively on the chemical structure of volatile organic compounds released during frying, and mapping those structures onto emotional states (e.g., sulfur compounds = anxiety).",
+      "Treating smell as a direct, unfiltered interface to 'time' rather than space; the aroma itself is an ancient artifact.",
+      "Exploring the idea that the *act* of remembering the scent changes it every time, making perfection eternally elusive."
+    ],
+    "sensory_details": [
+      "The specific powdery texture of ground cumin clinging invisibly to skin after handling fresh spices (touch).",
+      "The sharp, high-pitched whine of a modern refrigerator struggling against the deep, heavy aroma of oil residue trapped in the air (sound/smell mix).",
+      "Visualizing the heat as a viscous, tangible amber liquid when seen through the slightly oily sheen on the metal tray (sight)."
+    ],
+    "research_questions": [
+      "What are specific vocabulary choices within Bengali literature that describe scent quality beyond general terms like 'সুগন্ধ' or 'ঘ্রাণ'? Does any exist that implies memory?",
+      "How can the concepts of neural pathway mapping be rendered poetically without resorting to overly scientific jargon, aligning with the high diction mandate?"
+    ],
+    "structural_variants": [
+      "A deeply fragmented structure where each line is a brief, failed attempt at sensory articulation, leading to abrupt stanzas.",
+      "A tightly controlled dialogue where one half speaks in precise olfactory language and the other half replies only in abstract philosophical statements."
+    ],
+    "unused_angles": [
+      "Exploring how sound frequencies (e.g., sizzle) might be psychosomatically linked to specific aromatic profiles, blurring scent and hearing.",
+      "A focused exploration on 'silence' immediately after the frying process—the vacuum of aroma before it disperses."
+    ],
+    "variety_note": "Unlike previous segments which deal with structural elements (oil/name), this chapter is dedicated purely to the ephemeral nature of *smell* as a proxy for history, grounding abstraction in chemical sensation."
   }
 }

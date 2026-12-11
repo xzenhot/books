@@ -77,45 +77,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Treating the consumer's momentary hesitation before biting as a philosophical standoff between memory and immediate need.",
-      "Framing the sensory overload of the market not just as noise, but as an aggressively organized system—a foreign metabolism overwhelming the slow culture of savoring.",
-      "The speaker adopting a dual voice: one describing the visual cacophony ('market') and the other using hyper-detailed diction to describe the internal 'kitchen' taste."
-    ],
-    "story_options": [
-      "Setting: A brightly lit, chaotic street stall, Desire: To find an unseen vendor who still cooks with the ancient method (sariṣa tel/gingara style), Obstacle: The modern commercial pressure forcing uniformity.",
-      "Setting: Leaning against a busy perimeter wall of the market, Desire: For the shadow cast by the building to momentarily resemble the outline of the original Bengali clay furnace, Obstacle: Harsh, ubiquitous electric lights.",
-      "Setting: A small, quiet alcove near spice sellers, Desire: To observe how spices are sold here—measured in bulk/weight—contrasted with 'mother's measurement', Obstacle: The relentless need to perform a transaction."
-    ],
-    "subject_rotations": [
-      "Focusing intensely on the *packaging* as a cultural artifact—the standardized packet versus the improvised home wrap.",
-      "Treating the sound of haggling/traffic noise not merely as background, but as an aggressive counter-melody to the imagined flavor note.",
-      "Exploring how the market dictates consumption patterns (fast grabbing) which fundamentally undermines the experience of deep tasting."
-    ],
-    "sensory_details": [
-      "The sharp, metallic tang of street vendor grease mixed with cheap diesel fumes.",
-      "The abrasive texture of dust motes caught in a blinding, high-noon sunbeam illuminating the stall counter.",
-      "The auditory signature of countless rapid footsteps echoing off poorly maintained concrete slabs."
-    ],
-    "research_questions": [
-      "What precise Bengali adverb can capture the sensation of 'almost there'—the proximity to flavor perfection that is always just out of reach in a busy setting?",
-      "How does the visual grammar of market commerce (dense, repetitive shapes) conflict with the singular, perfect geometry sought by nostalgia?",
-      "Can I use specific low-register Hindi/Urdu marketplace slang alongside high diction to capture this jarring tonal shift?"
-    ],
-    "structural_variants": [
-      "A structure built around alternating short bursts of dense sensory cataloging (the market) versus longer, trailing lines dedicated solely to flavor recollection.",
-      "Using the 'litany' variation: Repeating a key phrase like 'আমি খুঁজি সেই পুরের ভাঁজ' but changing one object element in each iteration."
-    ],
-    "unused_angles": [
-      "A specific focus on the commercial ethics—the moment the proprietor weighs the pastry against a stranger's memory.",
-      "How different types of foreign street sounds (a particular car horn, a distant musical rhythm) specifically 'drown out' certain imagined flavor notes."
-    ],
-    "variety_note": "Unlike previous chapters which focused on the *interior* state or ingredients, this chapter is deliberately externalized to the marketplace itself, using the physical noise and chaos as an active antagonist against memory."
-  },
   "draft": {
     "sha256": "714a423107decb52e0a74f32713d51543c5af23194d8039e421a0ade4c43b2b9",
     "written_at": "2026-11-16T20:53:35.803343+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Treating the physical act of buying/carrying the samosa (transactional moment) as a momentary suspension of memory before it is overwhelmed.",
+      "Adopting the perspective of the spice mixture itself—watching its inherent complexity degrade under cheap, foreign heat and oil.",
+      "Focusing on the dialect between the sharp, brittle sound of the modern wrapper tearing versus the imagined, softer *chhat* (crack) of a perfectly made home pastry."
+    ],
+    "story_options": [
+      "setting: A specific, crowded corner stall displaying colorful local sweets, desire: To find a vendor whose hands possess the 'map' of Bengal's dough-folding ritual., obstacle: The pervasive cloud of unfamiliar exhaust fumes that clings to the surrounding air; the turn is an internal refusal to engage with this new aroma.",
+      "setting: Near the border checkpoint/transit point, where 'border' signage dominates, desire: To taste a moment of pure, unsullied continuity—a flavor that predates any geographic name change., obstacle: The incessant, loud drone of announcements in multiple languages; the turn is to isolate one single sound (e.g., a specific vehicle horn) and use it as the only 'beat' against which memory pulses.",
+      "setting: Inside a poorly lit customs or distribution area, surrounded by uniform cardboard boxes, desire: To experience the *texture* of home—the grit of local street dust versus the sterile polish of imported surfaces., obstacle: The realization that every box contains an iteration, but none is the original; the turn involves mentally sorting these iterations like faulty specimens."
+    ],
+    "subject_rotations": [
+      "Rotating the subject from 'taste loss' to 'linguistic entropy'—how a single word ('সিঙ্গাড়া') dissolves into a phonetic approximation in transit.",
+      "Focusing on the material mechanics: treating the *khols* (shell) as porous media absorbing and reflecting the external environment, thereby contaminating the interior contents.",
+      "Inverting the focus entirely onto the 'seller'—analyzing their performance of tradition against the backdrop of market necessity and profit margin."
+    ],
+    "sensory_details": [
+      "Visual: The harsh, bleached fluorescence casting an unflattering, clinical sheen across the golden-brown surface.",
+      "Olfactory: The aggressive petrochemical tang of diesel exhaust overriding any trace of burnt spice/mustard oil.",
+      "Tactile: The tacky film left on the fingers after handling packaging that has been stacked and jostled hundreds of times."
+    ],
+    "research_questions": [
+      "How does the concept of 'cultural patina' manifest in a mass-produced, identical food item when transported across significant geographical borders?",
+      "What specific verbal syntax (Tatsama/Bengali) best conveys sensory overload without descending into mere listing?"
+    ],
+    "structural_variants": [
+      "Segment 1 begins with an extreme focus on noise pollution, building tension before the flavor moment arrives in Segment 4.",
+      "A cyclical structure where Segments 2 and 5 are mirrored, demonstrating that external 'pressure' causes identical internal fragmentation."
+    ],
+    "unused_angles": [
+      "Examining how bureaucratic signage (like transit markings) imposes an alien geometry onto the organic curve of the pastry.",
+      "Using a recurring motif of reflective surfaces (wet pavement, cheap plastic display case) to symbolize fragmented self-perception in the marketplace."
+    ],
+    "variety_note": "This chapter pivots away from the intimate kitchen setting; it places the preserved memory into the harsh, public theatre of global commerce, contrasting internal sacredness with external vulgarity. It is significantly more kinetic than preceding reflections on residual flavor."
   }
 }

@@ -76,45 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "The oil as a physical manifestation of unspoken compromise: The choice is made for sustenance (survival), not for taste (essence).",
-      "A micro-narrative focusing on the texture difference in the fried dough itself—the 'song' versus the 'hush' imparted by different fats.",
-      "Treating the *smell* of the foreign oil as a language that speaks only bureaucratic or transactional terms, devoid of poetry."
-    ],
-    "story_options": [
-      "Setting: 3 AM, kitchen illuminated only by a weak bulb; Desire: To touch the remnants of the first dough batch before it hardens completely; Obstacle: The overwhelming silence of the new city crushing the sound of frying.",
-      "Setting: Standing over a cooling *tawa* after an unsuccessful attempt to replicate the heat; Desire: To map the precise contour of one's own palm onto the cool metal as if seeking ancestral guidance; Obstacle: A faint, lingering scent from the neighboring flat that masks any personal aroma.",
-      "Setting: While carefully measuring the spices (পুর) for a batch, pausing before adding anything to the neutral oil; Desire: To feel the specific ache in one's wrist—the kinetic memory of decades-old dough-kneading rituals; Obstacle: The immediate practicality demanding speed and efficiency."
-    ],
-    "subject_rotations": [
-      "Examining the *sound* profile exclusively: focusing on the difference between the explosive 'splatter' (আঁচ) versus the muffled absorption.",
-      "Focusing only on the color/visual aspect of the oil transformation—from deep gold to pale, washed-out shimmer.",
-      "Analyzing the concept of 'fat saturation' as a metaphor for emotional repression in diaspora."
-    ],
-    "sensory_details": [
-      "Taste: The metallic tang left by the cheap frying oil clinging subtly to the roof of the mouth.",
-      "Sound: The low, sighing hiss of neutral fat soaking up air versus the sharp, assertive crackle of mustard seeds hitting hot iron.",
-      "Touch: The slight grease-slick on the fingertip that feels foreign, lacking the deep absorption characteristic of home preparation."
-    ],
-    "research_questions": [
-      "Is there an established literary metaphor within Bengali prose for the specific sensation of 'phantom flavor' or memory attached to scent?",
-      "How is the cadence/rhythm of a highly technical description (like cooking oil chemistry) contrasted with the intended lyrical flow of this piece?",
-      "What indigenous term, beyond *sorsher tel*, might capture the complex psycho-emotional quality of that aggressive pungency?"
-    ],
-    "structural_variants": [
-      "A segment structure driven entirely by temperature shifts: starting at ambient room temp $\\to$ reaching frying temp $\\to$ cooling down to memory state.",
-      "Using a continuous stream of consciousness where the speaker's internal monologue jumps between present action and past sensory recollection without clear demarcation."
-    ],
-    "unused_angles": [
-      "The role of *lono* (a specific regional flavor profile) as an unrecoverable cultural marker, distinct from mere ingredient substitution.",
-      "How the consumer culture around the ready-made 'packet' undermines the meditative ritual of preparation."
-    ],
-    "variety_note": "While neighbours explored the oil via grander metaphors or tactile memory, this section drills down specifically on the sensory *signature*—the initial sharp sound and lingering mouthfeel that defines the divergence."
-  },
   "draft": {
     "sha256": "0f860ba32e6d3d433e9f0aa41e3a9fe6102239e7ef632df1b3cbc17e55b62f99",
     "written_at": "2026-11-16T21:44:28.151789+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The poem written as an overheard conversation in the quiet, low hours of dawn, where 'I' speaks only through sensory fragments.",
+      "A cyclical meditation on the oil stain left on a *tawa*, tracing the morning light across it until the lamp turns to twilight.",
+      "Framing the shift from sharp mustard tang to flat neutrality as a philosophical commentary on compromise in diaspora."
+    ],
+    "story_options": [
+      "Setting: The small, unlit kitchen before dawn; Desire: To summon the specific heat of Bengal’s *achh* using only memory's focus; Obstacle: The pervasive chill of foreign morning and lack of proper fuel.",
+      "Setting: A dusty corner near a cold storage unit (after-hours); Desire: To find an ancient, nearly evaporated speck of mustard oil to reawaken the flavor profile; Obstacle: The sheer chemical inertia of modern substitute oils.",
+      "Setting: Midday heat washing over an outdoor cooking station; Desire: To hold the dough in the light, seeking a ghost reflection of old amber-gold sheen upon its surface; Obstacle: Blinding, non-resonant sunlight."
+    ],
+    "subject_rotations": [
+      "Focusing less on the ingredient itself and more on the *sound* (noise/silence) as the primary agent of cultural drift.",
+      "Treating the oil not as a substance but as 'time'—mustard oil being dense, preserved time; neutral oil being fleeting present.",
+      "Shifting focus from the resultant food item to the ritualistic preparation: the slow grinding of seeds before they ever meet the fat."
+    ],
+    "sensory_details": [
+      "The abrasive texture felt on fingertips after handling dough made with substitute fat versus the slick uniformity achieved by old methods.",
+      "A moment of perfect, pregnant silence in the kitchen just preceding the first sizzle, amplifying all subsequent sound.",
+      "The specific weight and density of memory carried by a dark, saturated amber-gold residue upon cooking metal."
+    ],
+    "research_questions": [
+      "What precise Bengali culinary terms exist for a flavor sensation that is intensely present in recall but chemically absent in reality?",
+      "How can the molecular difference between rapeseed oil (or equivalent) and mustard oil be poetically rendered as emotional weight or density?"
+    ],
+    "structural_variants": [
+      "A heavily fragmented, non-linear sequence where each segment begins with a purely sonic cue before resolving into semantic reflection.",
+      "An epistolary device woven throughout, wherein 'I' addresses an imagined ancestral cook regarding their precise methodology for heat and fat handling."
+    ],
+    "unused_angles": [
+      "Exploring the logistics chain: tracing the substituted oil from international refining facilities to the domestic *katori*.",
+      "The contrast between the vibrant chaos of a traditional Bengali spice market vs. the sterile uniformity of a modern global grocery store supply aisle."
+    ],
+    "variety_note": "This chapter centers intensely on the physical chemistry and sensory degradation caused by substituting essential fats, moving beyond mere location or name change to explore material essence."
   }
 }

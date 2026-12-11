@@ -76,44 +76,43 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Framing the ancestral act of making samosa not in the kitchen, but at a specific workbench or table where memory is actively assembled and disassembled (The Archive Table).",
-      "Shifting the focus from the *taste* to the *sound* made during preparation—the sharp snap of sealing the pastry vs. the dull thud of foreign utensils.",
-      "Treating the physical ingredients themselves as characters: 'আলু' whispering old songs while 'তেল' carries the burden of translation."
-    ],
-    "story_options": [
-      "Setting: A specific, worn-out mortar and pestle on a small counter; Desire: To perfectly grind the regional spice blend that requires exotic herbs not found here; Obstacle: The grit from the foreign environment contaminating the sacred blend.",
-      "Setting: Early morning before the market wakes up; Desire: To capture the precise temperature of the oil right before it reaches its ideal state; Obstacle: A sudden draft carries an external, unfamiliar scent that corrupts the nascent aroma.",
-      "Setting: Beside a faded photograph of the original kitchen in Bengal; Desire: For the image to shimmer with the actual olfactory signature of the meal being made; Obstacle: The photo remains flat, paper-thin, devoid of warmth."
-    ],
-    "subject_rotations": [
-      "Centering on the *hands*—analyzing them as tools that carry genetic/cultural memory, rather than just the food they produce.",
-      "Viewing the samosa batch not as a product, but as a temporal artifact; each one marking a passage of time since departure.",
-      "A dialectical tension: the language used in instruction versus the language spoken while eating—the functional vs. the emotional vocabulary."
-    ],
-    "sensory_details": [
-      "The slightly gritty texture adhering to the fingertips after handling the dry flour/masa.",
-      "The specific, almost acrid smell of a binding agent failing or breaking down in transit, suggesting loss even before frying begins.",
-      "The visual memory of saffron dye bleeding into the raw potato mash during preparation."
-    ],
-    "research_questions": [
-      "How can I use Tatsama/Purano Bangla vocabulary to describe the act of 'holding' a scent or flavor so that it doesn't immediately dissipate, adhering strictly to the dictated word proportions?",
-      "What specific, concrete actions (other than folding) visually represent the commitment of the first generation?"
-    ],
-    "structural_variants": [
-      "A highly metric section where all lines are forced into a rigid 10-word count, mimicking constraint and tradition.",
-      "Alternating stanzas: one detailing the *making* (active verb) and the next detailing the *remembering* (passive state)."
-    ],
-    "unused_angles": [
-      "The potential for the samosa to become a vector for political memory rather than just personal nostalgia (linking back to 'মুক্তিযুদ্ধ' themes seen elsewhere in the arc).",
-      "Exploring how external observation forces the first-generation maker into a posture of defensiveness or pride regarding their craft."
-    ],
-    "variety_note": "This chapter deepens the focus on provenance and manual labor, shifting from the grand journey (Chapter 2) to the highly localized, painstaking act of creation itself, emphasizing ancestry via touch."
-  },
   "draft": {
     "sha256": "d2eeafb285b0fcce17c737513ecbb04aa15554ce7082d5882317124cb911d45f",
     "written_at": "2026-11-16T19:26:01.037331+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Treating the grandmother’s hands not just as creators of food, but as miniature historical archives whose wrinkles map geopolitical journeys.",
+      "Focusing on the *sound* made when the dough cracks under pressure—a sound that is distinctly Bengali against a muted foreign urban backdrop.",
+      "Using the act of chewing as a deliberate, slow-motion resistance against the hyper-fast rhythm of diaspora life."
+    ],
+    "story_options": [
+      "setting: The small, cluttered kitchen counter where the dough is mixed under an aging overhead lamp, desire: To resurrect the exact tactile feel of the ancestral oil absorbing into the flour., obstacle: Modernized tools and imported ingredients refuse to yield that primal consistency.",
+      "setting: The speaker's own forearm, where a subtle tremor manifests while eating, desire: To translate this physical vibration of memory into perfectly rendered Bengali syllables., obstacle: The tongue insists on defaulting to the simpler, truncated phonemes of the adopted language.",
+      "setting: The slow cooling rack after frying—the moment between heat and solidity, desire: To freeze this transitional state indefinitely; a preserved instance of 'being both here and there'., obstacle: The inevitability of oxidation, the gradual leaching of memory into blandness."
+    ],
+    "subject_rotations": [
+      "Reframing the food as a form of clandestine cultural preservation—a secret language spoken only through texture.",
+      "Examining generational transference: how the *ache* in the old cook's hand is passed on, not chemically, but emotionally, to the eater.",
+      "Contrasting the 'weight' of the pastry (material density) against the perceived lightness/freedom sought by the immigrant."
+    ],
+    "sensory_details": [
+      "The specific scent profile of mustard seed reacting when dropped into lukewarm water—a sharp, almost acrid bloom.",
+      "The gritty drag sensation felt on the teeth from a perfectly tempered outer crust versus synthetic modernity."
+    ],
+    "research_questions": [
+      "How can the concept of 'inherent resonance' be described poetically when discussing flavor memory in the absence of original environmental cues (soil, humidity)?",
+      "What is the linguistic equivalent for expressing 'unreproducible ancestral precision' using only established Bengali vocabulary?"
+    ],
+    "structural_variants": [
+      "A spiral structure where each segment revisits a specific textural element—flaky exterior -> dense filling -> smooth dough boundary.",
+      "Alternating between close-up focus (the precise fold of the dough) and wide shot (the diaspora landscape seen through the kitchen window)."
+    ],
+    "unused_angles": [
+      "The potential for the memory to become aggressive, becoming a form of cultural critique disguised as culinary longing.",
+      "Exploring the role of silence within the act of eating; the momentary cessation of foreign noise when deeply engaged with heritage."
+    ],
+    "variety_note": "Unlike earlier chapters focusing on nomenclature or environment, this section anchors the entire narrative in the material labor and ancestral touch embedded within the food itself."
   }
 }

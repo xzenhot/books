@@ -11,12 +11,12 @@
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The sensory experience of the oil transition viewed from a third-person perspective (the food itself).",
-    "story_option": "Setting: A specific street corner where foreign vendors sell generic snacks; Desire: To smell one drop of genuine *sorsher tel* rising from a hidden source; Obstacle: The surrounding cacophony drowning out any olfactory clue; Turn: 'I' realize the scent must be conjured internally, not found externally.",
-    "subject_rotation": "Treating oil as a measure of cultural 'density'—high density (mustard) vs. low density (neutral).",
-    "sensory_detail": "The sharp, almost stinging sensation on the nostrils upon inhaling hot mustard oil vapor.",
-    "research_question": "What archaic Bengali vocabulary describes the pungent quality (*teekha*) unique to high-quality *sorsher tel* in a way that differentiates it from general 'sharpness'?",
-    "structural_variant": "A cyclical structure where Segment 8 forces a return not just to the beginning (Segment 1), but to the state before the migration began.",
-    "variety_note": "This chapter shifts focus from the object's transformation in transit (neighboring chapters) to the *medium* itself—the cooking oil—as the primary carrier and casualty of cultural displacement, providing an intensified sensory contrast."
+    "angle": "The volta where the speaker realizes that trying to replicate the *smell* perfectly is impossible because scent, unlike taste, is rooted in environmental memory (weather, home sounds) not just chemical compounds.",
+    "story_option": "Setting: A dimly lit, industrial-style flat kitchen in a foreign city; Desire: To find the *exact* degree of heat (*achh*) that makes the mustard seeds pop with nostalgic violence; Obstacle: The modern stove's calibrated, predictable flame.",
+    "subject_rotation": "Focusing less on the sensory description and more on the *socio-economic* power dynamic inherent in ingredient substitution—how global supply chains dictate nostalgic erosion.",
+    "sensory_detail": "Sight: The sharp, yellow-ochre stain of authentic mustard oil contrasted against the dull, colorless grey sheen of processed cooking fat on metal surfaces.",
+    "research_question": "What archaic Bengali culinary vocabulary best describes a flavor that exists in memory but not on the tongue?",
+    "structural_variant": "A heavily fragmented structure wherein each line begins with a sensory trigger ('Jhal...', 'Shital...'), followed by a single word abstraction.",
+    "variety_note": "This chapter deliberately deepens the theme established in earlier sections by isolating the *medium* (oil) as the primary vector for thematic erosion, moving beyond mere ingredient substitution to explore its symbolic weight against memory."
   }
 }

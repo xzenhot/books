@@ -76,45 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Narrating the entire segment from the perspective of a watchman or neighbor, overhearing the quiet moments of consumption and reflection.",
-      "Focusing on an auditory obsession—a specific high-pitched *shhh* sound made by cooling oil residue being wiped away, contrasting it with internal silence.",
-      "Interweaving fragmented dialogue snippets (in Bengali dialect) where people argue about 'authenticity' over the pastry, overheard from a distance."
-    ],
-    "story_options": [
-      "setting: A dimly lit corner stall in an unfamiliar city square at 3 AM., desire: The narrator desires to hear the specific sound of rain hitting unpaved earth (a memory), but only hears distant street noise., obstacle: The pervasive, synthetic hum of modern urban electricity replaces natural sonic cues.",
-      "setting: Inside a small apartment kitchen, very early morning, near a cold *tawa*., desire: To recreate the exact texture by repeatedly pressing flour into dough with impossible precision., obstacle: The fingers tremble from exhaustion or cultural displacement, failing to replicate the effortless craft.",
-      "setting: Standing near a blurred border checkpoint sign in memory., desire: To feel the actual friction of that initial crossing—the gravel underfoot—not just the abstract movement across lines on paper., obstacle: The current reality is too smooth, too paved, denying any grounding texture."
-    ],
-    "subject_rotations": [
-      "Treating the 'void' not as an emotional state, but as a tangible negative space that requires physical effort (like stretching or reaching) to acknowledge.",
-      "Shifting focus entirely from the *taste* of the filling to the textural contrast between the outer casing and the inner contents.",
-      "Focusing on the ritualistic aspects surrounding the consumption—the specific way one wraps the remains, or how they dispose of wrappers."
-    ],
-    "sensory_details": [
-      "Smell: The faint, acrid scent of old frying oil lingering in synthetic fabric linings.",
-      "Sound: A sudden, brief hiss escaping from a sealed packet before it is opened (a pressurized ghost).",
-      "Touch: The dry, chalky feeling left on the lips after licking away the last oily stain."
-    ],
-    "research_questions": [
-      "What specific linguistic markers in contemporary Bengali oral tradition best describe 'unfulfilled sensory expectation' without resorting to direct emotional labels?",
-      "How can the cadence of a late-night watchman's monologue (low, repetitive) be maintained while sustaining high poetic diction?"
-    ],
-    "structural_variants": [
-      "Adopting an a-b-a-b rhyme scheme within stanzas, but allowing near-misses in pronunciation to symbolize thematic slippage.",
-      "Using highly charged parallelism: Statement A followed immediately by the negated version of Statement B (e.g., 'It was gold; it felt like dust').",
-      "Structuring segments as a nested set of parentheses, where every idea is bracketed by an internal critique or memory flare."
-    ],
-    "unused_angles": [
-      "The possibility that the speaker intentionally *wants* the taste to be imperfect—a deliberate act of self-sabotage against nostalgia.",
-      "An extended metaphor comparing the flavor's absence to a specific, unrepairable flaw in ancient architecture."
-    ],
-    "variety_note": "This chapter shifts focus inward from the external signs of cultural shift (like nomenclature or location) into the purely internal landscape of digestion and memory decay, using sonic fixation as its primary mechanism."
-  },
   "draft": {
     "sha256": "a58b5b2b27e93e52857820b7c2c79162ce7c4846f8da14547551624f8cc70e24",
     "written_at": "2026-11-16T20:28:53.008229+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Treating the residual sound (a specific chewing pattern or a sizzle echo) as the dominant rhythmic motif throughout the piece.",
+      "Framing the speaker's obsession with the aftermath—the crumbs, the oily stain on the hand/plate—as an archaeological excavation of selfhood.",
+      "Adopting a fragmented narrative structure where each stanza is dictated by the fading resonance of the *last* bite."
+    ],
+    "story_options": [
+      "The narrator becomes fixated not on the whole pastry, but on one microscopic piece that refuses to dissolve, making it a talisman. (Setting: A cold tile floor; Desire: To keep this crumb as physical proof of existence; Obstacle: The urge to discard it into the void.)",
+      "The speaker begins mentally re-recreating the cooking process backward from the empty shell, attempting to reverse time through pure sensory recall. (Setting: An inner, imaginary kitchen space; Desire: To hear the sound of the original *tar*a at its peak heat; Obstacle: The inability to perfectly replicate the initial oil quality.)",
+      "The silence following the final bite is so profound that it seems to 'speak' a language older than any known word spoken in diaspora. (Setting: A quiet, late-night room overlooking foreign lights; Desire: To decode this silent dialect of absence; Obstacle: The overwhelming nature of the unspoken grief)."
+    ],
+    "subject_rotations": [
+      "Focusing entirely on *how* the lack of flavor creates a distinct, complex internal pressure rather than just an empty feeling.",
+      "Shifting the focus from the food item to the apparatus of memory—the tongue and nasal passage—as the primary site of trauma/longing.",
+      "Examining the transition where 'hunger' changes its definition: it is no longer physical lack, but a craving for *context*."
+    ],
+    "sensory_details": [
+      "The specific abrasive texture left by dried spice powder on the palate (tactile).",
+      "The faint, metallic aftertaste that mimics old iron or rust, suggesting distance and aging (gustatory/olfactory).",
+      "A high-pitched internal ringing, like a bell struck once, that persists long after the food is gone (auditory)."
+    ],
+    "research_questions": [
+      "What specific colloquial Bengali term captures the feeling of 'lingering emptiness' immediately post-consumption?",
+      "How can the rhythm be intentionally manipulated to reflect particle settling rather than speech cadence?"
+    ],
+    "structural_variants": [
+      "A poem composed entirely in ascending and descending rhetorical questions, mirroring the search for definition.",
+      "A non-linear structure where memories jump back and forth—from the village fire to the distant modern street light—without smooth transition."
+    ],
+    "unused_angles": [
+      "The idea that the 'Sumos' (the sound of frying) has been permanently replaced by a duller, more mechanical hum in the new location.",
+      "A detailed contrast between the *color* of homemade spice powder versus commercial packets."
+    ],
+    "variety_note": "This chapter focuses entirely on the immediate aftermath—the lingering resonance and silence—in direct opposition to Chapter 1's focus on the initial, vibrant sensory experience."
   }
 }

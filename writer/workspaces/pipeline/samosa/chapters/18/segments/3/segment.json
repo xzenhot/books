@@ -11,12 +11,12 @@
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "A poem structured around escalating rhetorical questions regarding assimilation, leading to profound implication rather than answer.",
-    "story_option": "Setting: Inside a closed spice tin on a dusty shelf; Desire: The memory of opening it and releasing the potent aroma into the humid air, resurrecting the past flavor profile; Obstacle: The metal lid seals not just scent, but also time itself.",
-    "subject_rotation": "Reversing the narrative: beginning with the memory of the taste in its prime, and systematically dismantling it through current sensory degradation.",
-    "sensory_detail": "Sight: The way muted city smog distorts the sharp gold of remembered saffron.",
-    "research_question": "What specific archaic Bengali descriptor perfectly captures the simultaneous existence of yearning and satiation?",
-    "structural_variant": "A highly fragmented poem, where each segment is a single, intensely magnified sensation (e.g., only the sound of the crunch, only the color of the oil).",
-    "variety_note": "This chapter moves beyond mere flavor description; it uses the residual emptiness after consumption—the savory void—as its primary emotional and philosophical texture, differentiating itself from neighbourly explorations of food preparation."
+    "angle": "Shifting from describing what is *missing* (the taste) to precisely detailing what *is present* in its place—a foreign metallic tang that functions as the negative space for nostalgia.",
+    "story_option": "Setting: Late evening, holding a small packet of foreign spices mixed with residual crumbs; Desire: To perform an act of ritualistic re-blending, attempting to force the components into the forgotten ratio of *dadima's* mixture; Obstacle: The spice odor is aggressively modern and cannot be subdued.",
+    "subject_rotation": "Treating the act of finishing the food not as consumption, but as a necessary sacrifice required to preserve the memory's symbolic mass.",
+    "sensory_detail": "Sight: The mottled grey sheen of residual oil film on ceramic left from consuming the last bite; Sound: The sharp, singular 'tick' of cooling metal in an otherwise silent room after ingestion.",
+    "research_question": "How can I utilize 'তৎসম' words to evoke density or permanence without sounding overly academic, maintaining the mandated lyrical flow?",
+    "structural_variant": "Employing a Mobius strip structure: the final line should loop back not to Segment 1's imagery, but to an element hinted at in Segment 3 (the 'soul' being baked).",
+    "variety_note": "Unlike earlier segments focused on external contrasts (market vs. home), this chapter drills deep into the internal residue—the psycho-gustatory aftermath—by treating satiety failure as an existential declaration."
   }
 }

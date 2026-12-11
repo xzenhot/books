@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Framing the residual sensation not as a generalized sadness, but as a specific, measurable energetic signature of displacement.",
-      "Treating the *chulha* (earthen stove) flame itself as the enduring cultural constant that cannot be perfectly replicated in any foreign setting.",
-      "Focusing entirely on the physics of mastication—the mechanical failure of the mouth to reconcile two distinct memories during chewing."
-    ],
-    "story_options": [
-      "A micro-scene where 'I' obsessively examine a single, minuscule chip of salt crystal left on their fingertip after eating, linking its granularity to lost village terrain. Desire: To map that microscopic landscape onto memory.",
-      "Setting: A cold metallic tabletop in an anonymous modern kitchen; Obstacle: The absolute absence of the earthy *chulha* smell. Turn: 'I' try to infuse a drop of olive oil (the foreign stand-in) with imagined mustard essence, failing utterly.",
-      "The act of peeling off the oily residue from one’s thumb after eating—a ritualistic scrubbing that never cleanses fully. Desire: To wash away the evidence of assimilation; Obstacle: The stain resists all soap and hot water."
-    ],
-    "subject_rotations": [
-      "Re-examining the 'emptiness' not as emotional lack, but as a perfectly neutral state—the palate achieving zero flavor perception before memory rushes in to fill it.",
-      "Viewing the void as actively *resistant* to being filled by new flavors, functioning like an impervious cultural barrier.",
-      "Shifting from post-consumption quietude to mid-chewing analysis: detailing how each segment of the filling fails momentarily against the outer membrane."
-    ],
-    "sensory_details": [
-      "The specific grit/texture of dried chili powder coating the lower teeth after the last bite (Tactile).",
-      "The faint, coppery tang left by non-traditional frying oil mixed with saliva (Gustatory/Olfactory mix).",
-      "A sudden, sharp auditory clarity in the moment silence descends—perhaps a distant siren or the hiss of nearby ventilation machinery (Auditory)."
-    ],
-    "research_questions": [
-      "What specific low-frequency sound can be used to represent the 'weight' mentioned in Segment 1 without resorting to abstract concepts?",
-      "How is 'sweet melancholy' best achieved using Bengali lexicon when the dominant feeling is one of absence rather than joy/sorrow?"
-    ],
-    "structural_variants": [
-      "A staccato structure where each word cluster represents a momentary sensory input followed by an absolute, empty caesura.",
-      "An immersive flow state mimicking deep meditative focus on the lingering phantom sensation."
-    ],
-    "unused_angles": [
-      "The potential for the residual flavor to begin influencing subsequent thoughts—a cognitive contamination from migration memory.",
-      "Using the shape of the bite mark left in the food residue as a map projection that misaligns with any known geographical coordinates."
-    ],
-    "variety_note": "This chapter moves away from market chaos or preparation; it focuses entirely on the immediate, highly internalized aftermath of consumption—the existential weight carried by the empty palate."
-  },
   "draft": {
     "sha256": "356bba4e11338d655d87e5756a94c280684bb7299d843f6017b86b37e970ad53",
     "written_at": "2026-11-16T21:11:15.802904+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The speaker listens to the sound of their own chewing, treating it as an audible monologue debating the authenticity of the consumed flavor.",
+      "Framing the 'void' not just through taste/smell, but by observing its projection onto inanimate objects (e.g., how the absence manifests in the reflection on a windowpane).",
+      "Shifting the perspective subtly to address the food itself during its final moment of dissolution, questioning if its essence was ever truly trapped."
+    ],
+    "story_options": [
+      "Setting: A very late hour (after 3 AM), The Desire: To find one small piece of residue on the table that still holds a flicker of original ghee warmth, Obstacle: The cold metal surface aggressively absorbs all ambient heat.",
+      "Setting: Near a border crossing point at night, The Desire: To catch a faint scent carried by the wind—a blend of mustard oil and rain from home, Obstacle: The metallic, industrial smell of the transit hub overwhelms any delicate memory.",
+      "Setting: Inside a sealed, slightly cracked plastic storage container holding unused ingredients (like flour/spices), The Desire: To commune with the potential flavor that was never fried, believing it holds purer essence than what was eaten, Obstacle: The confinement suffocates possibility."
+    ],
+    "subject_rotations": [
+      "Treating the 'emptiness' not as a personal failure to connect, but as an objective law of distance—that geography dictates flavor erosion.",
+      "Focusing entirely on the *physical act* of swallowing this particular mouthful: how muscle memory translates failed taste into rote physical action.",
+      "Using the silence post-consumption as a deliberate rupture in time, forcing the narrative to jump back non-linearly before returning to the hollow present."
+    ],
+    "sensory_details": [
+      "The gritty friction of residual spice against dry palate tissue (touch)",
+      "A high, sustained whine of distant machinery overlaid with a sudden, profound silence after the final bite (sound)",
+      "The color grey-brown leaching from the oil stain onto fingertips as it cools (sight)"
+    ],
+    "research_questions": [
+      "What are the specific colloquial/archaic Bengali words used to denote 'lingering essence' or 'unsettled flavor' that resonate with high poetic register?",
+      "How can I idiomatically translate the philosophical concept of ontological displacement using only culinary terminology?"
+    ],
+    "structural_variants": [
+      "A prose-poem structure dominated by very long, breathy sentences mimicking prolonged sighs.",
+      "An extremely fragmented structure where each line is a sudden sensory intake (taste/smell) followed immediately by an abstract philosophical question."
+    ],
+    "unused_angles": [
+      "Focusing on the *texture* of memory itself—is it grainy, smooth, or brittle?",
+      "Exploring how commercial advertising language for these snacks clashes with the deep personal nostalgia."
+    ],
+    "variety_note": "Unlike neighbours that focused on tangible evidence (residue, color), this chapter leans into the philosophical consequence of absence, using silence and lingering sensation as active narrative forces."
   }
 }

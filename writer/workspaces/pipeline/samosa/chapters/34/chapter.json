@@ -77,44 +77,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Treating the silence after consumption as a physical substance that can be meticulously swept away (or not).",
-      "Adopting a forensic, almost scientific examination of the empty space in the stomach/memory to locate the missing flavor molecule.",
-      "Focusing on the *act* of trying to explain this unquantifiable void to someone who has never tasted the original."
-    ],
-    "story_options": [
-      "Setting: A vast, sparsely populated highway shoulder at twilight; Desire: To find a single speck of earth that smells exactly like Bengali monsoon mud; Obstacle: The relentless rush of traffic blurring the landscape.",
-      "Setting: Inside a heavily insulated storage container ('packet') filled with imported goods; Desire: To trap and replicate the precise ambient humidity of an old Dhaka kitchen; Obstacle: The sterile, inorganic nature of modern transport.",
-      "Setting: A quiet commuter train window during long-distance travel; Desire: To gaze at distant lights and project them back onto the shape of the perfect fried pastry; Obstacle: The knowledge that light is only a poor analog for flavor."
-    ],
-    "subject_rotations": [
-      "Shifting focus from 'missing food' to 'impossible memory preservation': how does one archive an ephemeral sensation?",
-      "Re-framing the void not as absence, but as latent potential—the possibility of a flavor that could exist outside of physical matter.",
-      "Treating the narrator's desire for the *original* taste as a form of stubborn ontological refusal to accept modern existence."
-    ],
-    "sensory_details": [
-      "Sound: The dry, papery rustle of packaging waste being crumpled into an unbroken sphere, mimicking contained regret.",
-      "Touch: The sensation of clinging oil residue on the fingertips that resists washing away with simple water or soap.",
-      "Smell: The clash between residual cooking grease and the sharp, metallic scent of unfamiliar city air."
-    ],
-    "research_questions": [
-      "What specific archaic Bengali word conveys a sense of 'incomplete satisfaction' while maintaining a high poetic register?",
-      "How can the rhythm be manipulated to mimic the slow, almost geological process of flavor fading from the palate?"
-    ],
-    "structural_variants": [
-      "An intensely cyclical structure where each segment title is a thematic loop returning to the concept of 'residue.'",
-      "Using stanzas that build in density (more intense lexicon) and then abruptly empty out, mirroring the flavor dissipating."
-    ],
-    "unused_angles": [
-      "A meditation on how globalization has replaced specific spice profiles with broad, universalized culinary approximations.",
-      "The possibility of incorporating a third-person perspective momentarily—a silent observer noting the narrator's obsessive lingering over crumbs or residue."
-    ],
-    "variety_note": "Unlike its neighbours which focus on the preparation (beginning) or geographical separation, this chapter concentrates solely on the *aftermath* and the philosophical implication of that residue."
-  },
   "draft": {
     "sha256": "8094a12ba973dcb7092f9f8bb4428d39f20c4feba63a783cd465a00bfc6621d6",
     "written_at": "2026-11-16T20:37:11.903057+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Treating the 'absence of taste' not as a negative void, but as a high-frequency resonant note—a complex tone that only exists in its counterpoint.",
+      "Framing the speaker’s internal monologue as an act of linguistic archaeology: mapping lost flavor profiles onto foreign terminology.",
+      "The physical sensation of humidity/dryness within the mouth changing based on geographical memory, making taste inseparable from climate."
+    ],
+    "story_options": [
+      "Scene Seed: The writer focuses entirely on a single utensil—a tarnished metal spoon—and attempts to use its residue as a catalyst for recalling multiple lost tastes simultaneously (Setting: A dusty kitchen drawer; Desire: To unlock the full spectrum of ancestral flavor via metallic touch; Obstacle: The spoon is utterly inert).",
+      "Scene Seed: The 'I' observes another person eating the foreign counterpart, but refuses to watch them eat in detail, instead watching the way their hands interact with the object as if tracing a sacred diagram (Setting: A brightly lit foreign street corner; Desire: To decode the gestures of consumption across cultural barriers; Obstacle: The other person’s face is deliberately rendered indistinct).",
+      "Scene Seed: A direct address to 'the dough' itself—treating the starches and flour not as ingredients, but as migratory people whose journeys have frayed their identity (Setting: Inside a bag of imported flour in the pantry; Desire: To hear the subterranean lament of the wheat grains; Obstacle: The static hum of modern refrigeration drowns out the whispers)."
+    ],
+    "subject_rotations": [
+      "Shifting the focus from 'longing for taste' to 'the physics of memory decay'—how physical sensation degrades into pure concept over distance.",
+      "Treating the act of swallowing not as consumption, but as a final, irreversible seal placed upon a specific time in Bengal.",
+      "Rotating the object: focusing less on the finished product (Samosa) and more intensely on the raw materials—the unmixed mound of flour before it meets water."
+    ],
+    "sensory_details": [
+      "Touch: The powdery, almost gritty friction left on the upper lip from the spice particles that never fully dissolved.",
+      "Sight: The way ambient indoor light catches a single, microscopic oil droplet clinging stubbornly to a fold of wrapper.",
+      "Sound: A hyper-focused attention paid to the internal 'tick' or slow thudding sound originating deep within the skull, mirroring hunger pangs."
+    ],
+    "research_questions": [
+      "What specific Bengali term conveys both 'sweetness' and 'pathos' simultaneously, beyond standard vocabulary?",
+      "Can the required word ratios (5% old Bangla, 10% Tatsama) be maintained while achieving maximal philosophical density without becoming overly didactic?"
+    ],
+    "structural_variants": [
+      "A purely cyclical structure where each segment echoes its previous one but with a slight, deepening shift in register.",
+      "An episodic structure anchored entirely by geographical markers (e.g., the specific light quality of three different cities mentioned only obliquely)."
+    ],
+    "unused_angles": [
+      "Exploring how the *weight* of the wrapper signifies accrued cultural baggage, heavy even when empty.",
+      "The possibility that 'Samosa' is a successful linguistic adaptation, while 'Singara' is an unrecoverable myth."
+    ],
+    "variety_note": "This chapter moves away from cataloging external scenes (as in Item 4) and delves inward into the psycho-gastronomic residue left behind after consumption, focusing on the abstract state of being dissatisfied rather than just hungry."
   }
 }

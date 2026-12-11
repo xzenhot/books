@@ -77,44 +77,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Focusing solely on the absence of sound—the silence after the crunch, which acts as a linguistic barrier between past and present.",
-      "Framing the lingering taste not as nostalgia (past focus) but as existential tension (present force), resisting definition by any descriptor.",
-      "Shifting the perspective entirely to the *oil* itself—observing how it has fundamentally changed in its chemical composition, thus becoming a symbol of altered destiny."
-    ],
-    "story_options": [
-      "Setting: A cold piece of discarded packaging from the foreign market; Desire: To trace the pattern of grease stains back to the memory of the original mustard oil application on the kitchen tile; Obstacle: The overwhelming, indifferent glare of modern fluorescent light.",
-      "Setting: An empty serving dish left on a windowsill overlooking endless concrete; Desire: To project the scent of the original ghee/tel onto this barren surface through focused mental will; Obstacle: The persistent, sterile smell of manufactured dust in the new city air.",
-      "Setting: A closed pocket holding only crumbs and residue; Desire: To treat these minute fragments as fragmented linguistic relics that map the lost Bengali syntax onto foreign soil; Obstacle: The complete inability to assemble them into a coherent memory."
-    ],
-    "subject_rotations": [
-      "Treating the *void* left by consumption not as lack, but as an active negative space—a deliberate philosophical canvas for future yearning.",
-      "Examining how the act of remembering tastes becomes a highly specialized form of 'language' practiced solely by the diaspora self.",
-      "Deconstructing the structural integrity of the shell (খোলস) after eating; observing its perfect, hollow emptiness as a metaphor for spiritual evacuation rather than mere physical digestion."
-    ],
-    "sensory_details": [
-      "The faint, almost imperceptible dampness that clings to dried spice residue on an unwashed fingertip.",
-      "A brief, phantom sensation of cold metal against the palate immediately following the warmth of the fried pastry.",
-      "The specific visual texture of hardened oil film reflecting a single distant streetlamp's muted glow."
-    ],
-    "research_questions": [
-      "What is the most potent colloquial Bengali word that conveys 'sweet ache' or 'melancholy satisfaction,' avoiding common literary tropes?",
-      "How can I poetically describe the dissonance between high Sanskritized diction and very basic, street-level vocabulary (like 'packet') without disrupting the mandated cadence?"
-    ],
-    "structural_variants": [
-      "A highly fragmented poem where each segment acts as a single magnified sensation—e.g., one segment only addresses texture, the next only aroma.",
-      "Adopting a reversed chronology: starting with the absolute zenith of the original flavor and systematically detailing its gradual sensory degradation until nothing remains."
-    ],
-    "unused_angles": [
-      "A detailed exploration of how culinary memory influences decision-making in unrelated modern life choices (e.g., career paths mirroring ingredient selection).",
-      "Focusing on the specific generational gap, not just taste, but the difference in linguistic register used when discussing food between grandparents and grandchildren."
-    ],
-    "variety_note": "This chapter pivots away from mapping geographical loss (like earlier chapters) to dissecting ontological residue—the profound philosophical implications of what remains *after* the consumption event has concluded."
-  },
   "draft": {
     "sha256": "9171021270baf7e737b522d0ab6ebf152ea80045146fa065c120cf23a8aed356",
     "written_at": "2026-11-16T19:58:28.384408+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Focusing the poem around a single volta where the speaker shifts from analyzing the *absence* of flavor to actively seeking an object that might embody the memory.",
+      "Treating the lingering taste not as a mere chemical ghost, but as a dialectical residue—the syntax of home refusing translation in a new mouth structure.",
+      "Structuring the narrative around the gradual disintegration of one concrete detail (e.g., the specific stain left on a plate) until it dissolves into pure philosophical yearning."
+    ],
+    "story_options": [
+      "Setting: A small, polished stone kept from the original cooking surface; Desire: To use its inertia to anchor the fleeting flavor sensation against the modern rush of traffic; Obstacle: The city's constant roar drowning out the stone's subtle resonance; Turn: Realizing the stone itself has become foreign.",
+      "Setting: A small, meticulously folded paper wrapper (the 'twist' object); Desire: To examine its creasing as a cartographic record of every forgotten kitchen trip back home; Obstacle: The thinness and fragility betraying the weight of memory upon it; Turn: Wishing the paper could absorb scent permanently.",
+      "Setting: Standing near a window overlooking a vibrant but utterly impersonal modern streetscape; Desire: To project the exact, ancestral temperature (আঁচ) onto the glass, hoping to crack the reality of the present; Obstacle: The thermal difference being insurmountable; Turn: Accepting that warmth must now be internalized."
+    ],
+    "subject_rotations": [
+      "Interpreting the flavor gap specifically through the lens of language decay: how the specific Bengali articulation required for 'Singara-taste' is lost in any attempt to name it abroad.",
+      "Focusing on the auditory component of consumption: The sound of the wrapper breaking versus the silent internal sigh that follows, making sound an index of cultural location."
+    ],
+    "sensory_details": [
+      "Sight: The faint, uneven amber sheen left by residual oil on modern stoneware.",
+      "Touch: The surprising microscopic graininess clinging to the tongue after expecting smooth saturation.",
+      "Sound: The sharp, singular 'tick' of cooling metal from a foreign vendor's cart against the backdrop of distant urban traffic."
+    ],
+    "research_questions": [
+      "How can one poetically differentiate between the sensory experience of 'home flavor' and 'memory retrieval' without resorting to clinical psychological terminology?",
+      "What specific indigenous Bengali vocabulary best captures the bittersweet nature of longing that is not despair, but profound recognition?"
+    ],
+    "structural_variants": [
+      "A Mobius strip structure: where the final image directly informs the initial premise in a loop.",
+      "Increasing semantic occlusion: starting with concrete sensory data and ending with highly abstract philosophical questioning about essence."
+    ],
+    "unused_angles": [
+      "Exploring the role of light—how harsh artificial illumination strips away the golden, comforting hue inherent to the original cooking process.",
+      "Using the texture of the wrapper itself as a map: mapping geopolitical boundaries onto its crisp layers.",
+      "The linguistic barrier manifested in grocery store vernacular (e.g., mispronunciation of key ingredients)."
+    ],
+    "variety_note": "Unlike neighbour 17/18 which focused on residual molecular haunting, this chapter pivots inward using a concrete object as an anchor point to shift the debate from 'what is missing' to 'how can memory sustain itself?'"
   }
 }

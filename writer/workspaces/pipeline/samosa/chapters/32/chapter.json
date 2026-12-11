@@ -76,46 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Addressing an inanimate object—like the cold, empty *tawa* (griddle) or the travel bag itself—as if it holds the ancestral memory and is capable of dialogue.",
-      "Framing the 'I' not as a consumer but as a linguistic cartographer, attempting to map the lost flavor onto a new semantic grid that fails perpetually.",
-      "Treating the act of savoring the emptiness (the void) with the same meticulous ritualism applied to preparing the original food."
-    ],
-    "story_options": [
-      "Setting: A dimly lit kitchen bench, late night; Desire: To force a phantom echo of mother's kneading rhythm into the silence; Obstacle: The persistent modern city hum drowning out any ancestral sound; Turn: Accepting that the memory is now only an internal vibration.",
-      "Setting: Near an abandoned roadside stall where oil has cooled and polymerized into a dark sheen; Desire: To touch this residue, seeking the original molecular signature trapped within; Obstacle: The chemical alienness of the foreign cooking medium; Turn: Realizing the *texture* of loss is itself a form of preservative.",
-      "Setting: In front of a mirror in a new room, noticing one's own hand tremble as it reaches for nothing; Desire: To ground this physical tremor to some past tactile sensation (e.g., hot oil splatter); Obstacle: The modern environment offering only clean, sterile surfaces; Turn: The trembling becomes the ultimate testament—a living archive."
-    ],
-    "subject_rotations": [
-      "Focusing entirely on the *absence* of specific Bengali spice profiles rather than focusing on any single flavor.",
-      "Exploring how the 'sweet melancholy' is a necessary psychic defense mechanism against assimilation, not merely a byproduct of homesickness.",
-      "Shifting from the food item to the abstract concept of 'Home' as a non-transferable vibrational state."
-    ],
-    "sensory_details": [
-      "The dry, papery whisper of residual starch dust clinging invisibly to the fingertips.",
-      "A sudden internal coldness spreading through the chest, contrasting sharply with the memory of hot frying oil.",
-      "The sound of one's own slow, deliberate exhalation against a window pane in an unfamiliar climate."
-    ],
-    "research_questions": [
-      "How can I maintain the required word count (10 $\\pm$ 1 per line) while ensuring each segment title and summary feels both philosophically grand and grounded in the simple act of eating?",
-      "What specific Bengali archaic words can evoke a feeling of 'untouched, primordial savor' without sounding forced or overly academic?"
-    ],
-    "structural_variants": [
-      "A spiraling structure where Segment 8 leads back to the initial sensory focus of Segment 1, but fundamentally altered by the accumulated contemplation.",
-      "Employing an internal dialogue between 'The Traveler (I)' and 'The Essence (Samosa)', with The Traveler constantly dismissing The Essence's claims of flavor authenticity.",
-      "Breaking the 8 segments into two halves: The Past Resonance (Segments 1-4) and The Future Acceptance/Negation (Segments 5-8)."
-    ],
-    "unused_angles": [
-      "A sustained, almost desperate argument against market commodification—the Samosa as a victim of global branding.",
-      "Detailed focus on the *sound* the memory makes when it clashes with present reality (e.g., a crackle versus a digital notification ping).",
-      "An explicit mythological framing where the lost flavor is treated as a trapped deity."
-    ],
-    "variety_note": "Unlike neighbours that fixate on specific ingredients or external settings, this chapter dives solely into the post-consumption *void*—the ontological space between having eaten and remembering."
-  },
   "draft": {
     "sha256": "ffaf6d3e0bc1404a8c0149438cc83480ebf833e469809080c5066e35c8d8da7a",
     "written_at": "2026-11-16T20:31:31.220363+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "The flavor void is not absence, but the presence of 'what-was'; treat this as a spiritual density rather than an emptiness.",
+      "Using repetitive actions—like meticulously wiping down a counter or pacing while holding the empty wrapper—to embody the obsessive search for the perfect taste structure.",
+      "Framing the speaker's internal monologue not as self-pity, but as a rigorous attempt to catalog and scientifically preserve non-physical sensory data."
+    ],
+    "story_options": [
+      "Setting: A kitchen counter littered with minute spice flakes; Desire: To force a specific, almost liturgical arrangement of these traces into the shape of an ancient triangle; Obstacle: The dust motes catching the weak foreign light.",
+      "Setting: Standing before a blurred reflection in glass (like Item 29's neighbor); Desire: To try and 'taste' the reflected image—to imbue the visual echo with the original pungency; Obstacle: The barrier of separation between object and memory.",
+      "Setting: A pair of worn, old kitchen tongs held tightly; Desire: To use them not to scoop food, but to delicately isolate a single lingering scent molecule from the surrounding air; Obstacle: The overwhelming odor pollution of the modern setting."
+    ],
+    "subject_rotations": [
+      "Focusing entirely on the *texture* of the memory—is it grainy like burnt flour or smooth like rendered ghee?",
+      "Treating the lingering sensation not as yearning, but as a specific kind of quiet, unrelenting domestic pressure against modern convenience.",
+      "Examining the weight of the empty wrapper itself; how does its papery fragility compare to the implied density of the original food?"
+    ],
+    "sensory_details": [
+      "Sight: The fine, ochre sheen left by residual oil on the underside of a cheap plastic bag.",
+      "Touch: The subtle abrasion against the tongue from desiccated, unintegrated spice particles.",
+      "Smell: The brief, aggressive spike of cardamom fighting against the stale smell of imported shelf-stable goods."
+    ],
+    "research_questions": [
+      "What specific Bengali vocabulary best describes a sensation that is simultaneously present and absent? (i.e., defining 'flavor-ghost').",
+      "Can I maintain adherence to the mandated word ratios while layering high philosophical density over mundane sensory observation?"
+    ],
+    "structural_variants": [
+      "A structure based on escalating internal interrogation, where each segment poses a more radical question about the nature of authentic experience.",
+      "Employing extreme juxtaposition: pairing extremely complex, archaic Bengali terminology with blunt modern market English terms ('packet', 'border') in immediate succession."
+    ],
+    "unused_angles": [
+      "The possibility that the diaspora itself is the final, ultimate seasoning—a bitter element added to all subsequent flavors.",
+      "Treating the entire cycle of consumption/void as an endless loop reminiscent of a broken clock mechanism."
+    ],
+    "variety_note": "Unlike previous explorations focused on the *act* of losing flavor (journey, change), this chapter focuses microscopically on the *residue* left behind after loss is complete, emphasizing philosophical stasis over narrative movement."
   }
 }

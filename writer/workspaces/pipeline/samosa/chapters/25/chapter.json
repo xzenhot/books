@@ -76,44 +76,44 @@
   ],
   "level": "chapter",
   "state": "written",
-  "creative_enrichment": {
-    "angles": [
-      "Exploring the taste as a form of 'archaic frequency'—a vibration only audible in memory, not in reality.",
-      "Framing the satiety (পূর্ণতা) itself as an illusion designed by nostalgia to delay acceptance of loss.",
-      "Narrating from the perspective of the *residual heat* trapped within the husk after consumption—the lingering ghost of flavor."
-    ],
-    "story_options": [
-      "Setting: The small, dim utility room late at night; Desire: To listen for the faint sound of churning curd in a distant kitchen; Obstacle: The omnipresent hum of foreign machinery; Turn: Recognizing the machine's rhythm as mimicking an ancestral cooking beat.",
-      "Setting: A window ledge overlooking perpetual urban twilight; Desire: For the scent rising from street vendors to coalesce into one specific, pure memory of home spices; Obstacle: Pollution and varied commercial odors drowning out authenticity; Turn: Accepting that the desired singular scent is now permanently fractured among competing smells.",
-      "Setting: The solitary act of carefully examining the crumbs remaining on a worn wooden surface; Desire: To reconstruct the full recipe/ritual purely from tactile memory of dust particles; Obstacle: Dust itself being an amalgam of foreign grit and old spice fragments; Turn: Realizing that reconstruction requires inventing new ingredients, thereby changing the meaning entirely."
-    ],
-    "subject_rotations": [
-      "Treating 'swaad' (taste) as a kind of non-transferable linguistic code—a secret dialect spoken only between past self and current body.",
-      "Focusing solely on the *absence* of flavor, detailing the negative space that remains after the bite, rather than describing what was there.",
-      "Inverting the metaphor: The 'Samosa' becomes the stable object, while the human consciousness is treated as the volatile, dissolving element."
-    ],
-    "sensory_details": [
-      "Sight: The way residual orange oil streaks across a pale, non-porous metal surface under sodium vapor light.",
-      "Sound: The precise, high-pitched *sizzle* sound of one's own heartbeat mimicking the initial drop of hot fat onto dough in memory.",
-      "Touch: The sensation of dry air causing the moisture from tears (of yearning) to instantly crystallize on the skin."
-    ],
-    "research_questions": [
-      "What metaphorical language can convey a flavor profile that has been permanently 'translated' but cannot be retroactively simplified or reduced?",
-      "How does one represent the qualitative weight of memory in Bengali diction without resorting to purely abstract nouns?"
-    ],
-    "structural_variants": [
-      "A deliberate break between every three segments, using stark, unadorned prose fragments (mimicking a grocery list) before returning to dense verse.",
-      "Structuring each segment as a direct internal argument against the romanticization of loss—a reasoned defiance dressed in poetic form."
-    ],
-    "unused_angles": [
-      "Examining the role of *silence* in this chapter, specifically how it functions as the loudest statement about cultural gap.",
-      "A brief focus on the physical burden (weight) of carrying these non-transferable memories across borders."
-    ],
-    "variety_note": "Unlike previous chapters that dissected the components or journey, this final sequence focuses purely on the phenomenology of 'aftertaste'—the philosophical residue remaining after consumption ceases."
-  },
   "draft": {
     "sha256": "23b9f6012752292bcd7df2bc20d3067a1830f0ddd800bb53181684ef177455ec",
     "written_at": "2026-11-16T20:12:23.015643+00:00",
     "origin": "write"
+  },
+  "creative_enrichment": {
+    "angles": [
+      "Treating the intangible 'taste memory' as a magnetic field that subtly distorts the sensory input of the present.",
+      "Framing the final lack of flavor not as failure, but as an absolute purity—a state existing outside of earthly replication or compromise.",
+      "Using the silent moment after swallowing to represent temporal collapse: past and present occupying the same instantaneous plane."
+    ],
+    "story_options": [
+      "Setting: The speaker holding a single, nearly translucent shard of fried crust; Desire: To examine its edge under high light, searching for the exact cellular structure that defines 'home'; Obstacle: The cheapness of the oil renders the visual texture too generic.",
+      "Setting: An empty travel bag left open on a hotel table (containing only wrapper remnants); Desire: To use the negative space defined by the crumbs as an outline map to the ancestral kitchen; Obstacle: The weight of baggage is now heavier than the memory it carries.",
+      "Setting: A cold, polished steel surface in a transit lounge late at night; Desire: To impose the heat signature of the perfect fry onto this sterile metal using focused introspection; Obstacle: The surrounding sounds (announcements, travel chatter) actively overwrite the inner quiet."
+    ],
+    "subject_rotations": [
+      "Focusing solely on the linguistic inability to name the perfect taste—the failure of vocabulary to capture sensory totality.",
+      "Treating 'Samosa' not as an object, but as a recurring, almost obsessive auditory pattern (the crisp sound) that drives the speaker's neuroses.",
+      "An external gaze: A third party observing the speaker’s ritualistic consumption and interpreting their quiet distress purely through physical signs (tremor, slow movements)."
+    ],
+    "sensory_details": [
+      "Sight: The way residual oil catches a single, distant streetlamp's light—a dull, yellowish sheen on the empty wrapper.",
+      "Touch: The phantom warmth that lingers not in the mouth, but deep beneath the skin of the wrist.",
+      "Sound: An unnaturally amplified, high-pitched metallic *tink* when a stray crumb rolls across an unadorned floor."
+    ],
+    "research_questions": [
+      "How does Bengali poetics articulate sustained 'melancholy' without resorting to explicit narrative sorrow? Which specific meter patterns best support this tonal register?",
+      "Are there any established concepts in philosophy or sensory science that map the concept of a deeply ingrained, non-replicable flavor memory onto neural pathways?"
+    ],
+    "structural_variants": [
+      "A highly fragmented, broken sentence structure where each 'line' acts as an isolated fragment of sensation rather than part of a continuous flow.",
+      "Building the poem entirely around internal repetition (anaphora) using specific food-related verbs to create a hypnotic/obsessive cadence."
+    ],
+    "unused_angles": [
+      "A detailed psychological deconstruction of why 'shape' (the geometry of the pastry) is easier for the modern mind to grasp than 'flavor,' and how that discrepancy causes existential dread.",
+      "Exploring the potential role of inherited metabolic differences in altering the perception or reception of specific spice profiles across generations."
+    ],
+    "variety_note": "This chapter moves away from recounting specific events (like market scenes or family rituals) to focus purely on the *aftermath*—the metaphysical residue left behind when the tangible object is gone, emphasizing absence as substance."
   }
 }

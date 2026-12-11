@@ -1,7 +1,7 @@
 # Pipeline — majhi
 
 - **updated_by:** scaffold
-- **updated_date:** 2026-11-16T16:39:14Z
+- **updated_date:** 2026-12-10T09:27:29Z
 
 This folder is the live **poetry pipeline** for `majhi`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/backlog/majhi/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
 

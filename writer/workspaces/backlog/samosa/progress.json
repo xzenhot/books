@@ -6,7 +6,7 @@
   "model": "gemma4:latest",
   "provider": "ollama",
   "book_name": "samosa",
-  "form": "poetry",
+  "form": "novel",
   "chapters": [
     {
       "chapter_number": 1,
@@ -26,7 +26,7 @@
     },
     {
       "chapter_number": 3,
-      "topic": "নামের পরিবর্তন: সিঙ্গাড়া থেকে সামোসা",
+      "topic": "বাণিজ্যিক কোণের সামোসা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/3/chapter.md",
@@ -34,7 +34,7 @@
     },
     {
       "chapter_number": 4,
-      "topic": "প্রবাসের বাজারের দৃশ্যপট",
+      "topic": "samosa — পর্ব 4 — samosa",
       "category": "",
       "status": "pending",
       "file_path": "chapters/4/chapter.md",
@@ -42,7 +42,7 @@
     },
     {
       "chapter_number": 5,
-      "topic": "প্রথম প্রজন্মের স্মৃতি-সংরক্ষণ",
+      "topic": "উৎসবের প্রতীকী সামোসা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/5/chapter.md",
@@ -50,7 +50,7 @@
     },
     {
       "chapter_number": 6,
-      "topic": "তেলের পরিবর্তন",
+      "topic": "রান্নাঘরের নিস্তব্ধ ব্যর্থতা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/6/chapter.md",
@@ -58,7 +58,7 @@
     },
     {
       "chapter_number": 7,
-      "topic": "দ্বিতীয় প্রজন্মের দৃষ্টিকোণ",
+      "topic": "খাদ্য-ইতিহাসের পাঠ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/7/chapter.md",
@@ -66,7 +66,7 @@
     },
     {
       "chapter_number": 8,
-      "topic": "ঘ্রাণ-স্মৃতির বিজ্ঞান ও কাব্যিকতা",
+      "topic": "সামোসার প্রতিচ্ছবি: স্থানীয় ভাজা খাবারের সাথে তুলনা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/8/chapter.md",
@@ -74,7 +74,7 @@
     },
     {
       "chapter_number": 9,
-      "topic": "মশলার বিন্যাস",
+      "topic": "হারানো স্বাদের আলোচনা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/9/chapter.md",
@@ -82,7 +82,7 @@
     },
     {
       "chapter_number": 10,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "পুরনো মশলার প্যাকেট",
       "category": "",
       "status": "pending",
       "file_path": "chapters/10/chapter.md",
@@ -90,7 +90,7 @@
     },
     {
       "chapter_number": 11,
-      "topic": "পরিচয়ের দ্বিধা",
+      "topic": "শিকড়ের মরিয়া অনুসন্ধান",
       "category": "",
       "status": "pending",
       "file_path": "chapters/11/chapter.md",
@@ -98,7 +98,7 @@
     },
     {
       "chapter_number": 12,
-      "topic": "বাণিজ্যপথের স্মৃতি",
+      "topic": "অসমাপ্ত স্বাদের সন্ধানে",
       "category": "",
       "status": "pending",
       "file_path": "chapters/12/chapter.md",
@@ -106,7 +106,7 @@
     },
     {
       "chapter_number": 13,
-      "topic": "অপেক্ষা",
+      "topic": "একটি অপ্রত্যাশিত সাক্ষাৎ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/13/chapter.md",
@@ -114,7 +114,7 @@
     },
     {
       "chapter_number": 14,
-      "topic": "স্বীকৃতি বা প্রত্যাখ্যান",
+      "topic": "স্বাদের আত্মসমর্পণ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/14/chapter.md",
@@ -122,7 +122,7 @@
     },
     {
       "chapter_number": 15,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের নতুন জন্ম",
       "category": "",
       "status": "pending",
       "file_path": "chapters/15/chapter.md",
@@ -130,7 +130,7 @@
     },
     {
       "chapter_number": 16,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের নতুন অর্থ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/16/chapter.md",
@@ -138,7 +138,7 @@
     },
     {
       "chapter_number": 17,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের নতুন দিগন্ত",
       "category": "",
       "status": "pending",
       "file_path": "chapters/17/chapter.md",
@@ -146,7 +146,7 @@
     },
     {
       "chapter_number": 18,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের নতুন অর্থ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/18/chapter.md",
@@ -154,7 +154,7 @@
     },
     {
       "chapter_number": 19,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/19/chapter.md",
@@ -162,7 +162,7 @@
     },
     {
       "chapter_number": 20,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/20/chapter.md",
@@ -170,7 +170,7 @@
     },
     {
       "chapter_number": 21,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/21/chapter.md",
@@ -178,7 +178,7 @@
     },
     {
       "chapter_number": 22,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/22/chapter.md",
@@ -186,7 +186,7 @@
     },
     {
       "chapter_number": 23,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/23/chapter.md",
@@ -194,7 +194,7 @@
     },
     {
       "chapter_number": 24,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/24/chapter.md",
@@ -202,7 +202,7 @@
     },
     {
       "chapter_number": 25,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "উপসংহার: মিশ্রিত স্বাদের জন্ম",
       "category": "",
       "status": "pending",
       "file_path": "chapters/25/chapter.md",
@@ -210,7 +210,7 @@
     },
     {
       "chapter_number": 26,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/26/chapter.md",
@@ -218,7 +218,7 @@
     },
     {
       "chapter_number": 27,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/27/chapter.md",
@@ -226,7 +226,7 @@
     },
     {
       "chapter_number": 28,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/28/chapter.md",
@@ -234,7 +234,7 @@
     },
     {
       "chapter_number": 29,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/29/chapter.md",
@@ -250,7 +250,7 @@
     },
     {
       "chapter_number": 31,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/31/chapter.md",
@@ -258,7 +258,7 @@
     },
     {
       "chapter_number": 32,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "স্বাদের স্থানান্তর: অসমাপ্ত স্বাদ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/32/chapter.md",
@@ -266,7 +266,7 @@
     },
     {
       "chapter_number": 33,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/33/chapter.md",
@@ -274,7 +274,7 @@
     },
     {
       "chapter_number": 34,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "উপসংহার: দ্বৈত জীবনের প্রতীক",
       "category": "",
       "status": "pending",
       "file_path": "chapters/34/chapter.md",
@@ -282,7 +282,7 @@
     },
     {
       "chapter_number": 35,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "উপসংহার: মিশ্রিত স্বাদের জন্ম",
       "category": "",
       "status": "pending",
       "file_path": "chapters/35/chapter.md",
@@ -290,7 +290,7 @@
     },
     {
       "chapter_number": 36,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "উপসংহার: দ্বৈত জীবনের প্রতীক",
       "category": "",
       "status": "pending",
       "file_path": "chapters/36/chapter.md",
@@ -298,7 +298,7 @@
     },
     {
       "chapter_number": 37,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/37/chapter.md",
@@ -306,7 +306,7 @@
     },
     {
       "chapter_number": 38,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/38/chapter.md",
@@ -314,7 +314,7 @@
     },
     {
       "chapter_number": 39,
-      "topic": "চূড়ান্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/39/chapter.md",
@@ -322,7 +322,7 @@
     },
     {
       "chapter_number": 40,
-      "topic": "প্রবাসের বাজারের দৃশ্যপট",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/40/chapter.md",
@@ -330,7 +330,7 @@
     },
     {
       "chapter_number": 41,
-      "topic": "প্রবাসের বাজারের দৃশ্যপট",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/41/chapter.md",
@@ -338,7 +338,7 @@
     },
     {
       "chapter_number": 42,
-      "topic": "প্রবাসের বাজারের দৃশ্যপট",
+      "topic": "অসমাপ্ত স্বাদের সন্ধানে",
       "category": "",
       "status": "pending",
       "file_path": "chapters/42/chapter.md",
@@ -346,7 +346,7 @@
     },
     {
       "chapter_number": 43,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/43/chapter.md",
@@ -354,7 +354,7 @@
     },
     {
       "chapter_number": 44,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "The Unfinished Taste of Displacement",
       "category": "",
       "status": "pending",
       "file_path": "chapters/44/chapter.md",
@@ -362,7 +362,7 @@
     },
     {
       "chapter_number": 45,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "উপসংহার: দ্বৈত জীবনের প্রতীক",
       "category": "",
       "status": "pending",
       "file_path": "chapters/45/chapter.md",
@@ -370,7 +370,7 @@
     },
     {
       "chapter_number": 46,
-      "topic": "প্রবাসের বাজারের দৃশ্যপট",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/46/chapter.md",
@@ -378,7 +378,7 @@
     },
     {
       "chapter_number": 47,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "অসমাপ্ত স্বাদের প্রতিধ্বনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/47/chapter.md",
@@ -386,7 +386,7 @@
     },
     {
       "chapter_number": 48,
-      "topic": "তেলের স্মৃতি",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/48/chapter.md",
@@ -394,7 +394,7 @@
     },
     {
       "chapter_number": 49,
-      "topic": "অসমাপ্ত স্বাদ",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/49/chapter.md",
@@ -402,7 +402,7 @@
     },
     {
       "chapter_number": 50,
-      "topic": "তেলের স্মৃতি",
+      "topic": "সামোসা: এর কাহিনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/50/chapter.md",
@@ -410,7 +410,7 @@
     },
     {
       "chapter_number": 51,
-      "topic": "তেলের স্মৃতি",
+      "topic": "সামোসা: এর কাহিনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/51/chapter.md",
@@ -418,7 +418,7 @@
     },
     {
       "chapter_number": 52,
-      "topic": "তেলের স্মৃতি",
+      "topic": "নামের পরিবর্তন: 'সিঙ্গাড়া' থেকে 'সামোসা'",
       "category": "",
       "status": "pending",
       "file_path": "chapters/52/chapter.md",
@@ -426,7 +426,7 @@
     },
     {
       "chapter_number": 53,
-      "topic": "তেলের স্মৃতি",
+      "topic": "নামের পরিবর্তন: 'সিঙ্গাড়া' থেকে 'সামোসা'",
       "category": "",
       "status": "pending",
       "file_path": "chapters/53/chapter.md",
@@ -434,7 +434,7 @@
     },
     {
       "chapter_number": 54,
-      "topic": "তেলের স্মৃতি",
+      "topic": "The Unfinished Taste",
       "category": "",
       "status": "pending",
       "file_path": "chapters/54/chapter.md",
@@ -442,7 +442,7 @@
     },
     {
       "chapter_number": 55,
-      "topic": "তেলের স্মৃতি",
+      "topic": "সামোসা: এর কাহিনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/55/chapter.md",
@@ -450,7 +450,7 @@
     },
     {
       "chapter_number": 56,
-      "topic": "তেলের স্মৃতি",
+      "topic": "সামোসা: এর কাহিনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/56/chapter.md",
@@ -458,7 +458,7 @@
     },
     {
       "chapter_number": 57,
-      "topic": "তেলের স্মৃতি",
+      "topic": "অসমাপ্ত স্বাদের সন্ধানে",
       "category": "",
       "status": "pending",
       "file_path": "chapters/57/chapter.md",
@@ -466,7 +466,7 @@
     },
     {
       "chapter_number": 58,
-      "topic": "তেলের স্মৃতি",
+      "topic": "সামোসা: এর কাহিনি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/58/chapter.md",
@@ -474,7 +474,7 @@
     },
     {
       "chapter_number": 59,
-      "topic": "তেলের স্মৃতি",
+      "topic": "স্বাদের স্থানান্তর: সিঙ্গাড়া থেকে সামোসা",
       "category": "",
       "status": "pending",
       "file_path": "chapters/59/chapter.md",
@@ -482,7 +482,7 @@
     },
     {
       "chapter_number": 60,
-      "topic": "তেলের স্মৃতি",
+      "topic": "রান্নাঘরের নিস্তব্ধ মুহূর্ত",
       "category": "",
       "status": "pending",
       "file_path": "chapters/60/chapter.md",
