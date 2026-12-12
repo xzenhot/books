@@ -236,50 +236,60 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+5ea85142c94fddd10046bf32c610ee9e5f39e3e7b46c1d7f83a2556bbc18fd2b
+
+### written_at
+
+2026-11-16T20:09:24.281225+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the act of eating itself as a linguistic performance—the silence between bites being more communicative than the flavor.
-- A narrative shift where the observer ('আমি') begins to embody the object (the Samosa) during its final dissolution, experiencing both satiety and loss simultaneously.
-- Framing the *desire* for the original taste not as nostalgia, but as an unrecognized form of future-tense longing—anticipating a return that may never happen.
+- স্বাদের স্মৃতিকে কেবল রসায়নিক প্রতিক্রিয়া না রেখে, এটিকে একটি প্রাচীন পারিবারিক কিংবদন্তির অংশ হিসেবে উপস্থাপন করা।
+- প্রবাস জীবনের বিচ্ছিন্নতাকে স্বাদ নামক এক সুনির্দিষ্ট বস্তুগত অভিজ্ঞতার মাধ্যমে অতিক্রম করার চেষ্টা দেখানো।
+- 'মধুর বিষাদ'-এর অনুভূতিটিকে কোনো নির্দিষ্ট ঋতুর পরিবর্তন বা সন্ধ্যার আলোকের সাথে যুক্ত করে আরও দৃশ্যমান করা।
 
 ### story_options
 
-- Setting: A cold, concrete ledge outside, under rapidly shifting street lighting; Desire: To capture a single moment of warmth before it dissipates into urban night; Obstacle: The indifferent passage of the city rush hour; Turn: The sensation fades not to nothingness, but to a different, colder form of presence.
-- Setting: Inside an old travel bag, where preserved spices are kept; Desire: For the memory embedded in those dried scents to become physically palpable again; Obstacle: Dust and desiccation have altered every molecule; Turn: A brief, sharp scent spike momentarily overwhelms the modern environment.
-- Setting: Standing at a border crossing checkpoint (metaphorical or literal); Desire: To exchange one piece of lingering flavor for another authentic marker of identity; Obstacle: The official stamp only recognizes geography, not gastronomic resonance; Turn: The speaker realizes the true boundary is internal.
+- একটি ব্যস্ত বাজার (Setting) এ, একজন চরিত্র তার পূর্বপুরুষের রান্নার একটি নির্দিষ্ট গন্ধ (Desire), কিন্তু অপরিচিত পরিবেশ তাকে মানসিকভাবে বাধা দেয় (Obstacle), ফলে স্বাদটি কেবল এক ঝিলিক হয়ে মিলিয়ে যায় (Turn)।
+- বৃষ্টি ভেজা কোনো পুরোনো হেঁশেল বা রান্নাঘর (Setting) এ, চরিত্রটি সেই আদি মাটির স্বাদের খোঁজ করে (Desire), কিন্তু তার মন বর্তমানের অস্থিরতা নিয়ে ব্যস্ত থাকে (Obstacle), যা তাকে কাঙ্ক্ষিত অনুভূতির নাগাল থেকে দূরে সরিয়ে দেয় (Turn)।
+- একটি জনমানবহীন নির্জন স্থান (Setting) এ, খাদ্য গ্রহণের মাধ্যমে সত্তা তার শিকড়ের টান অনুভব করার চেষ্টা করে (Desire), তবে বাইরের নিস্তব্ধতা সেই অভ্যন্তরীণ অনুরণনকে আচ্ছন্ন করে ফেলে (Obstacle), ফলে স্বাদটি কেবলই একটি ফিসফিসানির মতো শোনায় (Turn)।
 
 ### subject_rotations
 
-- Treating 'taste' as a form of necessary cultural *fiction*—the stories we tell ourselves to keep the connection alive.
-- Focusing on the physical mechanics of taste receptors registering an ambiguous input (not just philosophical absence).
-- Shifting the subject from 'loss' to 'transformation': How does this partial echo allow for a strange, imperfect kind of new being?
+- স্বাদকে কেবল ব্যক্তিগত স্মৃতির স্তর না রেখে, এটিকে বৃহত্তর সাংস্কৃতিক ইতিহাসের বহনকারী উপাদান হিসেবে চিত্রিত করা।
+- অসম্পূর্ণতার ধারণাটিকে কেবল বিষাদের সঙ্গে মেলাতে না গিয়ে, এটিকে নতুন করে শুরু করার একটি শক্তি বা বীজ রূপে ব্যবহার করা।
 
 ### sensory_details
 
-- Sight: The slow refraction of tungsten light through residual oil on skin.
-- Smell: The phantom scent of dry earth mixed with frying fat lingering in empty nostrils.
-- Taste: A mineral-like astringency that signals the absence of proper balance.
+- দীর্ঘদিন ধরে জমা হওয়া মসলার গুঁড়োর রুক্ষ অথচ উষ্ণ স্পর্শ (Tactile)।
+- খাবার গিলে নেওয়ার পরের মুহূর্তে জিভের ওপর লেগে থাকা মাটির আর্দ্র, হালকা তেতো গন্ধ (Olfactory/Gustatory মিশ্রণ)।
 
 ### research_questions
 
-- What precise Bengali culinary vocabulary captures 'lingering, undefined flavor'? (To inform diction choice)
-- How can I visually represent a fading sensation using light source shifts within the poem's framework?
-- Are there classical poetic devices for signifying an *unfulfilled* experience without resorting to simple despair?
+- প্রাচীন বাঙালি রান্নার প্রক্রিয়ায় ব্যবহৃত কোনো নির্দিষ্ট মশলার রাসায়নিক বা সাংস্কৃতিক প্রতীকী অর্থ কি বিদ্যমান?
 
 ### structural_variants
 
-- A structure built around moments of absolute sensory deprivation punctuated by sharp flavor memories.
-- An iterative loop where each segment begins with a word from the previous segment’s concluding line, forcing thematic resonance.
+- এই অধ্যায়টি একটি ফ্লোটিং মেমরি (Floating Memory) হিসেবে শুরু হয়ে, সেই স্মৃতির টুকরোগুলো বর্তমানের বাস্তবতার সাথে ধাক্কা খায় এবং তারপর আবারও স্বাদের কেন্দ্রে ফিরে আসে।
+- এটি পুরোপুরিভাবে এক অভ্যন্তরীণ মনস্তাত্ত্বিক যাত্রা হতে পারে, যেখানে বাইরের জগতের বর্ণনা কেবল অনুভূতির প্রক্ষেপণ মাত্র।
 
 ### unused_angles
 
-- The role of shared consumption (if other people are eating it) in diluting or intensifying the singular experience of memory.
-- A comparison between oil derived from local seeds vs. imported industrial oils, mapped onto emotional viscosity.
+- খাদ্য প্রক্রিয়াকরণের সূক্ষ্ম যান্ত্রিকতা (যেমন—চুলার আগুন, রান্নার পাত্রের শব্দ) কে আবেগের কাঠামো হিসেবে ব্যবহার করা।
+- প্রবাসে থাকা সত্তা এবং আদি মাটির মধ্যেকার যোগাযোগের পদ্ধতিকে সম্পূর্ণভাবে প্রতীকী বা পরাবাস্তব রূপে উপস্থাপন করা।
 
 ### variety_note
 
-This chapter pivots away from identifying specific cultural markers (like 'Singara') and moves into pure ontological questioning—the nature of taste itself as a form of intangible persistence.
+এই অধ্যায়টি পূর্ববর্তী পর্বগুলোর মতো বহিরাগত ঘটনার বিবরণ কম দেবে; বরং এটি সম্পূর্ণরূপে স্বাদ ও স্মৃতির অভ্যন্তরীণ স্তরগুলিতে মনোনিবেশ করবে, যা তার প্রতিবেশী অংশগুলোতে অনুপস্থিত থাকতে পারে।

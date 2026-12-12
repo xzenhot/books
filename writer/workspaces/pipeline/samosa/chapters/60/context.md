@@ -236,49 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+e94eb9f02585a6f961edbc8f3e4e65f3468c4b8c9a34d981b7c3d12f591187f5
+
+### written_at
+
+2026-11-16T21:47:03.273738+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Focusing entirely on the *sound* profile of the oil—the sharp 'splatter' versus the muted absorption in foreign cooking.
-- Framing the oil not as a culinary choice, but as a silent negotiation between necessity (survival) and devotion (memory).
-- Adopting the perspective of the inanimate vessel (*কড়াই/tawa*) that holds both types of oils, witnessing the transition.
+- The structural divergence: The poem maintains perfect ten-word lines and meter until the pivotal moment where the memory fails to hold, causing a deliberate 'meter break' that symbolizes emotional fragmentation.
+- Shifting the focus from the *oil* as an ingredient to the *skin* of the samosa (খোলস) itself—its texture resisting absorption of the foreign fat but failing to retain the true scent.
+- Framing the narrative entirely through the object 'Tiffin' (টিফিন); how the container acts as a fragile boundary holding back the memory from the external, indifferent atmosphere.
 
 ### story_options
 
-- Setting: A half-empty packet of neutral oil on a counter; Desire: To trace the geometric patterns left by the old mustard oil stains; Obstacle: The sharp scent of manufactured detergent overpowering all residual memory.
-- Setting: Beside an open border road where two types of cooking gas burners are visible; Desire: To juxtapose the flicker of the 'আঁচ' in both settings; Obstacle: The constant, indifferent hum of foreign machinery drowning out intimate sensory detail.
-- Setting: While polishing a traditional *tawa* to use it for the new oil; Desire: To feel the residual heat memory on the metal surface despite the coldness; Obstacle: Finding microscopic residue that prevents the perfect clean slate.
+- Setting: A dimly lit corner of an immigrant pantry; Desire: To rub the fingertips against the remnant oil-stain on old wood, forcing a recollection that sharpens into profound sorrow.
+- Setting: Near a poorly regulated vent or exhaust in a commercial kitchen; Desire: The poet tries to 'breathe' the memory-scent back into the neutral fat by simulating extreme heat ('আঁচ') without fire.
+- Setting: In the car, parked after a market visit; Desire: To open the cold *packet* of oil and just inhale before cooking, making the scent itself the only required ritual.
 
 ### subject_rotations
 
-- Treating 'তেল' (oil) as a vector for linguistic decay—how flavor vocabulary changes when names change from *সিঙ্গাড়া* to *সামোসা*.
-- Examining the oil through the lens of material science: how different molecular structures physically alter the dough structure, leading to textural dissonance.
-- A purely internal monologue focusing on the speaker's saliva reacting differently—a physical manifestation of emotional duality (sweet vs. bitter memory).
+- Treating the 'oil' not as fat, but as cultural medium—the carrier fluid through which identity (taste) moves from Bengal to diaspora.
+- Focusing heavily on the *color* saturation: how mustard oil imparts a deep, geological amber tone versus the pale, almost clinical sheen of modern substitutes.
+- The 'ghost' in the grease: exploring how even microscopic particles of the original spice mix cling stubbornly to the new fat, acting as tiny, failed anchors of memory.
 
 ### sensory_details
 
-- Visual: The way mustard oil catches light with a deep, turbulent amber glaze, compared to the pale, static sheen of refined vegetable fat.
-- Auditory: The specific high-frequency *thrum* produced when dense, pungent oils hit moderate heat versus the dull, absorbing *shush* of neutral fats.
-- Tactile: The sticky, almost heavy film left on fingers after handling mustard oil vs. the slick, non-gripping coating from lighter industrial blends.
+- Sight: The dull, deep saffron patina clinging microscopically to the sides of a metal *tawa*.
+- Smell: The aggressive, high-frequency 'jhal' (pungent) note that feels more like an auditory memory than a scent.
+- Touch: The non-engaging, slick slipperiness left by modern oil upon cooling ironware.
 
 ### research_questions
 
-- What specific Bengali vocabulary exists that can describe an aroma as simultaneously 'sharp' and profoundly 'nostalgic'?
-- Are there quantifiable differences in volatile organic compounds released by mustard oil vs. common neutral oils when heated to the same temperature?
+- How can the concept of volatility in flavor compounds be mapped onto concepts of cultural durability versus assimilation?
+- What subtle differences exist between historical Bengali words for 'oil' (beyond just *tel*) that might carry more inherent memory weight?
 
 ### structural_variants
 
-- A form structured around a mantra of repetition, where each iteration uses one new word from the lexicon (তেল, গন্ধ, মাটির)
-- A shift in perspective between stanzas: 1-4 being external observation of the oil; 5-8 being internal reception of that aroma.
+- A strictly cyclical form where the last four lines precisely repeat a key phrase from the opening stanza, but each word is replaced by its antithetical sensory opposite.
+- An abrupt shift in persona within segments—from the detached observer ('আমি') to the oil itself (as an inert consciousness) to the memory/spirit of Bengal.
 
 ### unused_angles
 
-- The politics of import substitution framed through kitchen staples.
-- How memory fades not due to time, but due to successful environmental replacement (i.e., the foreign substitute is *better* at being neutral).
+- Exploring the idea that perhaps the *craving* for the original taste is not a longing, but a necessary function of maintaining linguistic self-identity.
+- A highly technical examination (as metaphor) of oxidation—how time chemically degrades the flavor memory.
 
 ### variety_note
 
-This chapter focuses exclusively on the primary chemical and sensory marker—the oil itself—diverging from previous chapters which focused on broader geographical or social shifts in food consumption.
+This chapter focuses intensely on olfactory and chemical distinction, contrasting sharply with the more narrative or situational explorations seen in preceding chapters regarding ingredients and location.

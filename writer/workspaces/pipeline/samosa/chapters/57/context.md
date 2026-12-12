@@ -236,48 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+3a9cba066a20f1be9884e7a0aaea106f43aa249efe205833c6fcd13f5e83ece4
+
+### written_at
+
+2026-11-16T21:38:59.698270+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- The oil as a geological map: tracing the mineral content of regional soil through its pungency.
-- Dichotomy in heat application: contrasting the fierce, high 'আঁচ' required by mustard seeds against the regulated, low thermal energy of industrial cooking.
-- From aroma to archive: treating the volatile compounds released during frying as momentary linguistic fragments from a lost dialect.
+- A dialogue where the cold, neutral oil whispers critiques of the loud, aggressive memory-oil (sarsher tel).
+- Focusing on a specific piece of discarded wrapper or paper (*patra*), treating it as an artifact that contains both the ghost of flavor and the evidence of its dilution.
+- Shifting perspective entirely to the heat source itself (*achh*), which is forced to mediate between two incompatible chemical presences.
 
 ### story_options
 
-- Setting: A worn wooden *tawa* in a small kitchen; Desire: To force the cold metal's surface memory of past mustard oil heat into active sensation; Obstacle: The current, thin oil refusing to catch that spectral 'fire'.
-- Setting: By an open window overlooking distant city lights; Desire: To mix the smell of sterile foreign air with a phantom whiff of earth-oil residue on the fingertips; Obstacle: Overwhelming urban exhaust drowning out the memory's whisper.
-- Setting: Inspecting the discarded dough remnants (ময়দা) before frying; Desire: To sense, through touch alone, the difference in molecular tension imparted by the two types of oil; Obstacle: The uniform pallor offered by the modern processing techniques.
+- Setting: A specific, chipped ceramic *katori* on a counter; Desire: To try and mix traces of the old mustard oil remnants with new spices using sheer willpower; Obstacle: The scent fades too rapidly.
+- Setting: By an open window overlooking unfamiliar street dust (*dhul*); Desire: To inhale deeply enough to pull back the exact 'soil-smell' of Bengal into a single breath; Obstacle: Only the sterile, smoggy air enters.
+- Setting: A half-used, modern *packet* of oil on a stark white kitchen shelf; Desire: The poet tries to visually assign the dense, brown quality of memory onto the pale liquid; Obstacle: It remains stubbornly colorless.
 
 ### subject_rotations
 
-- Focus on 'Viscosity as Time': How thick, heavy mustard oil represents dense, slow-moving memory versus thin, quick neutral oil representing accelerated, disposable present.
-- The Language of Oil: Treating the specific *hiss* or splatter pattern as a phonetic script that is unreadable in the new environment.
-- Oil as Ritual Sacrifice: Viewing the switch from traditional to modern cooking grease as a deliberate sacrifice—a betrayal of sensory heritage for sheer logistical continuity.
+- Treating the transition from 'Shorishar Tel' to 'Neutral Oil' as a forced narrative edit—where sensory information must be cut for brevity in translation.
+- Focusing less on *taste* and more on the specific *viscosity*—how the thickness of the old oil resisted easy flow, symbolizing cultural stubbornness.
+- The oil not as an ingredient but as a barrier: defining what remains undeniably 'mine' (the original flavor) versus what is merely functional necessity.
 
 ### sensory_details
 
-- The specific visual contrast between mustard oil's aggressively brilliant ochre sheen and neutral oil's flat, almost milky uniformity.
-- A tactile description of the dough texture: how one type makes it 'sing' with micro-explosions versus the other making it merely 'settle'.
-- The sensation described as a 'prickling sting' on the back of the throat from the volatile mustard compounds, distinct from simple heat.
+- Sight: The precise way the light catches the pale surface of the new oil, giving it a deceptive sheen that lacks depth.
+- Sound: A momentary, perfect silence in the kitchen right before the first sizzle, pregnant with expectation and memory.
+- Touch: The residue on the fingertips after handling dough made with the substitute fat—a slick, non-engaging smoothness compared to the abrasive texture of the original.
 
 ### research_questions
 
-- What are precise, non-abstract Bengali descriptors for flavor/aroma that is intensely sharp yet subtly melancholic?
+- What precise Bengali term captures the feeling of a desired sensory experience that is perpetually just outside reach?
+- How can the concept of chemical molecular difference between rapeseed and other frying oils be translated into emotional weight?
 
 ### structural_variants
 
-- A circular form where Segment 8 echoes a sound or visual cue from Segment 1, but altered by one key descriptor (e.g., replacing 'ঝাঁঝালো' with 'নরম').
-- Employing the mandated primary lens: repeating the structure of 'তেল... তেল... তেল...' to build cumulative tension before breaking it at the point of grief.
+- A segment-based comparison: dedicating one stanza to the 'mustard' vocabulary (jhal, matir), followed immediately by a matching stanzas using only the 'neutral' equivalents.
+- A structure built around escalating internal temperature—beginning cool and slow, culminating in an almost unbearable sensory pressure point.
 
 ### unused_angles
 
-- A poem composed entirely through rhetorical questions posed by the ingredient itself (e.g., the oil speaking).
-- Shifting structure based on perceived heat: beginning in extreme coldness (dormant oil) and building kinetic energy toward a flashpoint.
+- Examining how local market vendors sometimes try to mimic the scent through addition (e.g., adding smoke/charcoal powder) rather than authentic substitution.
+- The philosophical weight of using 'instant' vs. traditional methods in replicating flavor—the speed of modern life killing culinary patience.
 
 ### variety_note
 
-Unlike previous sections that focused heavily on ingredients or journey, this chapter anchors itself purely in *tactile* sensation—the difference between the two oils' physical presence—as a metaphor for internal conflict.
+Unlike previous chapters which focused on the physical act of cooking or ingredients, this segment focuses narrowly and intensely on the oil itself as a stand-in for memory erosion.

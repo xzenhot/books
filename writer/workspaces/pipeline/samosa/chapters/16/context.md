@@ -236,49 +236,62 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+234ef7cc4d31637c6a59fdbdca6b9b2f4bbda32aa4a512b7a49958583af10755
+
+### written_at
+
+2026-11-16T19:46:35.169429+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Framing the final taste not as a flavor profile, but as an acoustic memory—the imagined 'crunch' of perfect frying echoing in a silent room.
-- Shifting perspective to focus on the internal architecture of desire: treating yearning as a physical tension or stress fracture within the self (linked to the body/hand motif).
-- Exploring finality through negation: The poem builds toward an absolute lack, where 'not-taste' becomes its own dense, almost substantial presence.
+- Shifting focus from the taste *of* the food to the taste *of* nostalgia itself; framing satiety not as fullness but as a moment of cognitive overload when memory overrides sensation.
+- Emphasizing the 'sound' of the silence left behind after the last bite, treating this void as a deliberate poetic punctuation mark over a grand statement.
+- Treating the chemical components (like specific spices) as tiny, trapped linguistic artifacts from another time and place.
 
 ### story_options
 
-- Setting: A cold, minimalist modern kitchen counter in a foreign city; Desire: To trace the shape of a preserved memory onto the smooth surface with one fingertip; Obstacle: The physical inability to feel warmth from the object itself.
-- Setting: Inside an unused, heavy woven cloth bag left by a traveler; Desire: For the fibers of the sack to somehow absorb and release the ghost scent of yesterday's frying oil; Turn: The smell is not released, but instead sharpens into an unbearable, pure chemical note.
-- Setting: A solitary moment looking out at urban sprawl from high floor window (skyscrapers); Desire: To perceive every distant light as a fragmented memory point of a village fire/chulha; Obstacle: Recognizing that the city lights offer only dazzling imitation, devoid of elemental heat.
+- Setting: A small kitchen counter illuminated by harsh, foreign utility lighting; Desire: To find a single grain of spice that carries the precise resonance of its original cooking oil; Obstacle: The overwhelming noise/visual chaos of the modern market.
+- Setting: Standing before an empty frying pan (residue still warm); Desire: For the ghost heat emanating from the metal to conjure the aroma, achieving a brief but absolute moment of olfactory resurrection; Obstacle: Physical reality asserting itself with coldness and emptiness.
+- Setting: Inside one's own mouth immediately after swallowing; Desire: To force the residual molecules into a pattern that mirrors the topography of an ancient village landform; Obstacle: The inevitable linguistic translation error imposed by saliva/biology.
 
 ### subject_rotations
 
-- Treating 'Taste' not as sensory input but as a form of inherited language—the tongue recalling dialects no longer spoken.
-- Focusing purely on the body's reaction to the void: How does sustained, unresolved longing manifest physiologically (tight chest, tremor) rather than intellectually?
-- The taste/lack-of-taste as a moral compass: A judge deciding that pure existence without authentic flavor is incomplete.
+- Viewing the lingering taste as a form of cultural mispronunciation—a dialect spoken only when no words are present.
+- Examining the 'weight' of the unconsumed memory, treating it not as flavor but as mass occupying mental space.
+- Focusing on the transition from an active, visceral experience (the bite) to a passive, intellectual reception (the lingering aftertaste).
 
 ### sensory_details
 
-- Sight: The way muted city smog distorts the sharp gold of remembered saffron.
-- Sound: The high, sustained drone of distant traffic overpowering the memory of sizzling oil.
-- Touch: The thin, slick residue on a finger after attempting to recall the buttery coating of old ghee.
+- Sight: The mottled grey sheen of residue in a pan that was once bright yellow with mustard oil.
+- Touch: The unexpected grit under the tongue when swallowing something too dry; Sound: The high, metallic whine of a distant city ventilation unit cutting through a moment of quiet savoring.
 
 ### research_questions
 
-- How can I imbue the abstract concept of 'sweet melancholy' into concrete tactile imagery without becoming overly sentimental?
-- What specific syntax will best convey the philosophical weight when discussing taste as a non-physical entity?
+- How can I concretely map an abstract concept like 'cultural mispronunciation' onto tactile or gustatory experience within the established vocabulary?
 
 ### structural_variants
 
-- A dialogue between the physical reality of the foreign food and the phantom memory of the home flavor.
-- A poem structured around escalating rhetorical questions, leading to no definitive answer but profound implication.
+- A strictly linear progression, mirroring a slow chew: initial impact -> peak flavor -> decay to residue.
+- A fragmented structure using ellipses heavily, mimicking memory retrieval gaps between bites.
+- A cyclical structure where the final lingering note forces an immediate return (via associative imagery) to the first moment of intake.
 
 ### unused_angles
 
-- The role of external observers (shopkeepers/family members) noticing the internal struggle with the food item.
-- Deconstructing the specific 'packet' iconography that signals authenticity or inauthenticity.
+- Exploring the idea that certain tastes actively resist translation into language, acting as perfect anti-diction.
+- Detailing the specific physical mechanics of how 'long memory' is retained in a chemically simple foodstuff.
 
 ### variety_note
 
-This chapter moves away from describing the *process* (cooking, traveling) to analyzing the *aftermath*—the metaphysical residue left on the palate and soul.
+This chapter contrasts neighbours by deliberately dwelling on the aftereffect rather than the action; it focuses inward onto subjective neurological residue over external setting description.

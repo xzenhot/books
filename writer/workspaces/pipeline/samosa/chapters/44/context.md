@@ -235,49 +235,62 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+e3f5efa71eeb9ec103d52b08fc583d75266027ac418dfad5a21fbc82779570fb
+
+### written_at
+
+2026-11-16T21:02:48.247280+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Focusing the entire poem on a single, heat-warped speck of oil residue left on the teeth after consumption.
-- Adopting the narrative perspective of the 'anticipation' itself—the feeling that precedes the bite, making the actual taste irrelevant.
-- Treating the residual emptiness not as absence, but as a dense, almost black substance holding compressed memory.
+- Addressing the void to an absent culinary authority (e.g., the ghost of the ancestral cook) as if expecting a corrective flavor profile.
+- Framing the lingering taste not as melancholy, but as a form of persistent, stubborn geographical presence within the palate—a defiant map segment.
+- Shifting from 'I' to an impersonal third-person observer who documents the speaker’s failure to complete the tasting ritual.
 
 ### story_options
 
-- The speaker examines an old, chipped ceramic *thala* where the last piece was eaten; Desire: To find the faint saffron stain that holds the scent of distant ancestors; Obstacle: The residue is chemically dulled by foreign grease.
-- A scene focused on a single, perfect line etched into the aluminum packaging (if applicable); Desire: To trace that line back to the mother's hand shaping the dough; Obstacle: The etching symbolizes mass production, not heritage.
-- The 'I' personifies the lingering flavor as a ghost haunting the empty stomach after the meal is done; Desire: For this spectral taste to speak one definitive word about home; Obstacle: It only manages muffled sounds of old Bengali dialects.
+- Seed: I find a single, dried piece of coriander leaf inside the wrapper after it is consumed; Desire: To hold this fragment up as evidence against linguistic standardization; Obstacle: The dryness suggests irreversible decay.
+- Setting: A cold subway platform in an indifferent metropolis; Desire: The speaker tries to feel the phantom heat of the frying oil on their fingertips, mapping a memory onto the sterile metal; Obstacle: The relentless urban temperature suppresses all internal warmth.
+- Seed: I notice a stain on my fingers—a pattern that perfectly mimics the cross-section of a perfect filling; Desire: To treat this physical residue as a sacred glyph or scripture detailing lost geography; Obstacle: Washing it off erases the only proof.
 
 ### subject_rotations
 
-- Treating 'aspiration' not as future hope, but as the weight of unfulfilled past moments clinging to the palate.
-- Examining the internal conflict where logic dictates satisfaction (food is eaten) while emotion registers profound lack (the memory fails to materialize).
-- Shifting focus from the consumption act to the preparation—how perfection in the making guarantees a flaw in the remembering.
+- Treating the 'taste' not as a sensation, but as a form of non-verbal communication that failed to transmit across borders.
+- Exploring the philosophical concept of *potential* flavor—the memory is preserved in the potential state, even if consumption ruins it.
+- Focusing on the internal dialectic between the physical hunger (need) and the ontological hunger (for meaning/origin).
 
 ### sensory_details
 
-- The gritty, metallic aftertaste left when saliva mixes with foreign seasoning dust.
-- A fleeting vision of specific sunlight angle hitting an earthen stove (chula) before dissolving into ambient urban haze.
-- The slight, almost painful ache in the jaw muscles from over-chewing a phantom flavor.
+- Sight: The microscopic oil film reflecting the indifferent glare of a distant streetlamp in perfect, warped concentric circles on my tongue.
+- Sound: The near-silent *pop* sound of residual moisture evaporating from the wrapper's porous surface after it is swallowed.
+- Touch: The chalky, faint grit left behind by the potato starch that refuses to dissolve completely.
 
 ### research_questions
 
-- What precise Bengali word captures the feeling of taste recognition being present yet unreachable due to cultural displacement?
-- How can I integrate high diction (তৎসম) with low-register hunger/craving without letting either tone overpower the nuanced sweetness of melancholy?
+- What specific poetic device can represent an intangible 'cultural density' that resides within a perishable food item?
+- How to phrase philosophical yearning using diction drawn exclusively from culinary verbs (e.g., simmering, curdling, grating)?
 
 ### structural_variants
 
-- A structure built around ascending and descending scales of perceived flavor intensity, mapping a peak memory followed by exponential decay.
-- Alternating between highly detailed descriptions of the empty mouth (internal) and vast, anonymous landscapes (external setting where the speaker resides).
+- A heavily fragmented structure where each segment begins with an abrupt interruption of the previous thought due to a sudden, intrusive ambient sound.
+- A cyclical form built around five main tactile memories (wrapper, filling, oil residue, heat, emptiness), revisiting them in descending order of intensity.
 
 ### unused_angles
 
-- A focus on the physical act of swallowing as a metaphor for assimilation—forcing old identity down into new biology.
-- Treating the 'samosa' skin itself as a fragile membrane between two realities.
+- The role of synthetic colorants in modern food versus the organic hues of rural ingredients; this could be used to frame the discussion on 'perfection'.
 
 ### variety_note
 
-This chapter contrasts sharply with discussions of market chaos (Neighbour 1/2) by retreating entirely inward, focusing on the post-consumption void rather than the sensory input during eating. It leans into philosophical resonance over narrative action.
+Unlike previous segments which focused on external context (market, journey), this chapter is an internal excavation—a sustained meditation where the object has vanished and only its metaphysical echo remains.

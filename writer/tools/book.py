@@ -2322,6 +2322,83 @@ def _review_target_and_language(args: argparse.Namespace) -> tuple[str, str | No
     return target, language
 
 
+_CHAPTER_TOKEN_RE = re.compile(r"[0-9]+")
+_SEGMENT_RANGE_RE = re.compile(r"([0-9]+)(?:-([0-9]+))?")
+
+
+def _write_segment_target(
+    slots: list[str], lowered: list[str]
+) -> tuple[str, str | None] | None:
+    """Resolve the spelled-out segment form of the write command.
+
+    `write <book> chapter <n> segment <m>[-<k>]` is translated to the dotted
+    spec the write engine already understands (`<n>.<m>` / `<n>.<m>-<n>.<k>`).
+    Without this, `segment` was misread as a style nickname and the trailing
+    range was dropped, so the whole chapter was written instead of the range.
+
+    Returns ``None`` when the form is not used.
+    """
+    if "segment" not in lowered:
+        return None
+
+    seg_index = lowered.index("segment")
+    if seg_index + 1 >= len(slots) or not slots[seg_index + 1]:
+        raise ValueError(
+            "The 'segment' keyword needs a segment range: "
+            "write <book> chapter <n> segment <m>|<m>-<k>"
+        )
+    segment_spec = slots[seg_index + 1].strip()
+    match = _SEGMENT_RANGE_RE.fullmatch(segment_spec)
+    if match is None:
+        raise ValueError(
+            f"Invalid segment range {segment_spec!r}: expected <m> or <m>-<k>"
+        )
+    first = int(match.group(1))
+    last = int(match.group(2) or match.group(1))
+    if first < 1 or last < first:
+        raise ValueError("Segment numbers must be positive and ascending")
+
+    chapter: str | None = None
+    if "chapter" in lowered:
+        chapter_index = lowered.index("chapter")
+        if chapter_index + 1 < len(slots) and slots[chapter_index + 1]:
+            candidate = slots[chapter_index + 1].strip()
+            if _CHAPTER_TOKEN_RE.fullmatch(candidate):
+                chapter = candidate
+    if chapter is None and seg_index >= 1 and slots[seg_index - 1]:
+        candidate = slots[seg_index - 1].strip()
+        if _CHAPTER_TOKEN_RE.fullmatch(candidate):
+            chapter = candidate
+    if chapter is None:
+        raise ValueError(
+            "A chapter is required with 'segment': "
+            "write <book> chapter <n> segment <m>|<m>-<k>"
+        )
+    if int(chapter) < 1:
+        raise ValueError("Chapter numbers must be positive")
+
+    target = (
+        f"{chapter}.{first}-{chapter}.{last}" if last != first else f"{chapter}.{first}"
+    )
+
+    style = None
+    if "style" in lowered:
+        style_index = lowered.index("style")
+        if style_index + 1 < len(slots) and slots[style_index + 1]:
+            style = slots[style_index + 1]
+    else:
+        reserved = {"chapter", "segment", "offline", "online", "refresh",
+                    "novel", "poetry", chapter, segment_spec}
+        for value in slots:
+            if not value or value in reserved:
+                continue
+            if _CHAPTER_TOKEN_RE.fullmatch(value) or _SEGMENT_RANGE_RE.fullmatch(value):
+                continue
+            style = value
+            break
+    return target, style
+
+
 def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
     """Split the write target from an optional trailing style nickname.
 
@@ -2330,6 +2407,8 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
     - `/book write <book> <n>|all|continue [<style>]` — a trailing token that is
       not a chapter scope is the style nickname.
     - `/book write <book> <n> style <nickname>` — the literal `style` keyword.
+    - `/book write <book> chapter <n> segment <m>|<m>-<k> [style <nickname>]` —
+      the spelled-out segment form, resolved to `<n>.<m>` / `<n>.<m>-<n>.<k>`.
 
     Returns the effective chapter target plus the style nickname when present.
     """
@@ -2337,6 +2416,10 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
     target = positional_target(args)
     slots = [args.objective, args.option, args.range, *args.extra]
     lowered = [s.lower() if s else s for s in slots]
+
+    segment_target = _write_segment_target(slots, lowered)
+    if segment_target is not None:
+        return segment_target
 
     if "style" in lowered:
         idx = lowered.index("style")

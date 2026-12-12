@@ -236,49 +236,61 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+247865ae17a3e62fb7df90e971a2f36272eb436f64879a913c113cc6cf71f7c9
+
+### written_at
+
+2026-11-16T20:45:05.778508+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the residual oil not as a coating, but as petrified time—a physical fossil layer documenting the journey from Bengal to exile.
-- Shifting the 'I' voice entirely into an object (e.g., the broken crumb on the floor), allowing it to possess linguistic resignation regarding its altered state.
-- Framing the search for flavor not as nostalgic yearning, but as a desperate cartographic attempt—mapping intangible terroir onto concrete foreign geography.
+- Treating the residue of oil on the lip not as a trace, but as a momentary map charting routes between two geographies.
+- Focusing entirely on the sound signature of 'silence' immediately following the crunch—the auditory manifestation of cultural absence.
+- Introducing a brief moment where the speaker attempts to physically replicate the precise atmospheric pressure/humidity of Bengal using only their current environment (a futile, desperate act).
 
 ### story_options
 
-- Setting: A cold patch of pavement outside an unassuming market stall, Desire: To isolate the single micro-particle of original ghee flavor clinging to a discarded wrapper., Obstacle: The overwhelming, neutral scent pollution of the modern street.
-- Setting: A dimly lit kitchen counter at dawn, Desire: To force a chemical reaction in existing crumbs that simulates the original heat/spice profile; turning failure into revelation., Obstacle: The impossibility of recreating 'আঁচ' (the specific, perfect cooking temperature).
-- Setting: A high-speed journey past blurred industrial landscapes, Desire: To project the entire memory/taste onto the passing visual blur until the form breaks down into pure chromatic sensation., Obstacle: The relentless, indifferent speed of modern transit.
+- Scene Seed: The writer lingers over an untouched wrapper, attempting to mentally 'fold' it back into its original shape before consuming it again.
+- Scene Seed: A sudden shift in the rhythm of speech/thought, where a single Bengali word surfaces, momentarily halting the internal narrative flow as if trapped by syntax.
+- Scene Seed: The speaker projects their memory not onto the food, but onto the empty patch of countertop or table immediately surrounding the meal.
 
 ### subject_rotations
 
-- Focusing solely on negative space: detailing what is *missing* in the mouth after consumption rather than what remains.
-- Treating the flavor dissonance as a necessary tension for spiritual growth, rather than merely a personal loss (a philosophical turn).
-- Exploring the taste decay through an anthropological lens—how does 'exile-taste' become its own distinct culinary anthropology?
+- Shifting from 'the failure to recapture' to 'the accidental perfection of the flawed imitation'—where Samosa achieves a different, tragic beauty.
+- Examining the role of *inertia* in flavor: how the lingering quality resists change, trapping itself in the moment it was created.
+- Treating the body’s internal digestive process as a slow-motion enactment of migration and assimilation.
 
 ### sensory_details
 
-- The gritty feel of fine, dehydrated flour dust settling on the tongue like spent geography.
-- A high-pitched internal hum (auditory) perceived during moments of absolute taste neutrality.
-- The phantom warmth radiating from an empty vessel that was recently hot.
+- The cool, almost sterile sensation of foreign plastic wrapping against hot skin after the meal is done.
+- The hyper-specific scent memory: not just 'spice,' but the interaction between stale urban dust (*ধুল*) and phantom mustard oil.
 
 ### research_questions
 
-- What are precise Bengali lexicon descriptors for 'lingering absence' when applied to a gustatory experience?
-- How can the required 10-word line structure be used rhythmically to mimic flavor saturation followed by rapid dissipation?
+- What precise vocabulary exists in Bengali/Tatsama that captures the concept of 'irretrievable resonance' or 'unrecoverable echo'?
 
 ### structural_variants
 
-- Employing an initial, very short burst of highly dense language (hyper-saturation) immediately followed by a long, sparse section dedicated only to silence/void.
-- Structuring the 8 segments not linearly, but as an echo chamber where Segment 1’s image is revisited in Segment 5 with altered diction.
+- A fragmented, non-linear structure where each line jumps backward and forward between the present (residue) and the past (kitchen fire).
+- Using strict parallelism across all eight segments to emphasize that every moment of lingering taste is structurally identical yet contentually different.
 
 ### unused_angles
 
-- A detailed focus on how certain specific non-culinary elements (e.g., a single distant telephone ring) intrude upon the flavor memory.
-- Using bureaucratic language (stamps, codes) to describe the molecular degradation of the spice mix.
+- A deep dive into how the specific *weight* feels when holding a half-eaten foreign wrapper versus an original.
+- Exploration of whether the longing for the flavor causes physical, measurable discomfort (beyond simple 'hunger').
 
 ### variety_note
 
-Unlike previous chapters which focused on the material transfer or geographical shift, this chapter zeroes in entirely on the internal, post-ingestion phenomenology—the residue within consciousness itself.
+Unlike previous segments focused on the ingredients or the journey outward, this chapter is entirely internal—a meditation on residue and the silence left behind after consumption.

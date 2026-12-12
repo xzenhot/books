@@ -236,46 +236,61 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+b695516933eb09120ce2280a88124ca403a776b6377f72aca60349654fbd0280
+
+### written_at
+
+2026-11-16T19:34:54.400707+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Framing the dilemma entirely through the tactile experience of picking up the samosa—the crust’s texture as a physical manifestation of divided identity.
-- Adopting the voice of an inanimate object (e.g., the serving plate or the oily paper wrapper) which witnesses and embodies this cultural schism.
-- Exploring the 'night-voice' prompt: describing the consumption during the very low, quiet hours before dawn, when internal monologue is loudest.
-- The role of modern packaging ('packet' reference from word ratio) as a barrier against authentic sensory input, even when holding food from home.
-- How the act of reheating or re-frying alters the existing identity crisis into a state of temporal confusion.
+- Examining the *texture* of internal structure (potato/masala) as a metonym for generational stability vs. flux.
+- Framing the duality through the mechanical act of biting: the crunch meeting the yielding interior, symbolizing cultural friction.
+- A perspective where the samosa briefly achieves ontological wholeness before the bite irrevocably splits its nature.
 
 ### story_options
 
-- Setting: A solitary metal tray on a cold windowsill at 3 AM. Desire: To feel the samosa cease to be merely food and become a solidified map of Bengal’s borders. Obstacle: The harsh, unblinking glow of an outside streetlamp casting unflattering shadows. Turn: The realization that even shadow has changed shape since leaving home.
-- Setting: The narrator's hand, holding the wrapper edge. Desire: To peel back every layer to find the original 'Singara' blueprint beneath the standardized 'Samosa'. Obstacle: The layers are perfectly uniform and modernly pressed. Turn: Accepting that uniformity is the final surrender of specificity.
-- Setting: A quiet cafe corner, late evening (under the prompt’s low register). Desire: To taste a single bite in total silence to hear the flavor *sing* its authentic Bengali song. Obstacle: The ambient white noise of the city drowning out any resonant sound.
+- Setting: A concrete slab at a roadside stall in an unknown city; Desire: To achieve one perfect, unified mouthful that simultaneously tastes of 'home' and 'here'; Obstacle: The inherent chemical separation between foreign cooking oil and heritage spice blend.
+- Setting: Inside the worn leather pouch where travel snacks are kept (the 'bag'); Desire: For the aroma trapped there to resist categorization as purely 'foreign' or 'native'; Obstacle: External market smells overwhelming its fragile, contained memory.
+- Setting: The moment a child recognizes the shape but not the original flavor profile; Desire: To map their recognition onto an ancient village dialect word for 'sweetness'; Obstacle: Their language defaults to modern lexicon.
 
 ### subject_rotations
 
-- Treating the division not as cultural loss, but as an aggressive, necessary adaptation—a survival mechanism coded into the food.
-- Focusing solely on the syntax mismatch between describing 'Singara' (richly evocative) versus 'Samosa' (functional/generic).
-- Shifting the focus from the consumer to the memory of the *maker* and their internal conflict in translating heritage.
+- Treating the duality as spatial dissonance rather than merely emotional longing (the physical gap between where it was and where it is).
+- Analyzing the shape/form itself—does the perfect triangle represent a philosophical knot or an attempt at reconciliation?
+- Exploring how 'identity' shifts from being ingredient-based to becoming language-dependent.
 
 ### sensory_details
 
-- The slick, cold condensation forming on the exterior paper napkin next to the warm samosas.
-- The specific sound of a single crisp edge breaking under pressure at 4 AM silence.
-- The dull ache beneath the ribs that mimics the hollowness where 'Singara' flavor should be.
+- Sight: The sheen of rendered, altered oil reflecting harsh, artificial streetlamp light onto the pastry surface.
+- Sound: The sharp, isolated *thwack* sound as a piece is placed down on a stone countertop, interrupting any soft culinary hiss.
+- Touch: The dry, fine dust of powdered flour clinging to the fingertips after handling multiple pieces in haste.
 
 ### research_questions
 
-- What is the precise linguistic shift in descriptive Bengali adjectives used for fried snacks when moved from rural to urban/expatriate contexts?
-- How does the concept of 'unspoken history' manifest itself phonetically when a key term or sound is intentionally omitted in translation?
+- What specific linguistic registers (Tatsama/Purono Bangla) best describe 'ambiguity' or 'dividedness' within Bengali poetry?
+- Can an invented rhythm structure be created that mimics a fluctuating heartbeat—quickening during recognition, slowing during doubt?
 
 ### structural_variants
 
-- Using an intensely strophic form where each stanza begins with one characteristic physical attribute (shape, color, temperature) before pivoting to the philosophical dilemma.
-- A dialogue structure between two fragments of memory: one highly detailed (Singara), one vague/generalized (Samosa).
+- A non-linear progression where segments jump back and forth between the ancestral memory (Singara context) and the current reality (Samosa context).
+
+### unused_angles
+
+- Detailing the subtle difference in how foreign humidity affects the final crispness of the wrapper compared to monsoon weather effects in Bengal.
 
 ### variety_note
 
-This chapter drills down beyond mere flavor loss (Chapter 10) to investigate the *ontological* split—the dual nature where one object simultaneously belongs and does not belong.
+This chapter focuses internally on the object's philosophical state—the 'being'—rather than externally depicting its journey or chemical components.

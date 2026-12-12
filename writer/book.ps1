@@ -175,6 +175,8 @@ Pipeline (owned by pipeline.md):
   humanize <bookname> *|all|<n>
   eval <bookname> all|*|<n>|<range>|continue
   write <bookname> <n>|all|continue [style <nickname>]   (aliases: chapter, story)
+  write <bookname> chapter <n> segment <m>|<m>-<k> [style <nickname>]
+                                                       write only those segments
   cleanup <bookname> <n>|range|all|*|continue
   style <bookname> [<style>]
   translate <bookname> <n>|all|continue <language>

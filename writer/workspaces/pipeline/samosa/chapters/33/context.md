@@ -236,48 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+e395e196a96adbf28e9a3fed6ca701910b086edfe0624ba462334909f776a4f6
+
+### written_at
+
+2026-11-16T20:34:21.340271+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the 'void' as a linguistic residue—the impossible word that cannot be uttered but defines the sensory experience.
-- Shifting focus to the physical act of cleansing the mouth after eating, where the lingering sensation becomes an archive of memory.
-- Framing the waiting not as passive longing, but as a meticulous, almost obsessive, domestic ritual performed in stark contrast to the chaotic modern environment.
+- Treating the 'absence of taste' as a tangible, heavy atmospheric pressure unique to exile (contrasting with mere emptiness).
+- Framing the *waiting* not just as patience, but as a form of ritualized stagnation against modern temporal flow.
+- Shifting the speaker from an observer of longing to an agent actively trying to 're-forge' the missing molecular structure through sheer focus.
 
 ### story_options
 
-- Setting: A cold slab of concrete near the market edge; Desire: To find the precise molecular signature of *sorshir tel* (mustard oil) clinging to a piece of packaging; Obstacle: The abrasive, alien dust that overwrites all local scents.
-- Setting: Inside an old-fashioned clay pot (*koraai*) left unused in a foreign kitchen; Desire: To coax the scent from its porous walls using only breath and memory; Obstacle: The overpowering, neutral smell of modern ventilation systems.
-- Setting: A moment before dawn, when city noise is at its lowest ebb; Desire: For the quiet to allow the phantom sound of deep frying in ghee (a forgotten variation) to resonate; Obstacle: The internal clock demanding wakefulness for a non-existent purpose.
+- Setting: A chipped ceramic plate, bearing residue from a long-ago meal; Desire: To trace the ghost outline of the perfect triangular dough shape with a fingertip dipped in lukewarm tea; Obstacle: The foreign setting’s pervasive, indifferent noise overwhelming the faint echo.
+- Setting: An old, leather-bound recipe book, its pages yellowed and fragile; Desire: To find one surviving word—a specific dialectal term for 'filling'—that can unlock the memory; Obstacle: The translation into a known language renders the term meaningless.
+- Setting: Standing motionless at a high window overlooking geometric, modern architecture; Desire: To project an imagined plume of Bengali cooking smoke against the cold glass panes; Obstacle: The clarity and rigidity of the external world aggressively rejecting the soft memory.
 
 ### subject_rotations
 
-- Focusing on the texture of satiety—how physical fullness paradoxically amplifies spiritual emptiness.
-- Exploring the duality of language loss: the ability to name *samosa* but losing the semantic weight of *singara*.
-- Treating the residual oil film not as a stain, but as a fragile membrane separating 'here' from 'there'.
+- Focusing entirely on the physical tools (tongs, sieve, forgotten oil canister) as relics whose purpose is now tragically misaligned.
+- Treating 'hunger' not for food, but for a specific temporal state—the rhythm of the pre-departure Bengali season.
+- Examining the *memory* itself as the actual consumable product that has been corrupted by distance.
 
 ### sensory_details
 
-- The metallic chill emanating from the worn enamel of a forgotten eating dish.
-- The distinct prickle on the tongue where pure spice meets tasteless neutrality.
+- The sharp, chemical scent of sterile dish soap overpowering any attempt to recall ghee's warm perfume (Smell).
+- The specific gritty texture of fine desert dust adhering to the palate after a day outdoors in a foreign climate (Touch/Taste simulation).
+- The high-frequency whine of industrial refrigeration units mimicking the sound of distant, frustrated cooking attempts (Sound).
 
 ### research_questions
 
-- What specific Bengali idiom best conveys an 'unattainable perfection' in sensory experience?
-- How can the rhythm mimic the slow, almost geological process of flavor degradation over time?
+- How can I evoke the 'sweet melancholy' without resorting to overtly sentimental language, keeping it grounded in texture and pressure?
+- Are there specific Bengali dialectal words for a nuanced sense of longing that can replace general terms like 'missing' or 'sadness'?
 
 ### structural_variants
 
-- Beginning with a sharp, declarative statement about the finality of emptiness (a sudden stop) before spiraling backward into memory.
-- Using highly fragmented lines where each line is interrupted by a linguistic bridge to an entirely different sensory experience.
+- A structure where the progression moves backward through culinary stages: from consumption -> residue -> dough preparation -> original heat.
+- Employing an epistolary device (a silent letter written to a past self) embedded within the poem.
 
 ### unused_angles
 
-- A deep dive into geographical parallels: comparing the migratory routes of birds with the dispersal of spiced food products.
-- The socio-economic aspect: how this 'uncompleted taste' becomes a silent marker of class and origin in diasporic life.
+- Delving into the specific geopolitical currents that dictated the food's migration, rather than just the personal sorrow of the eater.
+- Exploring the concept of 'culinary assimilation' where the filling starts subtly changing its intrinsic identity before it is even consumed.
 
 ### variety_note
 
-This chapter contrasts heavily with preceding segments by focusing entirely on post-consumption entropy—the afterglow, the residue, rather than the act of preparation or initial transit.
+While neighbours focus heavily on residue or memory excavation after the bite, this chapter concentrates intensely on the *tension* held between the past and present moment—the active state of waiting for a taste that cannot arrive.

@@ -236,49 +236,62 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+2d5204440664f8450a97c1a9a74c3db72703c0ec56cee4599546e7ffb3c9dcf2
+
+### written_at
+
+2026-11-16T21:36:23.927986+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Framing the oil as a reluctant medium: it attempts to convey the past, but only transmits its own neutrality.
-- The speaker addresses an idealized grandmother ('দিদা') who can still smell the *sorsher tel* in her phantom kitchen, creating a dialogue of denial/acceptance.
-- A purely tactile focus on the dough (খোলস): comparing how mustard oil makes it crackle with explosive promise versus neutral oil making it sound dull and compliant.
+- Focus on the sound of the fat hitting the *tawa*: contrast the loud, aggressive 'chhik' (mustard) against the muted, hesitant whisper of neutral oil.
+- Personify the dough (*ময়দা*): treat it as a passive witness that absorbs and records the chemical signature of every oil used upon its surface.
+- Frame the process purely through the perspective of temperature control: how the precise *achh* (heat) dictates not just crispness, but ontological authenticity.
 
 ### story_options
 
-- Setting: A cold metal *tawa* in a rented flat; Desire: To hear the exact, aggressive 'hiss' of genuine heat-laden mustard oil once more; Obstacle: Only generic vegetable fat available.
-- Setting: Near an open window overlooking heavy urban traffic; Desire: For the scent of earth and sun on the seeds to override the exhaust fumes; Obstacle: The pervasive smell of foreign dust mixed with cheap frying grease.
-- Setting: While sorting through old photographs showing family cooking rituals; Desire: To recreate one specific, ancient batch using a remembered *mitti* pot; Obstacle: The modern kitchen apparatus rendering the act impossible.
+- Setting: A worn wooden *tawa*, Desire: To map one's palm onto its cool surface to feel residual heat patterns from decades of mustard oil use, Obstacle: The industrial kitchen’s regulated thermostat maintains a sterile uniformity.
+- Setting: Border crossing transit lounge (metaphorical), Desire: To force the neutral oil mixture into an explosive 'earth-smell' through sheer focus on ancestral techniques, Obstacle: External environmental pressures—the drone of airplanes and foreign announcements.
+- Setting: A dark storage area holding old frying implements, Desire: To find a single remnant molecule of mustard oil clinging to rusted metal, Obstacle: The complete molecular breakdown caused by repeated exposure to inert fat.
 
 ### subject_rotations
 
-- Focusing solely on the linguistic decay induced by culinary substitution—how 'Singara' transforms into just 'Samosa' in the local vernacular.
-- Viewing the oil as a societal barometer: how its replacement signifies assimilation or necessary adaptation for survival abroad.
-- A deep dive into the concept of 'inherent aroma': debating whether flavor resides chemically (the fat) or metaphysically (the memory).
+- Treat the 'oil' not as an ingredient, but as the speaker's primary antagonist—a silent infiltrator replacing memory with mass-produced uniformity.
+- Examine the transformation from scent (olfactory) to taste (gustatory), focusing on where the transition breaks down in this specific cultural context.
+- Shift focus entirely onto the *viscosity* difference, using it as a metaphor for emotional density—thick, pungent memory versus thin, diluted modern experience.
 
 ### sensory_details
 
-- Sight: The sluggish, viscous ochre pool versus the thin, pale sheen shimmering under a fluorescent bulb.
-- Sound: The sharp, insistent *phut* of mustard oil hitting hot iron against the muted, oily sigh of neutral fat.
-- Touch: The gritty film left by saturated residue versus the slick, almost water-like coating that slides easily off the fingertips.
+- Sight: The stark contrast between the deep, saturated amber-gold of traditional oil and the pale, near-transparent sheen of substitutes on the metal.
+- Sound: The sharp, high-pitched, aggressive *chhik* (sizzle) versus the soft, almost apologetic, muffled absorption sound of neutral fat upon contact with hot surface.
+- Touch: The textural difference in the dough's resulting crust—the slightly gritty, yielding resistance imparted by mustard seeds vs. the slick uniformity of a modern coating.
 
 ### research_questions
 
-- What are the precise molecular differences in volatile organic compounds between mustard oil and common industrial frying oils?
-- Is there a specific archaic Bengali term for the aggressive pungency of heated *sorsher tel* that captures this loss?
+- What specific archaic Bengali culinary terms might exist for a flavor that is intensely present in memory but chemically absent in reality?
 
 ### structural_variants
 
-- A 'Call and Response' structure: Speaker speaks of the old scent, then an imagined answer (from the absent voice) denies it.
-- A strictly comparative strophe structure: Each couplet must present a direct binary opposition between home/sorsher vs. abroad/neutral.
+- A heavily fragmented, non-linear sequence where each segment begins with a purely sonic cue (a sound) before settling into the semantic idea of the fat.
+- An epistolary approach within segments, where 'I' addresses an imagined ancestral cook regarding their precise methodology for oil handling.
 
 ### unused_angles
 
-- The political metaphor of oil import restrictions mirroring cultural limitations.
-- Focusing on the color spectrum—the warm, deep yellow against the pale, washed-out gold.
+- A detailed comparison of how different oils affect the *binding* quality of the internal filling (*পুর*), treating texture as a philosophical anchor.
+- Exploring the logistics chain: tracing the path of the substitute oil from international processing to the domestic pan.
 
 ### variety_note
 
-This chapter intensely hones in on a single sensory trigger (aroma/oil) and contrasts it across two distinct material realities, moving deeper into the physical basis of cultural dislocation than previous chapters focused on name or market scenes.
+Unlike earlier chapters focusing on tangible cultural symbols (name, shape), this chapter drills down into the single most ephemeral element—the cooking medium itself—to dissect authenticity loss.

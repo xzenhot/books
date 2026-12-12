@@ -236,49 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+8100d6fada397c76fb4f4d16885615468ad6d418a4d5fc8d8d8674270f3db73b
+
+### written_at
+
+2026-11-16T21:13:59.897012+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the oil not as a medium, but as a viscous map that distorts geographical coordinates.
-- Framing the difference in smell (mustard sharp vs. neutral bland) through the lens of language failure—one is an active word, the other merely filler.
-- A direct address to the cooking implement itself (e.g., 'হে তাওয়া' or 'ও কড়াই'), asking it if its memory persists despite the new substance.
+- Treating the oil change as a direct linguistic shift: associating the distinct phonetics of 'সরিষার তেল' with the flatness of the new, generic soundscape.
+- Framing the process through an olfactory hierarchy: mapping dominant (Mustard) vs. recessive (Neutral/Foreign) scent profiles onto psychological dominance in exile.
+- The oil as a catalyst for ritual disruption: how changing the medium invalidates traditional preparation rites associated with heritage.
 
 ### story_options
 
-- Setting: A small, forgotten corner of a local Bengali grocery store; Desire: To find one packet of mustard oil whose label still shows the village name (old Bengal); Obstacle: All stock has been replaced by generic brand names.
-- Setting: The dark interior of an old travel bag stuffed with cooking tools; Desire: To hear the distinct sound of *sorsher tel* hitting hot metal from memory; Obstacle: The bag only smells of stale, neutral airplane air.
-- A scene where 'I' intentionally over-boil a tiny amount of oil to achieve a momentary chemical flare—a false sensory peak that immediately subsides.
+- setting: A cold, unlit storage room holding surplus cooking fats, desire: To find a sample of pure Bengali mustard oil still sealed in an antique tin., obstacle: The modern world demands efficiency and universal neutrality, crushing such relic-like substances.
+- setting: Beside a makeshift roadside stall where the new oil is dispensed, desire: To force the vendor to acknowledge the difference in scent between their current supply and the old way., obstacle: The economic pressure of low cost forces immediate adoption of readily available, standardized ingredients.
+- setting: A domestic kitchen sink clogged with remnants of both oils, desire: To observe the two immiscible layers—the potent mustard residue fighting against the bland slickness., obstacle: The inability to fully cleanse either oil, symbolizing a permanently unresolved duality in memory and present.
 
 ### subject_rotations
 
-- Focusing exclusively on the tactile experience: how the viscosity and weight of the different oils feel in the hand while pouring.
-- Shifting the focus from 'taste' to 'preservation': viewing the oil as a preservative medium that fails when crossing borders, thus spoiling memory itself.
-- Treating the act of smelling the heated oil as a momentary ritualistic performance rather than an organic experience.
+- Focusing less on the chemical makeup of the oils and more on their *socio-economic* replacement: how globalization dictates ingredient substitution.
+- Shifting entirely to the utensil's perspective (koraai/tawa) as a silent witness, absorbing both the memory-laden grease and the sterile new slickness.
+- Framing the oil not as an input for flavor, but as a carrier of *dignity*—the mustard oil carries ancestral pride; the neutral oil carries necessary compromise.
 
 ### sensory_details
 
-- The visual shimmer of pale yellow fat catching the harsh overhead light in the diaspora setting.
-- A specific, acrid metallic tang that overlays any attempt to smell the authentic spice bloom.
-- The slick, almost unnatural smoothness of the neutral oil when coating a spoon.
+- Sight: The way the harsh fluorescent market light makes the residual oil film on metal look unnaturally flat and lifeless.
+- Sound: The muffled, almost choked-off sizzle of a low-quality foreign fat compared to the aggressive, high-pitched hiss of heated mustard seeds.
+- Touch: The slick, strangely synthetic coating left by processed cooking oils compared to the heavy, viscous clinginess of authentic *sorsher tel*.
 
 ### research_questions
 
-- What is the archaic Bengali vocabulary term for 'pungent' or 'sharpness' related specifically to cooking oil that carries more cultural weight than general descriptive words?
-- How can I poetically represent the transition from *ghran* (scent) to *swad* (taste) when the chemical signal has been fundamentally altered?
+- What specific vocabulary exists in Bengali culinary tradition for distinguishing between 'earthy' spice notes carried by oil versus manufactured chemical smells?
+- Can I find examples in literary analysis where the degradation of a sensory input (like flavor/smell) is used as a proxy for cultural disintegration?
 
 ### structural_variants
 
-- A highly segmented, almost staccato structure in Segments 1 and 2 to mimic rapid sensory intake vs. slow, dull endurance.
-- Using a central refrain—a single word like 'মাটি' or 'আঁচ'—that is repeated but modified semantically across all eight segments.
+- A segment that begins with the final, exhausted state of the old oil residue on the stove, and works backward through the memory sequence.
+- Alternating stanzas: one stanza detailing the precise physical action (pouring/frying) and the next stanza being an abstract meditation on the loss.
 
 ### unused_angles
 
-- The specific labor involved in crushing seeds versus buying pre-pressed oil, focusing on the lost human effort.
-- A contemplation of how the modern container (plastic/glass) fails to transmit the ancient properties of the vessel used for cooking.
+- An investigation into how modern refrigeration technologies alter the essential character of preserved fats, thus disconnecting aroma from taste.
+- Using the comparison between indigenous spice routes and modern global supply chains to contextualize the oil shift.
 
 ### variety_note
 
-This chapter focuses intensely inward on a single sensory input—the medium itself (oil)—a precise isolation contrasting with neighbour chapters that address broader market scenes or linguistic failures.
+This chapter moves away from the geographical journey (Chapter 2) to focus deeply on a single, localized, tactile sensory detail—the medium of fat itself—to explore cultural displacement.

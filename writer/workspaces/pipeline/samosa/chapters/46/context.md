@@ -236,49 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+3bbc133ee5a6da0161c2e532bdac5653f8966018215d153ba4f1e31e4faee35d
+
+### written_at
+
+2026-11-16T21:08:24.326131+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the market noise (the *kolahol*) not as distraction, but as a cacophony of competing identities that overwhelm the singular flavor.
-- Framing the speaker's observation entirely through the fragmented sounds produced by people haggling or calling out wares near the samosa stall—making sound the primary metaphor for cultural slippage.
-- Viewing the process not as 'being sold,' but as a constant, exhausting negotiation between appearance (the crisp fold) and internal reality (the muted filling).
+- Centering the entire market chaos on one single object: a vendor's weathered scale or weighing pan. This object becomes the metronome against which the fleeting flavor of the samosa is measured.
+- Insisting on silence after peak sensory input (the 'twist'): The chapter concludes not with a final thought, but with a sustained, almost painful sonic void where the crowd noise should be.
+- The pigment focus: Treating the color palette—the deep orange of fried potato versus the muted greys and browns of the modern market stalls—as the narrative's core tension.
 
 ### story_options
 
-- Setting: A specific, overly bright corner stall in an international market; Desire: The speaker wants to catch the faint, fleeting scent of ground mustard seeds beneath the overpowering smell of frying oil from nearby vendors; Obstacle: The heat haze makes every passing shape indistinct.
-- Setting: Waiting outside a food vendor's small cart at dusk; Desire: To witness one specific action—the precise moment the deep-fryer bubbles reach peak frenzy, signaling an authentic moment; Obstacle: A customer rushes past, grabbing and devouring several pieces without regard for ritual or contemplation.
-- Setting: The narrow alley between two brightly painted shops, filled with cheap plastic trinkets; Desire: To find a single piece of packaging that miraculously retains the original smell from Bengal; Obstacle: Every surface is coated in an unfamiliar, chemical street dust.
+- Scene: A dusty, outdoor fruit vendor stall next to the samosa cart; Desire: The speaker notices a single preserved piece of Bengal plum (Aamra) being sold nearby; Obstacle: The overpowering scent of commercialized street sweets drowning out both local and memory scents; Turn: The speaker uses the sight of the dried plum as a comparative measure for lost authenticity.
+- Scene: A narrow, congested alleyway where vendor calls overlap into an unintelligible roar; Desire: To use one small interaction (a shouted price in Bengali vs. a response in English) to highlight linguistic failure; Obstacle: The rapid turnover of buyers who only care about immediate satiety; Turn: The speaker ignores the transaction and focuses solely on the physical texture left by chewing.
+- Scene: A pause at a busy intersection where movement is chaotic; Desire: To hold perfectly still, forcing the surrounding market cacophony to slow down just for the contemplation of the samosa's shape; Obstacle: An aggressive hawker demanding attention; Turn: The speaker finds that this momentary stillness only amplifies their internal dissonance.
 
 ### subject_rotations
 
-- Focusing solely on the physical act of watching the samosas being dipped or served—a silent, ritualistic observation devoid of tasting.
-- A meditation on the transactional nature of modern diaspora food: how quickly an artifact is exchanged for pure caloric necessity.
-- Exploring the philosophical idea that 'authenticity' in a globalized setting is only achievable through rigid performance (the shape), not substance.
+- Treating the 'market' itself as a modern, indifferent digestive tract—constantly processing and discarding meaningful input.
+- Shifting focus from external noise to internal sensory overload: How the sheer volume of *potential* smells forces the mind into an exhaustion that prevents true flavor recognition.
+- Using the samosa shape not just as resistance, but as a shield—an imperfect defense mechanism against the overwhelming pressures of foreign life.
 
 ### sensory_details
 
-- The sharp, metallic taste of exhaust fumes mingling momentarily with the warm oil scent near the roadside vendor.
-- The visual texture of cheap plastic bags piled high near the stall, contrasting sharply with the geometric precision of the fried pastries.
-- The low, abrasive hum of industrial refrigeration units drowning out any delicate spice-related aroma.
+- Smell: The sharp, metallic tang accompanying cheap cooking oil in large industrial vats versus the earthy musk of ground spices.
+- Sight: How harsh, unfiltered daylight reflects off the oily sheen of the fried pastry in a blinding, distracting way.
+- Touch: The gritty feel of fine dust (ধুল) from the market pavement adhering to the wrapper after it is handled.
 
 ### research_questions
 
-- What is the specific Bengali term for an overwhelming sensory environment where one particular scent becomes muted by many others?
-- How can I use archaic vocabulary (পুরানো বাংলা শব্দ) to describe a modern, sterile market atmosphere without sounding overly academic?
+- What specific vocabulary exists within Bengali for describing an 'unplaceable' or 'rootless' taste, beyond general terms for melancholy?
+- How can I use grammatical structures (e.g., subordinate clauses) to mimic the chaotic overlapping of sounds in a dense market environment without becoming purely descriptive?
 
 ### structural_variants
 
-- A call-and-response structure between the 'I' describing the internal memory and an imagined vendor whose voice only repeats commercial slogans.
-- A narrative spiral where each sensory input (sight -> sound -> smell) forces a tighter inward focus on the mouth/tongue.
+- A Mobius strip structure where the description flows from the exterior chaos into the interior memory, and loops back out through another external sensory distraction.
+- An epistolary variation: Framing segments as brief overheard snippets of conversations in the market that inadvertently reference flavor or food, never fully completing the thought.
 
 ### unused_angles
 
-- Developing the idea that the 'samosa' becomes a coded signal for belonging, which is then constantly misread by outsiders.
-- Examining how vendors use specific regional jargon (unnamed) to create perceived authenticity in an already homogenized landscape.
+- A deep dive into the logistics of cross-border food trade routes (Item 12 neighbor) to frame the samosa not as a singular object, but as a migratory cultural spore.
+- Focusing on the economic disparity—the vendor's small profit margin versus the massive urban sprawl surrounding his stall.
 
 ### variety_note
 
-This chapter pivots from internal culinary reflection to external environmental confrontation; the conflict moves from memory vs. present self, to ingrained cultural form vs. overwhelming urban noise.
+Unlike its neighbours which explore the *residue* or the *process* of flavor loss, this chapter focuses squarely on the immediate *collision* between memory and overwhelming external stimulus in a high-traffic public space.

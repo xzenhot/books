@@ -236,49 +236,62 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+d9a1964a01bfd7b7b892bed2be5d3fd8961e27e188c3fe9c259a874189b8e897
+
+### written_at
+
+2026-11-16T21:16:31.883079+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the lingering flavor residue not as a ghost of taste, but as an actual, tangible pollutant that coats the tongue like fine dust (ধুল).
-- Framing the silence after eating as a moment where all linguistic effort collapses; words become meaningless sounds echoing off the palate.
-- Shifting perspective entirely to 'The Samosa' itself in its final moments—feeling the collapse of its internal structure and witnessing its fading cultural resonance.
+- Shifting the volta to focus on a single piece of residual spice powder found on the fingers, treating it as an anchor rather than a fleeting taste.
+- Framing the post-consumption void not as emptiness, but as dense potential—the silent archive holding all lost flavors.
+- Exploring the internal monologue where the speaker debates whether 'taste' is inherently chemical or purely neurological/historical memory.
 
 ### story_options
 
-- Setting: A worn, inherited travel tin (টিফিন) on a bare counter; Desire: To find one single crumb that retains the original spice profile; Obstacle: The wrapper has absorbed all ambient foreign smells; Turn: 'I' realize the crumb is now just inert grease.
-- Setting: An empty street corner where the vendor used to sit at midnight; Desire: To conjure the sound of the *koraai* while it was hot, contrasting against current stillness; Obstacle: The only sound present is a distant traffic hum (English/market noise); Turn: 'I' accept that silence itself has become the new local flavor.
-- Setting: A modern bathroom sink reflecting harsh overhead light; Desire: To see the traces of oil washing down the drain—a physical metaphor for unrecoverable cultural runoff; Obstacle: The water runs too quickly, scattering the evidence before it can be examined; Turn: 'I' start washing away with deliberate, painful slowness.
+- Setting: A cold kitchen counter just before dawn; Desire: To meticulously examine a tiny, forgotten smear of spice residue on the table; Obstacle: The ambient chill preventing any lingering warmth.
+- Setting: Sitting by a window overlooking perpetual urban haze (the 'fog' of difference); Desire: To watch the light diffuse through this atmospheric obscurity, mirroring the flavor's lack of clarity in memory; Obstacle: The overwhelming visual noise outside.
+- Setting: Inside a heavy travel bag filled with unprocessed ingredients; Desire: To smell the combination of dry flour and stale spice packets—a scent-memory proxy for home; Obstacle: The overpowering odor of foreign transit.
 
 ### subject_rotations
 
-- Focusing solely on the *anticipatory* quality of the void—how the absence creates a vacuum that demands an impossible past.
-- Exploring the texture of memory itself: is it soft like the inner potato filling, or brittle like old parchment?
-- Deconstructing the 'sweet melancholy' into quantifiable moments of cognitive dissonance between expectation and reality.
+- Treating the 'unconsumed' possibility as more emotionally potent than the actual consumption.
+- Analyzing the duration of flavor decay versus the persistence of emotional memory, treating them as opposing temporal forces.
+- Centering the abstract concept of 'loss' through the specific physical geometry of the mouth cavity after the final bite.
 
 ### sensory_details
 
-- Tactile: The slick, almost waxy film left on the palate where the spice should have been.
-- Gustatory: The metallic flatness that replaces rich umami sensation.
-- Auditory: The sudden, profound lack of chewing sound following the final bite.
+- Sight: The subtle refraction pattern in a single drop of residual cooking oil clinging to the curve of the tongue.
+- Touch: The distinct, fine graininess of dried chili flakes pressed into the palate, a tactile remnant.
+- Sound: A barely audible internal hum—the memory reverberating against the inner eardrum.
 
 ### research_questions
 
-- What are specific colloquial Bengali phrases used to describe a feeling of unfulfilled appetite or lingering emptiness?
-- How does the cadence of Jibran/Orillas align with describing absolute sensory deprivation?
+- What specific archaic Bengali vocabulary exists to describe a flavor that is 'present but ungraspable' or 'echoing essence'?
 
 ### structural_variants
 
-- A highly fragmented, list-like structure mirroring chemical decomposition.
-- An extended use of parallelism where every positive memory is immediately counterbalanced by its muted translation.
+- A strophe structure where each segment begins with an observational statement about the residue, followed by a philosophical digression.
+- Alternating between highly condensed sensory description and expansive, winding rhetorical questions.
 
 ### unused_angles
 
-- How the 'I' attempts to substitute the lost taste with an artificial modern equivalent (e.g., commercial spices), and how this fails spectacularly.
-- A brief, highly abstract moment where time seems to fold in on itself specifically around the sensation of aftertaste.
+- How the *expectation* of taste alters subsequent bites—a preview that is perpetually deferred.
+- The contrast between the intense focus required for this internal experience versus the oblivious bustle occurring just beyond the window frame.
 
 ### variety_note
 
-Unlike neighbour chapters focused externally on market clutter or ingredient substitution, this chapter turns entirely inward, meditating exclusively on the residue—the philosophical weight and silence left *after* consumption.
+This chapter pivots from external chaos (market) and material difference (oil) to an intensely private, internalized meditation on flavor's metaphysics, focusing entirely on after-effects rather than preparation.

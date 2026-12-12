@@ -236,50 +236,61 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+3f502140b37a03d565bb8c304f199617ec97635762d7155068832e29de3c0b79
+
+### written_at
+
+2026-11-16T20:28:01.055997+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Focusing the central thread on a single, microscopic element—perhaps a specific grain of cumin (জিরা)—and tracking how its presence/absence dictates the entire emotional landscape.
-- Framing the 'I' not as a consumer, but as an alchemist attempting to stabilize the transient flavor into a permanent state using only memory and spoken word.
-- Treating the void left by the taste as a gravitational field that pulls towards impossible past moments, rather than just an emotional absence.
+- Direct address to a symbolic 'Wall of Memory' that absorbs the flavor attempt; this wall is made of solidified spice dust.
+- The rhythm intentionally fracturing into uneven stanzas precisely at moments of deepest sensory yearning, contrasting with expected metrical cadence related to the city drone.
+- Exploring the physics of *samosa* residue—the microscopic particulate matter left behind as the physical embodiment of cultural loss and longing.
 
 ### story_options
 
-- Setting: A small, forgotten corner in a busy marketplace; Desire: To find one single item (like a bruised leaf or a shard of burnt sugar) that perfectly encapsulates the 'untranslated' nature of the flavor; Obstacle: The overwhelming noise and chaotic movement obscuring true introspection.
-- Setting: Inside an empty, travel-worn *Tiffin* box left on a high shelf; Desire: For the cold metal to retain not just temperature but the memory of heat from hundreds of previous perfect bites; Obstacle: The reality of time slowly oxidizing that stored sensation into nothingness.
-- Setting: Sitting by a window watching city lights blur past in a transport vehicle; Desire: To map the chaotic light patterns against the precise, fixed shape of the ancestral samosa triangle; Obstacle: The inability to stop the forward momentum, symbolizing the irreversible passage of time.
+- Setting: A cold, sparsely lit window sill in a nameless apartment block; Desire: To use the reflection on the glass to watch an echo of home's light flicker and fade across the silhouette of the city border.
+- Setting: Beside a forgotten packet of spice mix found near a locked 'border'; Desire: To force the scent from the sealed plastic through sheer willpower, attempting to breach the barrier; Obstacle: The stale, chemical odor of modern packaging overwhelms the memory-scent.
+- Setting: Standing at a precise intersection point in the mindscape marked by an abstract taste-map; Desire: To ritually trace the outline of the perfect flavor using only the tip of the tongue; Obstacle: Realizing that tracing the boundary itself highlights its untouchable perfection.
 
 ### subject_rotations
 
-- Shifting focus from *tasting* the absence to *performing* the act of non-consumption—the deliberate decision not to eat the final piece.
-- Analyzing the flavor void through a purely geometric lens: how the imperfect shape mimics the flawed structure of memory itself.
-- Exploring the concept of 'meta-flavor'—the taste of longing that exists outside any ingredient list.
+- Focusing on the physical structure—the empty cavity within the pastry shell acting as a precise, measurable metaphor for an unfillable internal void.
+- Treating the lingering sensation not merely as yearning, but as a specific form of existential pressure, akin to deep-sea barometric change following rapid ascent.
+- Examining the 'taste' primarily through residual physical data—the slight dryness left on the tongue, which becomes a topographical map of geographical displacement.
 
 ### sensory_details
 
-- The dry, dusty feel of residual spice against a fingertip after reaching into a travel *bag*.
-- The phantom sensation of the initial crispness giving way to an unexpected internal softness (the duality of texture).
-- A high-pitched ringing sound—not from heat, but from the abrupt cognitive dissonance when memory fails to fully engage.
+- The cool, smooth abrasion of residual starch dust clinging microscopically to the lower lip (Touch).
+- A metallic tang persisting at the back of the throat after the initial high-heat burst subsides (Taste/Internal Sensation).
 
 ### research_questions
 
-- How can Tatsama and Hindi diction be integrated not just for vocabulary enrichment, but to create a deliberate phonetic dissonance that mirrors cultural fracture?
+- Is there a specific, commonly recognized cultural metaphor in the declared world relating the act of consuming food to migration or loss?
 
 ### structural_variants
 
-- Structuring the piece as an argument in favor of permanent ontological suspension rather than narrative progression.
-- Alternating stanzas between extremely detailed scientific description of flavor molecules (the 'what') and pure emotional metaphor of loss (the 'why').
-- Using a self-interrupting cycle where each segment attempts to define the void, only to be immediately refuted by the next segment.
+- A fragmented stream-of-consciousness structure mimicking uneven digestion.
+- A strictly cyclical narrative form where the final stanza must explicitly reference the first's opening image.
 
 ### unused_angles
 
-- The comparison between the internal density of the pastry versus the perceived lightness of freedom in emigration.
-- A sustained meditation on silence—the auditory space that fills when the sharp crunching stops.
-- Framing the search not as nostalgia, but as a form of active resistance against globalization's homogenization.
+- An exploration of how external sounds (like train whistles or city noise) actively disrupt internal flavor mapping, making perfect memory impossible.
+- A focus on the color profile—the deep brown crust juxtaposed against the imagined vibrant interior contents.
 
 ### variety_note
 
-This chapter moves beyond the sensory shock of arrival (earlier chapters) into the sustained philosophical processing of what remains after the initial encounter, focusing intensely on the metaphysics of incomplete sensation and yearning.
+This chapter shifts from describing simple absence to examining how physical residue and sensory mechanics map abstract concepts like longing onto the body's immediate experience of flavor.

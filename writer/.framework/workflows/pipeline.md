@@ -39,6 +39,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book scaffold <bookname> count                                                      # 1. scaffold a new book pipeline
 /book <agentname> <bookname> <chapter>|<n>|all|continue                              # 2. execute agent on each chapters in the pipeline
 /book write <bookname> <n>|range|all|continue [<style>]                               # 3. write finished chapter output (four tasks: enrich -> draft -> transform -> compose)
+/book write <bookname> chapter <n> segment <m>|<m>-<k> [<style>]                       # 3c. write only those segments of chapter n (a partial anthology write)
 /book chapter <bookname> <n>|all|continue [<style>]                                    # 3a. alias of write (routed through the write agent)
 /book story <bookname> <n>|all|continue [<style>]                                       # 3b. alias of write (routed through the write agent)
 /book style <bookname> [<style>]                                                     # 4. transform writer-stage chapters through a style template

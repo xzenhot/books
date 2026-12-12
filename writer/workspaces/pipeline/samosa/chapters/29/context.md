@@ -236,48 +236,64 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+e02263ae4e28a73721dc53402008fc0ee1cf20ee6d4f8a6416c84436e76210d1
+
+### written_at
+
+2026-11-16T20:24:41.758361+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Focusing on the shift from internal monologue (self-reflection) to an externalized address to a non-existent 'ancestral flavor' that embodies the lost essence.
-- Framing the lingering taste not as melancholy, but as stubborn defiance against erasure—a tiny chemical rebellion within the palate.
-- Introducing a philosophical tension where the speaker deliberately *chooses* to remain suspended in uncertainty rather than seeking closure.
+- The geometry of longing: Using the precise angles of the triangle (the samosa's form) to map out internal psychological division.
+- Focusing entirely on refraction: How external light sources distort or clarify the internal, non-physical reality of the flavor memory.
+- Temporal parallax: Positioning a specific moment of eating against a vastly distant point in time to highlight the impossibility of reconciliation.
 
 ### story_options
 
-- Setting: A quiet street corner where the scent of spices from an unfamiliar, potent new shop momentarily overlays the expected taste; Desire: To wrestle that momentary foreign aroma into submission with memory's fire; Obstacle: The sheer overwhelming power of the present, unrelated sensory input.
-- Setting: While carefully examining the fine grit left on fingertips after handling remnants of the pastry; Desire: To feel that residue not as dirt, but as a map tracing ancient geography onto the skin; Obstacle: The tactile sensation being too ordinary to carry metaphysical weight.
-- Setting: Beside an empty *thala* (plate) where only the oily film remains from the last bite; Desire: To use focused breathing techniques (*pranayama*-like focus) to resurrect the flavor molecules clinging to that surface; Obstacle: The physics of evaporation winning against all intention.
+- Setting: A single, darkened corner table; Desire: To use ambient sound (distant city noise) as a foil for internal silence; Obstacle: The persistent hum of modern machinery overriding memory.
+- Setting: Near an old windowpane showing only blurred nocturnal activity; Desire: For one stray ember or particle to carry the precise aroma of original frying oil; Turn: Realizing the desire is not for the object, but the *process* of creation.
+- Setting: A cold slab of stone (like a marble counter); Desire: To trace imaginary heat patterns onto its surface using fingertip pressure; Obstacle: The material's absolute lack of memory or warmth.
 
 ### subject_rotations
 
-- Treating 'taste' as a language barrier—the final, untranslatable word in a dialect lost across the border.
-- Revisiting the *process* of aging/decay—how the flavor doesn't just fade, but transforms into something alien yet recognizable under pressure.
-- Focusing on temporality: how the moment of perfect flavor existed only as an infinite singularity, and consumption was merely its shattering.
+- Shifting the focus from flavor itself to the *resistance* exhibited by the digestive system against 'foreign' food structure.
+- Treating the final state not as absence, but as a perfect equilibrium achieved between what was lost and what remains (a fragile stasis).
+- Examining the act of looking at the remnants—the oily patch or dusty crumb—as an archaeological dig into cultural selfhood.
 
 ### sensory_details
 
-- Sound: The almost imperceptible microscopic *creak* or shift in the hardened fat coating when a finger brushes it.
-- Touch: The subtle heat retained within the palm even long after the act of eating is complete, a phantom ember.
-- Smell: The metallic tang that replaces complex spice notes once the main volatile compounds have dissipated.
+- Touch: The paradoxical sensation of 'cool weight' in the mouth after a memory of intense, sudden heat.
+- Sight: A monochromatic scene where only the faintest, amber ghost-tone remains on surfaces touched by the imagined oil.
+- Sound: Not chewing, but the internal resonance of one's own breath being drawn slowly to 'capture' the inaudible spice.
 
 ### research_questions
 
-- How can 'মধুর বিষাদ' be achieved through syntactic fragmentation without descending into merely incoherent stream-of-consciousness?
+- How can Bengali diction be employed to describe a state that is neither present nor absent—a flavor-ghost?
+- What are concrete examples within literary theory of taste/smell transitioning from physical sensation to metaphysical concept?
 
 ### structural_variants
 
-- A structure built on a central refrain that acts as a constant negation: 'Not this, but the one before.'
-- Utilizing an inverted syllabic count across segments to mirror the breakdown of perfect rhythm in memory.
+- A circular structure where the final line echoes, word-for-word, a phrase used in Segment 1, but with semantic reversal.
+- Utilizing highly dense stanzas (more polysyllabic words) for philosophical reflection, interspersed by very short, sharp stanzas focusing purely on tactile memory.
+- A gradual diminishment of figurative language; the poem moves from complex metaphor to stark, minimalist description as it nears its conclusion.
 
 ### unused_angles
 
-- Exploring the socio-economic pressure causing the speaker to *justify* the consumption of the imperfect Samosa.
-- A brief, imagined interlude where the 'Samosa' entity itself speaks a dialect known only to Bengali kitchens, before reverting to silence.
+- Exploring the 'language' barrier where the desire for flavor cannot be articulated even internally, leading to a stuttering internal rhythm.
+- A sudden invocation of a very specific, yet unnamed, domestic object (e.g., a particular clay pot) that symbolizes pre-diaspora perfection.
 
 ### variety_note
 
-Unlike earlier chapters that detailed ingredients or travel stages, this chapter focuses entirely on the metaphysical resonance—the *aftertaste* as an abstract philosophical object rather than a concrete memory fragment. It introduces uncertainty as its central theme.
+This chapter moves past simple lamentation into ontological questioning; unlike previous explorations of loss, this focuses on the nature of endurance—how memory resists entropy at the deepest level.

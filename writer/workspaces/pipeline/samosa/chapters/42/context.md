@@ -237,51 +237,64 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+e24e853590fc6f35d5734ab483ab4efba4e7048155c8c06f180ab8b8445e06eb
+
+### written_at
+
+2026-11-16T20:59:17.313681+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- The speaker addresses a specific former companion (a shared memory of the original cooking) who is absent, questioning if they still recall the *smell* before the texture.
-- Framing the market not as external noise, but as an internal physiological response—the body rejecting the foreign stimuli in favor of deep-seated hunger for nostalgia.
-- Treating the standardization of the product (same shape/packet) as a form of silent betrayal against artisanal memory.
+- Focusing entirely on the *color*—the way the harsh fluorescent light bleaches the expected golden-brown to a sickly, uniform ochre.
+- Treating the 'sound' of the market as an auditory smog that physically prevents any resonant flavor from registering in the speaker's memory.
+- Adopting the perspective of the wrapper itself: how its engineered porosity allows it to absorb and project the foreign environment onto the perception of the potato filling.
 
 ### story_options
 
-- Setting: A cramped, dusty roadside stall with harsh fluorescent lighting; Desire: To find one specific vendor whose hands still retain the 'recipe' taught by an absent relative; Obstacle: The sheer volume of competing street food aromas.
-- Setting: Standing near a busy thoroughfare where traffic noise is constant; Desire: For a momentary silence—a brief, resonant void—that allows the true flavor memory to resurface unobstructed; Obstacle: The persistent, aggressive rhythm of foreign vehicle horns.
-- Setting: In a small, poorly ventilated corner shop amongst many identical offerings; Desire: To see a consumer who pauses long enough not for consumption, but purely for nostalgic recognition; Obstacle: The immediate cultural pressure towards rapid, functional eating.
+- Setting: A concrete loading dock outside a major distribution center; Desire: To taste the original, sharp tang of mustard oil on metal surfaces before packaging homogenizes it; Obstacle: The incessant roar of diesel trucks.
+- Setting: Within the vendor's stall, surrounded by bright plastic trinkets and cheaper local sweets (contrast); Desire: The speaker attempts to conjure the scent of damp earth from a faraway Bengal monsoon during the tasting moment; Obstacle: A nearby hawker loudly selling sweet pastries that drown out the attempt.
+- Setting: Near an illuminated 'border' sign in the market district, late afternoon; Desire: To see the shadow cast by the samosa perfectly align with a specific geometry of home architecture from memory; Obstacle: The relentless, disorganized motion of the crowd.
 
 ### subject_rotations
 
-- Shifting focus from the food item to the *mechanism* of memory retrieval—how proximity (being in a crowd) paradoxically distances us from authenticity.
-- Exploring the market as an archive itself; each vendor selling not just food, but altered versions of cultural narratives.
-- Deconstructing 'taste' entirely into its phonetic components within Bengali: how do the sounds associated with preparation ('চটপটে', 'ভাজা') translate in a different linguistic context?
+- Analyzing the transition not as flavor decay, but as a shift in *consumption necessity*—from cultural sacrament to mere caloric efficiency.
+- Treating the 'Samosa' label as an act of linguistic erasure where only function remains, stripping away all context inherited from 'Singara'.
+- Examining how the physical distance traveled (implied by the market setting) creates a necessary buffer zone for nostalgia to become purely abstract.
 
 ### sensory_details
 
-- The abrasive grit of industrial dust mingling with cheap cooking oil on skin.
-- The high, whining sound of ventilation units fighting against outdoor humidity.
-- A flash of blinding artificial light reflecting off the grease-slicked counter.
+- Visual: The glint of cheap, synthetic plastic packaging contrasting against the imagined matte texture of homespun paper.
+- Olfactory: A sudden, brief wave of chemical cleaning solvent masking any trace of frying fat when passing a nearby cart.
+- Auditory: The mechanical grind of a foreign-made grinder operating continuously near the stall, providing a jarring baseline rhythm.
 
 ### research_questions
 
-- What is the precise Bengali adverb that captures the feeling of being 'almost there' in terms of flavor recognition while immersed in sensory overload?
-- How can I maintain high poetic diction (তৎসম) while integrating necessary low-register marketplace urgency (হিন্দি/উর্দু slang) without undermining the solemn tone?
+- How does the specific frequency range of urban market noise pollution affect short-term olfactory recall in expatriate individuals?
+- What are the standard material differences between commercially produced and traditionally prepared pastry wrappers (chemical absorption rates)?
+- Can a linguistic marker shift from 'homely' to 'transient commodity' within one segment description?
 
 ### structural_variants
 
-- A heavily fractured structure where each segment is interrupted by a single, powerful sensory image from Item 1 ('অচেনা গন্ধের ভিড়').
-- Utilizing an extended apostrophe/invocation in Segment 8, directly addressing the lost home kitchen as if it were a physical location one can visit.
-- Employing heavy rhythmic syncopation in all segments to mimic the chaotic marketplace cadence before resolving into stasis.
+- A structure that begins with intense, staccato sensory assault (sound/smell) and ends in near-total silence focusing only on the object itself.
+- Alternating between sharp vignettes of 'market chaos' followed by slow, internal dives into a singular memory associated with the pastry.
 
 ### unused_angles
 
-- A deep dive into the role of transactional language—how commerce itself strips flavor of its spiritual weight.
-- An examination of how color saturation (the market's bright, artificial colors) clashes with the muted, earthy palette of memory.
-- The concept of 'taste fatigue' in a consumer constantly bombarded by new sensory inputs.
+- The administrative fatigue felt when trying to document or categorize this hybrid food item in foreign customs documentation.
+- A direct comparison between the *heat* experienced from frying (tangible) and the *warmth* of nostalgia (intangible).
 
 ### variety_note
 
-While previous chapters focused on internal decay or ingredient substitution, this chapter focuses specifically on the *external environment*—the cacophony and aggressive stimulation of the foreign marketplace that actively erodes memory.
+Unlike the preceding segments that focused on internal degradation, this chapter anchors the conflict externally, using the visual and auditory chaos of the market as the primary antagonist to memory.

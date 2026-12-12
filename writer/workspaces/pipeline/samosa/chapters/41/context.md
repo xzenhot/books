@@ -236,49 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+ef1b1b3ffd7bca535f6f9b701c84280de85fc5b96ecfce302ced560f5e8a595b
+
+### written_at
+
+2026-11-16T20:56:18.068227+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- Focusing on the dialectic between 'volume' (market chaos) and 'substance' (the kernel of memory inside the samosa).
-- Treating the sensory assault of the market as a deliberate, almost performative act of erasure against cultural identity.
-- Adopting the rhythm of haggling or rapid transactional speech, then violently breaking it with an internal moment of pure, silent recollection.
+- Focusing on the *sound* of the wrapper cracking under foreign air pressure versus the imagined, muffled sound in a humid Bengal kitchen.
+- Treating the market stall vendor not as an actor, but as a conduit between two epochs—the old culinary knowledge and the new consumer demand.
+- Shifting the sensory focus entirely to touch: how the gritty texture of the foreign street environment rubs against the delicate perception of the pastry.
 
 ### story_options
 
-- Setting: Beneath the harsh glare of an exposed industrial lamp in a transit hub; Desire: To find a single stall that mimics the specific heat pattern of the original 'কড়াই', Obstacle: The overwhelming metallic tang of exhaust fumes.
-- Setting: Near a vegetable vendor's mound, where earth meets pavement; Desire: For the aroma clinging to the root vegetables to momentarily resemble Bengali soil dust, Obstacle: A tourist group’s loud foreign chatter drowning out all subtle scent cues.
-- Setting: Standing at the edge of the market square just as dusk arrives, the light shifting from harsh day to artificial glow; Desire: To watch how the samosa's oil sheen transforms under different spectral lights—from golden memory to dull patina.
+- Seed: Speaker witnesses a local child eating the samosa, oblivious to its lineage; Desire: The speaker wishes to transfer a memory—the scent of mustard oil—into the child's passing moment.
+- Seed: A momentary confrontation with another expatriate who speaks of 'home' using hyper-local Bengali terms only they understand; Obstacle: The shared vocabulary proves insufficient to bridge the gap in flavor recall.
+- Seed: Speaker finds a single, perfect specimen of an ingredient (like specific chili or potato) sold illicitly near the market; Desire: To perform an immediate, forbidden act of culinary alchemy, mimicking the original preparation.
 
 ### subject_rotations
 
-- Examining the 'boundary' itself not physically (the border), but aromatically—where one scent abruptly ends and another violently begins.
-- Treating the market as a vast, involuntary symposium where every competing flavor is implicitly challenging the primacy of memory/home.
-- A structural rotation based on cyclical craving: brief moments of intense focus followed by inevitable dispersal into the larger din.
+- Viewing the samosa purely as a 'failed translation'—where linguistic change necessitates gastronomic compromise.
+- Examining the dichotomy between the *visual* perfection (the golden-brown exterior) and the *olfactory* failure (the missing deep scent profile).
+- Interpreting the market noise not as distraction, but as a chaotic echo chamber where every competing smell is trying to overwrite one lost narrative.
 
 ### sensory_details
 
-- The gritty, sharp tang (ঝাঁঝ) left on the lip from biting through cheap street food seasoning, contrasting with imagined pure potato paste.
-- The high-pitched whine of distant machinery or amplified vendor calls piercing the olfactory experience.
-- The visual texture of deep shadows cast by uneven market awnings, which swallow definition.
+- Smell: The cloying sweetness of cheap fryer oil mingling with diesel fumes and exotic spice dust.
+- Sound: A sharp, high-pitched metallic clang from a nearby street cart puncturing the low hum of traffic noise.
+- Sight: The harsh, unflattering yellow glare of sodium vapor lamps illuminating the oily sheen on the samosa’s surface.
 
 ### research_questions
 
-- Which specific Bengali linguistic construct most captures the feeling of something being 'near but never arrived' in a flavor context?
-- How can I modulate the register to make the descriptive chaos of the market feel utterly relentless without becoming merely prosaic?
+- What is the precise phonetic difference between a local Bengali term for fried dough and its commonly adopted international approximation in this context?
+- How can we capture the specific quality of scent decay (the 'half-life' of flavor) as it interacts with ambient, industrial pollutants?
 
 ### structural_variants
 
-- A form where each segment begins with an observation about light intensity (e.g., 'আলোর তীব্রতায়...', 'ছায়ার গভীরতায়...') guiding the transition between sensory modes.
-- Implementing a strict antiphonal structure, alternating lines/stanzas between external market observation and internal gustatory memory.
+- A highly asymmetrical structure: short, sharp stanzas mimicking market quickness, broken by one extremely long, ruminative stanza delving into ancestral cooking methods.
+- An inverted narrative arc where the poem begins in memory (the kitchen) and spends its entire length trying to force that memory onto the present (the market).
 
 ### unused_angles
 
-- A sustained focus on the typography of pricing boards in the market versus the 'immeasurable' cost of home-taste.
-- Exploring whether modern commercialization (branding) provides a superficial layer that is indistinguishable from true culinary heritage, leading to an intellectual rather than emotional realization.
+- A deep dive into bureaucratic or logistical failure as a taste inhibitor—how customs forms equate to flavor inhibitors.
+- Exploring if the *act* of performing an old recipe is more important than the *taste* itself, making ritual superior to consumption.
 
 ### variety_note
 
-Unlike previous chapters which focused on the internal failing or memory retrieval, this chapter externalizes the conflict, making the market itself an active antagonist assaulting the fragile taste of home.
+This chapter leans heavily on external sensory overload (the market) contrasting with internal sensory deprivation (the lost taste), differing from previous chapters which focused more intensely on the mechanics of flavor decay or personal internal monologue regarding absence.

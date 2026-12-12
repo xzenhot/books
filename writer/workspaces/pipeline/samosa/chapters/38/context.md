@@ -236,49 +236,60 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+681de1d665350515ddfb9467b4c5a9fa3f4791656e3a85b656b869fb0980a8ed
+
+### written_at
+
+2026-11-16T20:47:35.583357+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- The thread metaphor: The residue of the oil slick is traced as a molecular map stretching between the foreign street and Bengal's earthen floor, showing how distance thickens or thins the connection.
-- Focusing on the 'after-chew' soundscape: Instead of visual imagery, build segments around the auditory memory—the echo of crunching against the silence of the new place.
-- Treating the inherent *void* in the center filling not as a loss, but as an active, resisting element that refuses to be filled by any foreign substance.
+- Shifting focus from Samosa to an entirely different minor object in the setting—a specific pattern on a tile or the weave of a synthetic cloth—and using it as a symbolic anchor for absence.
 
 ### story_options
 
-- Setting: A cold piece of concrete where the last oil-stained wrapper lies; Desire: To coax from the starch residue the precise memory of 'সরিষার তেল' aroma; Obstacle: The ambient, synthetic smells of the new city.
-- Setting: Sitting by a dusty window watching headlights pass; Desire: For the passing lights to momentarily coalesce into the shape/smell of the original fryer in Bengal; Obstacle: The harsh glare of modern street illumination eroding shadow and scent alike.
-- Setting: Inside an old, lacquered tiffin box; Desire: To sense the faint metallic tang of preserved spice fragments, which represent cultural persistence despite physical change; Obstacle: The damp chill of the foreign climate affecting the fragile remnants.
+- Scene Seed: The speaker traces the rim of the empty *thala* (plate) with a fingertip, discovering an infinitesimal smudge of foreign oil that mocks the memory.
+- Scene Seed: A sudden involuntary intake of breath triggered by the ghost-smell of frying oil from down a nearby alleyway; Obstacle: The smell is too diluted to form any concrete image, only pressure remains.
+- Scene Seed: Examining the creases in the crumpled *packet* wrapper under harsh street light; Desire: To map the folds onto a mental geography of lost roads between Bengal and this new place.
 
 ### subject_rotations
 
-- Focusing solely on *tension*: mapping the internal caloric demand versus the external emotional sustenance provided by this failed imitation.
-- Personification of the 'void': Giving the lingering emptiness a character—perhaps a silent, persistent guest at every foreign meal.
-- The material failure: A dissection focusing only on how the binding agents (flour/starch) have structurally betrayed their original recipe under new atmospheric pressures.
+- Treating the void after eating as an active, consuming entity that draws energy from memory.
+- Analyzing the residual *dhul* (dust) on the palate not as debris, but as collected particles of forgotten Bengalian air.
+- Exploring how the very act of naming the emptiness ('অসমাপ্ত স্বাদ') attempts to impose a foreign structure upon an organic lack.
 
 ### sensory_details
 
-- A phantom, barely perceptible warmth against the teeth after swallowing the final piece.
-- The sight of dull, gray light illuminating the empty plate, offering no contrast to highlight the texture.
-- A faint, abrasive graininess on the tongue that feels like static electricity from an unfamiliar air current.
+- Taste: A persistent, near-sweet metallic tang that suggests old bronze rather than spice.
+- Sound: The soft *sussurrus* of the wind passing over the empty serving dish, sounding like whispered names.
+- Touch: The phantom feeling of rough burlap (from a travel bag) briefly brushing against the tongue.
 
 ### research_questions
 
-- What specific Bengali literary term most accurately describes sensory longing that exists only as a 'near-miss' or a permanent asymptote?
-- How can the interplay between high register (তৎসম) and common street language mimic the sudden, jarring shift in flavor perception?
+- What is the most evocative Bengali descriptor for an absence that feels richly present?
 
 ### structural_variants
 
-- A spiral structure where each segment revisits Segment 1's core idea but with increasing layers of abstraction.
-- Alternating voice: 'I' narrates the sensation; then a brief, highly compressed passage uses archaic Bengali vocabulary to describe only the *texture* of the absence.
+- A purely recursive structure where each segment mirrors the preceding one, only slightly inverted (e.g., Segment 1 describes emptiness; Segment 8 descends into that same point of reference).
+- Beginning with a sharp break in rhythm—a sudden burst of complex Tatsama/Hindhi vocabulary followed by an abrupt return to simple Bangla imagery.
 
 ### unused_angles
 
-- The role of light in altering perception—how shadow and harshness kill nuanced scent memory.
-- A sustained focus on the geography of movement within one small kitchen space, detailing how every new placement shifts the 'center' of flavor expectation.
+- A section dedicated entirely to the failure of modern, international culinary terminology (English words) to capture the nuances required.
+- The concept that 'Samosa' has become a successful cultural mask, allowing functional existence while sacrificing ontological wholeness.
 
 ### variety_note
 
-Unlike its neighbours which explore specific components (oil/spice), this chapter focuses purely on the aftermath—the negative space left behind after consumption. The thread metaphor here is sustained in the residue itself, rather than being built up from individual elements.
+This chapter contrasts with its neighbors by moving beyond describing the *process* of tasting or traveling; it focuses exclusively on the phenomenology of the aftermath—the rich, non-chemical residue left behind.

@@ -236,50 +236,63 @@ chapter
 
 ## state
 
-scaffolded
+written
+
+## draft
+
+### sha256
+
+c96a8a619cd1816a6fdb20262062dbfbf3cfebd996884f1e32a96121c4bd870e
+
+### written_at
+
+2026-11-16T20:15:31.648271+00:00
+
+### origin
+
+write
 
 ## creative_enrichment
 
 ### angles
 
-- The poem speaks exclusively in fragments, where each segment is punctuated by a deliberate moment of silence, challenging the reader to fill the gap with remembered flavor.
-- Framing the 'taste' as a fugitive particle—a physical ghost that momentarily adheres to the tongue before scattering into memory dust.
-- Shifting focus from the act of eating to the *aftermath*—the quiet ritual of cleaning crumbs or examining used packaging, treating residue as sacred text.
+- The texture of memory itself: Treating the residual coating on the tongue as a metaphor for linguistic failure (a viscous, unpronounceable quality).
+- Inverting the narrative agency: Letting the 'perfect Samosa' (the Platonic ideal) critique and judge the imperfect reality of its counterpart in diaspora.
+- Focusing on kinetic energy: How the memory resists stasis; treating savoring not as absorption, but as a momentary physical resistance against the flow of time.
 
 ### story_options
 
-- Setting: The cold metal surface of a late-night kitchen counter; Desire: To catch the final molecular scent of tempering spices before they fully dissipate into the stale air; Obstacle: The pervasive hum of distant traffic drowning out any lingering flavor note; Turn: A single drop of residual oil on the metal glows faintly under poor light.
-- Setting: Beside a worn, open travel folder containing unused spice packets (cold/dry); Desire: To coax the volatile aroma from these inert containers back into vibrant reality; Obstacle: The dryness and foreign climate leeches all vitality from the spices; Turn: A sudden gust of wind brings a single, phantom scent of wet earth.
-- Setting: Standing at an empty roadside stall after closing hours (low light); Desire: To hear the memory of the vendor's specific chopping rhythm—the sound associated with home preparation; Obstacle: The silence is too profound, absorbing all prior sounds; Turn: A distant, muffled bell rings, sounding exactly like a culinary timer.
+- Setting: A chipped enamel *thala* left under a harsh street lamp; Desire: To see the light reflecting off the residual oil film with an unnatural intensity, seeking origin points.
+- Setting: The interior of an empty aluminum travel case; Desire: For the metal to vibrate at the precise resonant frequency that characterized the original fry in the *kora'i*.
+- Setting: Moments after a harsh gust of wind passes through an open window; Desire: To capture the specific pattern of dust particles settling on the windowsill, as miniature fragments of displaced memory.
 
 ### subject_rotations
 
-- Treating the 'taste' not as an absence, but as a constant state of *becoming*—a perpetually imperfect synthesis rather than a fixed loss.
-- Interrogating the role of language itself: how does naming (Samosa) fundamentally corrupt the sensory experience of the original (Singara)?
-- Focusing on the physical aftermath (the oil stain, the lingering warmth in the palm) as evidence of a metaphysical event.
+- Shifting focus from flavor loss to 'temporal misplacement': The feeling that the moment of eating has occurred in a different time zone than the body currently occupies.
+- Treating the spice mixture not chemically, but mythologically—as a composite deity whose perfection is shattered by transit and dilution.
+- Deconstructing the perfect bite into discrete geological layers: crust (sediment), potato (veins), masala (tectonic plate) to emphasize structural rather than gustatory permanence.
 
 ### sensory_details
 
-- The taste registering as mineral-like astringency rather than sweetness.
-- Smell: The phantom scent of dry earth mixed with frying fat clinging to unused linen.
-- Sight: The slow, dull refraction of tungsten light across a patch of absorbed oil on worn wood.
+- Sound: The brittle, almost crystalline snap of a perfectly cooled crumb contrasted with the wet, soft give of the filling.
+- Tactile: The subtle grit or fine powder left on the lips that feels simultaneously foreign and deeply familiar (earth/spice dust).
+- Olfactory: A very specific chemical scent—the acrid note of over-heated neutral oil immediately following a faint trace of tamarind.
 
 ### research_questions
 
-- How can the mandated voice evoke 'মধুর বিষাদ' through syntactic structures that suggest incompleteness or hovering?
-- What specific vocabulary in Bengali suggests an intangible residue—something lingering without form (a poetic equivalent for a flavor ghost)?
-- Can the diction blend of Tatsama/Hindi be used to create moments of jarring, yet beautiful, thematic dislocation?
+- What specific vocabulary from the 'old Bengali' lexicon can evoke temperature without resorting to common adverbs (e.g., 'hot', 'warm')?
 
 ### structural_variants
 
-- An iterative loop where each segment begins with the final word or image from the preceding segment, creating an unbroken stream of sensory inquiry.
-- A segmented structure that builds tension by withholding a single decisive concluding phrase until the very last line.
+- A poem structured as a Socratic dialogue with the *absence* of flavor.
+- A series of cascading, breathless internal monologues that build towards an unbearable, sharp stop.
 
 ### unused_angles
 
-- Exploring the role of non-human entities (the utensils, the charcoal) as silent witnesses to the flavor's erosion.
-- A focus on the soundscape of consumption—the specific crunch evolving into a muffled sigh within the speaker's internal monologue.
+- The role of 'cold' in memory—how present emotional chill dampens historical heat.
+- Exploring diaspora not as geography, but as a condition of altered metabolism or digestive process.
+- Using the concept of entropy applied to taste: the inevitable slide from defined state (Singara) to generalized chaos (Samosa).
 
 ### variety_note
 
-Unlike neighbouring chapters that dwell on external market scenes or tangible texture, this chapter moves entirely inward, focusing on the subtle, unresolved vibrational echo of the flavor in memory itself.
+Unlike earlier segments which focus on narrative distance or physical location, this chapter focuses entirely inward—on the immediate persistence and philosophical debate surrounding the residual sensory data upon consumption.

@@ -1013,7 +1013,8 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
             if not seg_out.strip():
                 raise ValueError(f"Poem {idx}/{total} returned empty output")
             # Grow the poem to its own target when it comes back short.
-            seg_out = _ensure_length(number, seg_out, int(seg_target), language, model, override)
+            seg_out = _ensure_length(number, seg_out, int(seg_target), language, model,
+                                     override, gist, storyline, poetry)
             _write_poetry_segment(chapter_dir, idx, seg_out.strip())
             vlog(f"[{number}] poem {idx}/{total}: {len(seg_out)} chars")
         # Assemble chapter.md from all written segment poems (new + preserved).
@@ -1211,12 +1212,19 @@ def _count_body_words(output: str) -> int:
 
 
 def _ensure_length(number: int, output: str, word_target: int, language: str,
-                   model: str, override: str) -> str:
+                   model: str, override: str, gist: str = "",
+                   storyline: str = "", style: str = "") -> str:
     """Extend a short poetry draft until its body is close to word_target.
 
     When the generated body falls well below the target (under 75%), ask the
     model to continue the same poem, deepening it without starting over. This
     iterates up to a few times, growing the body toward the target.
+
+    ``gist``/``storyline``/``style`` must be passed through from the caller. When
+    they are omitted, ``build_system_prompt`` rebuilds a *degraded* system prompt
+    (override only, no style, theme grounding, or gist guardrail) and
+    ``run_ollama`` then swaps sessions — so the extended poem would lose the
+    book's voice, geography, myth and imagery exactly when it is being lengthened.
     """
     if not word_target or word_target <= 0:
         return output
@@ -1231,14 +1239,17 @@ def _ensure_length(number: int, output: str, word_target: int, language: str,
         extend_prompt = (
             f"The poem above is currently {current} words but the required length "
             f"is {word_target} words. Continue and deepen the SAME poem — do not "
-            f"restart, do not add a new title or summary. Weave in more of the "
-            f"riverine and sensory imagery (flora, fauna, silt, monsoon, folk-myth) "
-            f"until the body alone reaches close to {word_target} words. Keep the "
-            f"same voice, language, and structure. Output only the complete, "
-            f"expanded poem body.\n\nExisting poem:\n\n{text}"
+            f"restart, do not change its subject or imagery. Keep the same voice, "
+            f"language, and the same `## শিরোনামঃ`, `## কবিতাঃ`, `## সারাংশঃ` "
+            f"structure, and keep every place, plant and mythic echo already in it. "
+            f"Weave in more of the riverine and sensory imagery (flora, fauna, silt, "
+            f"monsoon, folk-myth) until the body alone reaches close to "
+            f"{word_target} words. Output only the complete, expanded poem in the "
+            f"same three-heading format.\n\nExisting poem:\n\n{text}"
         )
         info(f"[{number}] Extending body (attempt {attempts}) ...")
-        extended = run_ollama(extend_prompt, language, model, override)
+        extended = run_ollama(extend_prompt, language, model, override,
+                              gist, storyline, style)
         if not extended.strip():
             break
         text = extended.strip()
