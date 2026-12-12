@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "completed",
+  "state": "written",
   "stereotype": {
     "signature": "rabindranath",
     "style": "pijush"
@@ -150,23 +150,8 @@
     "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; দুপুরকে স্পষ্ট বক্তৃতায় নয়, আলো-নীরবতার দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
   },
   "draft": {
-    "sha256": "92f296eeebef24b264907c7c0c1d643274bd213502451ee70c6e87804720add1",
-    "written_at": "2026-12-12T01:03:41.792878+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "b4c64087b95b137b297e98f88bd8311a9c03e3bf18b4a93e40890e308d6daa42",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T03:46:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
+    "sha256": "06800e00019fd6c16838505b88df5c6b78c527e259361367bf0be3bb43b92648",
+    "written_at": "2026-12-12T13:48:40.216419+00:00",
+    "origin": "write"
   }
 }

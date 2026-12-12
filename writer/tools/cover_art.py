@@ -482,7 +482,11 @@ def _compose(size, *, rng, sky, ground, orb_colour, ground_water: bool,
         arch = False
     trunk_count = int(_num(front_brief.get("trunks"), 4 if front else 3, lo=0, hi=8))
     shaft_width = _num(front_brief.get("shaft_width"), 0.42 if front else 0.52, lo=0.15, hi=0.95)
-    glow = _num(front_brief.get("glow"), 1.35 if front else 1.0, lo=0.2, hi=2.2)
+    # Glow is the halo around the luminous body. It may be switched off entirely:
+    # a cover lit uniformly has no focal light at all.
+    uniform = bool(front_brief.get("uniform_light"))
+    glow = 0.0 if uniform else _num(front_brief.get("glow"), 1.35 if front else 1.0,
+                                    lo=0.0, hi=2.2)
     vignette_strength = _num(front_brief.get("vignette"), 0.58 if front else 0.50, lo=0.1, hi=0.9)
     if mood in {"still", "quiet", "calm"}:
         vignette_strength = min(0.75, vignette_strength + 0.06)
@@ -498,12 +502,14 @@ def _compose(size, *, rng, sky, ground, orb_colour, ground_water: bool,
 
     img = _canvas(size, sky, ground)
 
-    # Light shaft through the canopy.
     yy, xx = np.mgrid[0:height, 0:width]
-    shaft_cx = width * (0.34 if front else 0.68)
-    shaft = np.exp(-(((xx - shaft_cx) / (width * shaft_width)) ** 2
-                     + ((yy - height * 0.10) / (height * 0.62)) ** 2))
-    img += (shaft * 26)[:, :, None]
+    # Light shaft through the canopy. Skipped when the cover asks for uniform
+    # light: a single directional beam is exactly the contrast to avoid.
+    if not uniform:
+        shaft_cx = width * (0.34 if front else 0.68)
+        shaft = np.exp(-(((xx - shaft_cx) / (width * shaft_width)) ** 2
+                         + ((yy - height * 0.10) / (height * 0.62)) ** 2))
+        img += (shaft * 26)[:, :, None]
 
     # Distant haze behind the subject.
     colour, mask = _mist_bands((height, width), rng, 5, fog_colour, 0.30)
@@ -516,14 +522,16 @@ def _compose(size, *, rng, sky, ground, orb_colour, ground_water: bool,
         leaf = np.array([16, 30, 20], float)
         img = img * (1 - veil[:, :, None] * 0.90) + leaf * (veil[:, :, None] * 0.90)
 
-    # The luminous body, held inside the arch.
-    orb_centre = (width * 0.50, height * focal_y)
-    orb_radius = width * _num(front_brief.get("orb_radius"),
-                              0.105 if front else 0.052, lo=0.015, hi=0.16)
-    orb_rgb = np.array(orb_colour, float)
-    disc_rgb, disc_a = _orb_layer((height, width), rng, orb_centre, orb_radius,
-                                  orb_rgb, glow)
-    img = img * (1 - disc_a) + disc_rgb * disc_a
+    # The luminous body, held inside the arch. Under uniform light there is no orb
+    # and no corona: the scene is lit evenly by the whole sky, not from one point.
+    if not uniform:
+        orb_centre = (width * 0.50, height * focal_y)
+        orb_radius = width * _num(front_brief.get("orb_radius"),
+                                  0.105 if front else 0.052, lo=0.015, hi=0.16)
+        orb_rgb = np.array(orb_colour, float)
+        disc_rgb, disc_a = _orb_layer((height, width), rng, orb_centre, orb_radius,
+                                      orb_rgb, glow)
+        img = img * (1 - disc_a) + disc_rgb * disc_a
 
     # A waterfall leads the book: a pale falling column over a dark gorge.
     if show_waterfall:
