@@ -235,7 +235,7 @@ chapter
 
 ## state
 
-completed
+written
 
 ## stereotype
 
@@ -422,40 +422,12 @@ Stoicism
 
 ### sha256
 
-597bdb504dd93235616856db9533840303b6c6a799e6977927814d79eba447c7
+a64274b95e0ce901bd6222fc64e3141e27cc43030ee454e8537d209f1cd52213
 
 ### written_at
 
-2026-12-12T01:06:27.003296+00:00
+2026-12-12T09:04:24.850856+00:00
 
 ### origin
 
-review
-
-## quality_review
-
-### status
-
-passed
-
-### sha256
-
-73e53be45ff091f9208b0a2edca2c4497fc997bbeae00540cd0c56b0a122b02a
-
-### reviewer
-
-quality-agent
-
-### reviewed_at
-
-2026-12-12T03:48:07+00:00
-
-### notes
-
-- Default quality audit passed — poem is written, enriched, and meets quality parameters.
-- Philosophical depth: present
-- Metaphorical richness: present
-- Human accessibility: present
-- Civilizational relevance: present
-- Literary quality: present
-- Ethical framework: present
+write
