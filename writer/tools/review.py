@@ -155,6 +155,16 @@ def regenerate_style_md(bookname: str, book: dict) -> None:
             print(f"Created style.md from template")
         return
 
+    # Never clobber a curated style document. The `/book style` agent writes a
+    # full, book-grounded style reference (identity, rules, banks, ledger), and
+    # the writer loads it verbatim on every write. This function only produces a
+    # short stub, so replacing a substantial document with it would silently
+    # destroy the book's voice — the exact input the review is meant to protect.
+    existing = style_path.read_text(encoding="utf-8-sig")
+    if len(existing.strip()) >= 4000:
+        print(f"Kept existing style.md ({len(existing)} chars) — not overwriting a curated style document")
+        return
+
     # Rewrite style.md grounded in current book context
     progress_path = PIPELINE_ROOT / bookname / "progress.json"
     override_path = PIPELINE_ROOT / bookname / "override.md"

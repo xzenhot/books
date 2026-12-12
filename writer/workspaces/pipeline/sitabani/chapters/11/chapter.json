@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "enriched",
+  "state": "completed",
   "stereotype": {
     "signature": "yeats",
     "style": "pijush"
@@ -148,5 +148,25 @@
     },
     "variety_note": "শরতের ঝরা-বীজ নয়, শীতের স্থির নীরবতা; আগের কবিতার পরিণতি এখানে স্থির হয়ে থাকে।",
     "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; শীতকে স্পষ্ট বক্তৃতায় নয়, নীরবতা-জলের দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
+  },
+  "draft": {
+    "sha256": "8ce0b4809d77ddc209fc4b1f5c15160213c322d95538aa1c3ccf3d0e62abdf2e",
+    "written_at": "2026-12-12T01:10:54.140285+00:00",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "sha256": "8e003230475d8ea4b793c5ef6fd0034380b9802ad76611980617fcf13588217d",
+    "reviewer": "quality-agent",
+    "reviewed_at": "2026-12-12T03:46:47+00:00",
+    "notes": [
+      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
+      "Philosophical depth: present",
+      "Metaphorical richness: present",
+      "Human accessibility: present",
+      "Civilizational relevance: present",
+      "Literary quality: present",
+      "Ethical framework: present"
+    ]
   }
 }

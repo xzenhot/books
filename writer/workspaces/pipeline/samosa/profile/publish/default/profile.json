@@ -1,0 +1,345 @@
+{
+  "version": 3,
+  "name": "default",
+  "source": {
+    "book_name": "samosa",
+    "source_format": "pipeline",
+    "source_path": "samosa",
+    "version": null
+  },
+  "book": {
+    "options": {
+      "page_width_mm": 139.7,
+      "page_height_mm": 215.9,
+      "margin_mm": 14.99,
+      "size_unit": "Inches",
+      "font_family": "AdorshoLipi",
+      "font_size": null,
+      "footer_text": "Nouka",
+      "page_number_format": "Page {page} of {total}",
+      "background_image_path": null,
+      "front_cover_image_path": "D:\\lab\\github\\books\\writer\\workspaces\\pipeline\\samosa\\profile\\publish\\default\\pages\\cover\\front.jpg",
+      "back_cover_image_path": "D:\\lab\\github\\books\\writer\\workspaces\\pipeline\\samosa\\profile\\publish\\default\\pages\\backcover\\back.jpg",
+      "include_covers": true,
+      "layout": "ChapterPages"
+    },
+    "pages": [
+      {
+        "order": 1,
+        "file_path": "pages/cover/",
+        "format": "image",
+        "paths": [
+          {
+            "order": 1,
+            "file_path": "pages/cover/front.jpg",
+            "content_type": "image/jpeg"
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "file_path": "pages/blurb/",
+        "format": "rtf",
+        "paths": []
+      },
+      {
+        "order": 3,
+        "file_path": "pages/publisher/",
+        "format": "rtf",
+        "paths": [
+          {
+            "order": 1,
+            "file_path": "pages/publisher/title.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 2,
+            "file_path": "pages/publisher/copyright.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 3,
+            "file_path": "pages/publisher/dedicate.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 4,
+            "file_path": "pages/publisher/publisher.rtf",
+            "content_type": "application/rtf"
+          }
+        ]
+      },
+      {
+        "order": 4,
+        "file_path": "pages/index/",
+        "format": "markdown",
+        "paths": [
+          {
+            "order": 1,
+            "file_path": "pages/index/index.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 2,
+            "file_path": "pages/index/index-10.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 3,
+            "file_path": "pages/index/index-11.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 4,
+            "file_path": "pages/index/index-12.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 5,
+            "file_path": "pages/index/index-13.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 6,
+            "file_path": "pages/index/index-14.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 7,
+            "file_path": "pages/index/index-15.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 8,
+            "file_path": "pages/index/index-16.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 9,
+            "file_path": "pages/index/index-17.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 10,
+            "file_path": "pages/index/index-18.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 11,
+            "file_path": "pages/index/index-19.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 12,
+            "file_path": "pages/index/index-2.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 13,
+            "file_path": "pages/index/index-20.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 14,
+            "file_path": "pages/index/index-21.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 15,
+            "file_path": "pages/index/index-22.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 16,
+            "file_path": "pages/index/index-23.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 17,
+            "file_path": "pages/index/index-24.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 18,
+            "file_path": "pages/index/index-25.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 19,
+            "file_path": "pages/index/index-26.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 20,
+            "file_path": "pages/index/index-27.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 21,
+            "file_path": "pages/index/index-28.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 22,
+            "file_path": "pages/index/index-29.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 23,
+            "file_path": "pages/index/index-3.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 24,
+            "file_path": "pages/index/index-30.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 25,
+            "file_path": "pages/index/index-31.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 26,
+            "file_path": "pages/index/index-32.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 27,
+            "file_path": "pages/index/index-33.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 28,
+            "file_path": "pages/index/index-34.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 29,
+            "file_path": "pages/index/index-35.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 30,
+            "file_path": "pages/index/index-36.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 31,
+            "file_path": "pages/index/index-37.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 32,
+            "file_path": "pages/index/index-38.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 33,
+            "file_path": "pages/index/index-39.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 34,
+            "file_path": "pages/index/index-4.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 35,
+            "file_path": "pages/index/index-40.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 36,
+            "file_path": "pages/index/index-41.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 37,
+            "file_path": "pages/index/index-42.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 38,
+            "file_path": "pages/index/index-43.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 39,
+            "file_path": "pages/index/index-44.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 40,
+            "file_path": "pages/index/index-45.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 41,
+            "file_path": "pages/index/index-5.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 42,
+            "file_path": "pages/index/index-6.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 43,
+            "file_path": "pages/index/index-7.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 44,
+            "file_path": "pages/index/index-8.rtf",
+            "content_type": "application/rtf"
+          },
+          {
+            "order": 45,
+            "file_path": "pages/index/index-9.rtf",
+            "content_type": "application/rtf"
+          }
+        ]
+      },
+      {
+        "order": 5,
+        "file_path": "pages/content/",
+        "format": "markdown",
+        "paths": []
+      },
+      {
+        "order": 6,
+        "file_path": "pages/appendix/",
+        "format": "rtf",
+        "paths": []
+      },
+      {
+        "order": 7,
+        "file_path": "pages/backcover/",
+        "format": "image",
+        "paths": [
+          {
+            "order": 1,
+            "file_path": "pages/backcover/back.jpg",
+            "content_type": "image/jpeg"
+          }
+        ]
+      }
+    ],
+    "display_name": "samosa",
+    "author": "pijush",
+    "about_author": null,
+    "about_book": null,
+    "cover_type": "Paperback",
+    "paperback_price": 100,
+    "hard_cover_price": 200,
+    "isbn": null,
+    "publisher_name": "Dehij",
+    "publisher_address": null,
+    "publisher_logo_path": "C:/Users/pijush/OneDrive/Pictures/.trashed-1666038585-IMG_20220507_075219.jpg",
+    "composer": null,
+    "cover_artist": null,
+    "year_of_production": 2026,
+    "copyright": null
+  }
+}

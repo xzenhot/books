@@ -132,7 +132,7 @@ $Remaining = @($args | ForEach-Object { [string]$_ })
 $BacklogVerbs = @('init', 'backlog', 'layout')
 # Pipeline subcommands owned by pipeline.md that book.py dispatches directly.
 # (book.py's argparse 'verb' choices include these.)
-$BookPyVerbs = @('scaffold', 'enrich', 'review', 'humanize', 'write', 'publish', 'preview', 'cleanup')
+$BookPyVerbs = @('scaffold', 'enrich', 'review', 'humanize', 'write', 'publish', 'preview', 'print', 'cleanup')
 
 # Pipeline subcommands that are aliases of write.
 $WriteAliases = @('chapter', 'story')
@@ -181,6 +181,7 @@ Pipeline (owned by pipeline.md):
   style <bookname> [<style>]
   translate <bookname> <n>|all|continue <language>
   publish <bookname> [<language>]
+  print <bookname>                                    build profile pages for the latest published version
   form <bookname> <novel|poetry>
   config <bookname> book|chapter <attr>=<value> ...
   poet|poetry|poem <bookname>

@@ -64,6 +64,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book line <bookname> <chapter> sonnet [replace]                                     # 10g. sonnet calibration
 /book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]                         # 10h. sonnet composition
 /book publish <bookname> [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/published and assemble book.md
+/book print <bookname>                                                              # 12a. build profile/{preface,author,index}.md in the latest published version
 /book preview <bookname> [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
 /book cleanup <bookname> <n>|range|all|*|continue                                    # 14. reset selected chapters to their scaffolded baseline
 
@@ -122,6 +123,7 @@ command has an `offline` execution route, the agent resolves the command from
 | `translate` | `.framework/agents/translate/agent.md` | — |
 | `publish` | `.framework/agents/publish/agent.md` | — |
 | `preview` | `.framework/agents/publish/agent.md` | — |
+| `print` | `.framework/agents/print/agent.md` | — |
 | `form` | (workflow-level reconcile) | — |
 | `config` | (workflow-level, `model.json`) | — |
 | `add ... filter` | (workflow-level) + `.framework/agents/filter/agent.md` | — |
@@ -686,6 +688,25 @@ For `/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]`:
    authors every line and every repair, Python only measures and reports. The
    loop repeats until the exit criteria in `.framework/rules/meter-tolerance.md`
    are met.
+
+## The Print Command
+
+For `/book print <bookname>`:
+
+1. Stop if `workspaces/published/<bookname>/` does not exist — print requires a
+   published book. Report `Run /book publish <bookname> first.`
+2. Route through the print agent (`.framework/agents/print/agent.md`). It always
+   targets the **latest** published version (highest `version<k>`) and never
+   creates a new one.
+3. The agent writes the print profile into that version's `profile/`: `cover`,
+   `title`, `copyright`, `dedication`, `publisher`, `backpage` as RTF, and
+   `preface`, `author`, `index`, `appendix` as Markdown.
+4. Every page is produced in the language declared by the pipeline
+   `book.json` → `language`; RTF pages Unicode-escape non-ASCII text.
+5. The run never modifies `book.md`, `manifest.json`, `chapters/**`, or the
+   pipeline. It reports the version printed, the pages written, and any page
+   skipped for missing input.
+6. Report the selected version, the language source, and the profile path.
 
 ## The Style Command
 

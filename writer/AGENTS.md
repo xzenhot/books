@@ -270,6 +270,7 @@ The `/book` command surface is split across two start-point workflow specs:
 .framework/agents/style/agent.md
 .framework/agents/translate/agent.md
 .framework/agents/publish/agent.md
+.framework/agents/print/agent.md
 .framework/agents/add/agent.md
 .framework/agents/config/agent.md
 

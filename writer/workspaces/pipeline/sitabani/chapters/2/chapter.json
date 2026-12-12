@@ -151,14 +151,14 @@
   },
   "draft": {
     "sha256": "8fa630af8a33fee73060260e621b7c1d3e3d34fd4142fa349c982297e0f8307c",
-    "written_at": "2026-12-10T05:16:11+00:00",
+    "written_at": "2026-12-12T00:58:31.488693+00:00",
     "origin": "review"
   },
   "quality_review": {
     "status": "passed",
     "sha256": "3b37b87743fc5aa4a87fdfdc9597243027107d19bd3891f927e3e5839c7a2581",
     "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-10T05:16:11+00:00",
+    "reviewed_at": "2026-12-12T03:46:47+00:00",
     "notes": [
       "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
       "Philosophical depth: present",

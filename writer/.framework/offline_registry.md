@@ -26,6 +26,7 @@ python tools/book.py <verb> <bookname> [options...]
 | `enrich` | Run enrich engine on selected chapters | `python tools/book.py enrich <bookname> [all\|1\|1-5\|3.2\|3.2-3.5\|list]` |
 | `write` | Run chapter writer on selected chapters | `python tools/book.py write <bookname> [all\|1\|1-5\|3.2\|3.2-3.5\|chapter 3 segment 2-5\|list\|continue]` |
 | `publish` | Promote latest-stage segments (latest/, else editor/) to workspaces/published/ (with pipeline `latest/` mirrors) | `python tools/book.py publish <bookname>` |
+| `print` | Build `profile/{preface,author,index}.md` in the latest published version (requires a published book) | `python tools/book.py print <bookname>` |
 | `preview` | Same as publish but skips quality gate/review (publish --draft) | `python tools/book.py preview <bookname>` |
 | `cleanup` | Reset selected chapters to their scaffolded baseline (destructive) | `python tools/book.py cleanup <bookname> [all\|1\|1-5\|continue]` |
 

@@ -2514,7 +2514,7 @@ def humanize_workflow(bookname: str, target: str) -> None:
 VERBS = (
     "build", "layout", "backlog", "init", "scaffold", "filter", "enrich",
     "review", "humanize", "eval", "write", "chapter", "story", "publish",
-    "preview", "cleanup", "style", "translate", "form", "config", "add",
+    "preview", "print", "cleanup", "style", "translate", "form", "config", "add",
     "poet", "poetry", "poem", "poyar", "payar", "amitra", "line", "rhyme",
     "lyrics", "limerick", "limeric", "haiku",
 )
@@ -2681,6 +2681,16 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
     if verb == "preview":
         # Assemble the same output as publish but skip the quality gate/review.
         publish_workflow(bookname, None, draft=True)
+        return
+
+    if verb == "print":
+        # Build the print profile of the latest published version. Requires a
+        # published book; never re-publishes and never edits published prose.
+        profile = _load_module("writer_print_profile", "print_profile.py")
+        version, written = profile.build(bookname)
+        print(f"Print profile for {bookname} ({version.name}):")
+        for path in written:
+            print(f"  - {path.relative_to(profile.PUBLISHED_ROOT).as_posix()}")
         return
 
     if verb == "filter":
