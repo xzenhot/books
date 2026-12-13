@@ -543,12 +543,6 @@ public partial class MainWindow : Window, IBookPageHost
             return;
         }
 
-        if (_bookCommandRunning)
-        {
-            _viewModel.StatusMessage = "A writer command is already running.";
-            return;
-        }
-
         var root = WriterCommandRunner.FindRoot(node.FullPath);
         if (root is null)
         {
@@ -556,9 +550,38 @@ public partial class MainWindow : Window, IBookPageHost
             return;
         }
 
-        var book = Path.GetFileName(node.FullPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        // A folder of a project stands for the book the project is named after, because the scripts
+        // take the book name and resolve its stages themselves.
+        var book = BookProjects.BookNameOf(node.FullPath);
         var header = $"{char.ToUpperInvariant(verb[0])}{verb[1..]} Book";
-        var job = new WriterCommandJob(root, verb, book, header, label);
+        var job = new WriterCommandJob(root, verb, book, null, header, label);
+
+        await RunJobAsync(job, book, label);
+    }
+
+    /// <summary>Runs an agentic writer command requested by a book page (see <see cref="IBookPageHost"/>).</summary>
+    public async Task<int> RunWriterCommandAsync(string bookFolder, string verb, string? arguments, string header, string label)
+    {
+        var root = WriterCommandRunner.FindRoot(bookFolder);
+        if (root is null)
+        {
+            _viewModel.StatusMessage = $"Writer command line not found above {bookFolder}.";
+            return -1;
+        }
+
+        var book = BookProjects.BookNameOf(bookFolder);
+        var job = new WriterCommandJob(root, verb, book, arguments, header, label);
+        return await RunJobAsync(job, book, label);
+    }
+
+    /// <summary>Shows the command window, runs the job and reports the outcome on the status bar.</summary>
+    private async Task<int> RunJobAsync(WriterCommandJob job, string book, string label)
+    {
+        if (_bookCommandRunning)
+        {
+            _viewModel.StatusMessage = "A writer command is already running.";
+            return -1;
+        }
 
         _viewModel.StatusMessage = $"{label} {book}...";
 
@@ -572,10 +595,12 @@ public partial class MainWindow : Window, IBookPageHost
             _viewModel.StatusMessage = exitCode == 0
                 ? $"{label} {book} finished."
                 : $"{label} {book} failed (exit code {exitCode}){(job.FailureMessage is { } reason ? $": {reason}" : ".")}";
+            return exitCode;
         }
         catch (Exception ex)
         {
             _viewModel.StatusMessage = $"{label} {book} failed: {ex.Message}";
+            return -1;
         }
         finally
         {

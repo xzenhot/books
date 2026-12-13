@@ -176,7 +176,7 @@
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Published">
+            <TabItem Header="Published" IsSelected="True">
                 <Grid Margin="0,6,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />

@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "ঝড়-পেরোনো জল",
-  "state": "pending",
+  "state": "enriched",
   "name": "8",
   "total_segments": 8,
   "segment_index": 8,
-  "chapter_index": 9
+  "chapter_index": 9,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The Word Arrival Twist: A sudden, sharp sound—not rain or thunder, but perhaps a single distinct call of an unseen bird echoing through the clearing—arriving after the roar fades, forcing the traveler to re-evaluate 'continuity' as punctuated moments rather than smooth flow.",
+    "story_option": "Setting: Under a large rock face buffering the wind's primary force; Desire: To experience the nuanced difference between the turbulent sound of rain hitting different stone surfaces (smooth vs. rough lichen); Obstacle: Forgetting to observe the delicate structure of the specific mosses clinging to those surfaces while focused on the sky.",
+    "subject_rotation": "Focusing exclusively on the auditory spectrum: how the roar shifts from white noise (rain) to defined resonances (water striking specific stone contours).",
+    "sensory_detail": "The precise texture—velvet-like versus brittle—of dried foliage instantly collapsing upon saturation.",
+    "research_question": "What specific, non-human element (lichen type, particular moss) on Sitatbani rock faces is most demonstrably resilient to high-velocity moisture events?",
+    "structural_variant": "An arc where each segment builds tension not towards a storm, but toward the *moment* immediately preceding it.",
+    "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
+  }
 }

@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "পাতায় আলোর নৃত্য",
-  "state": "pending",
+  "state": "enriched",
   "name": "6",
   "total_segments": 8,
   "segment_index": 6,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the intense midday heat itself as a character—a sovereign force that demands absolute presence from any witness.",
+    "story_option": "Setting: Beside a particularly worn section of the temple wall where sun beats hardest; Desire: To witness the microscopic process of lichen growth reacting to thermal stress; Obstacle: The overwhelming need for the traveler to *do* something (document/interpret) against the sheer immobility of the scene; Turn: Recognizing that the slow, chemical life of the lichen is its own form of profound, unhurried defiance.",
+    "subject_rotation": "Treating the midday pause as a deliberate, ancient 'reset' mechanism for nature, rather than merely a cessation of activity.",
+    "sensory_detail": "The visual effect of dust motes suspended motionless in shafts of blinding vertical sunlight cutting through the humid air near the stream bed.",
+    "research_question": "How does the thermal conductivity of local weathered stone compare when exposed to peak summer sun versus shaded forest floor?",
+    "structural_variant": "A more lyrical turn where the stillness is personified as a vast, patient listener present at the temple site.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

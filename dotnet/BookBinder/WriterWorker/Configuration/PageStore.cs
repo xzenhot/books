@@ -43,7 +43,7 @@ internal static class PageStore
 
     /// <summary>
     /// Folder the page folders of the book in <paramref name="bookFolder"/> are kept in: the
-    /// <c>pages</c> folder of its print profile, inside the source of the book.
+    /// <c>pages</c> folder of its print profile, or the one of the printer workspace of its project.
     /// </summary>
     public static string FolderIn(string bookFolder)
     {
@@ -52,10 +52,12 @@ internal static class PageStore
     }
 
     /// <summary>
-    /// Folder a page path of the profile is recorded against: the folder the profile sits in, so
-    /// <c>pages/cover/front.jpg</c> names a file of the profile and not of the workspace.
+    /// Folder a page path of the profile is recorded against: the folder the pages folder sits in -
+    /// the profile of the book, so <c>pages/cover/front.jpg</c> names a file of the profile, or the
+    /// printer workspace when the pages are kept beside <c>publish</c>.
     /// </summary>
-    private static string BaseOf(string bookFolder) => BookProfile.ProfileFolderOf(bookFolder);
+    private static string BaseOf(string bookFolder) =>
+        Path.GetDirectoryName(FolderIn(bookFolder)) ?? BookProfile.ProfileFolderOf(bookFolder);
 
     /// <summary>
     /// The page folders of <paramref name="bookFolder"/> in print order, as its <c>profile.json</c>

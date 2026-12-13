@@ -65,7 +65,15 @@ namespace WriterWorker.Views
             _backlogReader.Read(rootFolder);
             BacklogRootFolderText = _backlogReader.RootFolder ?? string.Empty;
 
-            _publishedReader.Read(null);
+            // The page opens on the published editions, the part of the workspace a reader browses;
+            // the folder the page was opened on is read first and the located workspace used when it
+            // holds no edition.
+            _publishedReader.Read(rootFolder);
+            if (!_publishedReader.HasEditions && !string.IsNullOrWhiteSpace(rootFolder))
+            {
+                _publishedReader.Read(null);
+            }
+
             PublishedRootFolderText = _publishedReader.RootFolder ?? string.Empty;
         }
 

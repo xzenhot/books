@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "ভাঙা দেওয়ালের আশ্রয়",
-  "state": "pending",
+  "state": "enriched",
   "name": "2",
   "total_segments": 8,
   "segment_index": 2,
-  "chapter_index": 7
+  "chapter_index": 7,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the dissolution of light not as an end, but as a gradual transition into a deeper, textural layer of existence (shadows gaining presence).",
+    "story_option": "Setting: A broken section of the temple wall facing west; Desire: To see the final ray catch a specific leaf (e.g., one of the ten described flowers) before it vanishes entirely; Obstacle: The light's rapidity; Turn: Witnessing the reflection not on the flower, but in the wet stone near its base.",
+    "subject_rotation": "Treating the transition from light to shadow as a slow cultural memory fading—the grandeur of the ruin shifting from 'history' to 'natural object'.",
+    "sensory_detail": "The abrasive texture of stone against worn leather/skin where dusk settles on the path.",
+    "research_question": "What specific acoustic properties allow water sounds to seem 'deeper' or more resonant when ambient light and external noise diminish?",
+    "structural_variant": "Maintaining a near-monolithic rhythm where each segment feels like one sustained exhalation of the darkening scene.",
+    "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
+  }
 }

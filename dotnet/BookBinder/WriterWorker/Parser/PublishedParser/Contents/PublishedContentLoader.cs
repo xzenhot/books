@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
+using WriterWorker.Controller;
 using WriterWorker.Parser.PipelineParser.Contents;
 using WriterWorker.Parser.PipelineParser.Models;
 using WriterWorker.Parser.PublishedParser.Models;
@@ -355,10 +356,8 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 
         private static string BookFolderName(string versionFolder)
         {
-            var bookFolder = Directory.GetParent(
-                versionFolder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-            var name = bookFolder?.Name;
-            return string.IsNullOrWhiteSpace(name) ? versionFolder : name;
+            var name = BookProjects.BookNameOf(versionFolder);
+            return name.Length == 0 ? versionFolder : name;
         }
 
         private static T? ReadJson<T>(string path) where T : class

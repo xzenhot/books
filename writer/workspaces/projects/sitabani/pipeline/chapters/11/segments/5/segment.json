@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "নিস্তব্ধতার পূর্ণতা",
-  "state": "pending",
+  "state": "enriched",
   "name": "5",
   "total_segments": 8,
   "segment_index": 5,
-  "chapter_index": 11
+  "chapter_index": 11,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the shadow of the ruins under minimal winter light less as absence and more as solidified memory resisting erasure.",
+    "story_option": "Setting: A place where lichen has formed a thick, velvety patch on a temple wall fragment; Desire: To map the microscopic boundaries between life (lichen) and inert matter (stone); Obstacle: The overwhelming temptation to study it scientifically rather than perceive it philosophically; Turn: Rejection of knowledge in favour of pure contemplation.",
+    "subject_rotation": "Re-examining the ruins not as subjects of decay, but as anchors—points that allow the fluid reality of water and winter to be perceived against a defined boundary.",
+    "sensory_detail": "The visual texture of lichen spreading like an aged cartography across gray stone.",
+    "research_question": "What is the precise atmospheric pressure and temperature gradient typically found in deep, shaded valleys during peak winter?",
+    "structural_variant": "A highly fragmented approach where segments are separated by abrupt shifts in focus—e.g., Stone -> Breath -> Water -> Silence.",
+    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
+  }
 }

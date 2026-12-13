@@ -91,9 +91,19 @@ namespace WriterWorker.Controller
                 return $"{name} is a published version folder but it holds no readable edition.";
             }
 
+            if (BookProjects.IsProjectFolder(folder))
+            {
+                return $"{name} is a project folder but none of its stage folders holds a readable book.";
+            }
+
+            if (BookProjects.IsStageName(name))
+            {
+                return $"{name} is the {name} stage folder of a project but it holds no readable book.";
+            }
+
             if (BookLibrary.IsBookFolder(folder))
             {
-                return $"{name} is a book folder but it is neither inside a pipeline folder nor a backlog folder.";
+                return $"{name} is a book folder but it is not the pipeline or backlog stage folder of a project.";
             }
 
             return $"{name} is not a book folder: it holds no book.json, no chapters folder and no published version.";

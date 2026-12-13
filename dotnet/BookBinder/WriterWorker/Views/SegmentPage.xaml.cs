@@ -1,7 +1,12 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using WriterWorker.Controller;
 using WriterWorker.Models;
 using WriterWorker.Themes;
 
@@ -9,10 +14,13 @@ namespace WriterWorker.Views
 {
     /// <summary>
     /// Shows every available text of one segment (final, writer, editor, translator and each
-    /// saved version) in tabs. The texts come from the parsed <see cref="Segment"/>.
+    /// saved version) in tabs. The texts come from the parsed <see cref="Segment"/>, and the refresh
+    /// button reads the segment folder again so the page follows the writer scripts.
     /// </summary>
     public partial class SegmentPage : UserControl, IBookPage
     {
+        private string? _chapterTitle;
+
         public SegmentPage()
         {
             InitializeComponent();
@@ -21,7 +29,9 @@ namespace WriterWorker.Views
 
         public SegmentPage(Segment segment, string? chapterTitle = null)
             : this()
-            => Load(segment, chapterTitle);
+        {
+            Load(segment, chapterTitle);
+        }
 
         public Segment? Segment { get; private set; }
 
@@ -47,6 +57,11 @@ namespace WriterWorker.Views
         private void Load(Segment segment, string? chapterTitle)
         {
             Segment = segment;
+            _chapterTitle = chapterTitle;
+
+            // Keep the tab the reader is on when the page is refreshed.
+            var selected = TextTabs.SelectedIndex;
+            TextTabs.Items.Clear();
 
             HeaderTitle = FirstNonEmpty(segment.Title, DescriptiveName(segment), $"Segment {segment.Index}");
             HeaderSubtitle = JoinParts(chapterTitle, $"Segment {segment.Index}", segment.Name, segment.State);
@@ -82,6 +97,54 @@ namespace WriterWorker.Views
                 AddTab("References", FormatReferences(segment), "No references.");
             }
 
+            if (selected >= 0 && selected < TextTabs.Items.Count)
+            {
+                TextTabs.SelectedIndex = selected;
+            }
+
+            DataContext = null;
+            DataContext = this;
+        }
+
+        private void Refresh_Click(object sender, RoutedEventArgs e)
+        {
+            if (Segment is not { } segment)
+            {
+                return;
+            }
+
+            Mouse.OverrideCursor = Cursors.Wait;
+            try
+            {
+                if (!SegmentReloader.Reload(segment))
+                {
+                    StatusText = "The segment folder is gone, so there is nothing to refresh.";
+                    RefreshBindings();
+                    return;
+                }
+
+                Load(segment, _chapterTitle);
+                StatusText = $"{StatusText} Refreshed at {DateTime.Now:HH:mm:ss}.";
+            }
+            catch (Exception exception) when (exception is IOException
+                or UnauthorizedAccessException
+                or InvalidDataException
+                or InvalidOperationException
+                or NotSupportedException
+                or ArgumentException
+                or JsonException)
+            {
+                StatusText = exception.Message;
+                RefreshBindings();
+            }
+            finally
+            {
+                Mouse.OverrideCursor = null;
+            }
+        }
+
+        private void RefreshBindings()
+        {
             DataContext = null;
             DataContext = this;
         }

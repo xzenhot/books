@@ -4,13 +4,16 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
+using WriterWorker.Controller;
 using WriterWorker.Parser.PipelineParser.Models;
 
 namespace WriterWorker.Parser.PipelineParser.Contents
 {
     /// <summary>
     /// Finds the book folders of a pipeline root (for example
-    /// <c>...\writer\workspaces\pipeline</c>) and reads their <c>book.json</c> plans.
+    /// <c>...\writer\workspaces\pipeline</c>) and reads their <c>book.json</c> plans. A book of the
+    /// project layout is the <c>pipeline</c> folder of a project (<c>...\projects\{book}\pipeline</c>),
+    /// so the root can also be the projects folder itself.
     /// </summary>
     internal static class BookLibrary
     {
@@ -20,6 +23,7 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             "pipeline",
             Path.Combine("workspaces", "pipeline"),
             Path.Combine("writer", "workspaces", "pipeline"),
+            .. BookProjects.RootCandidates,
         ];
 
         private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
@@ -30,8 +34,9 @@ namespace WriterWorker.Parser.PipelineParser.Contents
         };
 
         /// <summary>
-        /// Turns any selected folder into the folder that holds books: the folder itself, its
-        /// parent when a book folder was selected, or a known pipeline folder below it.
+        /// Turns any selected folder into the folder that holds books: the folder itself, the
+        /// projects folder a project folder was selected from, the parent of a selected book folder,
+        /// or a known pipeline folder below it.
         /// </summary>
         public static string? ResolveRoot(string? folder)
         {
@@ -39,6 +44,13 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             if (full is null)
             {
                 return null;
+            }
+
+            // A folder of a project - its stage folder, the project itself, or anything inside them -
+            // stands for the books of the projects root, the way a book folder stands for its root.
+            if (BookProjects.ProjectFolderOf(full) is { } project)
+            {
+                return Directory.GetParent(project)?.FullName ?? project;
             }
 
             // A single book was selected: list its siblings.
@@ -96,8 +108,9 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             File.Exists(Path.Combine(folder, "book.json")) || Directory.Exists(Path.Combine(folder, "chapters"));
 
         /// <summary>
-        /// A book of a pipeline: a book folder whose parent chain contains a folder named
-        /// <c>pipeline</c> (for example <c>...\writer\workspaces\pipeline\nouka</c>).
+        /// A book of a pipeline: the <c>pipeline</c> folder of a project
+        /// (<c>...\projects\nouka\pipeline</c>), or a book folder whose parent chain contains a folder
+        /// named <c>pipeline</c> (<c>...\writer\workspaces\pipeline\nouka</c>).
         /// </summary>
         public static bool IsPipelineBook(string? folder)
         {
@@ -105,6 +118,11 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             if (full is null || !IsBookFolder(full))
             {
                 return false;
+            }
+
+            if (BookProjects.IsStageFolder(full, BookProjects.Pipeline))
+            {
+                return true;
             }
 
             for (var parent = Directory.GetParent(full); parent is not null; parent = parent.Parent)
@@ -130,25 +148,28 @@ namespace WriterWorker.Parser.PipelineParser.Contents
                 return [];
             }
 
-            var books = new List<BookEntry>();
-            foreach (var directory in EnumerateBookFolders(root))
+            return EnumerateBookFolders(root).Select(Read).ToList();
+        }
+
+        /// <summary>
+        /// Reads one book folder into the row the list page shows, so a pipeline row and a backlog row
+        /// are built the same way and only differ in the tree they came from.
+        /// </summary>
+        internal static BookEntry Read(string folder)
+        {
+            var book = new BookEntry(folder);
+            book.Plan = ReadPlan(folder, out var error);
+            book.Error = error;
+
+            var chapters = Path.Combine(folder, "chapters");
+            if (Directory.Exists(chapters))
             {
-                var book = new BookEntry(directory);
-                book.Plan = ReadPlan(directory, out var error);
-                book.Error = error;
-
-                var chapters = Path.Combine(directory, "chapters");
-                if (Directory.Exists(chapters))
-                {
-                    var chapterFolders = Directory.GetDirectories(chapters);
-                    book.ChapterFolderCount = chapterFolders.Length;
-                    book.SegmentFolderCount = chapterFolders.Sum(CountSegments);
-                }
-
-                books.Add(book);
+                var chapterFolders = Directory.GetDirectories(chapters);
+                book.ChapterFolderCount = chapterFolders.Length;
+                book.SegmentFolderCount = chapterFolders.Sum(CountSegments);
             }
 
-            return books;
+            return book;
         }
 
         /// <summary>Reads <c>book.json</c>; a malformed plan returns null and reports the reason.</summary>
@@ -188,6 +209,10 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             return BookContent.Load(book.FolderPath);
         }
 
+        /// <summary>
+        /// The book folders of a root: the books of a pipeline folder, or the <c>pipeline</c> folder of
+        /// every project when the root is a projects folder.
+        /// </summary>
         private static IEnumerable<string> EnumerateBookFolders(string folder)
         {
             IEnumerable<string> directories;
@@ -200,10 +225,21 @@ namespace WriterWorker.Parser.PipelineParser.Contents
                 return [];
             }
 
-            return directories
-                .Where(IsVisibleDirectory)
-                .Where(IsBookFolder)
-                .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
+            var books = new List<string>();
+            foreach (var directory in directories.Where(IsVisibleDirectory))
+            {
+                if (IsPipelineBook(directory))
+                {
+                    books.Add(directory);
+                }
+                else if (BookProjects.StageFolderOf(directory, BookProjects.Pipeline) is { } stage
+                    && IsBookFolder(stage))
+                {
+                    books.Add(stage);
+                }
+            }
+
+            return books.OrderBy(BookProjects.BookNameOf, StringComparer.OrdinalIgnoreCase);
         }
 
         private static bool IsVisibleDirectory(string directory)

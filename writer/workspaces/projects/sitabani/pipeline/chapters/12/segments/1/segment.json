@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "পাথর ছুঁয়ে ফেরা জল",
-  "state": "pending",
+  "state": "enriched",
   "name": "1",
   "total_segments": 8,
   "segment_index": 1,
-  "chapter_index": 12
+  "chapter_index": 12,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing intensely on the physical sensation of damp moss against the skin during moments of contemplation.",
+    "story_option": "A specific interaction with a solitary bird nesting near a crumbling temple archway; desire is understanding its migratory rhythm, obstacle is the weight of unspoken judgment from the traveler.",
+    "subject_rotation": "Shifting the focus from macro-cycles (water/life) to micro-instances—the way a single beetle navigates detritus.",
+    "sensory_detail": "The cool, earthy scent of decomposing leaves mingled with the sharp metallic tang from wet stone.",
+    "research_question": "What specific types of lichen or moss are mentioned in the local dialect when describing ancient stonework?",
+    "structural_variant": "Employing a strict strophe structure where each stanza mirrors one cycle (water, root, bloom, decay).",
+    "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
+  }
 }

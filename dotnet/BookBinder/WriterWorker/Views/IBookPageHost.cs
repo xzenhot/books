@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace WriterWorker.Views
@@ -38,6 +39,13 @@ namespace WriterWorker.Views
 
         /// <summary>Renames the tab that hosts <paramref name="page"/>.</summary>
         void UpdatePageTitle(FrameworkElement page, string title);
+
+        /// <summary>
+        /// Runs one agentic writer command (<c>book.ps1</c> verb) for a book and returns its exit
+        /// code. <paramref name="arguments"/> are the tokens after the book name, for example
+        /// <c>chapter 3 segment 2</c> for <c>write</c> or <c>3.2</c> for <c>enrich</c>.
+        /// </summary>
+        Task<int> RunWriterCommandAsync(string bookFolder, string verb, string? arguments, string header, string label);
     }
 
     /// <summary>Glyphs of the book browser pages, from Segoe MDL2 Assets.</summary>

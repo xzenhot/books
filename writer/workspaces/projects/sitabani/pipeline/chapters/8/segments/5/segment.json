@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "আলোহীন দর্শন",
-  "state": "pending",
+  "state": "enriched",
   "name": "5",
   "total_segments": 8,
   "segment_index": 5,
-  "chapter_index": 8
+  "chapter_index": 8,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the 'darkness' not as absence, but as a dense accumulation of potential energy resisting definition",
+    "story_option": "Hypothetical Scene: The traveler observes the shadow cast by one of the ruins under minimal ambient light, interpreting the shadow's 'form' as a memory rather than a projection.",
+    "subject_rotation": "Focusing exclusively on the sensory negotiation between intense cold (stone) and humid warmth (air/moss).",
+    "sensory_detail": "A specific, sustained drone of falling water that bypasses visual processing and registers directly in the inner ear.",
+    "research_question": "How does extreme temperature differential (hot day to cold night) alter the perceived texture of moss on stone in a forested environment?",
+    "structural_variant": "A purely auditory piece where visual descriptions are replaced by layered sound events.",
+    "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
+  }
 }

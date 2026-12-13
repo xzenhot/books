@@ -16,11 +16,12 @@ internal sealed class WriterCommandJob
     private string? _firstOutputLine;
     private string? _firstErrorLine;
 
-    public WriterCommandJob(string root, string verb, string bookName, string header, string label)
+    public WriterCommandJob(string root, string verb, string bookName, string? arguments, string header, string label)
     {
         Root = root;
         Verb = verb;
         BookName = bookName;
+        Arguments = arguments;
         Header = header;
         Label = label;
     }
@@ -34,6 +35,9 @@ internal sealed class WriterCommandJob
     /// <summary>The book folder name the verb receives.</summary>
     public string BookName { get; }
 
+    /// <summary>Extra tokens after the book name (e.g. <c>chapter 3 segment 2</c>), or null.</summary>
+    public string? Arguments { get; }
+
     /// <summary>Menu caption the window shows, for example <c>Enrich Book</c>.</summary>
     public string Header { get; }
 
@@ -43,7 +47,9 @@ internal sealed class WriterCommandJob
     public string ScriptPath => Path.Combine(Root, "book.ps1");
 
     /// <summary>The command as a reader would type it, shown in the window.</summary>
-    public string CommandLine => $".\\book.ps1 {Verb} {BookName}";
+    public string CommandLine => string.IsNullOrWhiteSpace(Arguments)
+        ? $".\\book.ps1 {Verb} {BookName}"
+        : $".\\book.ps1 {Verb} {BookName} {Arguments}";
 
     public DateTimeOffset? StartedAt { get; private set; }
 
@@ -161,7 +167,13 @@ internal sealed class WriterCommandJob
             command.Append(Verb);
             command.Append(" '");
             command.Append(BookName.Replace("'", "''"));
-            command.Append("'; if ($null -eq $LASTEXITCODE) { exit 0 } else { exit $LASTEXITCODE }");
+            command.Append("'");
+            if (!string.IsNullOrWhiteSpace(Arguments))
+            {
+                command.Append(' ');
+                command.Append(Arguments);
+            }
+            command.Append("; if ($null -eq $LASTEXITCODE) { exit 0 } else { exit $LASTEXITCODE }");
             return command.ToString();
         }
     }

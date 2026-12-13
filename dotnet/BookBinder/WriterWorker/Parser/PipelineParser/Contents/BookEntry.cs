@@ -1,24 +1,21 @@
 using System.IO;
 using System.Linq;
 
+using WriterWorker.Controller;
 using WriterWorker.Parser.PipelineParser.Models;
 
 namespace WriterWorker.Parser.PipelineParser.Contents
 {
     /// <summary>
-    /// One book folder inside a pipeline root (for example <c>...\workspaces\pipeline\nouka</c>)
-    /// together with the <c>book.json</c> plan read from it.
+    /// One book folder inside a pipeline root (for example <c>...\workspaces\pipeline\nouka</c> or
+    /// <c>...\projects\nouka\pipeline</c>) together with the <c>book.json</c> plan read from it.
     /// </summary>
     internal sealed class BookEntry
     {
         public BookEntry(string folderPath)
         {
             FolderPath = Path.GetFullPath(folderPath);
-            FolderName = Path.GetFileName(FolderPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-            if (string.IsNullOrEmpty(FolderName))
-            {
-                FolderName = FolderPath;
-            }
+            FolderName = BookProjects.BookNameOf(FolderPath);
         }
 
         public string FolderPath { get; }

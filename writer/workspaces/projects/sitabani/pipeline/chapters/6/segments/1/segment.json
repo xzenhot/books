@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "পূর্ণ আলোর শাসন",
-  "state": "pending",
+  "state": "enriched",
   "name": "1",
   "total_segments": 8,
   "segment_index": 1,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The moment the light becomes so absolute that all subtle variations in color—like those seen in shaded orchids or dusky flowers—are flattened into a single, brilliant hue.",
+    "story_option": "Setting: The patch of moss clinging to the north side of the largest, sun-baked boulder; Desire: To perceive a faint, subterranean coolness resisting the stone's heat; Obstacle: A micro-shift in wind carrying scent from distant foliage, challenging the intense stillness; Turn: Realizing this dual temperature is an ancient balance point, not just a contrast.",
+    "subject_rotation": "Shifting focus entirely from visual clarity to the purely auditory experience—how the intensity of daylight changes the *quality* of the sound rebounding off sun-baked stone.",
+    "sensory_detail": "The metallic taste in the mouth when breathing in air superheated by sun-baked shale and exposed rock surfaces.",
+    "research_question": "What specific flora (among the ten mentioned) are most drought-tolerant or sun-adapted to sustain intense midday exposure?",
+    "structural_variant": "The poem could structure itself around the cycle of light penetration: edge, full immersion (midday), and subtle fringe.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

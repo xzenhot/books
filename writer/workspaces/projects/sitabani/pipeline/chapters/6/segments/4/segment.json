@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "ঝরনার গভীর দুপুর",
-  "state": "pending",
+  "state": "enriched",
   "name": "4",
   "total_segments": 8,
   "segment_index": 4,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The moment the light becomes so absolute that all subtle variations in color—like those seen in shaded orchids or dusky flowers—are flattened into a single, brilliant hue.",
+    "story_option": "Setting: The patch of moss clinging to the north side of the largest, sun-baked boulder; Desire: To perceive a faint, subterranean coolness resisting the stone's heat; Obstacle: A micro-shift in wind carrying scent from distant foliage, challenging the intense stillness; Turn: Realizing this dual temperature is an ancient balance point, not just a contrast.",
+    "subject_rotation": "Shifting focus entirely from visual clarity to the purely auditory experience—how the intensity of daylight changes the *quality* of the sound rebounding off sun-baked stone.",
+    "sensory_detail": "The visual effect of dust motes suspended motionless in shafts of blinding vertical sunlight cutting through the humid air near the stream bed.",
+    "research_question": "How does the thermal conductivity of local weathered stone compare when exposed to peak summer sun versus shaded forest floor?",
+    "structural_variant": "A more lyrical turn where the stillness is personified as a vast, patient listener present at the temple site.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

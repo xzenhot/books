@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "ভেজা পাথরের স্মৃতি",
-  "state": "pending",
+  "state": "enriched",
   "name": "4",
   "total_segments": 8,
   "segment_index": 4,
-  "chapter_index": 9
+  "chapter_index": 9,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Shifting the Volta: Instead of recognizing 'renewal' (as presented in segments 7 and 8), the traveler realizes that the storm itself *is* the necessary pattern, not just a transitional event. The silence post-storm is merely the pause before the next atmospheric tension.",
+    "story_option": "Setting: A patch of deep mud near the edge of the clearing; Desire: To feel the ground absorb the first heavy drops, anchoring the transient sky-event to solid earth; Obstacle: The fear that this perfect moment will simply wash away, dissolving definition.",
+    "subject_rotation": "Treating the storm not through cyclical renewal, but through sheer *inertia*—the way nature refuses to relinquish its current state even when violently interrupted.",
+    "sensory_detail": "The coppery scent of heated rock dust mixing with the first sharp, metallic tang of atmospheric moisture.",
+    "research_question": "What specific, non-human element (lichen type, particular moss) on Sitatbani rock faces is most demonstrably resilient to high-velocity moisture events?",
+    "structural_variant": "An arc where each segment builds tension not towards a storm, but toward the *moment* immediately preceding it.",
+    "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
+  }
 }

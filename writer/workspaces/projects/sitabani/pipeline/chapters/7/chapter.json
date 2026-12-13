@@ -69,9 +69,59 @@
   "word_target": 220,
   "chapter_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো সরে যায়; ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়। জল পাথরে আঘাত করে, আর পথিকের চোখ খোলা থাকে। আলো ও ছায়া মিলে এক ফাটলময়, অনিশ্চিত মুহূর্ত গড়ে।",
   "level": "chapter",
-  "further_references": [],
+  "further_references": [
+    {
+      "no": "1",
+      "reference": "সন্ধ্যাপ্রচের আলোর গুণগত পরিবর্তন এবং ছায়া সৃষ্টির বৈজ্ঞানিক প্রভাব",
+      "weblink": ""
+    },
+    {
+      "no": "2",
+      "reference": "অরণ্যের পাখিদের সন্ধ্যাবেলার আচরণ—শব্দ বনাম নীরবতা",
+      "weblink": ""
+    }
+  ],
   "name": "7",
-  "state": "scaffolded",
+  "state": "written",
   "segment_count": 8,
-  "chapter_index": 7
+  "chapter_index": 7,
+  "creative_enrichment": {
+    "angles": [
+      "Addressing the invisible force of 'permanence' through the water, a silent dialogue with something eternal that never responds.",
+      "Treating the dissolution of light not as an end, but as a gradual transition into a deeper, textural layer of existence (shadows gaining presence).",
+      "Shifting focus from 'seeing' to 'sensing the structure'—how shadows and faint light map out the geometry of ruin without defining it."
+    ],
+    "story_options": [
+      "Setting: The darkest corner near a moss-covered stone; Desire: To find the precise point where the sound of water merges into absolute silence, an impossible locus; Obstacle: The brain's urge to assign duration/pacing; Turn: Realizing the confluence IS the pause itself.",
+      "Setting: A broken section of the temple wall facing west; Desire: To see the final ray catch a specific leaf (e.g., one of the ten described flowers) before it vanishes entirely; Obstacle: The light's rapidity; Turn: Witnessing the reflection not on the flower, but in the wet stone near its base.",
+      "Setting: Where the stream water flows around a large, lichen-covered boulder; Desire: To perceive the ancient 'patience' of the stone against the flow; Obstacle: The relentless sound masking any subtle exchange; Turn: Focusing purely on the *pattern* of erosion rather than the momentum of the water."
+    ],
+    "subject_rotations": [
+      "Framing silence not as absence, but as a dense pressure or weight that requires active sensory filtering (hearing/touch) to perceive.",
+      "Treating the transition from light to shadow as a slow cultural memory fading—the grandeur of the ruin shifting from 'history' to 'natural object'.",
+      "Examining the boundary between living shelter (birds) and inert structure (wall), suggesting interdependence without romanticizing the decay."
+    ],
+    "sensory_details": [
+      "The cool, mineral taste of damp air clinging near a shadow line.",
+      "The abrasive texture of stone against worn leather/skin where dusk settles on the path.",
+      "A low-frequency hum perceived in the chest cavity induced by continuous running water echoing through an enclosed ruin."
+    ],
+    "research_questions": [
+      "What specific acoustic properties allow water sounds to seem 'deeper' or more resonant when ambient light and external noise diminish?"
+    ],
+    "structural_variants": [
+      "A heavily fragmented structure, prioritizing abrupt shifts between auditory focus (water) and visual focus (shadows).",
+      "Maintaining a near-monolithic rhythm where each segment feels like one sustained exhalation of the darkening scene."
+    ],
+    "unused_angles": [
+      "The precise philosophical weight of 'being left behind'—the ruins remaining after all human attention has passed.",
+      "How the ten mentioned flowers (Dhak, Palash, etc.) specifically react to rapidly changing light quality in the late afternoon."
+    ],
+    "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
+  },
+  "draft": {
+    "sha256": "707ccea79984de6db992b8bf0add4b788dac3847590d34295c8f913d0dff8cbd",
+    "written_at": "2026-12-13T17:19:59.140047+00:00",
+    "origin": "write"
+  }
 }

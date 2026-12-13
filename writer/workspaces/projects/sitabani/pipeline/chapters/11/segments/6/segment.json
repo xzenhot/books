@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "মন্দিরের ধীর ক্ষয়",
-  "state": "pending",
+  "state": "enriched",
   "name": "6",
   "total_segments": 8,
   "segment_index": 6,
-  "chapter_index": 11
+  "chapter_index": 11,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Structuring the piece around one specific tactile sensation—the texture difference between mossy stone and dry, brittle leaves.",
+    "story_option": "Setting: Beside the stream where ice might have formed momentarily on a submerged rock; Desire: To observe the precise point where fluidity yields to crystalline structure and back again; Obstacle: The fear that this cyclical locking/unlocking implies a rigid timeline; Turn: Recognizing the cycle as an infinite permutation, not progress.",
+    "subject_rotation": "Shifting the focus from the external landscape's quiescence to the internal rhythm of the traveler slowing down until their own biological processes synchronize with nature.",
+    "sensory_detail": "The sound of a single drop falling into collected water on a stone surface during the deepest quiet.",
+    "research_question": "Are there known forms of moss or lichen native to Sitatbani that exhibit unique thermal retention properties?",
+    "structural_variant": "An immersive, stream-of-consciousness style where the philosophical conclusion is revealed only as a subconscious realization within a single prolonged sensory moment.",
+    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
+  }
 }

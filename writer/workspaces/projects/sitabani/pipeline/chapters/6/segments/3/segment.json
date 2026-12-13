@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "ছায়াহীন আঙিনা",
-  "state": "pending",
+  "state": "enriched",
   "name": "3",
   "total_segments": 8,
   "segment_index": 3,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the intense midday heat itself as a character—a sovereign force that demands absolute presence from any witness.",
+    "story_option": "Setting: Beside a particularly worn section of the temple wall where sun beats hardest; Desire: To witness the microscopic process of lichen growth reacting to thermal stress; Obstacle: The overwhelming need for the traveler to *do* something (document/interpret) against the sheer immobility of the scene; Turn: Recognizing that the slow, chemical life of the lichen is its own form of profound, unhurried defiance.",
+    "subject_rotation": "Treating the midday pause as a deliberate, ancient 'reset' mechanism for nature, rather than merely a cessation of activity.",
+    "sensory_detail": "The metallic taste in the mouth when breathing in air superheated by sun-baked shale and exposed rock surfaces.",
+    "research_question": "What specific flora (among the ten mentioned) are most drought-tolerant or sun-adapted to sustain intense midday exposure?",
+    "structural_variant": "The poem could structure itself around the cycle of light penetration: edge, full immersion (midday), and subtle fringe.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

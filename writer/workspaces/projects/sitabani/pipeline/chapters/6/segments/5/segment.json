@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "তাপ ও নিস্তব্ধতার ভাই",
-  "state": "pending",
+  "state": "enriched",
   "name": "5",
   "total_segments": 8,
   "segment_index": 5,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the stillness not as passive emptiness, but as an active density of unmoving energy held within the ancient stone and water.",
+    "story_option": "Setting: The exact spot where the sunlight fractures through a dense canopy gap onto the water surface; Desire: To isolate one single ripple's motion against the overwhelming light; Obstacle: The omnipresent sound of the waterfall masking delicate visual cues; Turn: The ripple doesn't reflect an image, but rather embodies pure kinetic energy without definition.",
+    "subject_rotation": "Examining the relationship between light and shadow not as binary opposition, but as intertwined components necessary for texture, similar to how two contrasting flower colors achieve depth.",
+    "sensory_detail": "The metallic taste in the mouth when breathing in air superheated by sun-baked shale and exposed rock surfaces.",
+    "research_question": "What specific flora (among the ten mentioned) are most drought-tolerant or sun-adapted to sustain intense midday exposure?",
+    "structural_variant": "The poem could structure itself around the cycle of light penetration: edge, full immersion (midday), and subtle fringe.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

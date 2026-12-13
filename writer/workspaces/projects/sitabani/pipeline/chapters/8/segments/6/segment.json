@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "শব্দ ও নীরবতার এক ঘর",
-  "state": "pending",
+  "state": "enriched",
   "name": "6",
   "total_segments": 8,
   "segment_index": 6,
-  "chapter_index": 8
+  "chapter_index": 8,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Comparing the slow cooling of stone to the irreversible flow of time revealed by the ceaseless stream",
+    "story_option": "Hypothetical Scene: A brief contemplation on the moss and lichen—how their growth pattern persists through night cycles, independent of human observation.",
+    "subject_rotation": "Exploring how silence acts as a perceptual amplifier for low-frequency sounds from flowing water.",
+    "sensory_detail": "The metallic tang of night air saturated with mineral vapor rising from perpetually wet rock surfaces.",
+    "research_question": "Are there specific nocturnal microfauna sounds near such ruins that might be acoustically misinterpreted as parts of the water's drone?",
+    "structural_variant": "A circular structure where the final segment mirrors the opening philosophical bluntness, but through a lens of total immersion rather than observation.",
+    "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
+  }
 }

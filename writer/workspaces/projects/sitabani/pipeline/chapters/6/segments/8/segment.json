@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "দুপুরের নীরব অতিথি",
-  "state": "pending",
+  "state": "enriched",
   "name": "8",
   "total_segments": 8,
   "segment_index": 8,
-  "chapter_index": 6
+  "chapter_index": 6,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the stillness not as passive emptiness, but as an active density of unmoving energy held within the ancient stone and water.",
+    "story_option": "Setting: The exact spot where the sunlight fractures through a dense canopy gap onto the water surface; Desire: To isolate one single ripple's motion against the overwhelming light; Obstacle: The omnipresent sound of the waterfall masking delicate visual cues; Turn: The ripple doesn't reflect an image, but rather embodies pure kinetic energy without definition.",
+    "subject_rotation": "Examining the relationship between light and shadow not as binary opposition, but as intertwined components necessary for texture, similar to how two contrasting flower colors achieve depth.",
+    "sensory_detail": "The visual effect of dust motes suspended motionless in shafts of blinding vertical sunlight cutting through the humid air near the stream bed.",
+    "research_question": "How does the thermal conductivity of local weathered stone compare when exposed to peak summer sun versus shaded forest floor?",
+    "structural_variant": "A more lyrical turn where the stillness is personified as a vast, patient listener present at the temple site.",
+    "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
+  }
 }

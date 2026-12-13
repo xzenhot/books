@@ -3,15 +3,17 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+using WriterWorker.Controller;
 using WriterWorker.Parser.PipelineParser.Contents;
 
 namespace WriterWorker.Parser.BacklogParser.Contents
 {
     /// <summary>
     /// Finds the backlog book folders below a backlog root (for example
-    /// <c>...\writer\workspaces\backlog</c>). A backlog book only exists as a plan: it holds
-    /// <c>book.json</c>, <c>progress.json</c> and the seed documents, but no chapter text yet, so
-    /// the list page can show what is queued for writing before any of it is drafted.
+    /// <c>...\writer\workspaces\backlog</c>, or the projects folder whose books keep a
+    /// <c>backlog</c> stage). A backlog book only exists as a plan: it holds <c>book.json</c>,
+    /// <c>progress.json</c> and the seed documents, but no chapter text yet, so the list page can
+    /// show what is queued for writing before any of it is drafted.
     /// </summary>
     internal static class BacklogLibrary
     {
@@ -21,6 +23,7 @@ namespace WriterWorker.Parser.BacklogParser.Contents
             "backlog",
             Path.Combine("workspaces", "backlog"),
             Path.Combine("writer", "workspaces", "backlog"),
+            .. BookProjects.RootCandidates,
         ];
 
         /// <summary>
@@ -34,6 +37,13 @@ namespace WriterWorker.Parser.BacklogParser.Contents
             if (full is null)
             {
                 return null;
+            }
+
+            // A folder of a project - its stage folder, the project itself, or anything inside them -
+            // stands for the books of the projects root.
+            if (BookProjects.ProjectFolderOf(full) is { } project)
+            {
+                return Directory.GetParent(project)?.FullName ?? project;
             }
 
             // A single backlog book was selected: list its siblings.
@@ -104,9 +114,52 @@ namespace WriterWorker.Parser.BacklogParser.Contents
             return null;
         }
 
-        /// <summary>A backlog book is a book folder whose parent chain contains a folder named <c>backlog</c>.</summary>
-        public static bool IsBacklogBook(string folder) =>
-            BookLibrary.IsBookFolder(folder) && IsBelowBacklog(folder);
+        /// <summary>
+        /// A backlog book is a backlog stage folder (<c>...\projects\nouka\backlog</c>), a book folder
+        /// whose parent chain contains a folder named <c>backlog</c> (<c>...\workspaces\backlog\nouka</c>),
+        /// or a project folder that keeps a backlog and has not been moved into the pipeline yet.
+        /// </summary>
+        public static bool IsBacklogBook(string folder)
+        {
+            var full = ToExistingDirectory(folder);
+            if (full is null)
+            {
+                return false;
+            }
+
+            if (BookProjects.IsStageFolder(full, BookProjects.Backlog))
+            {
+                return BookLibrary.IsBookFolder(full);
+            }
+
+            if (IsBelowBacklog(full))
+            {
+                return BookLibrary.IsBookFolder(full);
+            }
+
+            // A project folder is a backlog book only while the writing has not started; once it has
+            // a pipeline stage the book belongs to the pipeline tab instead.
+            return BookProjects.BacklogFolderOf(full) is { } stage
+                && BookLibrary.IsBookFolder(stage)
+                && BookProjects.PipelineFolderOf(full) is null;
+        }
+
+        /// <summary>
+        /// The backlog folder of the book: the folder itself, or the <c>backlog</c> stage folder of the
+        /// project folder it belongs to.
+        /// </summary>
+        public static string? BookFolderOf(string? folder)
+        {
+            var full = ToExistingDirectory(folder);
+            if (full is null)
+            {
+                return null;
+            }
+
+            return BookProjects.IsStageFolder(full, BookProjects.Backlog)
+                ? full
+                : BookProjects.BacklogFolderOf(full) ?? full;
+        }
 
         public static bool ContainsBooks(string folder) =>
             Directory.Exists(folder) && EnumerateBookFolders(folder).Any();
@@ -116,8 +169,21 @@ namespace WriterWorker.Parser.BacklogParser.Contents
         /// <see cref="BookLibrary"/>, so a backlog row and a pipeline row are built the same way and
         /// only differ in the tree they came from.
         /// </summary>
-        public static IReadOnlyList<BookEntry> Scan(string? rootFolder) => BookLibrary.Scan(rootFolder);
+        public static IReadOnlyList<BookEntry> Scan(string? rootFolder)
+        {
+            var root = ToExistingDirectory(rootFolder);
+            if (root is null)
+            {
+                return [];
+            }
 
+            return EnumerateBookFolders(root).Select(BookLibrary.Read).ToList();
+        }
+
+        /// <summary>
+        /// The backlog book folders of a root: the books of a backlog folder, or the <c>backlog</c>
+        /// stage folder of every project that is still waiting to be written.
+        /// </summary>
         private static IEnumerable<string> EnumerateBookFolders(string folder)
         {
             IEnumerable<string> directories;
@@ -130,10 +196,20 @@ namespace WriterWorker.Parser.BacklogParser.Contents
                 return [];
             }
 
-            return directories
-                .Where(IsVisibleDirectory)
-                .Where(IsBacklogBook)
-                .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
+            var books = new List<string>();
+            foreach (var directory in directories.Where(IsVisibleDirectory))
+            {
+                if (BookLibrary.IsBookFolder(directory) && IsBacklogBook(directory))
+                {
+                    books.Add(directory);
+                }
+                else if (IsBacklogBook(directory) && BookProjects.BacklogFolderOf(directory) is { } stage)
+                {
+                    books.Add(stage);
+                }
+            }
+
+            return books.OrderBy(BookProjects.BookNameOf, StringComparer.OrdinalIgnoreCase);
         }
 
         private static bool IsVisibleDirectory(string directory)

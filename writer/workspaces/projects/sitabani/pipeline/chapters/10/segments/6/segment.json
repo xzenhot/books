@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "শরতের ম্লান রং",
-  "state": "pending",
+  "state": "enriched",
   "name": "6",
   "total_segments": 8,
   "segment_index": 6,
-  "chapter_index": 10
+  "chapter_index": 10,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing on the specific tactile sensation of fallen petal dust mixing with damp soil particles.",
+    "story_option": "Setting: The base of a fallen branch covered in small fruits/seeds; Desire: To witness the exact moment one seed detaches under strain, without visual prompting (relying on sound); Obstacle: The difficulty in isolating that minute mechanical event from background water noise.",
+    "subject_rotation": "Treating the relationship between flower and seed not as cause/effect, but as a continuous mirroring of form across different temporal scales.",
+    "sensory_detail": "The barely perceptible stickiness of sap lingering on the curve of a mature Marora fruit.",
+    "research_question": "How does water penetration affect the perceived texture and resilience of dead organic matter resting on mineral stone?",
+    "structural_variant": "An inverted structure: beginning with the deep earth's silence and concluding with the visible scattering of light across fallen petals.",
+    "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
+  }
 }

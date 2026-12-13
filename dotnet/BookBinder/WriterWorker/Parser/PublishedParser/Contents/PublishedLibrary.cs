@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
+using WriterWorker.Controller;
 using WriterWorker.Models;
 using WriterWorker.Parser.PipelineParser.Contents;
 using WriterWorker.Parser.PipelineParser.Models;
@@ -13,11 +14,13 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
     /// Finds the published book folders below a published root (for example
-    /// <c>...\writer\workspaces\published</c>) and the version folders each of them holds.
+    /// <c>...\writer\workspaces\published</c>, or the projects folder whose books keep their
+    /// editions in <c>{book}\published</c>) and the version folders each of them holds.
     /// <para>
     /// The published tree is the read-only side of the writer pipeline: the publish step copies the
-    /// chosen segments into <c>published/{book}/version{n}</c> and never edits a version again, so
-    /// everything read here is a finished edition of the book.
+    /// chosen segments into <c>published/{book}/version{n}</c> - or <c>{book}/published/version{n}</c>
+    /// in the project layout - and never edits a version again, so everything read here is a
+    /// finished edition of the book.
     /// </para>
     /// </summary>
     internal static class PublishedLibrary
@@ -28,6 +31,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
             "published",
             Path.Combine("workspaces", "published"),
             Path.Combine("writer", "workspaces", "published"),
+            .. BookProjects.RootCandidates,
         ];
 
         private static readonly JsonSerializerOptions JsonOptions = new()
@@ -47,6 +51,13 @@ namespace WriterWorker.Parser.PublishedParser.Contents
             if (full is null)
             {
                 return null;
+            }
+
+            // A folder of a project - its stage folder, the project itself, or anything inside them -
+            // stands for the books of the projects root.
+            if (BookProjects.ProjectFolderOf(full) is { } project)
+            {
+                return Directory.GetParent(project)?.FullName ?? project;
             }
 
             // A version folder was selected: its book folder holds the other versions.
@@ -117,9 +128,32 @@ namespace WriterWorker.Parser.PublishedParser.Contents
             return null;
         }
 
-        /// <summary>A published book folder holds at least one readable version folder.</summary>
-        public static bool IsPublishedBook(string folder) =>
-            Directory.Exists(folder) && EnumerateVersions(folder).Any();
+        /// <summary>
+        /// A published book folder holds at least one readable version folder - either directly
+        /// (<c>...\published\nouka</c>) or in its <c>published</c> stage folder (<c>...\projects\nouka</c>).
+        /// </summary>
+        public static bool IsPublishedBook(string folder) => VersionRootOf(folder) is not null;
+
+        /// <summary>
+        /// Folder that keeps the version folders of a book: the book folder itself, or the
+        /// <c>published</c> stage folder of a project folder. Null when it keeps none.
+        /// </summary>
+        public static string? VersionRootOf(string? folder)
+        {
+            var full = ToExistingDirectory(folder);
+            if (full is null)
+            {
+                return null;
+            }
+
+            if (EnumerateVersions(full).Any())
+            {
+                return full;
+            }
+
+            var stage = Path.Combine(full, BookProjects.Published);
+            return EnumerateVersions(stage).Any() ? stage : null;
+        }
 
         /// <summary>
         /// A book of the published tree: a book folder whose parent chain contains a folder named
@@ -171,7 +205,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
             var entry = new PublishedEntry(bookFolder);
             try
             {
-                foreach (var versionFolder in EnumerateVersions(entry.FolderPath))
+                foreach (var versionFolder in EnumerateVersions(VersionRootOf(entry.FolderPath) ?? entry.FolderPath))
                 {
                     var version = new PublishedVersion(versionFolder);
                     var manifest = ReadManifest(versionFolder);

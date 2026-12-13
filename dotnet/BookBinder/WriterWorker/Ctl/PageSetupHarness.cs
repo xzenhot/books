@@ -12,6 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 using WriterWorker.Configuration;
+using WriterWorker.Controller;
 using WriterWorker.Models;
 using WriterWorker.Parser.PipelineParser.Contents;
 using WriterWorker.Parser.PublishedParser.Contents;
@@ -35,7 +36,7 @@ namespace WriterWorker.Ctl;
 public static class PageSetupHarness
 {
     private const string OutputVariable = "PAGE_SETUP_HARNESS";
-    private const string DefaultWorkspace = @"D:\lab\github\books\writer\workspaces\pipeline\nouka";
+    private const string DefaultWorkspace = @"D:\lab\github\books\writer\workspaces\projects\nouka\pipeline";
 
     /// <summary>Runs the harness when <c>PAGE_SETUP_HARNESS</c> names an output folder.</summary>
     public static bool TryRunFromEnvironment()
@@ -131,9 +132,9 @@ public static class PageSetupHarness
     }
 
     /// <summary>
-    /// Reads the published edition that sits next to the pipeline workspace
-    /// (<c>...\workspaces\published\{book}\version{n}</c>) and compares it with the pipeline content,
-    /// so the published parser can be checked without opening the PDFs.
+    /// Reads the published edition of the book (<c>...\projects\{book}\published\version{n}</c>, or
+    /// <c>...\workspaces\published\{book}\version{n}</c> in an older workspace) and compares it with
+    /// the pipeline content, so the published parser can be checked without opening the PDFs.
     /// </summary>
     private static void ReportPublished(
         StringBuilder report,
@@ -143,10 +144,18 @@ public static class PageSetupHarness
     {
         try
         {
-            var name = Path.GetFileName(workspace.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-            var sibling = Path.GetDirectoryName(Path.GetDirectoryName(
-                workspace.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)));
-            var root = sibling is null ? null : PublishedLibrary.ResolveRoot(Path.Combine(sibling, "published"));
+            var name = BookProjects.BookNameOf(workspace);
+
+            // The project layout keeps the editions in the published stage folder of the project; an
+            // older workspace keeps them in a published folder beside the pipeline folder.
+            var root = BookProjects.ProjectsRootOf(workspace);
+            if (root is null)
+            {
+                var sibling = Path.GetDirectoryName(Path.GetDirectoryName(
+                    workspace.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)));
+                root = sibling is null ? null : PublishedLibrary.ResolveRoot(Path.Combine(sibling, "published"));
+            }
+
             report.AppendLine($"published root: {root}");
 
             var books = PublishedLibrary.Scan(root);

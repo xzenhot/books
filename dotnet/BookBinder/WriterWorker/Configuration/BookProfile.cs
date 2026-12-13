@@ -90,8 +90,9 @@ internal static class BookProfile
 
     /// <summary>
     /// Folder whose <c>profile.json</c> describes the book in <paramref name="bookFolder"/>: the
-    /// folder itself, or the newest version folder of a published book, because a published edition
-    /// keeps every file of the book - its profile included - inside its version folders.
+    /// printer workspace of its project, the folder itself, or the newest version folder of a
+    /// published book, because a published edition keeps every file of the book - its profile
+    /// included - inside its version folders.
     /// </summary>
     public static string FolderOf(string bookFolder)
     {
@@ -101,6 +102,13 @@ internal static class BookProfile
 
         try
         {
+            // The print setup of a project is kept in its printer workspace, whichever stage folder
+            // the caller came from.
+            if (PrintWorkspaceOf(folder) is { } printer)
+            {
+                return Path.GetFullPath(printer);
+            }
+
             return BookParsers.For(folder)?.Resolve(folder) is { Length: > 0 } resolved
                 ? Path.GetFullPath(resolved)
                 : folder;
@@ -114,12 +122,31 @@ internal static class BookProfile
         }
     }
 
+    /// <summary>
+    /// The printer workspace of the project <paramref name="folder"/> belongs to, when it keeps a
+    /// print setup - a <c>publish</c> or a <c>pages</c> folder. Null for an older workspace tree.
+    /// </summary>
+    private static string? PrintWorkspaceOf(string folder) =>
+        BookProjects.PrinterFolderOf(folder) is { } printer
+        && (Directory.Exists(Path.Combine(printer, PublishFolderName))
+            || Directory.Exists(Path.Combine(printer, BookPages.FolderName)))
+            ? printer
+            : null;
+
     /// <summary>Path of the profile of the book in <paramref name="bookFolder"/>.</summary>
     public static string PathIn(string bookFolder) => Path.Combine(ProfileFolderOf(bookFolder), FileName);
 
     /// <summary>Folder the profiles of the book in <paramref name="bookFolder"/> are kept in.</summary>
-    public static string ProfilesFolderIn(string bookFolder) =>
-        Path.Combine(FolderOf(bookFolder), FolderName, PublishFolderName);
+    public static string ProfilesFolderIn(string bookFolder)
+    {
+        var folder = FolderOf(bookFolder);
+
+        // The printer workspace of a project keeps its profiles directly in publish/, the way the
+        // print step writes them; the source of an older book keeps them in profile/publish.
+        return BookProjects.IsStageFolder(folder, BookProjects.Printer)
+            ? Path.Combine(folder, PublishFolderName)
+            : Path.Combine(folder, FolderName, PublishFolderName);
+    }
 
     /// <summary>Folder of the profile named <paramref name="name"/> in <paramref name="bookFolder"/>.</summary>
     public static string ProfileFolderFor(string bookFolder, string? name) =>
@@ -164,9 +191,34 @@ internal static class BookProfile
         return standard;
     }
 
-    /// <summary>Folder the pages of the profile of <paramref name="bookFolder"/> are kept in.</summary>
-    public static string PagesFolderIn(string bookFolder) =>
-        Path.Combine(ProfileFolderOf(bookFolder), BookPages.FolderName);
+    /// <summary>
+    /// Folder the pages of <paramref name="bookFolder"/> are kept in: the <c>pages</c> folder of the
+    /// profile it prints with, or the one the print step of a project writes beside <c>publish</c> in
+    /// the printer workspace - a profile that came with those pages records none of its own.
+    /// </summary>
+    public static string PagesFolderIn(string bookFolder)
+    {
+        var profile = ProfileFolderOf(bookFolder);
+        var own = Path.Combine(profile, BookPages.FolderName);
+
+        if (Directory.Exists(own))
+        {
+            return own;
+        }
+
+        if (BookProjects.PrinterFolderOf(bookFolder) is { } printer)
+        {
+            var shared = Path.Combine(printer, BookPages.FolderName);
+
+            if (Directory.Exists(shared)
+                && LoadFile(Path.Combine(profile, FileName))?.Book?.Pages is not { Count: > 0 })
+            {
+                return shared;
+            }
+        }
+
+        return own;
+    }
 
     /// <summary>
     /// Moves the print files an older version kept beside the content of the book into the profile
@@ -234,7 +286,10 @@ internal static class BookProfile
             }
         }
 
-        return MovePages(Path.Combine(source, BookPages.FolderName), Path.Combine(target, BookPages.FolderName)) || moved;
+        return (BookProjects.IsStageFolder(source, BookProjects.Printer)
+            ? false
+            : MovePages(Path.Combine(source, BookPages.FolderName), Path.Combine(target, BookPages.FolderName)))
+            || moved;
     }
 
     /// <summary>Moves the files of a <c>pages</c> folder kept at the root of the book into the profile, leaving a file that is already there.</summary>
@@ -439,11 +494,13 @@ internal static class BookProfile
             return null;
         }
 
+        string input;
         string folder;
 
         try
         {
-            folder = FolderOf(Path.GetFullPath(bookFolder));
+            input = Path.GetFullPath(bookFolder);
+            folder = FolderOf(input);
         }
         catch (Exception exception) when (exception is ArgumentException
             or NotSupportedException
@@ -457,6 +514,36 @@ internal static class BookProfile
         if (string.IsNullOrEmpty(name))
         {
             return null;
+        }
+
+        // The project layout keeps every stage of a book in one project folder, so a profile of that
+        // layout prints the book the project is named after. Which stage the caller asked about decides
+        // the source: the pipeline prints what is being written, a version folder prints that edition,
+        // and the project or its printer prints the newest edition it published.
+        if (BookProjects.ProjectFolderOf(folder) is { } project)
+        {
+            var projectName = BookProjects.BookNameOf(project);
+            if (projectName.Length == 0)
+            {
+                return null;
+            }
+
+            var stage = BookProjects.StageNameOf(input) ?? BookProjects.StageNameOf(folder);
+            var edition = 0;
+            if (!string.Equals(stage, BookProjects.Pipeline, StringComparison.OrdinalIgnoreCase))
+            {
+                edition = PublishedVersion.IsVersionFolder(input)
+                    ? PublishedVersion.ParseNumber(Path.GetFileName(input.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)))
+                    : BookProjects.LatestPublishedVersionOf(project);
+            }
+
+            return new BookProfileSourceModel
+            {
+                BookName = projectName,
+                SourceFormat = edition > 0 ? PublishedFormat : PipelineFormat,
+                SourcePath = projectName,
+                Version = edition > 0 ? edition : null
+            };
         }
 
         // A published edition keeps every file of the book - its profile included - inside its version
@@ -491,6 +578,25 @@ internal static class BookProfile
     /// </summary>
     public static string? ContentFolderOf(string? bookFolder)
     {
+        // An edition or a pipeline folder holds the content itself - a project keeps one profile for
+        // all of them, so following its source would show the wrong edition. Only a folder that keeps
+        // the profile without the content - the printer workspace of a project - follows the source.
+        try
+        {
+            if (bookFolder is not null
+                && Path.GetFullPath(bookFolder) is { } asked
+                && IsBookSource(asked))
+            {
+                return asked;
+            }
+        }
+        catch (Exception exception) when (exception is ArgumentException
+            or NotSupportedException
+            or IOException)
+        {
+            return null;
+        }
+
         if (Load(bookFolder)?.Source is not { } source)
         {
             return null;
@@ -518,8 +624,13 @@ internal static class BookProfile
 
             if (source.Version is { } version)
             {
-                folder = VersionFolderIn(folder, version) ?? folder;
+                // The project layout keeps the editions in the published stage folder of the project.
+                var editions = BookProjects.StageFolderOf(folder, BookProjects.Published) ?? folder;
+                folder = VersionFolderIn(editions, version) ?? folder;
             }
+
+            // The project layout keeps the content of a book in the stage folder of its project.
+            folder = BookProjects.StageFolderOf(folder, format) ?? folder;
 
             return IsBookSource(folder) ? folder : null;
         }
@@ -787,11 +898,18 @@ internal static class BookProfile
 
     /// <summary>
     /// Folder the sources of <paramref name="format"/> are kept in, found from the folder a profile
-    /// sits in: the nearest folder of that name above it, or the folder of that name inside the nearest
-    /// <c>workspaces</c> folder. Null when neither is there.
+    /// sits in: the projects root of the book, the nearest folder of that name above it, or the folder
+    /// of that name inside the nearest <c>workspaces</c> folder. Null when none of them is there.
     /// </summary>
     private static string? FormatRootOf(string folder, string format)
     {
+        // A profile of the project layout names its book relative to the projects root, because the
+        // stage folders of the project - not a folder named after the format - hold the source.
+        if (BookProjects.ProjectsRootOf(folder) is { } projects)
+        {
+            return projects;
+        }
+
         string? workspaces = null;
 
         for (var parent = folder; parent is not null; parent = Path.GetDirectoryName(parent))

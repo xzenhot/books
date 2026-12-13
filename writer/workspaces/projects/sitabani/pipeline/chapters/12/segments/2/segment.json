@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "শিকড়ের গভীর ফেরা",
-  "state": "pending",
+  "state": "enriched",
   "name": "2",
   "total_segments": 8,
   "segment_index": 2,
-  "chapter_index": 12
+  "chapter_index": 12,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Examining how the soundscape shifts from cacophony (the forest's activity) to resonant silence when the traveler pauses his internal dialogue.",
+    "story_option": "The realization dawns while observing how runoff water carves new patterns into ancient slate; desire is to replicate that precision in his own thought process, obstacle is the inherent messiness of human cognition.",
+    "subject_rotation": "Interpreting 'return' not as repetition, but as transformation through immense friction (like rock grinding against water).",
+    "sensory_detail": "The low, persistent thrumming sound beneath the visible sounds—a deep vibration felt through the soles of his worn footwear.",
+    "research_question": "What specific types of lichen or moss are mentioned in the local dialect when describing ancient stonework?",
+    "structural_variant": "A fragmented narrative style, where the traveler's inner realization cuts abruptly between moments of observation.",
+    "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
+  }
 }

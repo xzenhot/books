@@ -3,9 +3,20 @@
   "word_target": 220,
   "level": "segment",
   "segment_title": "পদচিহ্নহীন মাটি",
-  "state": "pending",
+  "state": "enriched",
   "name": "4",
   "total_segments": 8,
   "segment_index": 4,
-  "chapter_index": 11
+  "chapter_index": 11,
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing the poem not on stillness, but on the internal vibration of the traveler's body against the cold (the 'ache' or breath as a resonant element).",
+    "story_option": "Setting: Near a fissure in the stone where mineral-rich moisture never entirely freezes; Desire: To feel the slight heat radiating from this constant subterranean seepage; Obstacle: The mental urge to categorize or name this specific geological phenomenon; Turn: Acceptance of its purely physical continuity.",
+    "subject_rotation": "Treating 'silence' less as quietude and more as a hyper-sensory state where every near sound is magnified tenfold.",
+    "sensory_detail": "The scent of damp, chilled minerals rising faintly from sun-dappled patches of wet rock.",
+    "research_question": "Are there known forms of moss or lichen native to Sitatbani that exhibit unique thermal retention properties?",
+    "structural_variant": "An immersive, stream-of-consciousness style where the philosophical conclusion is revealed only as a subconscious realization within a single prolonged sensory moment.",
+    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
+  }
 }

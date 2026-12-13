@@ -2,23 +2,21 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+using WriterWorker.Controller;
+
 namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
-    /// One published book folder (for example <c>...\writer\workspaces\published\nouka</c>) with the
-    /// version folders the publish step has cut into it.
+    /// One published book folder (for example <c>...\workspaces\published\nouka</c>, or the project
+    /// <c>...\projects\nouka</c> whose <c>published</c> folder holds the versions) with the version
+    /// folders the publish step has cut into it.
     /// </summary>
     internal sealed class PublishedEntry
     {
         public PublishedEntry(string folderPath)
         {
             FolderPath = Path.GetFullPath(folderPath);
-            FolderName = Path.GetFileName(
-                FolderPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-            if (string.IsNullOrEmpty(FolderName))
-            {
-                FolderName = FolderPath;
-            }
+            FolderName = BookProjects.BookNameOf(FolderPath);
         }
 
         public string FolderPath { get; }

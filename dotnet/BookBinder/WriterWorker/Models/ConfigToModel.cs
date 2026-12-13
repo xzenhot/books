@@ -24,10 +24,22 @@ namespace WriterWorker.Models
 
         public BookSource Source => BookSource.Pipeline;
 
-        /// <summary>A book folder below a <c>pipeline</c> folder, for example <c>...\pipeline\nouka</c>.</summary>
-        public bool CanParse(string? folder) => BookLibrary.IsPipelineBook(folder);
+        /// <summary>
+        /// A book of a pipeline: the <c>pipeline</c> stage folder of a project
+        /// (<c>...\projects\nouka\pipeline</c>), a book folder below a <c>pipeline</c> folder
+        /// (<c>...\pipeline\nouka</c>), or the project folder that keeps the pipeline stage.
+        /// </summary>
+        public bool CanParse(string? folder) => PipelineFolderOf(folder) is not null;
 
-        public string? Resolve(string folder) => BookLibrary.IsBookFolder(folder) ? folder : null;
+        /// <summary>The pipeline folder of the book: the folder itself, or the stage folder of its project.</summary>
+        public string? Resolve(string folder) => PipelineFolderOf(folder);
+
+        private static string? PipelineFolderOf(string? folder) =>
+            BookLibrary.IsPipelineBook(folder)
+                ? folder
+                : BookProjects.PipelineFolderOf(folder) is { } stage && BookLibrary.IsBookFolder(stage)
+                    ? stage
+                    : null;
 
         /// <summary>Reads the plan, the progress report and every chapter and segment text of the book.</summary>
         public Book Parse(string folder) => FromConfigurationParser(BookContent.Load(folder));
