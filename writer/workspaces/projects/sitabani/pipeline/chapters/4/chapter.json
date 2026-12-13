@@ -1,11 +1,5 @@
 {
-  "chapter_index": 4,
-  "name": "4",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "উঁচু ডাল ও খোলা চোখ",
-  "chapter_summary": "সীতাবনীর উঁচু বৃক্ষের ডালে বান্দা অর্কিডের ফ্ল্যাগের মতো চিত্র, জাকারান্ডার বেগুনি মেঘ এবং বিশ্রামকেন্দ্রের পরিষ্কার আঙিনা থেকে বটলব্রাশের লাল কুঞ্চিত ফুল। বান্দা অর্কিডের চিত্র ধূসর নয়, দাগযুক্ত পাপড়ি আছে এবং সুগন্ধ ঋতুর বাইরে পৌঁছায়। জাকারান্ডা বেগুনি-নীল মেঘ করে, বটলব্রাশ লাল ব্রাশের মতো। পথিক এরা থেকে কিছু সংগ্রহ করে না। তার চোখ খোলা থাকায় ভাঙা মন্দির, ঝর্ণা, আকাশ ও ফুলে কোনো প্রমাণের বোঝা নেই।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "সীতাবনীর উঁচু বৃক্ষের ডালে বান্দা অর্কিডের ফ্ল্যাগের মতো চিত্র, জাকারান্ডার বেগুনি মেঘ এবং বিশ্রামকেন্দ্রের পরিষ্কার আঙিনা থেকে বটলব্রাশের লাল কুঞ্চিত ফুল। বান্দা অর্কিডের চিত্র ধূসর নয়, দাগযুক্ত পাপড়ি আছে এবং সুগন্ধ ঋতুর বাইরে পৌঁছায়। জাকারান্ডা বেগুনি-নীল মেঘ করে, বটলব্রাশ লাল ব্রাশের মতো। পথিক এরা থেকে কিছু সংগ্রহ করে না। তার চোখ খোলা থাকায় ভাঙা মন্দির, ঝর্ণা, আকাশ ও ফুলে কোনো প্রমাণের বোঝা নেই।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "minimalist",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\4\\chapter.json"
-  ],
-  "grounding_notes": "এই বইয়ের gist.md, storyline.md ও কবিতা-মডেলে ঘোষিত ভান্ডা অর্কিড, জাকারান্ডা, বটলব্রাশ, বনবিশ্রামাগারের প্রান্ত, খোলা চোখ এবং ছবি না-তোলার মধ্যেই নির্দেশনা সীমিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "উঁচু ডালের ফুল ও ছবি না-তোলার দৃষ্টিকে সংক্ষিপ্ত, নির্ভুল চিত্রে বহন করে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "সীতাবনীর উঁচু বনগাছের ডাল, বনবিশ্রামাগারের প্রান্ত ও খোলা জায়গা",
-    "season": "(not in source)",
-    "route": "উঁচু ডাল থেকে বিশ্রামাগারের কিনারা ও খোলা জায়গার দিকে দৃষ্টি; দূরত্ব নির্দিষ্ট নয়।",
-    "texture": "দাগযুক্ত পাপড়ি, ঘোষিত সুগন্ধ, বেগুনি-নীল গুচ্ছ, লাল নলাকার ফুল এবং ছবি না-তোলার খোলা দৃষ্টি।"
-  },
-  "movement": {
-    "through_line": "উঁচু ডালের অর্কিড থেকে জাকারান্ডা ও বটলব্রাশের দিকে দৃষ্টি বিস্তার, শেষে ছবি বা চিহ্ন ছাড়া থাকা।",
-    "pacing": "সংক্ষিপ্ত, পরিষ্কার দৃশ্যবদল; প্রতিটি উদ্ভিদের সামনে সামান্য থামা।",
-    "turn": "দেখা কোনো সংগ্রহ বা প্রমাণ নয়—পথিকের চোখ খোলা থাকাই যথেষ্ট।",
-    "close": "প্রস্থানকে ঘোষণা না করে খোলা দৃষ্টি ও নীরবতার মধ্যে থামা।"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "উদ্ভিদের বৈজ্ঞানিক পরিচয়, সুগন্ধের ঋতু বা রোপণের ইতিহাস এই বইয়ের ঘোষিত পাঠ্যে স্বাধীনভাবে যাচাই করা হয়নি; নতুন নির্দিষ্ট তথ্য যোগ নয়।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 6,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "প্রয়োজনীয় কংক্রিট বিশেষ্য বেছে নেওয়া",
-        "এক বাক্যে একটি দৃশ্য রাখা",
-        "অব্যক্ত অংশকে ব্যাখ্যা না করে ছেড়ে দেওয়া"
-      ],
-      "image_seed": "উঁচু ডালে দাগযুক্ত ভান্ডা অর্কিড।",
-      "volta": "দেখার পরও কোনো ছবি বা স্মারক না নেওয়া।",
-      "sonic_texture": "অল্প শব্দে পাতার নীরবতা ও ঝরনার দূরাগত উপস্থিতি।",
-      "line_gesture": "ছোট, পৃথক গদ্যবাক্য; প্রতিটি দৃশ্যের পর ফাঁক রেখে ধীর অবতরণ।",
-      "variety_note": "এই শেষ-ফুল কবিতাটি উঁচু ডাল ও খোলা দৃষ্টির সংক্ষিপ্ত দৃশ্য; পূর্বের কবিতার ঘন ফুল-তালিকা কমিয়ে প্রস্থানের নীরবতায় শেষ হবে।"
-    },
-    "variety_note": "এই শেষ-ফুল কবিতাটি উঁচু ডাল ও খোলা দৃষ্টির সংক্ষিপ্ত দৃশ্য; পূর্বের কবিতার ঘন ফুল-তালিকা কমিয়ে প্রস্থানের নীরবতায় শেষ হবে।",
-    "quality_guidance": "বিষয়নিষ্ঠ কয়েকটি চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন বজায় রাখুন; কোনো বিষয়-সেট নির্দিষ্ট নেই। মান-নির্দেশনা থাকবে, অপ্রকাশিত খসড়ার চূড়ান্ত পর্যালোচনা হিসেবে নয়।"
-  },
-  "draft": {
-    "sha256": "c3806046d1bb710191099bee6bd2838df02ecd379feb3df30e3796eb2f41b985",
-    "written_at": "2026-12-12T13:56:45.480100+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "c556da65ba7d2db4a09e867dbaeeb27c3057884d2794b05ee5924d989a21cdda",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "4",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 4
 }

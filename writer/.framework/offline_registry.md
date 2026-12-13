@@ -28,7 +28,7 @@ python tools/book.py <verb> <bookname> [options...]
 | `publish` | Promote latest-stage segments (latest/, else editor/) to workspaces/published/ (with pipeline `latest/` mirrors) | `python tools/book.py publish <bookname>` |
 | `print` | Build `profile/{preface,author,index}.md` in the latest published version (requires a published book) | `python tools/book.py print <bookname>` |
 | `preview` | Same as publish but skips quality gate/review (publish --draft) | `python tools/book.py preview <bookname>` |
-| `cleanup` | Reset selected chapters to their scaffolded baseline (destructive) | `python tools/book.py cleanup <bookname> [all\|1\|1-5\|continue]` |
+| `cleanup` | Remove write/review output and history; preserve enrichment by default; optionally remove enrichment | `python tools/book.py cleanup <bookname> [all\|1\|1-5\|continue] [--enrich]` |
 
 Common flags: `-t/--type poetry|novel` (form override, default poetry),
 `-r/--refresh` (overwrite gist.md on init), `--gist "text"` (explicit seed text),

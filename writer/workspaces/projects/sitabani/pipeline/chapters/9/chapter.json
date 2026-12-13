@@ -1,11 +1,5 @@
 {
-  "chapter_index": 9,
-  "name": "9",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "কালবৈশাখীর মেঘ",
-  "chapter_summary": "আসন্ন কালবৈশাখীর তামাটে মেঘ ঘনিয়ে আসে; বৃষ্টির জন্য উন্মুক্ত দেওয়াল প্রথম ফোঁটা মেনে নেয়। শ্যাওলা ও পাথর বৃষ্টিতে ভেজে, আর ঝরনার জল ফুলে ওঠে। পথিক আশ্রয় নেয় না, ঝড়ের আগমন নীরবে দেখে।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "আসন্ন কালবৈশাখীর তামাটে মেঘ ঘনিয়ে আসে; বৃষ্টির জন্য উন্মুক্ত দেওয়াল প্রথম ফোঁটা মেনে নেয়। শ্যাওলা ও পাথর বৃষ্টিতে ভেজে, আর ঝরনার জল ফুলে ওঠে। পথিক আশ্রয় নেয় না, ঝড়ের আগমন নীরবে দেখে।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "hafez",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\9\\chapter.json"
-  ],
-  "grounding_notes": "কালবৈশাখীর তামাটে মেঘ, বৃষ্টির জন্য উন্মুক্ত দেওয়াল, ফার্ন, শ্যাওলা ও জলের নবায়ন গিস্ট ও কাহিনিতে ঘোষিত; বর্ষা-ঝড়ের সময়-কাঠামো লেখকের নির্দেশিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "কালবৈশাখীর মেঘ, বৃষ্টি ও ফুলে ওঠা ঝরনাকে চিত্রময়, সংযত দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "ভগ্ন মন্দিরের প্রাঙ্গণ ও ঝরনার পাশ",
-    "season": "বর্ষা (আসন্ন কালবৈশাখী)",
-    "route": "আকাশের মেঘ থেকে পাথর ও ঝরনার দিকে বৃষ্টির নামা",
-    "texture": "তামাটে মেঘ, বৃষ্টির ফোঁটা, ভেজা পাথর ও ফুলে ওঠা ঝরনা"
-  },
-  "movement": {
-    "through_line": "তামাটে মেঘ থেকে বৃষ্টি ও ফুলে ওঠা ঝরনা, শেষে ঝড়ের পরের অবিরাম জল",
-    "pacing": "ক্রমে তীব্র, তারপর ধীর; ঝড়ের ছন্দ",
-    "turn": "ঝড়কে ধ্বংস নয়, বৃষ্টির নবায়ন হিসেবে দেখা",
-    "close": "মেঘ সরে যায়, জল থেকে যায়—খোলা সমাপ্তি"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "কালবৈশাখীর নির্দিষ্ট সময় বা আবহাওয়া এই বইয়ে বিশদে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 3,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 4,
-      "digital_simplicity": 4,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "মেঘ ও বৃষ্টির চলন ধরা",
-        "নবায়নকে ব্যাখ্যা না করে দেখা",
-        "ঝড়ের পরের শান্তি বোঝানো"
-      ],
-      "image_seed": "আকাশে ঘনিয়ে আসা তামাটে মেঘ।",
-      "volta": "ঝড় ধ্বংস নয়; বৃষ্টি পাথরে নামে, শ্যাওলা খোদাই ঢেকে দেয়।",
-      "sonic_texture": "বৃষ্টির ফোঁটা ও ফুলে ওঠা ঝরনার শব্দ।",
-      "line_gesture": "তীব্রতা বাড়ে, তারপর নরম হয়; ঝড়ের ছন্দ",
-      "variety_note": "ভোর-সন্ধ্যার নীরব আলো নয়, ঝড় ও বৃষ্টির চলন; আগের কবিতার স্থিরতা এখানে ভেঙে ফেরে।"
-    },
-    "variety_note": "ভোর-সন্ধ্যার নীরব আলো নয়, ঝড় ও বৃষ্টির চলন; আগের কবিতার স্থিরতা এখানে ভেঙে ফেরে।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; ঝড়কে স্পষ্ট বক্তৃতায় নয়, মেঘ-বৃষ্টি-জলের দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "ed03074fd9549e340919bdff26287786ce8ff18e9895b8eeeaa0ffa25246932b",
-    "written_at": "2026-12-12T14:03:40.153110+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "944569b27de3e50db49b8c9a42e14879ed1cd58014fbf5ca60e583ad132a0651",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "9",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 9
 }

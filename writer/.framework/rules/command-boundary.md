@@ -156,7 +156,7 @@ The pipeline commands are:
 | 17 | `/book eval <bookname> all|*|<n>|<range>|continue` | Evaluate pipeline completeness (read-only) |
 | 18 | `/book publish <bookname> [<language>]` | Promote to `workspaces/published/` |
 | 19 | `/book preview <bookname> [<language>]` | Draft preview (skips the quality gate) |
-| 20 | `/book cleanup <bookname> <n>|range|all|*|continue` | Reset chapters to their scaffolded baseline |
+| 20 | `/book cleanup <bookname> <n>|range|all|*|continue [--enrich]` | Remove write/review output and history; preserve enrichment unless `--enrich` is supplied |
 
 ### Invariants
 

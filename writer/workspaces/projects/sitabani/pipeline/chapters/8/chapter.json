@@ -1,11 +1,5 @@
 {
-  "chapter_index": 8,
-  "name": "8",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "রাতের ঝরনা",
-  "chapter_summary": "অন্ধকারে ঝরনার শব্দ আরও গভীর হয়; মন্দির তার নীরবতা ধরে রাখে। পাথরের ঠান্ডা আর জলের অবিরাম চলন রাতকে পূর্ণ করে। পথিক কোনো আলো জ্বালে না, শব্দের পাশে নীরব থাকে।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "অন্ধকারে ঝরনার শব্দ আরও গভীর হয়; মন্দির তার নীরবতা ধরে রাখে। পাথরের ঠান্ডা আর জলের অবিরাম চলন রাতকে পূর্ণ করে। পথিক কোনো আলো জ্বালে না, শব্দের পাশে নীরব থাকে।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "aurilus",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\8\\chapter.json"
-  ],
-  "grounding_notes": "ঝরনার শব্দ, মন্দিরের নীরবতা, পাথর, শ্যাওলা ও পথিকের আলোহীন দেখা গিস্ট ও কাহিনিতে ঘোষিত; রাত্রি লেখকের নির্দেশিত সময়-কাঠামো।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "রাতের গভীর শব্দ, নীরবতা ও আলোহীন দর্শনকে সংযত, স্থির দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "ভগ্ন মন্দির ও ঝরনার রাতের প্রাঙ্গণ",
-    "season": "(not in source)",
-    "route": "অন্ধকারে ঝরনা ও মন্দিরের মধ্যে স্থির থাকা; নির্দিষ্ট পথ নেই",
-    "texture": "গভীর জলধ্বনি, পাথরের ঠান্ডা, ভেজা শ্যাওলা ও আলোহীন নীরবতা"
-  },
-  "movement": {
-    "through_line": "অন্ধকারের শব্দ থেকে মন্দির-পাথর-জলের পর্যবেক্ষণ, শেষে নীরব পাশে থাকা",
-    "pacing": "খুব ধীর; রাতের নিস্তব্ধ ছন্দ",
-    "turn": "রাতকে অনুপস্থিতি নয়, শব্দ-ঠান্ডার উপস্থিতি হিসেবে দেখা",
-    "close": "পথিক কিছু না চেয়ে শব্দের পাশে থাকে—খোলা নীরবতা"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "রাত্রির নির্দিষ্ট সময় বা বাস্তব পরিবেশ এই বইয়ে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 4,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 6,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "নীরবতাকে ব্যাখ্যা না করে রাখা",
-        "শব্দ ও ঠান্ডায় উপস্থিতি ধরা",
-        "কিছু না চেয়ে পাশে থাকা"
-      ],
-      "image_seed": "অন্ধকারে গভীর হয়ে ওঠা ঝরনার শব্দ।",
-      "volta": "রাত কোনো অনুপস্থিতি নয়; শব্দ ও ঠান্ডায় তার উপস্থিতি।",
-      "sonic_texture": "ঝরনার গভীর জলধ্বনি ও মন্দিরের নীরবতা।",
-      "line_gesture": "সংক্ষিপ্ত, ধীর বাক্য; রাতের নিস্তব্ধ ছন্দ",
-      "variety_note": "সন্ধ্যার টুকরো দৃশ্য নয়, রাতের গভীর নীরবতা; আগের কবিতার আলো এখানে নেই।"
-    },
-    "variety_note": "সন্ধ্যার টুকরো দৃশ্য নয়, রাতের গভীর নীরবতা; আগের কবিতার আলো এখানে নেই।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; রাতকে স্পষ্ট বক্তৃতায় নয়, শব্দ-নীরবতার দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "597bdb504dd93235616856db9533840303b6c6a799e6977927814d79eba447c7",
-    "written_at": "2026-12-12T14:02:11.446256+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "73e53be45ff091f9208b0a2edca2c4497fc997bbeae00540cd0c56b0a122b02a",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "8",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 8
 }

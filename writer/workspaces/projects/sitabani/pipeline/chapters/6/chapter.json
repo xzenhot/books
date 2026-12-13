@@ -1,11 +1,5 @@
 {
-  "chapter_index": 6,
-  "name": "6",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "দুপুরের নিঃস্তব্ধতা",
-  "chapter_summary": "দুপুরের পূর্ণ আলো পুরোনো পাথর আর পাতার ওপর স্থির হয়ে থাকে। প্রাঙ্গণে কোনো মানুষের ছায়া পড়ে না; তাপ আর নীরবতা একসঙ্গে বয়ে চলে। পথিক আলোয় দাঁড়িয়ে দেখে যে দৃশ্য কোনো দর্শকের অপেক্ষা করে না।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,86 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "দুপুরের পূর্ণ আলো পুরোনো পাথর আর পাতার ওপর স্থির হয়ে থাকে। প্রাঙ্গণে কোনো মানুষের ছায়া পড়ে না; তাপ আর নীরবতা একসঙ্গে বয়ে চলে। পথিক আলোয় দাঁড়িয়ে দেখে যে দৃশ্য কোনো দর্শকের অপেক্ষা করে না।",
   "level": "chapter",
-  "state": "written",
-  "stereotype": {
-    "signature": "rabindranath",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\6\\chapter.json"
-  ],
-  "grounding_notes": "আলো, পাথর, শ্যাওলা, পাতা, ঝরনা ও মানুষের চিহ্নহীন প্রাঙ্গণ গিস্ট ও কাহিনিতে ঘোষিত; দুপুরের সময়-কাঠামো লেখকের নির্দেশিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "দুপুরের পূর্ণ আলো, পাথর ও নীরবতাকে কোমল, সংযত দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "ভগ্ন মন্দিরের প্রাঙ্গণ ও ঝরনার পাশ",
-    "season": "(not in source)",
-    "route": "প্রাঙ্গণ জুড়ে স্থির আলো; নির্দিষ্ট পথ নেই",
-    "texture": "পূর্ণ আলো, পাথরের তাপ, পাতার চলন ও ঝরনার গভীর শব্দ"
-  },
-  "movement": {
-    "through_line": "পূর্ণ আলো থেকে পাথর-পাতা-ঝরনার স্থির পর্যবেক্ষণ, শেষে দাবিহীন দেখা",
-    "pacing": "স্থির, ধীর; দৃশ্যের মধ্যে বিরতি",
-    "turn": "দৃশ্যকে দর্শকের জন্য নয়, নিজের ছন্দে চলা হিসেবে দেখা",
-    "close": "দুপুর কারও জন্য থামে না—খোলা নীরবতা"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "দুপুরের সুনির্দিষ্ট সময় বা আবহাওয়া এই বইয়ে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 5,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "পূর্ণ আলোর দিকে স্থির দৃষ্টি",
-        "নীরবতাকে ব্যাখ্যা না করে রাখা",
-        "দৃশ্যকে দাবি না করে দেখা"
-      ],
-      "image_seed": "পাথরের ওপর স্থির দুপুরের পূর্ণ আলো।",
-      "volta": "দৃশ্য কোনো দর্শকের অপেক্ষা করে না।",
-      "sonic_texture": "ঝরনার গভীর শব্দ ও দুপুরের নীরবতা।",
-      "line_gesture": "স্থির, সংযুক্ত বাক্য; দৃশ্য বদলে সামান্য থামা",
-      "variety_note": "ভোরের বিস্তার নয়, দুপুরের স্থিরতা; আগের কবিতার প্রথম আলো থেকে পূর্ণ আলোর দিকে যাওয়া।"
-    },
-    "variety_note": "ভোরের বিস্তার নয়, দুপুরের স্থিরতা; আগের কবিতার প্রথম আলো থেকে পূর্ণ আলোর দিকে যাওয়া।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; দুপুরকে স্পষ্ট বক্তৃতায় নয়, আলো-নীরবতার দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "0f736d24949290717d67fb6d3e8e1e3ba42979192158346114f972304aea32b0",
-    "written_at": "2026-12-12T16:08:45.632741+00:00",
-    "origin": "write"
-  }
+  "further_references": [],
+  "name": "6",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 6
 }

@@ -62,7 +62,7 @@ For every `/book [args...]` request, follow this procedure:
 /book translate <bookname> <n>|all|continue <language>
 /book publish <bookname> [<language>]
 /book preview <bookname> [<language>]                             # draft preview (skips the quality gate)
-/book cleanup <bookname> <n>|range|all|*|continue                 # reset chapters to their scaffolded baseline
+/book cleanup <bookname> <n>|range|all|*|continue [--enrich]      # remove write/review output; optional enrich cleanup
 /book form <bookname> <novel|poetry>
 /book config <bookname> book|chapter <attr>=<value> ...
 /book poet|poetry|poem <bookname>
@@ -122,7 +122,7 @@ never be treated as a chapter count, form, gist, or prose.
 | `translate <bookname>` | Pipeline | `pipeline.md` | Translate latest writer-stage chapter versions. |
 | `publish <bookname>` | Pipeline | `pipeline.md` | Promote segments to `workspaces/published/<bookname>/<version>/` and assemble `book.md`. |
 | `preview <bookname> [<language>]` | Pipeline | `pipeline.md` | Assemble `book.md` from current drafts and skip the quality gate (draft preview). |
-| `cleanup <bookname> <n>\|range\|all\|*\|continue` | Pipeline | `pipeline.md` | Reset selected chapters to their scaffolded baseline (destructive). |
+| `cleanup <bookname> <n>\|range\|all\|*\|continue [--enrich]` | Pipeline | `pipeline.md` | Remove write/review output and history; preserve enrichment by default. `--enrich` removes enrichment too (destructive). |
 | `form <bookname>` | Pipeline | `pipeline.md` | Set/change the book's form. |
 | `config <bookname> book\|chapter <attr>=<value> ...` | Pipeline | `pipeline.md` | Get/set book-level and chapter-level config on the book plan (`book.json`). |
 | `poet <bookname>` | Pipeline | `pipeline.md` | Produce a single finished poem (aliases: `poetry`, `poem`). |

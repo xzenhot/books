@@ -1,11 +1,5 @@
 {
-  "chapter_index": 3,
-  "name": "3",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "কাঁটা ও সুগন্ধির বন",
-  "chapter_summary": "বনপ্রান্তে কাঞ্চন, মাদার, মারোর ফলি ও করাউন্ডার কাঁটা ও সুগন্ধি এক ঘন মৃত্তিকাবৃত্ত জাগায়। কাঞ্চনের শুভ্র, গোলাপি ও বেগুনি ফুল বনকিনারাকে রেখায় ভেদ করে, মাদারের লাল সমাহার প্রাণের তীব্রতা বহন করে। মারোর ফলির ব্রিক-রেড বা কমলা ফুলের নিচে প্যাঁচানো বীজফল রূপান্তরের কাঠামো দেয়। করাউন্ডা শালবনের নিচে কাঁটার মধ্যেও তারার মতো পিংকিশ-সাদা ফুল ও ফল ফোটায়। পথিক কাঁটা ও মধুর গন্ধের বৈপরীত্য দেখে, কোনো নিয়ন্ত্রণ বা সংগ্রহ ছাড়াই।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "বনপ্রান্তে কাঞ্চন, মাদার, মারোর ফলি ও করাউন্ডার কাঁটা ও সুগন্ধি এক ঘন মৃত্তিকাবৃত্ত জাগায়। কাঞ্চনের শুভ্র, গোলাপি ও বেগুনি ফুল বনকিনারাকে রেখায় ভেদ করে, মাদারের লাল সমাহার প্রাণের তীব্রতা বহন করে। মারোর ফলির ব্রিক-রেড বা কমলা ফুলের নিচে প্যাঁচানো বীজফল রূপান্তরের কাঠামো দেয়। করাউন্ডা শালবনের নিচে কাঁটার মধ্যেও তারার মতো পিংকিশ-সাদা ফুল ও ফল ফোটায়। পথিক কাঁটা ও মধুর গন্ধের বৈপরীত্য দেখে, কোনো নিয়ন্ত্রণ বা সংগ্রহ ছাড়াই।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "jibanananda",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\3\\chapter.json"
-  ],
-  "grounding_notes": "এই বইয়ের gist.md, storyline.md ও কবিতা-মডেলে ঘোষিত কাঞ্চন, মাদার, মারোর ফলি, করৌন্দা, শালবনের নিচু স্তর, রং, কাঁটা, গন্ধ ও পাকানো ফলের মধ্যেই নির্দেশনা সীমিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "বনপ্রান্তের ফুল, কাঁটা, গন্ধ ও পাকানো ফলকে নিঃসঙ্গ, সংবেদী দৃশ্যের ভেতর রাখে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "বনপ্রান্ত ও শালবনের নিচের স্তর",
-    "season": "(not in source)",
-    "route": "কাঞ্চনের বনকিনারা থেকে মাদার, মারোর ফলি ও করৌন্দার ঘোষিত অবস্থান; নির্দিষ্ট দূরত্ব বা চলার পথ নেই।",
-    "texture": "সাদা, গোলাপি, বেগুনি, লাল, ইট-লাল ও কমলা রং; কাঁটা, সুগন্ধ, শালবনের নিচু ছায়া এবং পাকানো বীজফল।"
-  },
-  "movement": {
-    "through_line": "কাঞ্চনের বহু রং থেকে মাদারের লাল, মারোর ফলির পাকানো বীজফল এবং করৌন্দার কাঁটা-সুগন্ধে দেখা বিস্তার।",
-    "pacing": "ছোট, পৃথক দৃশ্য; রঙ ও গন্ধের বদলে যাওয়ায় ধীর বিরতি।",
-    "turn": "কাঁটা ও কোমল সুগন্ধ একই ডালে সহাবস্থান করে; একটিকে বাদ দিয়ে অন্যটি নয়।",
-    "close": "বনভূমিকে পূর্ণ রাখে তার ভিন্নতা; কোনো নিয়ন্ত্রণ বা সংগ্রহের ঘোষণা নয়।"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "ফুলগুলোর বৈজ্ঞানিক পরিচয়, সুনির্দিষ্ট রং-পরিসর বা ফলের জীববৈজ্ঞানিক বিবরণ পৃথকভাবে যাচাই করা হয়নি; কেবল পরিকল্পনার ভাষা অনুসরণ করুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 5,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "একটি সংবেদী বস্তুর দিকে স্থির দৃষ্টি",
-        "বৈপরীত্যকে বিচার না করে পাশাপাশি রাখা",
-        "ছোট পর্যবেক্ষণ থেকে সংযত ভাবনা"
-      ],
-      "image_seed": "কাঁটার পাশে ফুটে থাকা করৌন্দার গোলাপি-সাদা তারার মতো ফুল।",
-      "volta": "কাঁটার কঠোরতা ও সুগন্ধি ফুলের কোমলতা একই দৃশ্যে থাকে।",
-      "sonic_texture": "কাঁটা, করৌন্দা, গন্ধ—ক-ধ্বনির মৃদু প্রত্যাবর্তন।",
-      "line_gesture": "স্বতন্ত্র সংক্ষিপ্ত বাক্য-চিত্র; গন্ধ ও কাঁটার পাশাপাশি আসায় সামান্য থামা।",
-      "variety_note": "এ কবিতায় ক্ষুদ্র বনপ্রান্ত ও নিচু স্তরের বৈপরীত্য থাকবে; আগের কবিতার বিস্তৃত রঙ-তালিকা নয়, পরেরটির উঁচু ডালও নয়।"
-    },
-    "variety_note": "এ কবিতায় ক্ষুদ্র বনপ্রান্ত ও নিচু স্তরের বৈপরীত্য থাকবে; আগের কবিতার বিস্তৃত রঙ-তালিকা নয়, পরেরটির উঁচু ডালও নয়।",
-    "quality_guidance": "বিষয়নিষ্ঠ দৃশ্য, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; কাঁটা ও সুগন্ধের বৈপরীত্যকে স্পষ্ট বক্তৃতায় নয়, ঘোষিত চিত্রে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নয়; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "471c5280914eccf8f3e3fc37c063f5bb172dac48dacb6f8e80071305dc6ad111",
-    "written_at": "2026-12-12T13:55:25.209034+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "2ab23507c754d5e3da6a2d641ca14bd6736c861610a6f4bbc140642c69ea41d9",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "3",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 3
 }

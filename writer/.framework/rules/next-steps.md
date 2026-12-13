@@ -49,7 +49,7 @@ Use this table to choose the recommended follow-up command. Remember the boundar
 | `/book -o` / `--options` / `list` | Read-only list displayed | Choose any book and run its next logical command | `/book write <bookname> continue` |
 | `/book eval <bookname> all\|*\|<n>\|<range>\|continue` | Pipeline completeness evaluated (read-only) | `/book write <bookname> continue` | `/book publish <bookname>` |
 | `/book preview <bookname> [<language>]` | Draft version assembled, quality gate skipped | `/book review <bookname> all` | `/book publish <bookname>` |
-| `/book cleanup <bookname> <n>\|range\|all\|*\|continue` | Chapters reset to their scaffolded baseline | `/book write <bookname> <n>\|continue` | `/book enrich <bookname> *` |
+| `/book cleanup <bookname> <n>\|range\|all\|*\|continue [--enrich]` | Write/review output and history cleared; enrichment preserved unless `--enrich` is used | `/book write <bookname> <n>\|continue` | `/book enrich <bookname> *` |
 | `/book add <bookname> <chapter-title> <summary-seed>` | One fully-detailed chapter added and its stage reconciled | `/book write <bookname> continue` | `/book enrich <bookname> *` |
 | `/book poyar\|payar <bookname> <n>\|<chapter> [replace]` | A couplet-form poem produced | `/book review <bookname> <n>` | `/book publish <bookname>` |
 | `/book amitra <bookname> <n>\|<chapter> [<scheme>] [replace]` | A blank-verse poem produced | `/book review <bookname> <n>` | `/book publish <bookname>` |

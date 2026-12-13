@@ -1,11 +1,5 @@
 {
-  "chapter_index": 7,
-  "name": "7",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "সন্ধ্যার পাখি",
-  "chapter_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো সরে যায়; ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়। জল পাথরে আঘাত করে, আর পথিকের চোখ খোলা থাকে। আলো ও ছায়া মিলে এক ফাটলময়, অনিশ্চিত মুহূর্ত গড়ে।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো সরে যায়; ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়। জল পাথরে আঘাত করে, আর পথিকের চোখ খোলা থাকে। আলো ও ছায়া মিলে এক ফাটলময়, অনিশ্চিত মুহূর্ত গড়ে।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "eliot",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\7\\chapter.json"
-  ],
-  "grounding_notes": "সন্ধ্যার আলো, ভাঙা দেওয়ালে পাখির আশ্রয়, পাথরে জলের আঘাত ও খোলা চোখ গিস্ট ও কাহিনিতে স্পষ্ট ঘোষিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "সন্ধ্যার সরে যাওয়া আলো, পাখির আশ্রয় ও জলের শব্দকে ফাটলময়, সংযত দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "ভগ্ন মন্দিরের প্রাঙ্গণ ও ভাঙা দেওয়াল",
-    "season": "(not in source)",
-    "route": "মন্দিরের আলো থেকে দেওয়ালের আশ্রয় ও জলের দিকে দৃষ্টি",
-    "texture": "সরে যাওয়া আলো, লম্বা ছায়া, পাখির আশ্রয় ও জলের শব্দ"
-  },
-  "movement": {
-    "through_line": "আলোর সরে যাওয়া থেকে পাখি-জল-ছায়ার পর্যবেক্ষণ, শেষে আলো ও জলের দুই ছন্দ",
-    "pacing": "ধীর; সন্ধ্যার টুকরো টুকরো দৃশ্য",
-    "turn": "অন্ধকারকে ক্ষতি নয়, আলোর স্বাভাবিক সরে যাওয়া হিসেবে দেখা",
-    "close": "আলো শেষ, জল চলে—খোলা, অনিশ্চিত সমাপ্তি"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "সন্ধ্যার নির্দিষ্ট সময় বা পাখির প্রজাতি এই বইয়ে নির্দিষ্ট নেই; ঘোষিত দৃশ্যের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 3,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 5,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "টুকরো টুকরো দৃশ্য গঠন",
-        "নীরবতাকে ব্যাখ্যা না করে রাখা",
-        "আলো-ছায়ার সীমানা দেখা"
-      ],
-      "image_seed": "ভাঙা দেওয়ালের ওপারে আশ্রয় নেওয়া পাখি।",
-      "volta": "অন্ধকার নামলেও চোখ খোলা থাকে।",
-      "sonic_texture": "পাথরে জলের আঘাত ও পাখির নীরবতা।",
-      "line_gesture": "ছোট ছোট বাক্য-খণ্ড; সন্ধ্যার ফাটলময় ছন্দ",
-      "variety_note": "ভোর-দুপুরের আলো নয়, আলোর সরে যাওয়া; পাখি ও জলধ্বনির সন্ধ্যাচিত্র।"
-    },
-    "variety_note": "ভোর-দুপুরের আলো নয়, আলোর সরে যাওয়া; পাখি ও জলধ্বনির সন্ধ্যাচিত্র।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; সন্ধ্যাকে স্পষ্ট বক্তৃতায় নয়, আলো-ছায়া-পাখির দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "a5a9d7dcd51195195ee64dd58276b12356e8da94caa0e76990e14ac96245ec9d",
-    "written_at": "2026-12-12T14:00:47.503580+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "cd5411e51f4b380674e1a2973caed9da2e6de36001735b9490265ed2b6d43945",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "7",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 7
 }

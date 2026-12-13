@@ -66,7 +66,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book publish <bookname> [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/published and assemble book.md
 /book print <bookname>                                                              # 12a. build profile/{preface,author,index}.md in the latest published version
 /book preview <bookname> [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
-/book cleanup <bookname> <n>|range|all|*|continue                                    # 14. reset selected chapters to their scaffolded baseline
+/book cleanup <bookname> <n>|range|all|*|continue [--enrich]                           # 14. remove write/review output; optional enrich cleanup
 
 
 ```
@@ -80,6 +80,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 | `chapter` / `story` | Aliases of `write` — write finished chapters through the **write agent** (`.framework/agents/write/agent.md`), routing to the poetry or novel skill by form. |
 | `publish [<language>]` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/published/<bookname>/version<k>/`, copy the pipeline `book.json`, and assemble `version<k>/book.md`. After updating pipeline `progress.json`, it copies that progress snapshot into the version. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. With `<language>`, copies the translator segment instead (reserved). Writes to `workspaces/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
 | `preview [<language>]` | Assembles the same output structure as `publish` but promotes the available editor-stage segments (or legacy chapter-root drafts) into a versioned `workspaces/published/<bookname>/version<k>/` folder and assembles `version<k>/book.md`. It **skips the quality gate** and may publish incomplete editor-stage chapters. Useful for inspecting current reviewed-stage content without waiting for quality to pass. |
+| `cleanup [--enrich]` | Routes through `.framework/agents/cleanup/agent.md`. By default removes write/review output, history, and segment drafts while preserving enrichment; `--enrich` also removes enrichment state and segment creative profiles. |
 
 | `style` | Applies a transformer style to the latest writer-stage chapter versions, delegating to the enrich agent for the target chapter before falling back to chapter-root `chapter.md` when no writer-stage draft exists. Resolves `<style>` from `.framework/editor/poetry/styles/<style>/style.md`, defaults to `pijush`, and writes new writer-stage versions under `segments/1/writer/`. The enrich prerequisite may update the live draft and model after archiving; styling writes only a new writer version and does not promote output. |
 | `translate` | Translates the latest writer-stage chapter version from `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/writer/` into the requested language and writes the translated derivative to `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/translator/`. Does not modify the live draft or promote output. |
@@ -124,6 +125,7 @@ command has an `offline` execution route, the agent resolves the command from
 | `publish` | `.framework/agents/publish/agent.md` | — |
 | `preview` | `.framework/agents/publish/agent.md` | — |
 | `print` | `.framework/agents/print/agent.md` | — |
+| `cleanup` | `.framework/agents/cleanup/agent.md` | — |
 | `form` | (workflow-level reconcile) | — |
 | `config` | (workflow-level, `model.json`) | — |
 | `add ... filter` | (workflow-level) + `.framework/agents/filter/agent.md` | — |
@@ -132,7 +134,7 @@ command has an `offline` execution route, the agent resolves the command from
 | `options` / `help` | (workflow-level, read-only) | — |
 
 Offline-capable commands (resolve from `.framework/offline_registry.md`): `scaffold`,
-`publish`, `enrich`, and `write` — in `offline` mode every scope of these commands
+`publish`, `enrich`, `write`, and `cleanup` — in `offline` mode every scope of these commands
 resolves to Python CLI and runs after user confirmation.
 
 ## Poetry Lifecycle Contract

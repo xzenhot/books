@@ -1,11 +1,5 @@
 {
-  "chapter_index": 5,
-  "name": "5",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "ভোরের আলো",
-  "chapter_summary": "সীতাবনীর রাত কাটিয়ে প্রথম আলো ভাঙা দেওয়াল আর পুরোনো পাথরে ফেরে। ঝর্ণা রাতভর থামেনি; শ্যাওলা ভেজা পাথরের ওপর আলো প্রথমে নরম, তারপর স্পষ্ট হয়। কোনো সূর্যোদয়ের ঘোষণা নেই—আলো নিজের ছন্দে ফিরে আসে, আর পথিক তা দেখে, ধারণ করে না।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "সীতাবনীর রাত কাটিয়ে প্রথম আলো ভাঙা দেওয়াল আর পুরোনো পাথরে ফেরে। ঝর্ণা রাতভর থামেনি; শ্যাওলা ভেজা পাথরের ওপর আলো প্রথমে নরম, তারপর স্পষ্ট হয়। কোনো সূর্যোদয়ের ঘোষণা নেই—আলো নিজের ছন্দে ফিরে আসে, আর পথিক তা দেখে, ধারণ করে না।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "rilke",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\5\\chapter.json"
-  ],
-  "grounding_notes": "এই কবিতার আলো, পাথর, শ্যাওলা, ফার্ন-ঢাকা দেওয়াল ও ঝরনার অবিরাম জল গিস্ট ও কাহিনিতে ঘোষিত; ভোরের সময়-কাঠামো লেখকের নির্দেশিত, বিষয়বস্তু ঘোষিত দৃশ্য থেকেই নেওয়া।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "ভোরের আলো, পাথর ও ঝরনার প্রত্যাবর্তনকে সংযত, চিত্রময় দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "সীতাবনীর ভগ্ন মন্দিরের প্রাঙ্গণ ও ঝরনার পাশ",
-    "season": "(not in source)",
-    "route": "রাত থেকে ভোরের দিকে প্রাঙ্গণ জুড়ে আলোর বিস্তার; নির্দিষ্ট পথ নেই",
-    "texture": "প্রথম আলো, ভেজা শ্যাওলা, পুরোনো পাথরের ঠান্ডা ও ঝরনার স্পষ্ট শব্দ"
-  },
-  "movement": {
-    "through_line": "রাতের পর আলো ফেরা থেকে ঝর্ণা-শ্যাওলা-দেওয়ালে আলোর বিস্তার, শেষে ঘোষণাহীন ভোরের প্রত্যাবর্তন",
-    "pacing": "ধীর ও সংযত; আলোর ধাপে ধাপে বিস্তার",
-    "turn": "ভোরকে কোনো ঘটনা নয়, নিজের ছন্দে ফিরে আসা আলো হিসেবে দেখা",
-    "close": "সকাল কোনো দাবি না রেখে প্রতিদিন ফেরে—খোলা সমাপ্তি"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "ভোরের সুনির্দিষ্ট সময় বা বাস্তব আবহাওয়া এই বইয়ে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 5,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "প্রথম আলোর দিকে স্থির দৃষ্টি",
-        "নীরবতাকে ব্যাখ্যা না করে রাখা",
-        "ছোট দৃশ্য থেকে সংযত ভাবনা"
-      ],
-      "image_seed": "ভেজা শ্যাওলার ওপর পড়া প্রথম আলো।",
-      "volta": "ভোর কোনো ঘোষণা নয়, আলোর নিজস্ব প্রত্যাবর্তন।",
-      "sonic_texture": "ঝরনার অবিরাম জলধ্বনি ও ভোরের নীরবতা।",
-      "line_gesture": "সংযুক্ত ধীর বাক্য; আলোর বিস্তারের সঙ্গে সামান্য বিরতি",
-      "variety_note": "ফুলের তালিকা নয়, প্রথম আলোর নীরব বিস্তার; আগের কবিতার খোলা নীরবতা থেকে ভোরের দিকে এগোনো।"
-    },
-    "variety_note": "ফুলের তালিকা নয়, প্রথম আলোর নীরব বিস্তার; আগের কবিতার খোলা নীরবতা থেকে ভোরের দিকে এগোনো।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; ভোরকে স্পষ্ট বক্তৃতায় নয়, আলো ও নীরবতার দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "78e5763a5225f6f1ee4eeeb691f4cde197c372d7851b108d877a292d07666957",
-    "written_at": "2026-12-12T13:58:09.929966+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "59bb23b0a9c01ace3cb01ca6e5a725ba4fe0ee26223718fc79417900ced952c4",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "5",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 5
 }

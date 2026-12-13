@@ -1,11 +1,5 @@
 {
-  "chapter_index": 12,
-  "name": "12",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "ফিরে আসা",
-  "chapter_summary": "ঝরনা বারবার পৃথিবীর বুকে ফিরে আসে; শিকড়, প্রস্ফুটন, জল ও ক্ষয়ের মধ্য দিয়ে জীবন সর্বত্র ফিরে আসে। পথিক ছবি বা চিহ্ন না রেখে নীরবে ফেরে। অরণ্যের নবজাগরণ তার অপেক্ষায় থামে না।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "ঝরনা বারবার পৃথিবীর বুকে ফিরে আসে; শিকড়, প্রস্ফুটন, জল ও ক্ষয়ের মধ্য দিয়ে জীবন সর্বত্র ফিরে আসে। পথিক ছবি বা চিহ্ন না রেখে নীরবে ফেরে। অরণ্যের নবজাগরণ তার অপেক্ষায় থামে না।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "gibran",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\12\\chapter.json"
-  ],
-  "grounding_notes": "ঝরনার বারবার ফিরে আসা, শিকড়-প্রস্ফুটন-জল-ক্ষয়ের নবজাগরণ, পথিকের নীরব প্রস্থান ও চিহ্ন না-রাখা গিস্ট ও কাহিনিতে স্পষ্ট ঘোষিত; প্রত্যাবর্তন লেখকের নির্দেশিত সমাপ্তি-কাঠামো।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "ফিরে-আসা জল, প্রস্ফুটন ও ক্ষয়ের বৃত্তকে সংযত, দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "সীতাবনীর মন্দির, ঝরনা ও বনভূমির সমগ্র দৃশ্য",
-    "season": "(not in source)",
-    "route": "জল-শিকড়-ফুল-ক্ষয়ের চক্র ধরে পথিকের নীরব প্রস্থান",
-    "texture": "ফিরে-আসা জল, শিকড় ও শ্যাওলা, প্রস্ফুটন ও ক্ষয়, নীরব প্রস্থান"
-  },
-  "movement": {
-    "through_line": "জলের ফিরে আসা থেকে শিকড়-ফুল-ক্ষয়ের চক্র, শেষে চিহ্নহীন নীরব প্রস্থান",
-    "pacing": "ধীর, বৃত্তাকার; প্রতিটি ফেরায় সামান্য থামা",
-    "turn": "প্রস্থানকে হারানো নয়, ফিরে-আসা জীবনের অংশ হিসেবে দেখা",
-    "close": "অরণ্য দর্শকের অপেক্ষায় থামে না—বৃত্তাকার খোলা সমাপ্তি"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "প্রত্যাবর্তনের নির্দিষ্ট সময় বা স্থান-বিবরণ এই বইয়ে বিশদে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 3,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 5,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "জল-ফুল-ক্ষয়ের চক্র দেখা",
-        "প্রস্থানকে ব্যাখ্যা না করে রাখা",
-        "বৃত্তাকার সমাপ্তি বোঝানো"
-      ],
-      "image_seed": "পাথর ছুঁয়ে পৃথিবীর বুকে ফিরে আসা ঝরনার জল।",
-      "volta": "প্রস্থান হারানো নয়; ফিরে-আসা জীবনেরই অংশ।",
-      "sonic_texture": "ফিরে আসা, ফুল, ফেরা—ফ-ধ্বনির বৃত্তাকার প্রত্যাবর্তন।",
-      "line_gesture": "বৃত্তাকার ধীর বাক্য; প্রতিটি ফেরায় সামান্য বিরতি",
-      "variety_note": "এই শেষ কবিতাটি পুরো বইয়ের জল-ফুল-ক্ষয়ের চক্রকে বৃত্তে ফেরায়; আগের কবিতার স্থির শীত এখানে আবার চলতে শুরু করে।"
-    },
-    "variety_note": "এই শেষ কবিতাটি পুরো বইয়ের জল-ফুল-ক্ষয়ের চক্রকে বৃত্তে ফেরায়; আগের কবিতার স্থির শীত এখানে আবার চলতে শুরু করে।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; ফিরে-আসাকে স্পষ্ট বক্তৃতায় নয়, জল-ফুল-ক্ষয়ের বৃত্তে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "4599fde339ee4e912082afae3b114cf3c39eaddd9927ecb43b9d441ae189b4e5",
-    "written_at": "2026-12-12T14:07:49.308158+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "66529414951a8c56b25273b46f1591e94512a4ee92fb40d66f2e740f60cfc590",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:48+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "12",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 12
 }

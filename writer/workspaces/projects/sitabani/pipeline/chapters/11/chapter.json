@@ -1,11 +1,5 @@
 {
-  "chapter_index": 11,
-  "name": "11",
-  "word_target": 220,
-  "segment_count": 8,
   "chapter_title": "শীতের নীরবতা",
-  "chapter_summary": "শীতের গভীর নীরবতা প্রাঙ্গণকে ঢেকে রাখে; পাথর শ্যাওলার নিচে ঠান্ডা, ঝরনার জল তবু থামে না। পথিকের উপস্থিতি কোনো চিহ্ন রাখে না। নিস্তব্ধতা এখানে শূন্যতা নয়, জলের অবিরাম উপস্থিতি।",
-  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -72,101 +66,12 @@
       "further_references": []
     }
   ],
+  "word_target": 220,
+  "chapter_summary": "শীতের গভীর নীরবতা প্রাঙ্গণকে ঢেকে রাখে; পাথর শ্যাওলার নিচে ঠান্ডা, ঝরনার জল তবু থামে না। পথিকের উপস্থিতি কোনো চিহ্ন রাখে না। নিস্তব্ধতা এখানে শূন্যতা নয়, জলের অবিরাম উপস্থিতি।",
   "level": "chapter",
-  "state": "completed",
-  "stereotype": {
-    "signature": "yeats",
-    "style": "pijush"
-  },
-  "enrich": {
-    "active_filters": [
-      "research",
-      "genre",
-      "history",
-      "spatality",
-      "movement",
-      "correctness",
-      "quality"
-    ],
-    "status": "enriched"
-  },
-  "mastery_level": "Experienced",
-  "content_shape": "flat-poetic-prose",
-  "sources": [
-    "gist.md",
-    "storyline.md",
-    "chapters\\11\\chapter.json"
-  ],
-  "grounding_notes": "নীরবতা, পাথর, শ্যাওলা, ঝরনার অবিরাম জল ও চিহ্নহীন উপস্থিতি গিস্ট ও কাহিনিতে ঘোষিত; শীতের সময়-কাঠামো লেখকের নির্দেশিত।",
-  "genre": "দার্শনিক বাংলা প্রকৃতি-কবিতা",
-  "genre_rationale": "শীতের গভীর নীরবতা, ঠান্ডা পাথর ও অবিরাম জলকে স্থির, দার্শনিক দৃষ্টিতে ধরে।",
-  "history": {
-    "status": "no_historical_claims",
-    "corrections": [],
-    "flagged_uncertainties": []
-  },
-  "spatality": {
-    "place": "ভগ্ন মন্দিরের প্রাঙ্গণ ও ঝরনার পাশ",
-    "season": "শীত (গভীর নীরবতা)",
-    "route": "প্রাঙ্গণ জুড়ে স্থির নীরবতা; নির্দিষ্ট পথ নেই",
-    "texture": "ঘন নীরবতা, ঠান্ডা পাথর, ভেজা শ্যাওলা ও অবিরাম জলধ্বনি"
-  },
-  "movement": {
-    "through_line": "গভীর নীরবতা থেকে পাথর-জল-উপস্থিতির পর্যবেক্ষণ, শেষে চিহ্নহীন নীরবে থাকা",
-    "pacing": "খুব ধীর; শীতের স্থির ছন্দ",
-    "turn": "নিস্তব্ধতাকে শূন্যতা নয়, জলের অবিরাম পূর্ণতা হিসেবে দেখা",
-    "close": "পথিক চিহ্ন না রেখে নীরবে থাকে—খোলা নীরবতা"
-  },
-  "correctness": {
-    "status": "source-bounded",
-    "corrections": [],
-    "flagged_uncertainties": [
-      "শীতের নির্দিষ্ট সময় বা বাস্তব আবহাওয়া এই বইয়ে নির্দিষ্ট নেই; ঘোষিত চিত্রের মধ্যেই থাকুন।"
-    ]
-  },
-  "creative_enrichment": {
-    "poetic_parameters": {
-      "emotional_rawness": 2,
-      "grammatical_abstraction": 2,
-      "structural_rigidity": 4,
-      "rhythmic_urgency": 2,
-      "digital_simplicity": 6,
-      "movement": {
-        "name": "Stoicism",
-        "one_liner": "যুক্তি, নৈতিক সংযম ও অন্তর্চিন্তার মিতব্যয়ী শাসন।"
-      },
-      "writing_skills": [
-        "নীরবতাকে ব্যাখ্যা না করে রাখা",
-        "ঠান্ডা ও স্থিরতা ধরা",
-        "চিহ্নহীন উপস্থিতি বোঝানো"
-      ],
-      "image_seed": "শ্যাওলার নিচে ঠান্ডা থাকা পাথর।",
-      "volta": "নিস্তব্ধতা শূন্য নয়; জলের শব্দে তার পূর্ণতা।",
-      "sonic_texture": "ঘন নীরবতা ও ঝরনার ধীর জলধ্বনি।",
-      "line_gesture": "সংক্ষিপ্ত, স্থির বাক্য; শীতের নিস্তব্ধ ছন্দ",
-      "variety_note": "শরতের ঝরা-বীজ নয়, শীতের স্থির নীরবতা; আগের কবিতার পরিণতি এখানে স্থির হয়ে থাকে।"
-    },
-    "variety_note": "শরতের ঝরা-বীজ নয়, শীতের স্থির নীরবতা; আগের কবিতার পরিণতি এখানে স্থির হয়ে থাকে।",
-    "quality_guidance": "বিষয়নিষ্ঠ চিত্র, সংযত ভাবনা ও পুনরাবৃত্তি-বর্জন; শীতকে স্পষ্ট বক্তৃতায় নয়, নীরবতা-জলের দৃশ্যে রাখুন। কোনো বিষয়-সেট নির্দিষ্ট নেই; এটি চূড়ান্ত মান-পর্যালোচনা নয়।"
-  },
-  "draft": {
-    "sha256": "8ce0b4809d77ddc209fc4b1f5c15160213c322d95538aa1c3ccf3d0e62abdf2e",
-    "written_at": "2026-12-12T14:06:24.570811+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "8e003230475d8ea4b793c5ef6fd0034380b9802ad76611980617fcf13588217d",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:47+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "further_references": [],
+  "name": "11",
+  "state": "scaffolded",
+  "segment_count": 8,
+  "chapter_index": 11
 }

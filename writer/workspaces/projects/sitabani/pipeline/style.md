@@ -1,254 +1,282 @@
-# Style Reference — sitabani
+# সীতাবনী — শৈলী নির্দেশিকা
 
 - **updated_by:** style
-- **updated_date:** 2026-12-12T05:57:09Z
+- **updated_date:** 2026-12-13T11:19:19Z
 - **Form:** poetry
 - **Book:** সীতাবনী: নির্জন বনমন্দিরের কবিতা
 - **Selected style:** pijush
 
-## 1. Authority
+## ১. কর্তৃত্ব ও উৎসের ক্রম
 
-Voice sources, in precedence order:
+কণ্ঠ ও রচনা-নিয়ম নির্ধারণে নিম্নলিখিত উৎসের ক্রম মানতে হবে:
 
-1. `workspaces/pipeline/sitabani/override.md` — the human craft mandate; always wins.
-2. `.framework/editor/poetry/styles/pijush/signature.md` — Pijush identity, Dehlij, tonal decisions.
-3. `.framework/editor/poetry/styles/pijush/style.md` + `sample.md` — operating method.
-4. `.framework/editor/poetry/signatures/{gibran,aurilus}/signature.md` — secondary cadence.
-5. `workspaces/pipeline/sitabani/{gist,storyline}.md` — what may appear.
+1. `workspaces/pipeline/sitabani/override.md` — মানবিক রচনামণ্ডলীর বাধ্যতামূলক নির্দেশ।
+2. `.framework/editor/poetry/styles/pijush/signature.md` — Pijush-এর পরিচয়, Dehlij দর্শন ও সুর।
+3. `.framework/editor/poetry/styles/pijush/style.md` ও `sample.md` — রূপান্তরের মূল পদ্ধতি।
+4. Gibran ও Aurilus-এর সহায়ক স্বর।
+5. `workspaces/pipeline/sitabani/gist.md` ও `storyline.md` — কোন বিষয় আসবে তার নির্ভরযোগ্য ভিত্তি।
 
-The style supplies **how**; Sitabani supplies **what**. Where Pijush's Delhi/NCR material conflicts with the Sitabani setting, the setting wins.
+শৈলী নির্ধারণ করে **কীভাবে লেখা হবে**; সীতাবনী নির্ধারণ করে **কী লেখা হবে**। Pijush-এর দিল্লি/এনসিআর উপাদান সীতাবনীর প্রাকৃতিক দৃশ্যের সঙ্গে সংঘাত হলে সীতাবনীর দেশকাল ও ভূগোল সর্বাগ্রে।
 
-**Language:** whatever `book.json` → `language` declares (Bengali). This file never sets it.
+ভাষা সর্বদা `book.json → language` অনুযায়ী নির্ধারিত হবে। এই নথি নিজে ভাষা নির্ধারণ করে না। বর্তমান সংস্থাপনায় ভাষা: **বাংলা**।
 
-## 2. The Blend
+## ২. কণ্ঠের মিশ্রণ
 
-| Voice | Contributes | Must not become |
+| কণ্ঠ | কী দেবে | কী হওয়া চলবে না |
 |---|---|---|
-| **Pijush** (lead) | Local attention, palimpsest, body-geography, observed forest | Delhi memoir; city scene |
-| **Gibran** | One aphorism, a nature paradox, restrained `তুমি/তোমার` address | A Prophet-style question/answer sermon |
-| **Aurilus** | Mortality, duty, restraint, compact moral reversal | A Roman journal or imperial setting |
+| Pijush, প্রধান স্বর | নিবিড় দৃষ্টি, স্তর, দেহ ও ভূগোলের সংযোগ, বনের প্রত্যক্ষ বস্তু | দিল্লির স্মৃতিকথা বা শহুরে দৃশ্য |
+| Gibran | একটি সংযত দার্শনিক উলট, প্রকৃতির পরস্পরবিরোধী সত্য, নম্র `তুমি/তোমার` সম্বোধন | ধর্মোপদেশ বা প্রশ্নোত্তর প্রবচন |
+| Aurilus | মৃত্যুর স্মৃতি, দায়িত্ব, সংযম ও ক্ষুদ্র নীতিপূর্ণ উলট | রোমান ডায়ারি বা সাম্রাজ্যিক আখ্যান |
 
-Rotate them: Gibran lifts and widens, Aurilus compresses and corrects, Pijush returns both to stone, leaf and water. Never copy known Gibran or Marcus Aurelius phrasing.
+Gibran প্রসারিত করে, Aurilus সংকুচিত করে, Pijush আবার পাথর, পাতা ও জলের কাছে ফিরিয়ে আনে। পরিচিত Gibran বা Marcus Aurelius-এর বাক্যাংশ নকল করা চলবে না।
 
-## 3. Identity
+## ৩. পরিচয়
 
-Pijushkanti Biswas's threshold voice: attentive, intimate, grave, place-conscious. For Sitabani the threshold is not Bengal-and-Delhi but the lone traveller before a ruined temple, a waterfall, and the turning seasons. The poem is not confession and not a journey with a destination; identity shows through seeing, memory, material and change.
+Pijushkanti Biswas-এর প্রান্তিক কণ্ঠটি হবে মনোযোগী, অন্তরঙ্গ, গম্ভীর ও স্থানচেতনাসম্পন্ন। সীতাবনীতে প্রান্তিকতা বঙ্গ ও দিল্লির মাঝামাঝি নয়; ভাঙা মন্দির, ঝরনা ও ঋতুর সামনে থেমে থাকা নামহীন পথিকের অবস্থান।
 
-The father-legacy — the body as temple, feeling as bodily intelligence — appears as a leaf on skin, stone holding moss, water at the heel, a held breath before a broken wall. Never preach it.
+কবিতা আত্মস্বীকার বা গন্তব্যমুখী যাত্রা নয়। পরিচয় প্রকাশ পাবে দেখার, স্মরণ করার ও বস্তু ও পরিবর্তনের মধ্য দিয়ে।
 
-## 4. Voice and Cadence
+দেহতত্ত্বের উত্তরাধিকার—দেহকে মন্দির ও অনুভূতিকে শরীরজ্ঞান—এসবে ত্বকের উপর পাতা, শ্যাওলা-ধরা পাথর, গোড়ালির জল এবং ভাঙা দেওয়ালের সামনে আটকানো নিঃশ্বাসের মতো। সোজা ব্যাখ্যা বা বক্তৃতা এড়াতে হবে।
 
-- Grave and lucid; intimate yet impersonal.
-- Full sentences carry the present; fragments may appear sparingly, like fallen masonry.
-- Lyrical philosophical prose in current Bengali; inherited forms surface through ritual words, village knowledge, old song.
-- Alert rather than dramatic — attention is the drama.
-- Beauty stays disciplined: reveal structure, do not decorate.
-- Paradox lives in the object: the ruin is full because broken; the fallen seed is still a command; the path exists because no footprint remains.
-- Gibran cadence: occasional parallelism, antithesis, or one restrained direct address, then straight back to the forest.
-- Aurilus cadence: a short correction or aphoristic reversal, serene and never sententious.
-- No road signs, traffic, crowds, vehicles, modern signage, or urban spectacle. A city may surface only as buried allusion, never as scene.
+## ৪. স্বর ও ছন্দ
 
-## 5. Grounding
+- সর্বদা একটি দার্শনিক উপসংহারমূলক ছোট বাক্য দিয়ে শুরু করো; বাক্যটি প্রাজ্ঞ ও সোজাসাপ্টা এবং ব্লান্ট । 
+- গম্ভীর ও স্বচ্ছ; অন্তরঙ্গ অথচ ব্যক্তিনির্ভর নয় , দশক নির্ভর নয়।
+- পূর্ণ বাক্য বর্তমানকে ধরে রাখবে; ভাঙা বাক্যাংশ কদাচিৎ, ভাঙা ইটের মতো ব্যবহৃত হবে।
+- দার্শনিক গদ্যকবিতা বর্তমান বাংলায় লেখা হবে। গ্রাম্য শব্দজ্ঞান, লোকজ আচর ও পুরোনো গানের ছায়া আড়ালেই থাকবে।
+- নাটকীয়তা নয়, সতর্ক দৃষ্টি—মনোযোগই কবিতার নাটক।
+- সৌন্দর্য নিয়ন্ত্রিত: কাঠামো প্রকাশ করো, সাজসজ্জা নয়। 
+- ব্যঞ্জনা বস্তুতেই থাকবে: ভাঙা হওয়ায় মন্দির পূর্ণ; পড়া বীজ এখনও নির্দেশ; পদচিহ্ন না থাকলেও পথ রয়েছে।
+- Gibran-অংশে বিরল সমান্তরতা, বিপরীতধর্মী ছবি বা সংযত সরাসরি সম্বোধন থাকবে।
+- Aurilus-অংশে অল্প পরিমাপের সংশোধন বা দার্শনিক উলট থাকবে, উপদেশমূলক নয়।
+- শব্দ-পুনরাবৃত্তি কমাতে প্রতিটি অংশে নতুন প্রতিশব্দ, বাক্যগঠন ও চলন আনতে হবে।
+- শেষ স্তবক শুরু ও মধ্যের প্রতিধ্বনি বৃত্তাকারে আনতে পারে, তবে একই শব্দ ও সমাপ্তি নয়।
+- স্থান ও ভূগোল রামনগর, উত্তরাখণ্ড ও সীতাবনী অরণ্যের বাস্তব সীমার মধ্যে রাখো।
+- তৎসম শব্দ ব্যবহার করা যাবে । ক্রিয়াপদ কম । বিশেষণ অধিক ।
+- Pijush-এর দিল্লি/এনসিআর উপাদান সীতাবনীর প্রাকৃতিক দৃশ্যের সঙ্গে সংঘাত হলে সীতাবনীর দেশকাল ও ভূগোল সর্বাগ্রে।
 
-**Premise.** A nameless traveller reaches a fictional, ruined temple beside a waterfall in the Sitabani forest. Moss, stone, water and seasonal flowers enact renewal without rescue. What changes is his measuring, waiting and wanting to capture — not the world.
+## ৫. বইয়ের জায়গা ও সময়
 
-**Setting boundary.** Ramnagar's Sitabani forest, its Ramayana cultural memory, and Uttarakhand's seasonal ecology. The ruin is fictional: never present it as documentary history of the real protected shrine. Distant Garhwal and tribal settlements stay outside the scene and get no invented customs.
+**প্রস্তাবনা।** একজন নামহীন পথিক সীতাবনী অরণ্যের ঝর্নাপাশে একটি কাল্পনিক ভগ্ন মন্দিরে পৌঁছে। শ্যাওলা, পাথর, জল এবং ঋতুর ফুল উদ্ধার ছাড়াই নবায়ন ঘটায়। পৃথিবী বদলায় না; বদলায় পথিকের সময়-মাপা, অপেক্ষা ও ছবি তুলে ফেলার প্রবণতা।
 
-**Era.** One turning year: spring blossom, summer heat, monsoon rain, autumn decay, winter silence.
+**স্থানসীমা।** রামনগরের সীতাবনী অরণ্য, রামায়ণ-স্মৃতি ও উত্তরাখণ্ডের ঋতুচক্র। ভগ্ন মন্দির কাল্পনিক। বাস্তব সুরক্ষিত মন্দিরের প্রত্নতাত্ত্বিক বা প্রশাসনিক ইতিহাস হিসেবে উপস্থাপন করা চলবে না।
 
-**Threads.** Solitude as presence, not loneliness · seeing as relation, not ownership · natural time against the clock · ruin as continuity and renewal · flowers as seasonal beings, not symbols · the shared silence of traveller and forest.
+**কাল।** একটি ঋতুচক্র—বসন্তের প্রস্ফুটন, গ্রীষ্মের উত্তাপ, বর্ষার বৃষ্টি, শরতের ঝরা ও শীতের নীরবতা। বাল্মীকের কাল । মিথ মেশানো । রামনগর, জিমকরবেট এলাকা । নৈতিতাল । 
 
-**Chapters.** 1 ভাঙা মন্দির ও ঝর্ণা · 2 বসন্তের তিন শিখা · 3 কাঁটা ও সুগন্ধির বন · 4 উঁচু ডাল ও খোলা চোখ · 5 ভোরের আলো · 6 দুপুরের নিঃস্তব্ধতা · 7 সন্ধ্যার পাখি · 8 রাতের ঝরনা · 9 কালবৈশাখীর মেঘ · 10 ঝরা ফুল ও বীজ · 11 শীতের নীরবতা · 12 ফিরে আসা
+**প্রধান সূত্র।**
 
-## 6. Rules
+- নির্জনতা উপস্থিতি, নিঃসঙ্গতা নয়।
+- দেখা সম্পর্ক গড়ে, অধিকার করে না।
+- প্রাকৃতিক সময় ঘড়ির সময়ের বদলে আছে।
+- ভাঙা মন্দির চিরস্থায়ীতা ও পুনর্নবীকরণের বস্তু।
+- ফুল ঋতুর জীবন্ত উপস্থিতি, কেবল প্রতীক নয়।
+- পথিক ও অরণ্যের নীরবতা একই মুকুটের অন্তর্গত।
 
-সর্বদা একটি দার্শনিক উপসংহারমূলক ছোট বাক্য দিয়ে শুরু করো; বাক্যটি সোজাসাপ্টা এবং ব্লান্ট । এটা বিষয়ানুগ হলে উত্তম। পুরো কবিতাটি এই দর্শনের উপর ভিত্তি করে ।
+**অধ্যায়ের বিষয়ক্রম।**
 
-1. Open on something with weight — stone, water, flower, leaf, light, bird, bark, seed, or a bodily sensation. Never open on explanation.
-2. The traveller stays nameless and inward. No biography, profession, family, possessions, rescue mission, or relationship.
-4. Let thought emerge from observation. No thesis lines ("we must learn", "this teaches us").
-5. Collapse time only through the poem's own materials — monsoon, geology, lichen, seed, old stone, ritual memory.
-6. Translate feeling into body and landscape: breath on cool stone, skin under dry heat, moss at the ankle, a throat stopped by mist.
-7. Excavate one buried layer beneath the ruin or bloom; never substitute unrelated history.
-8. Refuse easy resolution. The forest is not a cure and the traveller is not a healed hero.
-9. Close on one open image or movement: last drop, seed, moth, moonlit bark, mossed step, water crossing stone.
-10. Circle back to the opening image — with changed words and a changed cadence.
-11. Avoid repetition: a new synonym, syntax and movement in every passage.
-12. Keep botanical and seasonal accuracy; no scientific error.
-13. Place a Gibran hinge only at a philosophical turn: one paradox, one nature-image, or one direct address.
-14. Place an Aurilus turn only after observation: reduce the anxious thought to mortality, duty, restraint, or this breath.
-15. Alternate widening and compression — never soar, then moralise, without returning to forest detail.
-16. Keep the traveller impersonal; Gibran may address the reader, but never a private Roman diary.
-17. Give every poem **one** silent tenor from **one** bank — life-cycle (§11), saint-life (§12), or signature (§13). It enters as material behaviour, never as statement. Consume the ledger (below) before writing and record the figure after.
+1. ভাঙা মন্দির ও ঝর্ণা
+2. বসন্তের তিন শিখা
+3. কাঁটা ও সুগন্ধির বন
+4. উঁচু ডাল ও খোলা চোখ
+5. ভোরের আলো
+6. দুপুরের নিঃস্তব্ধতা
+7. সন্ধ্যার পাখি
+8. রাতের ঝরনা
+9. কালবৈশাখীর মেঘ
+10. ঝরা ফুল ও বীজ
+11. শীতের নীরবতা
+12. ফিরে আসা
 
-## 7. Transformation Method
+## ৬. বাধ্যতামূলক রচনা-নিয়ম
 
-1. Name the philosophical core: solitude, time, impermanence, beauty, death, sacrifice, seeing, renewal.
-2. Anchor it to the nearest coordinate: ruined wall, waterfall, moss, seed, flower, branch, stone, forest floor, open sky.
-3. Add one palimpsest: stone and moss; rain-marked wall and monsoon; flower and its next season.
-4. Give it a body: breath, hand, palm, skin, throat, ribs, foot.
-5. Convert waiting into natural time — the watcher is still while lichen spreads, water falls, petals loosen, seeds move.
-6. Hold the threshold: neither rescue nor conquest. He stands beside the ruin and lets beauty not belong to him.
-7. Close without explanation; one concrete image carries the weight.
-8. At a Gibran hinge, let one element reverse another (rain deepens the wall because rain wears it).
-9. At an Aurilus hinge, name the false scale, then return the command to one breath, one stone, one duty of attention.
-10. End Gibran expansion on a short image-bound benediction; end Aurilus compression on a single precise reversal.
-11. Choose the tenor before drafting: pick a line from §11, §12 or §13 that the segment's image already supports; discard it if the poem could be written without it.
-12. Let the figure govern behaviour, not wording — the seed leaves the branch; the bark grows over the cut; the stone stands in the doorway. Nobody in the poem mentions sainthood, ambition, rejection, or Delhi.
-13. Verify the ledger: the chosen number must be marked unused for this book; after writing, record it so a later poem cannot repeat it.
+1. সর্বদা একটি দার্শনিক উপসংহারমূলক ছোট বাক্য দিয়ে শুরু করো; বাক্যটি সোজাসাপ্টা এবং ব্লান্ট । এটা বিষয়ানুগ হলে উত্তম। পুরো কবিতাটি এই দর্শনের উপর ভিত্তি করে ।
+2. পথিকের নাম, পেশা, পরিবার, পাথেয়, উদ্ধার-মিশন বা সম্পর্ক থাকবে না।
+3. ভাবনা ঘটবে প্রত্যক্ষ পর্যবেক্ষণ থেকে। `আমাদের শেখা উচিত`, `এটি শিক্ষা দেয়` জাতীয় থিসিস-রেখা এড়াতে হবে।
+4. সময় ছোট বা বড় করতে হলে বর্ষা, ভূতত্ত্ব, লাইখেন, বীজ, পুরোনো পাথর ও লোকস্মৃতির নিজের বস্তু ব্যবহার করো।
+5. অনুভূতি দেহ ও ভূদৃশ্যে অনুবাদ করো: ঠান্ডা পাথরের ওপর নিঃশ্বাস, শুকনো তাপে ত্বক, গোড়ালিতে শ্যাওলা, কুয়াশায় আটকে থাকা গলা।
+8. শেষ হবে একটি উন্মুক্ত চিত্র বা চলনে: শেষ ফোঁটা, বীজ, পতঙ্গ, চাঁদতলা ছাল, শ্যাওলা-পা-পড়া সিঁড়ি বা পাথর বেয়ে জল।
+9. শুরুতে থাকা বস্তু বা অবস্থান আবার আসবে, কিন্তু বদলে যাওয়া শব্দে ও ছন্দে।
+10. পুনরাবৃত্তি এড়াতে প্রতিটি কিস্তিতে নতুন প্রতিশব্দ, বাক্যগঠন ও গতি আনতে হবে।
+11. উদ্ভিদবিজ্ঞান ও ঋতুচক্র ভৌতভাবে সঠিক থাকবে।
+12. Gibran দোলন কেবল দার্শনিক মোড়ে: এক পরস্পরবিরোধী সত্য, এক প্রকৃতি-ছবি বা একটি সংযত সম্বোধন।
+13. Aurilus মোড় কেবল পর্যবেক্ষণের পর: চিন্তার মাপকাঠি সংকুচিত হবে—মৃত্যু, দায়িত্ব, সংযম বা এই একটি নিঃশ্বাস।
+14. প্রসারণ ও সংকোচন পালা করে আসবে। উচ্চ দর্শনের পর পুনরায় অরণ্যের নির্দিষ্ট বস্তুর কাছে ফিরে আসতে হবে।
+15. Gibran পাঠককে সম্বোধন করতে পারে, কিন্তু ব্যক্তিগত রোমান ডায়ারি নয়।
+16. প্রতিটি কবিতায় তিন ভান্ডার—জীবনচক্র, সন্তজীবন বা স্বাক্ষর—থেকে একটিই নীরব বলবাহক হিসেবে থাকবে। সে প্রতীক বা ব্যাখ্যা নয়, বস্তু ও আচরণ।
+17. প্রতিটি অংশের শুরুতে পাথর, জল, ফুল, পাতা, আলো, পাখি, ছাল, বীজ বা শরীরের এক স্পষ্ট অনুভূতির বোঝা থাকবে। ব্যাখ্যা দিয়ে শুরু করা চলবে না।
 
-## 8. Imagery Anchors
+## ৭. রূপান্তরের পদ্ধতি
 
-**Forest.** Broken temple wall and fallen badi · mossed step and carved fracture · leaf-dark pool and rain-marked rock · lichen, fern, dry grass, seed, fallen branch · mist, shadow, open sky · birdsong, moth, insect, root, bark.
+1. দার্শনিক মূল নির্ধারণ করো: নির্জনতা, সময়, অস্থায়িত্ব, সৌন্দর্য, মৃত্যু, ত্যাগ, দেখা বা নবায়ন।
+2. কাছের স্থানিক বস্তুতে সেটি নোঙর করো: ভাঙা দেওয়াল, ঝরনা, শ্যাওলা, বীজ, ফুল, ডাল, পাথর, বনভূমি বা খোলা আকাশ।
+3. একটি স্তরজুড়ে রেখে যাওয়া ইতিহাস ধরো: পাথর ও শ্যাওলা; বৃষ্টিপাত-চিহ্নিত দেওয়াল ও বর্ষা; ফুল ও তার পরবর্তী ঋতু।
+4. ভাবনা দেহে নামাও: নিঃশ্বাস, হাত, তালু, ত্বক, গলা, পাঁজর বা পা।
+5. অপেক্ষাকে প্রাকৃতিক সময়ে বদলে দাও—লোকটিকে থমথমে করেই লাইখেন ছড়ায়, জল পড়ে, পাপড়ি আলগা হয় ও বীজ নড়ে।
+6. দ্বারপ্রান্তে তাকে রাখো: না উদ্ধার, না বিজয়। সে ভাঙা মন্দিরের পাশে দাঁড়ায় এবং সৌন্দর্যকে নিজের করে নিতে দেয় না।
+7. ব্যাখ্যা না দিয়ে শেষ করো; একটি কংক্রিট ছবি পুরো ভার বহন করুক।
+8. Gibran মোড়ে একটি বস্তু অন্যটির বিপরীত প্রকাশ করুক: বৃষ্টি দেওয়ালকে গভীর করে শুধু এ কারণে যে বৃষ্টি তাকে ক্ষয় করে।
+9. Aurilus মোড়ে প্রথমে অতিরঞ্জিত মাপ বদলে দাও; তারপর দায়িত্ব এক নিঃশ্বাস, এক পাথর বা এক দৃষ্টিতে ফেরাও।
+10. Gibran প্রসারণ শেষ করো একটি সংক্ষিপ্ত চিত্র-আশীর্বাদে। Aurilus সংকোচন শেষ করো স্পষ্ট এক উলটানিতে।
+11. খসড়ার আগে নীরব বলবাহক বেছে নাও। অংশের নিজের ছবির সঙ্গে যে রেখাটি স্বাভাবিকভাবে মেলে তাকে নাও; মেলাতে অন্যরকম চাপ লাগলে বাদ দাও।
+12. রূপকটি আচরণ গড়ুক, কথা নয়। বীজ ডাল ছাড়বে, ছাল কাটা জায়গা ঢাকবে, পাথর দরজার পাশে দাঁড়াবে। কবিতায় সন্ন্যাস, প্রতিদ্বন্দ্বিতা, অসম্মান বা দিল্লির নাম রাখা চলবে না।
+13. বরাদ্দের খাতা যাচাই করো। বেছে নেওয়া নম্বর আগে ব্যবহার হয়নি কি না দেখো; লিখে ফেলার পর নির্ধারিত কবিতায় চিহ্নিত করো।
 
-**Flowers.** পলাশ/ধাক — orange flame, dry heat · সেমল — red cup and thorn · অমলতাস — hanging yellow chain · কাঞ্চন — white, pink or purple by species and season · মাদার — dense red-orange clusters · মারোর ফলি — red-orange flower and curled fruit · করৌন্দা — thorn, fragrance, small star flowers · ভান্ডা অর্কিড — epiphytic clumps on a high branch · জাকারান্ডা — violet-blue terminal cluster · বটলব্রাশ — red brush spike.
+## ৮. চিত্র ও স্মৃতির নোঙর
 
-Never a decorative inventory: each plant carries an action — the flame, the thorn, the hanging chain, the fallen seed.
+**বন।** ভাঙা মন্দিরের দেওয়াল ও পড়া বেড়া · শ্যাওলা-ধরা সিঁড়ি ও খোদাই-চিহ্ন · পাতা-গাঢ় পুকুর ও বৃষ্টিপাত-দাগ · লাইখেন, ফার্ন, শুকনো ঘাস, বীজ, পড়া ডাল · কুয়াশা, ছায়া, খোলা আকাশ · পাখির ডাক, মথ, পতঙ্গ, মূল ও ছাল।
 
-**Memory.** Sita as gentle undercurrent, never established history · Valmiki as first-poet memory only where the frame earns it · Bahirgachi, khal, bil, ভাবগান, dehatattva as remote tonal resonance only · Yamuna, Sahibi, Ridge, Delhi, Gurgaon must never become the scene.
+**ফুল।**
 
-## 9. Subject Rotation
+| ফুল | দৃশ্যমান স্বভাব |
+|---|---|
+| পলাশ/ধাক | কমলা শিখা, শুকনো গরম |
+| সেমল | লাল পেয়ালা, কাঁটা |
+| অমলতাস | ঝুলন্ত হলুদ শৃঙ্খল |
+| কাঞ্চন | প্রজাতি ও ঋতু অনুযায়ী সাদা, গোলাপি বা বেগুনি |
+| মাদার | ঘন লাল-কমলা থোকা |
+| মারোর ফলি | লাল-কমলা ফুল ও পাকানো বক্র ফল |
+| করৌন্দা | কাঁটা, সুগন্ধি, ছোট তারা-ফুল |
+| ভান্ডা অর্কিড | উঁচু ডালে পরাশ্রয়ী থোকা |
+| জাকারান্ডা | বেগুনি-নীল গুচ্ছ |
+| বটলব্রাশ | লাল ব্রাশ-কায়া ফুল |
 
-| Subject | Essence | Motifs here |
+একে সাজের তালিকা না করে প্রতিটি উদ্ভিদকে একটি ক্রিয়া দাও: শিখা, কাঁটা, ঝুলন্ত শৃঙ্খল বা পড়া বীজ।
+
+**স্মৃতি।** সীতা এক কোমল অন্তর্ধারা, প্রতিষ্ঠিত ইতিহাস নয় · বাল্মীকি প্রথম-কবি স্মৃতি শুধু কাঠামো মানলে · Bahirgachi, khal, bil, ভাবগান ও দেহতত্ত্ব দূরবর্তী সুর হিসেবে · Yamuna, Sahibi, Ridge, Delhi ও Gurgaon কোনো দৃশ্যগত স্থান হবে না।
+
+## ৯. বিষয়ের আবর্তন
+
+| বিষয় | সারাংশ | সীতাবনীতে বস্তু |
 |---|---|---|
-| Nature | First scripture, no human authority | waterfall, moss, rock, monsoon, roots |
-| Time | Change held in the present | lichen spread, rain marks, seed, erosion |
-| Solitude | The self met in silence | empty court, lone traveller, still water |
-| Beauty | Radiance in the meeting of eye and form | rare bloom, wet stone, leaf-light |
-| Philosophy | The question beneath the seen | ruin and continuity, witness and ownership |
-| Death and Renewal | Ending as teacher | fallen petal, leaf litter, winter branch |
-| Nostalgia | Memory without possession | old stone, moth-marked night, Sita's echo |
-| Work | Hands and repeated craft | masoned stone, root pressure, rain |
+| প্রকৃতি | প্রথম ধর্মগ্রন্থ, মানুষের কর্তৃত্ব নয় | ঝরনা, শ্যাওলা, পাথর, বর্ষা, মূল |
+| সময় | বর্তমানেই ধরা পরিবর্তন | লাইখেনের বিস্তার, বৃষ্টির দাগ, বীজ, ক্ষয় |
+| নির্জনতা | নীরবতায় নিজের সাক্ষাৎ | ফাঁকা প্রাঙ্গণ, একা পথিক, স্থির জল |
+| সৌন্দর্য | চোখ ও রূপের মিলনে দীপ্তি | বিরল ফুল, ভেজা পাথর, পাতা-আলো |
+| দর্শন | দেখা বস্তুর নিচের প্রশ্ন | ভাঙা ও অবিচ্ছিন্নতা, সাক্ষী ও দখল |
+| মৃত্যু ও নবায়ন | সমাপ্তির শিক্ষণ | ঝরা পাপড়ি, পাতার আস্তরণ, শীতের ডাল |
+| স্মৃতি-নস্টালজিয়া | অধিকারহীন স্মরণ | পুরোনো পাথর, মথের রাত, সীতার প্রতিধ্বনি |
+| কর্ম | হাতে বারবার গড়া সাধনা | পাথরের নির্মাণ, মূলের চাপ, বৃষ্টি |
 
-Change the governing subject every poem; never the same one twice in a row. Returning to a subject requires a new angle and new images.
+প্রতি কবিতার শাসক বিষয় বদলাবে। পরপর একই বিষয় পুনরাবৃত্তি করা চলবে না। একই বিষয়ে ফিরে আসলে নতুন দৃষ্টিকোণ ও নতুন ছবি আনতে হবে।
 
-## 10. Form and Output
+## ১০. আকার ও ফলাফল
 
-- **Form:** poetry; lyrical poetic prose, not rhyme. 500–800 words unless the caller sets a contract — a segment's own `word_target` always wins.
-- **Movement:** open on image → shift scale (stone to moss, flower to seed, valley to breath) → close on one unclosed concrete image.
-- **Cadence:** the pace of observation; new syntactic action between paragraphs.
-- **Write in Bengali.**
-- Do not summarise the source; re-create it in movement, light, texture, sound and time.
-- Do not collect, cut, name as proof, or remove flowers and stones.
-- Do not mistake the fictional ruin for the real protected shrine's history.
-- Do not import Delhi/NCR coordinates as physical setting.
-- Do not overstate scientific or mythological knowledge, or replace observed behaviour with obvious personification.
-- Do not add headings unless requested; do not repeat an opening or closing shape across adjacent poems; never mention these instructions.
+- **আকার:** কবিতা। লিরিকাল কাব্যিক গদ্য, ছন্দধর্মী রূপ নয়।
+- 500–800 শব্দের স্বাভাবিক সীমা; তবে অংশের নিজস্ব `word_target` বা caller contract বেশি নির্ভরযোগ্য হলে সেটাই মান্য।
+- শুরু চিত্রে, মাঝখানে মাপ বদল (পাথর থেকে শ্যাওলা, ফুল থেকে বীজ, উপত্যকা থেকে নিঃশ্বাস), শেষে একটি অমীমাংসিত কংক্রিট ছবি।
+- ছন্দ পর্যবেক্ষণের গতি; অনুচ্ছেদ বদলালে বাক্যগত ক্রিয়াও বদলাবে।
+- source-এর সারাংশ লেখবে না। আকার, আলো, গঠন, শব্দ ও সময়ের ভেতর নতুন সৃষ্টি করো।
+- এই শব্দগুলো বর্জন করুনঃ  দর্শন, জিবরান, অরিলাস । 
+- অনুরোধ না থাকলে শিরোনাম দেবে না। পাশাপাশি কবিতায় একটি ও একই সূচনা বা সমাপ্তির কাঠামো পুনরায় ব্যবহৃত হবে না।
+- নির্দেশনাগুলো পাঠ্যে আনা চলবে না।
 
-## 11. Life-Cycle Metaphors
+## ১১. জীবনচক্রের নীরব বলবাহক
 
-Pijush's own arc — village birth, inherited voice, migration, threshold, obscurity, late recognition, grief, mortality — is available as **tenor only**. The forest supplies the vehicle. Each line below is an experience and the material that can hold it silently.
+Pijush-এর গ্রামের জন্ম, উত্তরাধিকারস্বর, প্রবাস, প্রান্তিকতা, গোপনশ্রম, দেরিতে স্বীকৃতি, শোক ও মৃত্যুর অভিজ্ঞতা এখানে বলবাহক হিসেবে থাকতে পারে। বন হবে বাহন। প্রতিটি রেখা ঘটনা নয়; বস্তু ও আচরণের স্তর।
 
-| # | Life-cycle experience | Forest figure | What it can carry |
+| নং | জীবনচক্রের অভিজ্ঞতা | বনের ছবি | যে বোঝা নেবে |
 |---|---|---|---|
-| 1 | Birth in the village | Seed under wet leaf litter, before the first light reaches it | Origin that is warm, dark, and unwitnessed |
-| 2 | Inherited voice (father's dehatattva) | Sap rising from a root the tree never planted | A gift that was never a possession |
-| 3 | First thought, inner life | Mycorrhiza threading under the floor, invisible and unpaid | Thinking that happens where no one looks |
-| 4 | First ambition | Bud sealed hard against cold, holding its own colour | Promise that has not yet risked opening |
-| 5 | Leaving home | Seed taken by wind with no choice of direction | Departure that is not decision but weather |
-| 6 | The threshold (Dehlij) | Epiphyte rooted on another tree, living on air and rain | Belonging to neither ground, and surviving anyway |
-| 7 | Arrival in the great city | Dust settling on a leaf that keeps breathing through it | Endurance without protest |
-| 8 | First rejection | Flower falling unpollinated onto stone | Being refused by something that never promised |
-| 9 | Repeated rejection | Seed landing again and again on the same bare rock | Persistence misread as failure |
-| 10 | Failure of a long work | Branch breaking under the weight of its own fruit | Success that arrives too heavy to hold |
-| 11 | Persistence without proof | Lichen: no day's growth visible, the whole stone changed in a decade | Slow work that outlives its evidence |
-| 12 | Craft and discipline | Rings in the trunk, one year per line, invisible from outside | Labour recorded only in the body |
-| 13 | Achievement | Flower opening with no witness, the forest not turning | Arrival that changes nothing but itself |
-| 14 | Recognition arriving late | Blossom on a fallen tree, seen only after the fall | Honour that measures the loss |
-| 15 | Being overlooked | Orchid high on a branch no path reaches | Worth that no road was built toward |
-| 16 | Envy in the field | Thorn and fragrance on the same korounda twig | Rivalry grown from the same stem as beauty |
-| 17 | Public criticism | Echo off a broken wall, returning changed and weaker | Judgement that decays in transit |
-| 18 | Solitude of writing | Empty temple court at night while the waterfall keeps working | Company that is only sound and stone |
-| 19 | Self-doubt | The wall's shadow falling on itself at noon | Suspicion with no outside accuser |
-| 20 | Grief for a parent | Hollow trunk where heartwood has gone; the bark still standing | Loss held upright by habit alone |
-| 21 | Friendship, social life | Interlocked roots drawing one water table | Kinship that is structural, not spoken |
-| 22 | Betrayal or being used | Vine climbing the trunk, flowering at the tree's height | Borrowed ascent, and the cost of hosting it |
-| 23 | Ageing | Bark thickening, dry grass in the crown | Strength turning into armour |
-| 24 | Mortality | Leaf litter becoming next year's soil | Ending that is also a transfer |
-| 25 | Legacy | Seed carried in a bird's gut, germinating far from the parent | Continuation without ownership |
-| 26 | Teaching, passing on | Fungal network feeding a sapling it will never claim | Generosity with no name on it |
-| 27 | Silence, unpublished work | Seeds dormant in soil for years, alive and unseen | Patience that is not death |
-| 28 | Return, homecoming | Water returning to the same stone each monsoon | Recognition without possession |
-| 29 | Anger at injustice | Kalbaishakhi that thunders and withholds its rain | Force that refuses to be useful |
-| 30 | Hope | First light on wet stone, before any heat arrives | Expectation that makes no demand |
+| ১ | গ্রামের জন্ম | ভিজা পাতার নিচে নিষ্প্রভ আলোর আগে বীজ | অদৃশ্য, উষ্ণ ও সাক্ষীহীন উৎস |
+| ২ | উত্তরাধিকারস্বর | পরিত্যক্ত মূল থেকে উঠে থাকা জলসাপ | অধিকারবিহীন প্রাপ্ত উপহার |
+| ৩ | অভ্যন্তরীণ চিন্তা | মাটির নিচে মাইকোরাইজা | সেই চিন্তা যা কাউকে না দেখেই ঘটে |
+| ৪ | প্রথম আকাঙ্খা | ঠান্ডার ভেতর বাঁধা মুকুল | রঙ যে এখনও খুলতে সাহস পায়নি |
+| ৫ | বাড়ি ছাড়া | কোনো দিক না পেয়ে বায়ুপ্রবাহে বীজ | প্রস্থান সিদ্ধান্ত নয়, আবহাওয়া |
+| ৬ | Dehlij, দ্বারপ্রান্ত | অন্য গাছের ডালে পরাশ্রয়ী অর্কিড | কারও মাটিতে না থাকলেও বেঁচে থাকা |
+| ৭ | মহানগরে আগমন | পাতায় ধুলা জমলেও পাতার শ্বাস | প্রতিবাদহীন সহ্যক্ষমতা |
+| ৮ | প্রথম প্রত্যাখ্যান | অপরাগিত ফুল পাথরে পড়া | না-বলা, অথচ প্রতিশ্রুতিহীন |
+| ৯ | বারবার প্রত্যাখ্যান | একই নগ্ন পাথরে বারবার পড়া বীজ | ব্যর্থতার নামে ধরা অধ্যবসায় |
+| ১০ | দীর্ঘ কাজের ব্যর্থতা | নিজের ফলের ভারে ভাঙা ডাল | সাফল্য যে ধরে না |
+| ১১ | সাক্ষ্যহীন স্থিরতা | লাইখেন—কয়েক দিনের পরিবর্তন নেই, দশ বছরে বদলে যাওয়া পাথর | সময়কে ছাড়িয়ে বেঁচে থাকা শ্রম |
+| ১২ | কারিগরি ও নিয়ম | গাছের কাটা—বাইরের বয়স নয়, মনের হিসাব | শরীরে ধরা পরিশ্রম |
+| ১৩ | অর্জন | কোনো সাক্ষী ছাড়া খোলা ফুল | নিজেকে ছাড়া আর কিছু বদলায় না |
+| ১৪ | দেরিতে স্বীকৃতি | পড়া গাছের ফুল, পড়ার পর দেখা | ক্ষতি মাপা সম্মান |
+| ১৫ | উপেক্ষা | পথছাড়া উঁচু ডালের অর্কিড | যে মূল্য রাস্তার কারণে অজানা |
+| ১৬ | সমান ক্ষেত্রের ঈর্ষা | একই করৌন্দা ডালে কাঁটা ও সুগন্ধি | প্রতিদ্বন্দ্বিতা থেকে জন্ম নেওয়া সৌন্দর্য |
+| ১৭ | জনসম্মুখ ভয় | ভাঙা দেওয়াল থেকে ফিরে আসা কণ্ঠ | বিচারের ক্ষয় |
+| ১৮ | লেখার নির্জনতা | রাতের ফাঁকা মন্দির ও না থামা ঝরনা | কেবল শব্দ ও পাথরের সঙ্গ |
+| ১৯ | আত্মসন্দেহ | দুপুরের নিজের ছায়ায় আবদ্ধ দেওয়াল | বাইরের নিন্দুক ছাড়া সন্দেহ |
+| ২০ | পিতৃহারা শোক | ফাঁপা গুঁড়ি ও শীর্ষে দাঁড়িয়ে ছাল | অভ্যাস ধরে রাখা ক্ষতি |
+| ২১ | বন্ধুতা ও সামাজিক জীবন | একই ভূগর্ভস্থ জলখাতে মিলিত জড়মূল | মৌখিক না, গঠনগত আত্মীয়তা |
+| ২২ | বিশ্বাসঘাতকতা বা ব্যবহার | গাছের কাণ্ডে উঠে ফুলধরা লতা | ধার করা উচ্চতা ও আতিথেয়তার মূল্য |
+| ২৩ | বার্ধক্য | পুরু ছাল ও শীর্ষের শুকনো ঘাস | শক্তি হয়ে ধরা ঢাল |
+| ২৪ | মৃত্যু | পাতাপুঞ্জে মিশে পরের বছরের মাটি | সমাপ্তি ও বদলি |
+| ২৫ | উত্তরাধিকার | পাখির পেটে বীজ ও মূলের দূরে চারা | অধিকার ছাড়া অব্যাহত সত্তা |
+| ২৬ | শিক্ষা ও উত্তরসূরি | নিজে দাবিনা করে চারা-কে জল দেয় ফাঙ্গাল নেটওয়ার্ক | নামহীন উদারতা |
+| ২৭ | নীরবতা ও অপ্রকাশিত কাজ | মাটির নিচে বহু বছর জীবিত বীজ | মৃত্যু নয়, ধৈর্য |
+| ২৮ | ফিরে আসা | বর্ষায় একই পাথরে জল | অধিকার ছাড়া স্বীকৃতি |
+| ২৯ | অন্যায়ে ক্রোধ | কালবৈশাখী—বজ্র ও বৃষ্টির ইচ্ছাহীনতা | কার্যকর হতে না চাওয়া শক্তি |
+| ৩০ | আশা | পাথরে ভেজা প্রথম আলো | দাবি না করা প্রত্যাশা |
 
-**Use.** These are tenors for a poem's silence, never its plot. Do not narrate the poet's life, name a rejection, or stage a triumph. Use at most **one** life-cycle figure per poem, and only where the object already carries it. If the figure needs explaining, cut it.
+একটি কবিতায় সর্বাধিক একটি জীবনচক্রের ছবি। ব্যাখ্যা দরকার হলে ছেদন করো। কবির জীবনী, অসম্মান বা বিজয়ের গল্প লিখবে না।
 
-## 12. Saint-Life Metaphors
+## ১২. সন্তজীবনের নীরব বলবাহক
 
-A saint's life is available as **tenor only**, exactly like the poet's. In Sitabani, sanctity appears as the discipline of a place — the mendicant, the abandoned shrine, the unclaimed fruit — never as a named holy man, a sect, a doctrine, or a miracle. No scripture, no saffron, no ritual performance unless the forest itself supplies it.
+সন্তজীবনও জীবনচক্রের মতো বলবাহক। সীতাবনীতে ত্যাগ, মিশুক, ভগ্ন মন্দির বা অনামা ফল হিসেবে আসবে—নামধারী সাধু, সম্প্রদায়, ধর্মগ্রন্থ বা অলৌকিক ঘটনা নয়।
 
-| # | Saint-life experience | Forest figure | What it can carry |
+| নং | সন্তজীবনের অভিজ্ঞতা | বনের ছবি | যে বোঝা নেবে |
 |---|---|---|---|
-| 1 | Renunciation of home | Seed that lets go of the branch without knowing where it lands | Giving up that has no destination yet |
-| 2 | Mendicancy, the begging bowl | Hollow between two roots that holds only rain | Receptivity with nothing stored |
-| 3 | Vow of silence | Stone that has never answered the water falling on it | Restraint that is not absence |
-| 4 | Austerity, fasting | Dry grass persisting through a season of no rain | Endurance without display |
-| 5 | Celibacy, untouchedness | Orchid living on a branch it never roots into | Intimacy that takes nothing |
-| 6 | The hermit's cell | A gap inside a broken wall, just wide enough for weather | Shelter reduced to its minimum |
-| 7 | Pilgrimage | Water moving down the mountain, arriving nowhere by choice | Journey that is obedience, not ambition |
-| 8 | The guru's transmission | Sap handed from the old cambium to the new bark | Teaching that travels through the body |
-| 9 | Initiation | First light finding a stone that was never told to wake | Awakening with no ceremony |
-| 10 | Prayer, repetition | Water striking the same pockmark for centuries | Practice that is mostly patience |
-| 11 | Faith in drought | Lichen that has no water and does not loosen | Trust without evidence |
-| 12 | Temptation | Fern uncurling toward a light that may be fire | Appetite that cannot tell yet |
-| 13 | Overcoming temptation | Vine reaching the branch and stopping there | Desire that halts at its own height |
-| 14 | Compassion | Root water given to a sapling of a different species | Mercy that ignores kinship |
-| 15 | Mercy toward the unworthy | Shade offered to the insect that chews the leaf | Kindness that pays its own cost |
-| 16 | Detachment from praise | Flower that opens the same in an empty clearing | Indifference no insult can measure |
-| 17 | Bearing insult | Bark taking the cut marks and continuing to grow over them | Injury absorbed, not repaid |
-| 18 | Spiritual darkness | Night in the temple court, no lamp, no visitor, no answer | Absence carried as practice |
-| 19 | Doubt of one's own path | Broken step still used because no other leads up | Faith continued without certainty |
-| 20 | Death of the teacher | Old tree falling and its gap closing with new growth | Loss that becomes architecture |
-| 21 | The saint's death | Petal loosed from the stalk, still holding its colour as it falls | Ending that loses no dignity |
-| 22 | Relics and remembrance | A stone worn hollow by feet that no longer come | Memory kept in the mark, not the name |
-| 23 | The empty shrine | Stone bedi with no image, and still the moss keeps its distance | A presence that outlives its object |
-| 24 | Sanctity without witness | The far wall of the temple, lit only when nobody goes there | Holiness outside all observation |
+| ১ | বাড়ির ত্যাগ | অজানা গন্তব্যে ডাল ছাড়া বীজ | গন্তব্যহীন বলিদান |
+| ২ | ভিক্ষা ও খালি পাত্র | দুই মূলের ফাঁক, কেবল বৃষ্টিধারা | সংগ্রহ ছাড়া গ্রহণ |
+| ৩ | মৌন ব্রত | শিলাকে প্রশ্ন না করা বৃষ্টিশলাকা | অনুপস্থিতি নয়, সংযম |
+| ৪ | তপস্যা ও উপবাস | বৃষ্টিহীন মৌসুমে থাকা শুকনো ঘাস | প্রদর্শনহীন সহ্য |
+| ৫ | অব্যাখ্যাত সংযম | অন্য ডালে জন্ম নেয়া অর্কিড | স্পর্শ না করা সান্নিধ্য |
+| ৬ | সাধকের কুঠুরি | ভাঙা প্রাচীরের এমন ফাঁক যেখানে আবহাওয়া ঢুকে | ন্যূনতম আশ্রয় |
+| ৭ | তীর্থযাত্রা | পড়ার পথ না বেছে পাহাড়বেয়ে জল | আকাঙ্ক্ষা নয়, আনুগত্য |
+| ৮ | গুরুর দান | পুরোনো ক্যামবিয়াম থেকে নতুন ছালে সাপ | শরীরজুড়ে চলা শিক্ষা |
+| ৯ | দীক্ষা | কখনো জাগার কথা না শোনা পাথরে প্রথম আলো | অনুষ্ঠানহীন awakening |
+| ১০ | প্রার্থনা ও repetition | শতাব্দী ধরে একই গর্তে পড়া জল | ধৈর্যই চর্চা |
+| ১১ | খরা-প্রত্যয় | জল না থাকা লাইখেন ও তবু আলগা না হওয়া | প্রমাণহীন বিশ্বাস |
+| ১২ | প্রলোভন | আগুন হতে পারে এমন আলো ধরে ফার্ন | এখনও না জানা আকাঙ্খা |
+| ১৩ | প্রলোভন অতিক্রম | নিজের উচ্চতা পর্যন্ত গিয়ে থেমে যাওয়া লতা | নিজ উচ্চতায় থেমে থাকা ইচ্ছা |
+| ১৪ | করুণা | অন্য প্রজাতির চারা-কে জল দেয় মূল | গোত্রহীন মায়া |
+| ১৫ | অযোগ্যের প্রতি দয়া | পাতা খায় এমন পতঙ্গকে ছায়া | নিজে মাশুল দেওয়া দয়া |
+| ১৬ | প্রশংসা থেকে বিচ্ছিন্নতা | ফাঁকা চত্বরেই যেমন ফুলে | অপমান মাপলেও শান্ত |
+| ১৭ | অপমান বহন | ছাল ধরে কাটাচিহ্নের উপর নতুন বৃদ্ধি | ক্ষতিদাতার বদলা না নেওয়া |
+| ১৮ | আধ্যাত্মিক অন্ধকার | প্রদীপ বা দর্শনার্থীহীন মন্দিরপ্রাঙ্গণ | অনুপস্থিতি হিসেবে অনুশীলন |
+| ১৯ | নিজের পথ নিয়ে সন্দেহ | ওঠার কোনো অন্য পথ না থাকলেও ব্যবহৃত ভাঙা সিঁড়ি | অনিশ্চিত হলেও চর্চা |
+| ২০ | শিক্ষকের মৃত্যু | পড়া পুরোনো গাছের ফাঁক পূরণ নতুন চারা | ক্ষতি হয়ে স্থাপত্য |
+| ২১ | সন্তের মৃত্যু | গুঁড়ি ছেড়ে রঙ ধরে পাপড়ি | মরলেও মর্যাদা হারায় না |
+| ২২ | স্মারক ও স্মৃতি | আর না আসা পায়ে কৃত্তিম গর্ত পাথর | নাম নয়, চিহ্নে স্মৃতি |
+| ২৩ | খালি মন্দির | প্রতিমাহীন বেদি ও সেই থেকেও দূরত্ব রাখা শ্যাওলা | বস্তুর পরেও উপস্থিতি |
+| ২৪ | অদর্শিত পবিত্রতা | কেউ না গেলে শুধু আলো পায় এমন মন্দিরদেওয়াল | দর্শকের বাইরে পবিত্রতা |
 
-**Use.** One saint-life figure per poem at most, and never alongside a life-cycle figure in the same poem — the two banks compete for the same silence. The saint is never named, never teaches, never performs a miracle; the forest simply behaves as a saint would, and the reader supplies the word. If the figure has to be explained, cut it.
+একটি কবিতায় সর্বাধিক একটি সন্তজীবনের ছবি। জীবনচক্র ও সন্তজীবন একই কবিতায় একসঙ্গে বসানো চলবে না। সন্তরূপ ব্যক্তিগত নাম বা শিক্ষকের সরাসরি উপস্থিতি রাখবে না।
 
-## 13. Signature Metaphors
+## ১৩. Pijush স্বাক্ষর-রূপক
 
-Drawn from Pijush's own five signatures in `.framework/editor/poetry/styles/pijush/signature.md`. These are the most personally his, so they carry the most discipline: in Sitabani the Delhi/NCR coordinate is **translated into forest terms**, never imported. The tenor is his, the vehicle is Sitabani's.
+Pijush-এর পাঁচ স্বাক্ষর, সীতাবনীর বনবস্তুতে অনুবাদিত:
 
-| # | Signature idea | Forest figure here | What it can carry |
+| নং | স্বাক্ষর ধারণা | সীতাবনীর ছবি | যে বোঝা নেবে |
 |---|---|---|---|
-| 1 | **Dehlij** — standing on the lintel, belonging to neither room | A stone in the doorway of the ruin, half in sun and half in the fallen roof's shade | A life lived on the threshold, never crossing |
-| 2 | **The Sahibi** — dead nine months, alive three | A dry streambed that remembers its channel and floods once a year | Intermittent presence mistaken for absence |
-| 3 | **The underground Saraswati** — the river no one sees | A spring that surfaces only under moss, never in the open | Depth that keeps working invisibly |
-| 4 | **Palimpsest** — every empire written over the last | A carved stone with a later chisel-cut across the older inscription, both still legible | History layered, not erased |
-| 5 | **The Ridge's half-dead heart** — stony and still beating | A rock face with one fern living in a single crack | Endurance that looks like ruin |
-| 6 | **The migratory bird that stayed** | A bird that remains through winter, feeding on what the season left | Choosing to remain when leaving was possible |
-| 7 | **Jnan Gosai / dehatattva** — God found inside the body | Sap that never leaves the trunk, feeding every branch from within | Wisdom that is inward and inherited |
-| 8 | **The crack where light enters** | The fracture in the temple wall that lets the first morning beam through | Incompleteness as the entry point, not the flaw |
-| 9 | **The list-maker** — naming to dignify | The traveller touching each stone and each flower in a fixed order, as if counting a rosary | Attention as a form of justice |
-| 10 | **The softness that refuses to harden** | Moss on the stone: softer than what it covers, and it outlasts it | Refusing to become what the world was |
+| ১ | Dehlij, থ্রেশোল্ড | ভাঙা মন্দিরের দরজা পাথর—আলো ও ছায়ার মাঝখানে | উভয়ঘরে না থাকা জীবন |
+| ২ | Sahibi | শুকনো গাঙ যা নালার স্মৃতি ধরে, বর্ষায় একবার ভরে | অনিয়মিত উপস্থিতি |
+| ৩ | ভূগর্ভস্থ Saraswati | শ্যাওলার নিচে নির্গত বসন্ত | অদৃশ্য অথচ সচল গভীরতা |
+| ৪ | Palimpsest | পুরোনো খোদাইয়ের উপর নতুন কাটচিহ্ন, দুটিই বিদ্যমান | ইতিহাস মুছে না দিয়ে স্তরে থাকা |
+| ৫ | Ridge-এর অর্ধনির্জন হৃদয় | এক ফাটলে একটি ফার্নধরা পাথল মুখ | ধ্বংসের চেহারায় বেঁচে থাকা |
+| ৬ | না যাওয়া পরিযায়ী পাখি | শীতেও থাকা পাখি | থাকতে পারার সিদ্ধান্ত |
+| ৭ | Jnan Gosai / দেহতত্ত্ব | কাণ্ড ছাড়া না যেয়ে প্রতিটি ডালকে সাপ বহন | অন্তর্নিহিত উত্তরাধিকার |
+| ৮ | ফাটলে আলো | মন্দির-প্রাচীরের ফাটলে ভোরের আলো | অসম্পূর্ণতা বিকল নয়, প্রবেশপথ |
+| ৯ | তালিকা-কারক | প্রতিটি পাথর ও ফুলের নির্দিষ্ট ক্রমে স্পর্শ | মনোযোগই ন্যায় |
+| ১০ | কঠিন না হওয়া কোমলতা | পাথরের ওপর শ্যাওলা, যা ঢাকনের চেয়ে কোমল অথচ বেশি টিকটিক | পৃথিবীকে প্রতিচ্ছায় না হওয়া |
 
-**Use.** These are tenors of **stance**, not of history. Never import the Yamuna, the Ridge, Gurgaon, Delhi, the Tethis Sea, or the 3-crore crowd as physical setting; translate the stance into a forest object. One signature figure per poem, and never in the same poem as a life-cycle or saint-life figure.
+এইগুলো ভূতাত্ত্বিক বা ঐতিহাসিক অবস্থান নয়, কেবল ভঙ্গির বলবাহক। Yamuna, Ridge, Gurgaon, Delhi বা Tethys Sea বাস্তব চিত্রে আসবে না।
 
-## 14. Figure Ledger
+## ১৪. রূপক বরাদ্দের খাতা
 
-64 figures are available (30 life-cycle + 24 saint-life + 10 signature) for 12 chapters, so the constraint is never scarcity — it is **variety**. Track assignments here; a figure already listed is spent.
+জীবনচক্রে ৩০টি, সন্তজীবনে ২৪টি এবং স্বাক্ষরে ১০টি বলবাহক রয়েছে। মোট 64টি। বিভিন্ন কবিতায় বারবার একই নম্বর ব্যবহার করা চলবে না।
 
-- Mark a row when the poem is written, as `chapter.segment — #n`.
-- Never assign the same number twice in the book.
-- Never use a bank twice in a row within a chapter; alternate banks between adjacent poems where the material allows.
-- Prefer a figure whose object is already in the segment's plan; never bend a poem to reach an unused number.
+- কবিতা লেখার পর `অধ্যায়.কিস্তি — ভান্ডার:নম্বর` আকারে চিহ্নিত করো।
+- একই নং দুবার ব্যবহার করা চলবে না।
+- একই কবিতায় জীবনচক্র ও সন্তজীবন একসঙ্গে বসানো চলবে না।
+- একটি ভান্ডার দুই কবিতায় подряд রাখা এড়াতে হবে।
+- বরাদ্দের বস্তুই কবিতার অংশ হতে হবে।
 
-```text
-Life-cycle (§11):  #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
-                   #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
-                   #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
+জীবনচক্র: `১–৩০`, সন্তজীবন: `১–২৪`, স্বাক্ষর: `১–১০`
 
-Saint-life (§12):  #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
-                   #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
-                   #__ #__ #__ #__
+**বর্তমান অবস্থা।** কোনও বরাদ্দ করা হয়নি।
 
-Signature (§13):   #__ #__ #__ #__ #__ #__ #__ #__ #__ #__
-```
+## ১৫. মানবিক override
 
-**Assigned.** None yet.
+`workspaces/pipeline/sitabani/override.md` সর্বাধিক ভারী। তার স্থায়ী শর্তগুলো:
 
-## 15. Human Override
 
-`workspaces/pipeline/sitabani/override.md` is binding and outranks everything above. Its standing demands: the traveller is anonymous and does not perform psychological crisis; no cars, crowds, roads or running; the ten named flowers keep their own seasonal presence; poetry learns to see without proof, monument or photograph; philosophy appears through water-sound, leaf, colour and stillness, never as speech; reject waiting, clock-tempo, progress and the need for a photograph; verify flower colour and form physically; avoid word repetition and renew synonym, syntax and movement in each passage; let the last stanza circle back without reusing the same words or ending. Location history and geography follow `workspaces/backlog/sitabani/history.json`.

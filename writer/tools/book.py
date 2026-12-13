@@ -54,7 +54,8 @@ VERBS
     cleanup   Reset selected pipeline chapters back to their scaffolded
               baseline: delete chapter.md/context.md, clear history/ and
               segment output folders, and reinitialize chapter.json +
-              segment.json from the book plan.
+              segment.json. Preserve enrichment by default; --enrich also
+              removes enrichment state and segment creative profiles.
 
               python tools/book.py cleanup <bookname> [all|1|1-5|continue]
 
@@ -90,6 +91,7 @@ from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 
 import argparse
+import copy
 import importlib.util
 import json
 import re
@@ -2032,7 +2034,7 @@ def positional_target(args: argparse.Namespace, default: str = "all") -> str:
     and 'python book.py enrich mybook * offline' resolves target='*'.
     """
     reserved = {"gist", "epic", "count", "chapter-count", "poetry", "novel",
-                "offline", "online"}
+                "offline", "online", "enrich"}
     for value in (args.range, args.option, args.objective):
         if value and value not in reserved:
             return value
@@ -2161,7 +2163,7 @@ def write_workflow(bookname: str, target: str, style: str | None = None) -> None
         raise RuntimeError(f"{failures} chapter(s) failed writing.")
 
 
-def cleanup_workflow(bookname: str, target: str) -> None:
+def cleanup_workflow(bookname: str, target: str, cleanup_enrich: bool = False) -> None:
     """Reset the selected pipeline chapters back to their scaffolded baseline.
 
     For each chapter in ``target`` (a number/range/list/'all'/'*'):
@@ -2169,12 +2171,10 @@ def cleanup_workflow(bookname: str, target: str) -> None:
     - Delete ``chapter.md`` and ``context.md``.
     - Clear ``history/`` and the per-segment ``writer/``, ``editor/``,
       ``translator/``, ``latest/``, and ``version/`` folders.
-    - Reinitialize ``chapter.json`` from the root ``book.json`` plan entry,
-      dropping runtime fields (``creative_enrichment``, ``draft``,
-      ``state`` → ``scaffolded``, ``level``) while preserving the
-      layout-authored inline ``segments[]`` plan.
-    - Reinitialize ``segment.json`` to the pending baseline, seeding the
-      matching plan record's title/summary.
+    - By default, preserve enrichment state and segment creative profiles,
+      while removing write/review state and review history.
+    - With ``cleanup_enrich=True``, remove enrichment state as well and return
+      the chapter and segments to the fully scaffolded baseline.
 
     The root ``book.json`` is never touched. Prior content is removed
     permanently; this is a destructive reset.
@@ -2202,6 +2202,9 @@ def cleanup_workflow(bookname: str, target: str) -> None:
         if baseline is None:
             print(f"  [{num}] SKIP: no baseline entry in book.json", file=sys.stderr)
             continue
+
+        chapter_json = chapter_dir / "chapter.json"
+        existing_chapter = read_json(chapter_json) if chapter_json.exists() else {}
 
         # 1. Delete the live draft and flattened context.
         for fname in ("chapter.md", "context.md"):
@@ -2241,13 +2244,38 @@ def cleanup_workflow(bookname: str, target: str) -> None:
         if not isinstance(plan_segments, list):
             plan_segments = []
         plan_segments = [s for s in plan_segments if isinstance(s, dict)]
-        chapter_json = chapter_dir / "chapter.json"
-        write_json(chapter_json, dict(
-            baseline,
-            level="chapter",
-            state="scaffolded",
-            segments=list(plan_segments),
-        ))
+        chapter_reset = copy.deepcopy(baseline)
+        chapter_reset["level"] = "chapter"
+        if not cleanup_enrich:
+            write_review_keys = {
+                "draft", "quality_review", "humanized", "humanized_at",
+                "completed_date", "written_at", "reviewed_at", "reviewer",
+                "published", "published_sha256", "published_version",
+            }
+            for key, value in existing_chapter.items():
+                if key not in baseline and key not in write_review_keys and key not in {
+                    "level", "state", "chapter_index", "name", "chapter_title",
+                    "chapter_summary", "segments",
+                }:
+                    chapter_reset[key] = copy.deepcopy(value)
+            has_enrichment = bool(
+                existing_chapter.get("creative_enrichment")
+                or existing_chapter.get("enrich")
+                or existing_chapter.get("segment_enrichment")
+                or any(
+                    isinstance(existing_chapter.get(key), (dict, list))
+                    for key in (
+                        "mastery_level", "content_shape", "sources",
+                        "grounding_notes", "genre", "genre_rationale",
+                        "spatality", "movement", "correctness",
+                    )
+                )
+            )
+            chapter_reset["state"] = "enriched" if has_enrichment else "scaffolded"
+        else:
+            chapter_reset["state"] = "scaffolded"
+        chapter_reset["segments"] = copy.deepcopy(plan_segments)
+        write_json(chapter_json, chapter_reset)
         # Drop a legacy model.json if present, to avoid dual sources of truth.
         legacy_model = chapter_dir / "model.json"
         if legacy_model.exists():
@@ -2259,6 +2287,8 @@ def cleanup_workflow(bookname: str, target: str) -> None:
             segment_dir = segments_root / str(segment_index)
             for subfolder in ("writer", "editor", "translator", "latest", "version"):
                 (segment_dir / subfolder).mkdir(parents=True, exist_ok=True)
+            segment_json = segment_dir / "segment.json"
+            existing_segment = read_json(segment_json) if segment_json.exists() else {}
             segment_model = {
                 "level": "segment",
                 "state": "pending",
@@ -2271,11 +2301,18 @@ def cleanup_workflow(bookname: str, target: str) -> None:
                 for key in ("segment_title", "segment_summary", "name", "word_target"):
                     if key in plan:
                         segment_model[key] = plan[key]
-            write_json(segment_dir / "segment.json", segment_model)
+            if not cleanup_enrich:
+                segment_enrichment = existing_segment.get("segment_enrichment")
+                if isinstance(segment_enrichment, dict) and segment_enrichment:
+                    segment_model["segment_enrichment"] = copy.deepcopy(segment_enrichment)
+                    segment_model["state"] = "enriched"
+            write_json(segment_json, segment_model)
 
         print(f"  [{num}] Cleaned and reinitialized.")
         cleared += 1
 
+    workplan = _load_module("writer_cleanup_workplan", "workplan.py")
+    workplan.sync_outputs(bookname, "cleanup")
     print(f"Cleanup complete. {cleared} chapter(s) reset, "
           f"{len(numbers) - cleared} skipped.")
 
@@ -2603,6 +2640,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Publish from current chapter-root drafts, bypassing quality-pass validation.",
     )
+    parser.add_argument(
+        "--enrich",
+        action="store_true",
+        help="For cleanup, also remove enrichment state and segment creative profiles.",
+    )
     return parser
 
 
@@ -2662,7 +2704,15 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
         return
 
     if verb == "cleanup":
-        cleanup_workflow(bookname, positional_target(args))
+        cleanup_enrich = bool(
+            args.enrich
+            or "enrich" in {
+                str(value).strip().lower()
+                for value in (args.objective, args.option, args.range, *args.extra)
+                if value is not None
+            }
+        )
+        cleanup_workflow(bookname, positional_target(args), cleanup_enrich=cleanup_enrich)
         return
 
     if verb == "enrich":
