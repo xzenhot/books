@@ -4,7 +4,7 @@
 The single entry point of the underlying engine is `tools/book.py`. This app
 provides a tkinter desktop UI that:
 
-  * lists books across workspaces/backlog, workspaces/pipeline, workspaces/published;
+  * lists books across projects/<book>/backlog, pipeline, and published;
   * selects a book, a verb, and free-form arguments;
   * runs the command through `python tools/book.py <verb> <bookname> [args...]`;
   * streams stdout/stderr into a console pane (non-blocking).
@@ -53,12 +53,11 @@ CHAPTER_VERBS = {"enrich", "write", "review", "humanize"}
 def scan_books():
     """Return a sorted, deduplicated list of book names across the three roots."""
     names = set()
-    for root in ("backlog", "pipeline", "published"):
-        d = REPO_ROOT / "workspaces" / root
-        if d.is_dir():
-            for child in d.iterdir():
-                if child.is_dir():
-                    names.add(child.name)
+    projects = REPO_ROOT / "workspaces" / "projects"
+    if projects.is_dir():
+        for child in projects.iterdir():
+            if child.is_dir():
+                names.add(child.name)
     return sorted(names)
 
 
@@ -73,7 +72,7 @@ def book_details(bookname):
     form = None
     chapter_count = None
     for root in ("backlog", "pipeline", "published"):
-        d = REPO_ROOT / "workspaces" / root / bookname
+        d = REPO_ROOT / "workspaces" / "projects" / bookname / root
         if not d.is_dir():
             continue
         states.append(root)

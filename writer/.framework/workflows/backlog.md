@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the init command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). Operates only in workspaces/backlog/<bookname>/; never scaffolds a pipeline or writes finished chapters.
+description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the init command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). Operates only in workspaces/projects/<bookname>/backlog/; never scaffolds a pipeline or writes finished chapters.
 ---
 
 # The Backlog Workflow (Backlog Creation)

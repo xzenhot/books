@@ -59,9 +59,10 @@ for _stream in (sys.stdout, sys.stderr):
 
 REPO_ROOT = Path(__file__).resolve().parent
 WORKSPACES = REPO_ROOT / "workspaces"
-BACKLOG_DIR = WORKSPACES / "backlog"
-PIPELINE_DIR = WORKSPACES / "pipeline"
-PUBLISHED_DIR = WORKSPACES / "published"
+PROJECTS_DIR = REPO_ROOT / "workspaces" / "projects"
+BACKLOG_DIR = PROJECTS_DIR
+PIPELINE_DIR = PROJECTS_DIR
+PUBLISHED_DIR = PROJECTS_DIR
 BOOK_CLI = REPO_ROOT / "tools" / "book.py"
 
 # Default destination for --html: inside workspaces/ (generated artifact).
@@ -255,7 +256,7 @@ def _assemble_publish_md(chapter_dir):
 
 def _published_versions(book):
     """Sorted version folder names already published for *book*."""
-    root = PUBLISHED_DIR / book
+    root = PUBLISHED_DIR / book / "published"
     if not root.is_dir():
         return []
     return sorted(
@@ -352,8 +353,8 @@ def book_state(book, verbose=False):
     """Deterministic state of one book across backlog, pipeline, published."""
     quality = _book_quality()
 
-    backlog = BACKLOG_DIR / book
-    pipeline = PIPELINE_DIR / book
+    backlog = BACKLOG_DIR / book / "backlog"
+    pipeline = PIPELINE_DIR / book / "pipeline"
 
     backlog_files = sorted(p.name for p in backlog.iterdir() if p.is_file()) if backlog.is_dir() else []
     backlog_plan = _read_json(backlog / "book.json") if backlog.is_dir() else None
@@ -930,7 +931,7 @@ def write_html(states, path, title="Book pipeline report"):
 # ---------------------------------------------------------------------------
 
 def has_pipeline(book):
-    return (PIPELINE_DIR / book).is_dir()
+    return (PIPELINE_DIR / book / "pipeline").is_dir()
 
 
 def run_verb(book, verb, objective):

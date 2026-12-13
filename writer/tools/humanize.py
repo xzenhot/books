@@ -32,7 +32,12 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "pipeline"
+PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+
+def _pipeline(bookname):
+    if PIPELINE_ROOT.name.lower() == "projects":
+        return PIPELINE_ROOT / bookname / "pipeline"
+    return PIPELINE_ROOT / bookname
 
 # ---------------------------------------------------------------------------
 # Character detection patterns
@@ -52,7 +57,7 @@ def validate_bookname(bookname: str) -> str:
 
 
 def resolve_chapters_root(bookname: str) -> Path:
-    return PIPELINE_ROOT / bookname / "chapters"
+    return _pipeline(bookname) / "chapters"
 
 
 def load_chapter_model(chapter_dir: Path) -> dict | None:
@@ -252,7 +257,7 @@ def run_humanize(bookname: str, target: str) -> None:
         )
 
     # Load book model
-    book_file = PIPELINE_ROOT / bookname / "book.json"
+    book_file = _pipeline(bookname) / "book.json"
     book = json.loads(book_file.read_text(encoding="utf-8-sig"))
     form = book.get("form", "poetry")
     print(f"Humanizing {bookname} (form: {form})")
@@ -338,7 +343,7 @@ def run_humanize(bookname: str, target: str) -> None:
     print(f"\nHumanize complete. {humanized_count} chapters humanized, {total_replaced} foreign characters removed.")
 
     # Update progress.json
-    progress_path = PIPELINE_ROOT / bookname / "progress.json"
+    progress_path = _pipeline(bookname) / "progress.json"
     if progress_path.exists():
         progress = json.loads(progress_path.read_text(encoding="utf-8-sig"))
         for row in progress.get("chapters", []):

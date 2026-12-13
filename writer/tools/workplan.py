@@ -38,7 +38,7 @@ PREVIEW_COUNT = 3
 
 
 def _resolve_pipeline(bookname: str) -> Path:
-    return REPO_ROOT / "workspaces" / "pipeline" / bookname
+    return REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
 
 
 def sync_progress(bookname: str) -> bool:

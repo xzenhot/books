@@ -9,7 +9,7 @@ A multi-agent literary engine for writing **poetry** and **novels** in a configu
 The system is split into two layers:
 
 - **`.framework/`** — the agents (workflows, role agents, skills) that do the work.
-- **`workspaces/`** — the data: inputs (backlog, pipeline) and outputs (finished, versioned books under `workspaces/published/`).
+- **`workspaces/projects/`** — the data: each book contains backlog, pipeline, published, printer, and promotion folders.
 
 ---
 
@@ -23,10 +23,12 @@ writer/
 │   ├── skills/              # form-specific skills (layout-poetry, layout-novel, workshop-*, …)
 │   ├── rules/               # shared rules
 │   └── templates/           # stereotypes (novel/, poetry/), moods/, subjects/, preset/
-├── workspaces/                  # inputs & working state
-│   ├── backlog/<book>/     # gist.md, storyline.md, book.json (the book plan)
-│   └── pipeline/<book>/     # model.json, progress.json, filters/, chapters/
-├── workspaces/published/<book>/     # finished, versioned output
+├── workspaces/projects/<book>/  # one isolated project per book
+│   ├── backlog/                 # gist.md, storyline.md, book.json
+│   ├── pipeline/                # model.json, progress.json, filters/, chapters/
+│   ├── published/               # finished, versioned output
+│   ├── printer/                 # print profile and printer assets
+│   └── promotion/               # promotion staging
 ├── AGENTS.md                # runtime steering for autonomous coding agents
 ├── LICENSE
 └── README.md
@@ -167,10 +169,12 @@ Reference libraries live under `.framework/editor/<form>/references/` (`narrativ
 
 | Path | Role |
 |------|------|
-| `workspaces/backlog/<book>/` | `gist.md`, `storyline.md`, `book.json` (the book plan) |
-| `workspaces/pipeline/<book>/` | `model.json`, `progress.json`, `filters/`, `chapters/` |
-| `workspaces/pipeline/<book>/chapters/<n>/` | `chapter.md` (live draft), `model.json`, `history/`, `segments/1/{writer,editor,latest,translator}/` |
-| `workspaces/published/<book>/<version>/` | finished, versioned reader-facing output |
+| `workspaces/projects/<book>/backlog/` | `gist.md`, `storyline.md`, `book.json` (the book plan) |
+| `workspaces/projects/<book>/pipeline/` | `model.json`, `progress.json`, `filters/`, `chapters/` |
+| `workspaces/projects/<book>/pipeline/chapters/<n>/` | `chapter.md` (live draft), `model.json`, `history/`, `segments/1/{writer,editor,latest,translator}/` |
+| `workspaces/projects/<book>/published/<version>/` | finished, versioned reader-facing output |
+| `workspaces/projects/<book>/printer/` | print profile and printer assets |
+| `workspaces/projects/<book>/promotion/` | promotion staging |
 
 ---
 

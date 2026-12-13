@@ -7,7 +7,7 @@ This file is the **user-maintained default configuration**. It is read by all wo
 | Folder | Role |
 |--------|------|
 | `.framework/` | The engine (workflows, agents, skills, rules, templates). Read-only; updated from GitHub. **Do not edit.** |
-| `workspaces/` | The workspace. Projects live under `workspaces/backlog/`; working state under `workspaces/pipeline/`. |
+| `workspaces/projects/` | Per-book projects. Each project contains backlog, pipeline, published, printer, and promotion folders. |
 | `workspaces/context/` | Additional materials placed here for research and reference. Updated from GitHub. |
 | `workspaces/published/` | Build output. All published, finalized work is placed here. |
 | `tools/` | Coding tools available to help you. |

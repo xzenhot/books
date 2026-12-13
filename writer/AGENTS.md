@@ -72,9 +72,11 @@ Map it to repository paths as follows:
 
 ```text
 <bookname>                       -> logical book name, e.g. wife
-workspaces/backlog/<bookname>/       -> backlog folder
-workspaces/pipeline/<bookname>/ -> pipeline folder
-workspaces/published/<bookname>/<version>/ -> final versioned book output folder
+workspaces/projects/<bookname>/backlog/       -> backlog folder
+workspaces/projects/<bookname>/pipeline/      -> pipeline folder
+workspaces/projects/<bookname>/published/<version>/ -> final versioned book output folder
+workspaces/projects/<bookname>/printer/       -> print profile
+workspaces/projects/<bookname>/promotion/     -> promotion staging
 ```
 
 If the user supplies `book_wife` or a legacy `book_<bookname>` path, treat the canonical `<bookname>` as `wife` (strip the `book_` prefix) unless an existing path proves otherwise. Prefer existing repository paths over inference. The pipeline folder is named directly after the book: `workspaces/pipeline/<bookname>/`.

@@ -46,7 +46,7 @@ from pathlib import Path
 from promptkit import PromptSet, framework_layout_dir, render
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "backlog"
+BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
 EXPAND_SCHEMA = (
     REPO_ROOT / ".framework" / "templates" / "backlog" / "v1" / "layout" / "expand.json"
 )
@@ -352,7 +352,7 @@ def main(argv=None):
     )
 
     VERBOSE = args.verbose
-    book_dir = BACKLOG_ROOT / args.bookname
+    book_dir = BACKLOG_ROOT / args.bookname / "backlog"
     plan_file = book_dir / "book.json"
     if not plan_file.is_file():
         print(f"Error: no book.json at {plan_file}", file=sys.stderr)

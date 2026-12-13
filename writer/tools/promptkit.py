@@ -40,7 +40,7 @@ def framework_layout_dir(repo_root: Path) -> Path:
 
 def resolve_layout_dir(bookname: str, repo_root: Path) -> Path:
     """Return the book's own pipeline layout dataset tree."""
-    return Path(repo_root) / "workspaces" / "pipeline" / bookname / "layout"
+    return Path(repo_root) / "workspaces" / "projects" / bookname / "pipeline" / "layout"
 
 
 def resolve_template_dir(layout_dir: Path, phase: str, form: str | None = None) -> Path:

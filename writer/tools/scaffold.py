@@ -15,6 +15,7 @@ from quality import (read_json, write_json, atomic_bytes, canonical_names, sync_
                      reconcile_filter_chain, stamp_json, audit_timestamp,
                      stamp_markdown_file)
 from pipeline_readme import write_for_pipeline
+from project_paths import backlog_dir as project_backlog_dir, pipeline_dir
 
 ROOT = str(Path(__file__).resolve().parent.parent)
 AUDIT_FIELDS = ("updated_by", "updated_date", "updated_at")
@@ -92,7 +93,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
     root = Path(ROOT)
-    plan_path = root / "workspaces/backlog" / bookname / "book.json"
+    plan_path = project_backlog_dir(root, bookname) / "book.json"
     plan = read_json(plan_path)
 
     # --- Parameter overrides (online scaffold sends explicit values) ---
@@ -157,7 +158,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     chain_repaired = plan.get("filter_chain") != chain
     plan["filter_chain"] = chain
 
-    pipeline = root / "workspaces/pipeline" / bookname
+    pipeline = pipeline_dir(root, bookname)
     model_path = pipeline / "book.json"
     existing = None
     if model_path.exists():
@@ -227,7 +228,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     # phase staged: the plan inputs (gist, storyline, progress) and the book's
     # vocabulary seed. Never overwrite an existing pipeline file: progress.json
     # holds live writing state, and the sources are cloned only on first scaffold.
-    backlog_dir = root / "workspaces/backlog" / bookname
+    backlog_dir = project_backlog_dir(root, bookname)
     for src_name in ("gist.md", "storyline.md", "progress.json", "bookseed.md"):
         src = backlog_dir / src_name
         dest = pipeline / src_name

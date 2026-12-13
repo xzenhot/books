@@ -227,7 +227,7 @@ def resolve_chapters_root(bookname: str) -> Path:
         char in bookname for char in '/\\:<>"|?*'
     ):
         raise ValueError("Bookname must be a single pipeline folder name")
-    chapters_root = REPO_ROOT / "workspaces" / "pipeline" / bookname / "chapters"
+    chapters_root = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root

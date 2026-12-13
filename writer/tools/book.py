@@ -118,7 +118,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 BASE_DIR = Path(__file__).resolve().parent          # tools/
 REPO_ROOT = BASE_DIR.parent                          # repo root
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "backlog"
+BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
 BACKLOG_V1_TEMPLATE = REPO_ROOT / ".framework" / "templates" / "backlog" / "v1"
 BOOK_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.json"
 BOOK_MIN_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.min.json"
@@ -1445,7 +1445,7 @@ def rewrite_gist_idea(bookname: str) -> None:
     writes both back to gist.md (total at least GIST_MIN_WORDS words). It does not
     touch storyline.md or book.json.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname)
+    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
     book_dir.mkdir(parents=True, exist_ok=True)
     gist_file = book_dir / "gist.md"
 
@@ -1524,7 +1524,7 @@ def create_gist(bookname: str, gist: str | None, form: str, refresh: bool) -> No
         form:     'novel' or 'poetry' (used only to build a default gist when absent).
         refresh:  When True, overwrites an existing gist.md.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname)
+    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
     book_dir.mkdir(parents=True, exist_ok=True)
 
     gist_file = book_dir / "gist.md"
@@ -1590,7 +1590,7 @@ def create_backlog(
         refresh:       When True, overwrites an existing gist.md.
         chapter_count: Optional explicit chapter count override.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname)
+    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
     book_dir.mkdir(parents=True, exist_ok=True)
 
     # Human-authored research materials folder — created empty, never overwritten.
@@ -1771,7 +1771,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     Raises FileExistsError  if the pipeline already exists (avoid silent re-scaffold).
     Raises ValueError        if the book.json does not match the requested novel form.
     """
-    book_dir = BACKLOG_ROOT / bookname
+    book_dir = BACKLOG_ROOT / bookname / "backlog"
     plan_file = book_dir / "book.json"
     if not plan_file.exists():
         raise FileNotFoundError(
@@ -1803,7 +1803,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     # count and scaffold exactly the chapters declared in the plan.
     chapter_count = len(chapters)
 
-    pipeline = REPO_ROOT / "workspaces" / "pipeline" / bookname
+    pipeline = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
     if pipeline.exists():
         raise FileExistsError(
             f"Pipeline already exists: {pipeline}\n"
@@ -2825,7 +2825,7 @@ def main() -> int:
 
     try:
         bookname = validate_bookname(args.bookname)
-        book_dir = BACKLOG_ROOT / bookname
+        book_dir = BACKLOG_ROOT / bookname / "backlog"
 
         # Treat 'refresh' as a modifier flag regardless of which positional
         # slot it lands in (objective, option, range, or extra).

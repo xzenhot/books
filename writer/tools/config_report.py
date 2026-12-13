@@ -45,13 +45,18 @@ from quality import (read_json, read_book_plan, read_chapter_model,
                      publish_poem_sources, audit_timestamp, atomic_bytes)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "pipeline"
+PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
 
 # The reference shape staged into a pipeline after a write: the profile that
 # prints the book's pages, and the page designs it prints. A book keeps the copy
 # it prints with in `profile/publish/default` of its own source, so the print
 # setup travels with the content and never shares a file with the pipeline state.
 PROFILE_TEMPLATE = REPO_ROOT / ".framework" / "templates" / "profile" / "publish" / "default"
+
+def _pipeline(bookname):
+    if PIPELINE_ROOT.name.lower() == "projects":
+        return PIPELINE_ROOT / bookname / "pipeline"
+    return PIPELINE_ROOT / bookname
 TEMPLATE_PROFILE = PROFILE_TEMPLATE / "profile.json"
 TEMPLATE_PAGES = PROFILE_TEMPLATE / "pages"
 
@@ -260,7 +265,7 @@ def stage_templates(bookname: str) -> list[str]:
     pipeline's own profile and designs win - so this only fills in what is
     missing. Returns the relative paths that were created.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     if not (pipeline / "book.json").is_file():
         return []
 
@@ -491,7 +496,7 @@ def align_profile(bookname: str, profile: dict) -> dict:
     identity, the covers, the source and the recorded page files follow the
     pipeline.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     book = read_book_plan(pipeline)
     _customize_pages(profile, pipeline, bookname)
     _customize_options(profile, pipeline, bookname, book)
@@ -535,7 +540,7 @@ def migrate_legacy_layout(bookname: str) -> bool:
     already there wins, so nothing is overwritten. Returns True when anything
     moved.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     folder = pipeline / PROFILE_FOLDER
     moved = False
 
@@ -580,7 +585,7 @@ def _migrate_legacy_profile(bookname: str) -> bool:
     gets a profile built from those records, and the keys are then removed from
     the configuration. Returns True when a profile was written.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     if _profile_path(pipeline).is_file():
         return False
 
@@ -609,7 +614,7 @@ def _migrate_legacy_profile(bookname: str) -> bool:
 
 def drop_legacy_sections(bookname: str) -> bool:
     """Remove the print keys a legacy ``config.json`` still carries."""
-    path = PIPELINE_ROOT / bookname / "config.json"
+    path = _pipeline(bookname) / "config.json"
     config = _optional_json(path)
     if not any(key in config for key in LEGACY_PRINT_KEYS):
         return False
@@ -623,7 +628,7 @@ def drop_legacy_sections(bookname: str) -> bool:
 
 def build_config(bookname: str, updated_by: str = "config") -> dict:
     """Build the config.json object for *bookname* from current pipeline state."""
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     book = read_book_plan(pipeline)
     progress = _optional_json(pipeline / "progress.json")
     existing = _optional_json(pipeline / "config.json")
@@ -717,7 +722,7 @@ def sync_config(bookname: str, updated_by: str = "config") -> bool:
     Returns True when either file was (re)written. A no-op write is skipped so
     the audit timestamp never bumps without a real change.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     if not (pipeline / "book.json").is_file():
         return False
     # Stage the reference profile and page designs (never overwriting a
@@ -747,7 +752,7 @@ def sync_profile(bookname: str) -> bool:
 
     Returns True when the file was (re)written.
     """
-    pipeline = PIPELINE_ROOT / bookname
+    pipeline = _pipeline(bookname)
     if not (pipeline / "book.json").is_file():
         return False
     path = _profile_path(pipeline)

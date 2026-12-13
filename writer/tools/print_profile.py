@@ -37,8 +37,20 @@ from pathlib import Path  # noqa: E402
 import cover_art  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PUBLISHED_ROOT = REPO_ROOT / "workspaces" / "published"
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "pipeline"
+from project_paths import published_dir, pipeline_dir, printer_dir
+PUBLISHED_ROOT = REPO_ROOT / "workspaces" / "projects"
+PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+PRINTER_ROOT = REPO_ROOT / "workspaces" / "projects"
+
+def _published(bookname):
+    if PUBLISHED_ROOT.name.lower() == "projects":
+        return PUBLISHED_ROOT / bookname / "published"
+    return PUBLISHED_ROOT / bookname
+
+def _pipeline(bookname):
+    if PIPELINE_ROOT.name.lower() == "projects":
+        return PIPELINE_ROOT / bookname / "pipeline"
+    return PIPELINE_ROOT / bookname
 PROFILE_DIR = "profile"
 AGENT = "print"
 VERSION_RE = re.compile(r"(?:version)?([0-9]+)")
@@ -245,7 +257,7 @@ def _profile_json(version: Path, bookname: str) -> dict:
     """Read the print profile travelling with the version, else the pipeline's."""
     for path in (
         version / "profile" / "publish" / "default" / "profile.json",
-        PIPELINE_ROOT / bookname / "profile" / "publish" / "default" / "profile.json",
+        _pipeline(bookname) / "profile" / "publish" / "default" / "profile.json",
     ):
         data = _read_json(path)
         if isinstance(data.get("book"), dict):
@@ -318,7 +330,7 @@ def check_bookname(bookname: str) -> str:
 def latest_version(bookname: str) -> Path:
     """Return the highest-numbered published version folder of *bookname*."""
     bookname = check_bookname(bookname)
-    root = PUBLISHED_ROOT / bookname
+    root = _published(bookname)
     if not root.is_dir():
         raise ValueError(
             f"'{bookname}' has not been published. Run "
@@ -391,7 +403,7 @@ def _read_chapters(version: Path) -> list[dict]:
 
 
 def _pipeline_book(bookname: str) -> dict:
-    return _read_json(PIPELINE_ROOT / bookname / "book.json")
+    return _read_json(_pipeline(bookname) / "book.json")
 
 
 def _language(book: dict) -> str:
@@ -425,7 +437,7 @@ def _author_name(book: dict, version: Path, bookname: str) -> tuple[str, str]:
          _read_json(version / "profile" / "publish" / "default" / "profile.json")
          .get("book", {}).get("author")),
         ("pipeline profile",
-         _read_json(PIPELINE_ROOT / bookname / "profile" / "publish" / "default" / "profile.json")
+         _read_json(_pipeline(bookname) / "profile" / "publish" / "default" / "profile.json")
          .get("book", {}).get("author")),
         ("book.json", book.get("author")),
     ):
@@ -442,7 +454,7 @@ def _about_author(book: dict, version: Path, bookname: str) -> str:
         _read_json(version / "profile" / "publish" / "default" / "profile.json")
         .get("book", {})
         .get("about_author"),
-        _read_json(PIPELINE_ROOT / bookname / "profile" / "publish" / "default" / "profile.json")
+        _read_json(_pipeline(bookname) / "profile" / "publish" / "default" / "profile.json")
         .get("book", {})
         .get("about_author"),
         book.get("about_author"),
@@ -617,8 +629,10 @@ def _book_storyline(bookname: str) -> str:
     print agent must derive the cover from it, never from a generic default.
     """
     for path in (
-        PIPELINE_ROOT / bookname / "storyline.md",
-        REPO_ROOT / "workspaces" / "backlog" / bookname / "storyline.md",
+        _pipeline(bookname) / "storyline.md",
+        (PIPELINE_ROOT / bookname / "backlog" / "storyline.md"
+         if PIPELINE_ROOT.name.lower() == "projects"
+         else REPO_ROOT / "workspaces" / "backlog" / bookname / "storyline.md"),
     ):
         if path.is_file():
             try:

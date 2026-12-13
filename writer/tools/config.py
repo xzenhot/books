@@ -47,8 +47,8 @@ from quality import reconcile_filter_chain, stamp_json
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "pipeline"
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "backlog"
+PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
 
 
 def validate_bookname(bookname: str) -> str:
@@ -59,8 +59,14 @@ def validate_bookname(bookname: str) -> str:
 
 def resolve_book_json(bookname: str) -> Path:
     """Resolve the book plan to edit: pipeline first, then backlog."""
-    for root in (PIPELINE_ROOT, BACKLOG_ROOT):
-        candidate = root / bookname / "book.json"
+    pipeline = (PIPELINE_ROOT / bookname / "pipeline"
+                if PIPELINE_ROOT.name.lower() == "projects"
+                else PIPELINE_ROOT / bookname)
+    backlog = (BACKLOG_ROOT / bookname / "backlog"
+               if BACKLOG_ROOT.name.lower() == "projects"
+               else BACKLOG_ROOT / bookname)
+    for root in (pipeline, backlog):
+        candidate = root / "book.json"
         if candidate.exists():
             return candidate
     raise FileNotFoundError(
@@ -146,7 +152,10 @@ def apply_chapter(book: dict, target: str, assignments: list[str]) -> tuple[list
 
 def chapter_metadata_file(bookname: str, name: str) -> Path | None:
     """Resolve a chapter's runtime metadata file (chapter.json, else model.json)."""
-    chapter_dir = PIPELINE_ROOT / bookname / "chapters" / str(name)
+    pipeline = (PIPELINE_ROOT / bookname / "pipeline"
+                if PIPELINE_ROOT.name.lower() == "projects"
+                else PIPELINE_ROOT / bookname)
+    chapter_dir = pipeline / "chapters" / str(name)
     for candidate in ("chapter.json", "model.json"):
         path = chapter_dir / candidate
         if path.exists():

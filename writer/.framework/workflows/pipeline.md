@@ -1,6 +1,6 @@
 ---
 name: pipeline
-description: The authoritative Phase 2+ workflow spec for the /book pipeline. Owns scaffold onward — the filter chain, write, style, translate, enrich, form, config, add, review, humanize, and publish — operating in workspaces/pipeline/<bookname>/ and workspaces/published/, with scaffold-only backlog inputs and signature staging. It routes every command to its owning agent and defers detailed behavior to those agents and their skills; it never executes a skill directly.
+description: The authoritative Phase 2+ workflow spec for the /book pipeline. Owns scaffold onward — the filter chain, write, style, translate, enrich, form, config, add, review, humanize, and publish — operating in workspaces/projects/<bookname>/pipeline/ and workspaces/projects/<bookname>/published/, with scaffold-only backlog inputs and signature staging. It routes every command to its owning agent and defers detailed behavior to those agents and their skills; it never executes a skill directly.
 ---
 
 # The Pipeline Workflow (Phase 2 Onward)

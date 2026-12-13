@@ -40,10 +40,15 @@ from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, par
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "pipeline"
+PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
 FILTERS_DIR = REPO_ROOT / ".framework" / "editor" / "poetry"
 
 OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"
+
+def _pipeline(bookname):
+    if PIPELINE_ROOT.name.lower() == "projects":
+        return PIPELINE_ROOT / bookname / "pipeline"
+    return PIPELINE_ROOT / bookname
 TIMEOUT = 900
 DEFAULT_LANGUAGE = "bengali"
 MAX_REPAIRS = 4
@@ -135,7 +140,7 @@ def validate_bookname(bookname: str) -> str:
 
 def resolve_chapters_root(bookname: str) -> Path:
     """Return the chapters directory for a book pipeline."""
-    return PIPELINE_ROOT / bookname / "chapters"
+    return _pipeline(bookname) / "chapters"
 
 
 def regenerate_style_md(bookname: str, book: dict) -> None:
@@ -145,7 +150,7 @@ def regenerate_style_md(bookname: str, book: dict) -> None:
     progress.json, and override.md so its subject matter matches
     the book's topics.
     """
-    style_path = PIPELINE_ROOT / bookname / "style.md"
+    style_path = _pipeline(bookname) / "style.md"
     template_path = REPO_ROOT / ".framework" / "editor" / "poetry" / "styles" / "pijush" / "style.md"
 
     if not style_path.exists():
@@ -166,8 +171,8 @@ def regenerate_style_md(bookname: str, book: dict) -> None:
         return
 
     # Rewrite style.md grounded in current book context
-    progress_path = PIPELINE_ROOT / bookname / "progress.json"
-    override_path = PIPELINE_ROOT / bookname / "override.md"
+    progress_path = _pipeline(bookname) / "progress.json"
+    override_path = _pipeline(bookname) / "override.md"
 
     topics: list[str] = []
     if progress_path.exists():
@@ -213,7 +218,7 @@ def regenerate_style_md(bookname: str, book: dict) -> None:
 
 def load_book_model(bookname: str) -> dict:
     """Load the book.json model for a pipeline."""
-    book_file = PIPELINE_ROOT / bookname / "book.json"
+    book_file = _pipeline(bookname) / "book.json"
     if not book_file.exists():
         raise FileNotFoundError(f"Book model not found: {book_file}")
     return json.loads(book_file.read_text(encoding="utf-8-sig"))
@@ -414,7 +419,7 @@ def resolve_target_language(bookname: str, language: str | None = None) -> tuple
     Unicode script key to keep in the poem (or ``None`` when the language has no
     mapped script, in which case deterministic script filtering is skipped).
     """
-    book_value = book_language(PIPELINE_ROOT / bookname)
+    book_value = book_language(_pipeline(bookname))
     chosen = book_value or language
     if chosen and book_value and language:
         # An explicit argument may narrow an individual run, but the book plan
@@ -940,7 +945,7 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
             all_chapter_models.append(model)
 
     # --- Step 1: Generate filter.md ---
-    filters_quality_dir = PIPELINE_ROOT / bookname / "filters" / "quality"
+    filters_quality_dir = _pipeline(bookname) / "filters" / "quality"
     filters_quality_dir.mkdir(parents=True, exist_ok=True)
     filter_md_path = filters_quality_dir / "filter.md"
 

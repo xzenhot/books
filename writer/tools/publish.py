@@ -22,6 +22,8 @@ from quality import (read_json, write_json, canonical_names, require_publishable
                      publish_poems)
 
 ROOT = str(Path(__file__).resolve().parent.parent)
+sys.path.insert(0, str(Path(ROOT) / "tools"))
+from project_paths import pipeline_dir, published_dir
 
 PUBLISH_STAGE = "latest"
 PUBLISH_STAGE_FALLBACK = "editor"
@@ -93,7 +95,7 @@ def collect_publish_segments(chapter):
 def publish(bookname, draft=False):
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
-    pipeline = Path(ROOT) / "workspaces/pipeline" / bookname
+    pipeline = pipeline_dir(Path(ROOT), bookname)
     model = read_book_plan(pipeline)
     selected = []
     warnings = []
@@ -150,7 +152,7 @@ def publish(bookname, draft=False):
     if not selected:
         raise ValueError("No publishable chapters found")
 
-    destination = Path(ROOT) / "workspaces/published" / bookname
+    destination = published_dir(Path(ROOT), bookname)
     destination.mkdir(parents=True, exist_ok=True)
     audit_date = audit_timestamp()
     # Build privately, then rename the complete directory into its immutable version.

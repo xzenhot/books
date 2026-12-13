@@ -37,8 +37,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent          # .framework/scripts/
 FRAMEWORK = SCRIPT_DIR.parent                          # .framework/
 REPO_ROOT = FRAMEWORK.parent                           # novelist/
 TEMPLATE = FRAMEWORK / "templates" / "novel"
-PIPELINE_DIR = REPO_ROOT / "workspaces" / "pipeline"
-SOURCE_DIR = REPO_ROOT / "workspaces" / "published"
+PIPELINE_DIR = REPO_ROOT / "workspaces" / "projects"
+SOURCE_DIR = REPO_ROOT / "workspaces" / "projects"
 
 # Prompt dataset templates (masterprompt.md, workshop_metadata.md). FRAMEWORK
 # here resolves to the writer repo root (this script lives in tools/, so
@@ -93,8 +93,8 @@ def copy_template_dir(src: Path, dst: Path) -> None:
 
 
 def scaffold(book_name: str, chapter_count: int, gist: str) -> None:
-    book_dir = PIPELINE_DIR / f"book_{book_name}"
-    out_dir = SOURCE_DIR / f"book_{book_name}"
+    book_dir = PIPELINE_DIR / book_name / "pipeline"
+    out_dir = SOURCE_DIR / book_name / "published"
 
     # --- Guards -------------------------------------------------------------
     if not TEMPLATE.is_dir():
