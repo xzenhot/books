@@ -44,6 +44,7 @@ def sandbox(tmp_path, monkeypatch):
     pipeline.mkdir()
     monkeypatch.setattr(print_profile, "PUBLISHED_ROOT", published)
     monkeypatch.setattr(print_profile, "PIPELINE_ROOT", pipeline)
+    monkeypatch.setattr(print_profile, "PRINTER_ROOT", tmp_path / "projects")
     return published, pipeline
 
 
@@ -64,6 +65,32 @@ def test_writes_the_full_print_page_set(sandbox, monkeypatch):
     ]
     root = version / "profile"
     assert [p.relative_to(root).as_posix() for p in written] == expected
+
+
+def test_copies_published_progress_to_project_printer_folder(
+    sandbox, monkeypatch, tmp_path,
+):
+    published, _ = sandbox
+    version = _make_version(
+        published, "demo", "version1", [("1", "One", ["a"])],
+    )
+    progress = version / "progress.json"
+    progress.write_text(
+        json.dumps({
+            "book_name": "demo",
+            "published_version": 1,
+            "updated_by": "publish",
+            "updated_date": "2026-12-13T00:00:00Z",
+        }),
+        encoding="utf-8",
+    )
+    printer_root = tmp_path / "projects"
+    monkeypatch.setattr(print_profile, "PRINTER_ROOT", printer_root)
+
+    print_profile.build("demo")
+
+    copied = printer_root / "demo" / "printer" / "progress.json"
+    assert copied.read_bytes() == progress.read_bytes()
 
 
 def test_cover_art_is_image_only_and_has_no_text(sandbox, monkeypatch):
@@ -196,6 +223,37 @@ def test_index_numbers_chapters_and_preface_lists_poems(sandbox):
     preface = ((version / "profile" / "pages" / "blurb" / "preface.md")).read_text(encoding="utf-8")
     for poem in ("first", "second", "third"):
         assert poem in preface
+
+
+def test_index_uses_published_version_progress_snapshot(sandbox):
+    published, _ = sandbox
+    version = _make_version(
+        published, "demo", "version3",
+        [("1", "One", ["first"]), ("2", "Two", ["second"]),
+         ("3", "Three", ["third"])],
+    )
+    (version / "progress.json").write_text(
+        json.dumps({
+            "chapters": [
+                {"chapter_number": 2, "status": "published",
+                 "published": True, "published_version": 3},
+                {"chapter_number": 1, "status": "published",
+                 "published": True, "published_version": 3},
+                {"chapter_number": 3, "status": "published",
+                 "published": True, "published_version": 2},
+            ],
+        }),
+        encoding="utf-8",
+    )
+
+    print_profile.build("demo")
+
+    index = (version / "profile" / "pages" / "index" / "index.md").read_text(
+        encoding="utf-8",
+    )
+    assert "1. **Two**" in index
+    assert "2. **One**" in index
+    assert "Three" not in index
 
 
 def test_published_prose_is_not_modified(sandbox):

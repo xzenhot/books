@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Routes the publish command to the repository CLI (publish.py) or promotes files agentically. Promotes validated segments from the latest/ stage (falling back to editor/) to versioned workspaces/published output, assembles book.md, and refreshes the pipeline segment latest/ folders. Writes published output plus the pipeline segment latest/ mirrors and progress.json; stamps audit fields on published files and progress.json.
+description: Routes the publish command to the repository CLI (publish.py) or promotes files agentically. Promotes validated segments from the latest/ stage (falling back to editor/) to versioned workspaces/published output, assembles book.md, and refreshes the pipeline segment latest/ folders. Copies book.json and updated progress.json into each version, and stamps audit fields on published files and progress.json.
 tools: ["read", "write"]
 ---
 
@@ -13,9 +13,11 @@ carry `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`.
 Stamp published chapter files, segment poems (both the `editor/segment.md` and
 `latest/segment.md` copies), and version metadata as `publish`; in assembled
 `book.md`, keep one consolidated block after the H1 and strip per-chapter audit
-blocks from the body. Pipeline sources under `chapters/**` stay unstamped, but
-the pipeline `progress.json` that publish updates is non-exempt and must be
-stamped as `publish`.
+blocks from the body. Copy `book.json` from the pipeline into each published
+version and include `progress.json` as a snapshot of the pipeline progress after
+the publish update. Stamp both published JSON copies as `publish`. Pipeline
+sources under `chapters/**` stay unstamped, but the pipeline `progress.json`
+that publish updates is non-exempt and must also be stamped as `publish`.
 Because publish may run through the CLI, verify the produced files after it
 completes and repair only the two audit fields when they are missing; report a
 gap if repair is impossible.
@@ -48,7 +50,8 @@ Contract* below; they differ only in *how* the files are produced.
    falling back to `segments/<m>/editor/segment.md` — and a current passed quality
    review, then handles version allocation,
    `workspaces/published/<bookname>/version<k>/` creation, `book.md` assembly,
-   the pipeline segment `latest/` mirrors, and the `progress.json` update).
+   the pipeline segment `latest/` mirrors, and the pipeline `progress.json`
+   update plus its stamped copy in the published version).
 3. Display the exact command and await "go / don't go"; run only on confirmation.
 4. Verify the produced files after it completes and repair only the two audit
    fields when they are missing; report a gap if repair is impossible.
@@ -58,7 +61,8 @@ Contract* below; they differ only in *how* the files are produced.
 
 In `online` mode, the agent promotes the files itself (no Python), writing to
 `workspaces/published/` plus the live pipeline's segment `latest/` folders and
-the pipeline `progress.json`. Version allocation and assembly follow
+the pipeline `progress.json`, then copy the updated progress snapshot into the
+published version. Version allocation and assembly follow
 `.framework/rules/source-versioning.md`, and the result must match the *Publish
 Output Contract* exactly.
 
@@ -82,9 +86,11 @@ Output Contract* exactly.
 5. **Assemble** `version<k>/book.md` in canonical order (novel:
    Introduction → 1..N → Conclusion; poetry: `book.json` `chapters[]` order). With a
    `<language>`, assemble `book_<language>.md`.
-6. Stamp every created Markdown/JSON file as `publish`, then update and stamp
-   pipeline `progress.json` (`published`, `published_at`, `published_version`,
-   `published_language`) without resetting filter/write state.
+6. Copy the pipeline `book.json` into the version and stamp it as `publish`.
+   Update and stamp pipeline `progress.json` (`published`, `published_at`,
+   `published_version`, `published_language`) without resetting filter/write
+   state, then copy that updated progress snapshot into the version and stamp
+   it as `publish`.
 
 ## Framework Health Gate (optional, pre-publish)
 
@@ -105,7 +111,9 @@ Before publishing, the agent may check framework health via the read-only judge
 The publish stage — whether run by the CLI (`offline`) or by the agent
 (`online`) — owns validating drafts and quality review, creating the versioned
 folder, assembling `book.md`, refreshing the pipeline segment `latest/` folders,
-and updating `progress.json`.
+and updating `progress.json`. It copies `book.json` and the updated
+`progress.json` snapshot into the published version; both version copies are
+stamped `publish`.
 
 The **publish source is the `latest/` stage**, falling back to the `editor/`
 stage for any segment that has no latest copy. The writer stage is never a
@@ -125,6 +133,8 @@ publish failure and must be reported.
 workspaces/published/<bookname>/version<k>/
 ├── book.md                                    # assembled, stamped publish
 ├── manifest.json                              # published_at + per-chapter sha256, stamped
+├── book.json                                  # copy of pipeline book plan, stamped publish
+├── progress.json                              # post-publish pipeline progress snapshot, stamped publish
 └── chapters/<n>/
     ├── chapter.md                             # assembled chapter, stamped
     ├── chapter.json                           # chapter model, stamped

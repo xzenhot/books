@@ -31,6 +31,7 @@ _env_bootstrap()
 
 import json  # noqa: E402
 import re  # noqa: E402
+import shutil  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -51,6 +52,9 @@ def _pipeline(bookname):
     if PIPELINE_ROOT.name.lower() == "projects":
         return PIPELINE_ROOT / bookname / "pipeline"
     return PIPELINE_ROOT / bookname
+
+def _printer(bookname):
+    return PRINTER_ROOT / bookname / "printer"
 PROFILE_DIR = "profile"
 AGENT = "print"
 VERSION_RE = re.compile(r"(?:version)?([0-9]+)")
@@ -369,10 +373,33 @@ def _book_title(version: Path, bookname: str) -> str:
 
 
 def _chapter_numbers(version: Path) -> list[str]:
+    """Return version-listed chapters in the published progress order."""
     chapters_dir = version / "chapters"
     if not chapters_dir.is_dir():
         return []
-    names = [p.name for p in chapters_dir.iterdir() if p.is_dir()]
+    names = {p.name for p in chapters_dir.iterdir() if p.is_dir()}
+    progress = _read_json(version / "progress.json")
+    rows = progress.get("chapters")
+    if isinstance(rows, list) and rows:
+        version_match = VERSION_RE.fullmatch(version.name)
+        version_number = int(version_match.group(1)) if version_match else None
+        published_names = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if row.get("published") is not True and row.get("status") != "published":
+                continue
+            row_version = row.get("published_version")
+            if version_number is not None and row_version is not None:
+                try:
+                    if int(row_version) != version_number:
+                        continue
+                except (TypeError, ValueError):
+                    continue
+            name = str(row.get("chapter_number") or row.get("name") or "")
+            if name in names and name not in published_names:
+                published_names.append(name)
+        return published_names
     return sorted(names, key=lambda n: (0, int(n)) if n.isdecimal() else (1, n))
 
 
@@ -1051,6 +1078,11 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
             )
         _write_page(path, body, timestamp)
         written.append(path)
+    progress_source = version / "progress.json"
+    if progress_source.is_file():
+        printer = _printer(bookname)
+        printer.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(progress_source, printer / "progress.json")
     return version, written
 
 
@@ -1070,6 +1102,9 @@ def main(argv: list[str] | list[object] | None = None) -> int:
     print(f"Print profile for {args.bookname} ({version.name}):")
     for path in written:
         print(f"  - {path.relative_to(PUBLISHED_ROOT)}")
+    progress_copy = _printer(args.bookname) / "progress.json"
+    if progress_copy.is_file():
+        print(f"  - progress snapshot: {progress_copy}")
     return 0
 
 

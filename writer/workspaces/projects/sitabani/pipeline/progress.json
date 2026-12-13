@@ -8,7 +8,7 @@
   "book_name": "sitabani",
   "form": "poetry",
   "updated_by": "publish",
-  "updated_date": "2026-12-12T16:06:44Z",
+  "updated_date": "2026-12-13T07:22:36Z",
   "chapters": [
     {
       "chapter_number": 1,
@@ -21,7 +21,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "08e969c81e57bc5a11a12922634ee989d2d5cbcb41429edefde4be2c1cd07532",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 2,
@@ -34,7 +34,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "3b37b87743fc5aa4a87fdfdc9597243027107d19bd3891f927e3e5839c7a2581",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 3,
@@ -47,7 +47,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "2ab23507c754d5e3da6a2d641ca14bd6736c861610a6f4bbc140642c69ea41d9",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 4,
@@ -60,7 +60,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "c556da65ba7d2db4a09e867dbaeeb27c3057884d2794b05ee5924d989a21cdda",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 5,
@@ -73,7 +73,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "59bb23b0a9c01ace3cb01ca6e5a725ba4fe0ee26223718fc79417900ced952c4",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 6,
@@ -99,7 +99,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "cd5411e51f4b380674e1a2973caed9da2e6de36001735b9490265ed2b6d43945",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 8,
@@ -112,7 +112,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "73e53be45ff091f9208b0a2edca2c4497fc997bbeae00540cd0c56b0a122b02a",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 9,
@@ -125,7 +125,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "944569b27de3e50db49b8c9a42e14879ed1cd58014fbf5ca60e583ad132a0651",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 10,
@@ -138,7 +138,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "c5e074e24f7b3977a00b038161ff9e40b3860f3f5dbcaab3d3a9fac32a901fb1",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 11,
@@ -151,7 +151,7 @@
       "validated": true,
       "published": true,
       "published_sha256": "8e003230475d8ea4b793c5ef6fd0034380b9802ad76611980617fcf13588217d",
-      "published_version": 2
+      "published_version": 4
     },
     {
       "chapter_number": 12,
@@ -164,11 +164,11 @@
       "validated": true,
       "published": true,
       "published_sha256": "66529414951a8c56b25273b46f1591e94512a4ee92fb40d66f2e740f60cfc590",
-      "published_version": 2
+      "published_version": 4
     }
   ],
   "written_chapters": 12,
   "published": false,
-  "published_version": 2,
-  "published_at": "2026-12-12T16:06:45.278684+00:00"
+  "published_version": 4,
+  "published_at": "2026-12-13T07:22:36.744393+00:00"
 }

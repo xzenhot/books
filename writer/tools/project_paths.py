@@ -7,9 +7,17 @@ from pathlib import Path
 def project_dir(root: Path, bookname: str) -> Path:
     canonical = root / "workspaces" / "projects" / bookname
     legacy = root / "projects" / bookname
-    if canonical.exists() or not legacy.exists():
+    if canonical.exists():
         return canonical
-    return legacy
+    if legacy.exists():
+        return legacy
+    legacy_workspace_pipeline = root / "workspaces" / "pipeline" / bookname
+    if legacy_workspace_pipeline.exists():
+        return root / "workspaces"
+    legacy_working = root / "workspaces" / "published" / bookname
+    if legacy_working.exists():
+        return root / "workspaces"
+    return canonical
 
 
 def backlog_dir(root: Path, bookname: str) -> Path:
@@ -17,11 +25,17 @@ def backlog_dir(root: Path, bookname: str) -> Path:
 
 
 def pipeline_dir(root: Path, bookname: str) -> Path:
-    return project_dir(root, bookname) / "pipeline"
+    project = project_dir(root, bookname)
+    if project.name == "workspaces":
+        return project / "pipeline" / bookname
+    return project / "pipeline"
 
 
 def published_dir(root: Path, bookname: str) -> Path:
-    return project_dir(root, bookname) / "published"
+    project = project_dir(root, bookname)
+    if project.name == "workspaces":
+        return project / "published" / bookname
+    return project / "published"
 
 
 def printer_dir(root: Path, bookname: str) -> Path:

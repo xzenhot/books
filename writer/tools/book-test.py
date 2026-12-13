@@ -439,6 +439,15 @@ class TestPublishOutputStructure(unittest.TestCase):
             self.assertIn("Reviewed poem.", pipeline_latest.read_text(encoding="utf-8"))
             self.assertTrue((version_dir / "chapters" / "1" / "chapter.md").is_file())
             self.assertTrue((version_dir / "book.md").is_file())
+            copied_plan = version_dir / "book.json"
+            self.assertTrue(copied_plan.is_file())
+            plan = json.loads(copied_plan.read_text(encoding="utf-8"))
+            self.assertEqual(plan["book_long_title"], "Demo Book")
+            self.assertEqual(plan["updated_by"], "publish")
+            copied_progress = version_dir / "progress.json"
+            self.assertTrue(copied_progress.is_file())
+            version_progress = json.loads(copied_progress.read_text(encoding="utf-8"))
+            self.assertEqual(version_progress["updated_by"], "publish")
             for path in version_dir.rglob("*"):
                 if path.suffix == ".md":
                     self.assertIn("**updated_by:** publish", path.read_text(encoding="utf-8"))

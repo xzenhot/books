@@ -197,6 +197,16 @@ def publish(bookname, draft=False):
             ],
         }, "publish", audit_date)
         write_json(stage / "manifest.json", manifest)
+        # Publish a self-contained copy of the pipeline book plan with each
+        # immutable reader-facing version.
+        book_plan_path = pipeline / "book.json"
+        if book_plan_path.is_file():
+            published_plan = stamp_json(
+                read_json(book_plan_path),
+                "publish",
+                audit_date,
+            )
+            write_json(stage / "book.json", published_plan)
         # The print profile travels with the published source, so a version
         # prints without the pipeline beside it. Its page paths are relative to
         # the profile folder, so they stay valid in the copy.
@@ -269,6 +279,10 @@ def publish(bookname, draft=False):
     progress = read_json(progress_path)
     stamp_json(progress, "publish", audit_date)
     write_json(progress_path, progress)
+    write_json(
+        version_dir / "progress.json",
+        stamp_json(dict(progress), "publish", audit_date),
+    )
     print(f"Published {len(selected)} chapters to {version_dir}")
     if fallbacks:
         print(

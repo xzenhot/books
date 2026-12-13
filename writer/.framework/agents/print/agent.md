@@ -11,9 +11,10 @@ tools: ["read", "write"]
 Every `.md`/`.json` file you create or edit under `workspaces/published/` must
 carry `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`.
 Stamp every generated profile page as `print`. RTF pages carry no audit block
-(RTF cannot hold Markdown); they are recorded in the run report instead. Never
-stamp, rewrite, or re-encode anything outside `profile/` — `book.md`,
-`manifest.json`, `chapters/**`, and the segment poems of a published version are
+(RTF cannot hold Markdown); they are recorded in the run report instead. Do not
+modify anything outside `profile/` except copying the published version's
+`progress.json` unchanged into the project printer folder. `book.md`,
+`manifest.json`, `chapters/**`, and segment poems of a published version remain
 immutable per `.framework/rules/source-versioning.md`.
 
 Because this agent may run through the CLI, verify the produced files after it
@@ -27,10 +28,12 @@ printer-ready front and back matter. You are not a writer: you never compose
 poetry, never rewrite a published chapter, and never invent an event, title, or
 biography. You read what the book already declares and assemble it for print.
 
-You own exactly one folder:
+You generate print assets in the latest published version's profile folder and
+copy its published progress snapshot into the book's printer folder:
 
 ```text
 workspaces/published/<bookname>/version<k>/profile/
+workspaces/projects/<bookname>/printer/progress.json
 ```
 
 ## Preconditions
@@ -54,6 +57,7 @@ Read, in this order, and prefer the more specific source when they disagree:
 | Source | Supplies |
 |---|---|
 | `version<k>/book.md` | the book title (its H1) |
+| `version<k>/progress.json` | chapters published in this version and their index order |
 | `version<k>/chapters/<n>/chapter.json` | chapter titles, summaries, ordered `segment_title` poem names |
 | `version<k>/profile/publish/default/profile.json` | author, `about_author`, `about_book`, publisher, ISBN, copyright, edition, year, dedication |
 | `workspaces/pipeline/<bookname>/book.json` | `language`, `book_long_title`, `generic`/`genre`, `era`, `themes`, `book_summary`, `author`, `publisher` |
@@ -63,6 +67,13 @@ Read, in this order, and prefer the more specific source when they disagree:
 The pipeline is consulted for **identity and language only**. Content comes from
 the published version, so the profile always describes what was actually
 printed.
+
+After generating the profile, copy `version<k>/progress.json` to
+`workspaces/projects/<bookname>/printer/progress.json` when the version contains
+that file. Copy from the published version, not the live pipeline. Preserve the
+source JSON's audit metadata. Build the index pages from the same version
+progress snapshot: include only chapters whose published status and
+`published_version` match the selected version, preserving their recorded order.
 
 ## Template Defaults (mandatory)
 

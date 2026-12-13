@@ -78,7 +78,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 | `<agentname>` | Runs any registered agent against selected chapters in an existing pipeline. Does not promote output to `workspaces/published/`. |
 | `write` | Runs the four-task composition sequence (enrich -> draft -> transform -> compose) and writes the finished chapter to `chapters/<n>/chapter.md`, updating `progress.json`. It does not promote to `workspaces/published/` — that is `publish`. Routes through the **write agent** (`.framework/agents/write/agent.md`), which resolves the form and dispatches to the poetry or novel skill. Ensures the writer-stage segment exists, archiving any prior copy first. Language resolves from `book.json` when not supplied. |
 | `chapter` / `story` | Aliases of `write` — write finished chapters through the **write agent** (`.framework/agents/write/agent.md`), routing to the poetry or novel skill by form. |
-| `publish [<language>]` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/published/<bookname>/version<k>/` and assemble `version<k>/book.md`. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. With `<language>`, copies the translator segment instead (reserved). Writes to `workspaces/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
+| `publish [<language>]` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/published/<bookname>/version<k>/`, copy the pipeline `book.json`, and assemble `version<k>/book.md`. After updating pipeline `progress.json`, it copies that progress snapshot into the version. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. With `<language>`, copies the translator segment instead (reserved). Writes to `workspaces/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
 | `preview [<language>]` | Assembles the same output structure as `publish` but promotes the available editor-stage segments (or legacy chapter-root drafts) into a versioned `workspaces/published/<bookname>/version<k>/` folder and assembles `version<k>/book.md`. It **skips the quality gate** and may publish incomplete editor-stage chapters. Useful for inspecting current reviewed-stage content without waiting for quality to pass. |
 
 | `style` | Applies a transformer style to the latest writer-stage chapter versions, delegating to the enrich agent for the target chapter before falling back to chapter-root `chapter.md` when no writer-stage draft exists. Resolves `<style>` from `.framework/editor/poetry/styles/<style>/style.md`, defaults to `pijush`, and writes new writer-stage versions under `segments/1/writer/`. The enrich prerequisite may update the live draft and model after archiving; styling writes only a new writer version and does not promote output. |
@@ -701,12 +701,16 @@ For `/book print <bookname>`:
 3. The agent writes the print profile into that version's `profile/`: `cover`,
    `title`, `copyright`, `dedication`, `publisher`, `backpage` as RTF, and
    `preface`, `author`, `index`, `appendix` as Markdown.
-4. Every page is produced in the language declared by the pipeline
+4. Use that version's `progress.json` to determine the published chapters and
+   their order for index pages, then copy it to
+   `workspaces/projects/<bookname>/printer/progress.json`.
+5. Every page is produced in the language declared by the pipeline
    `book.json` → `language`; RTF pages Unicode-escape non-ASCII text.
-5. The run never modifies `book.md`, `manifest.json`, `chapters/**`, or the
-   pipeline. It reports the version printed, the pages written, and any page
-   skipped for missing input.
-6. Report the selected version, the language source, and the profile path.
+6. Apart from copying the progress snapshot, the run never modifies `book.md`,
+   `manifest.json`, `chapters/**`, or the pipeline. It reports the version
+   printed, the pages written, and any page skipped for missing input.
+7. Report the selected version, the language source, the profile path, and the
+   printer progress-copy path.
 
 ## The Style Command
 
