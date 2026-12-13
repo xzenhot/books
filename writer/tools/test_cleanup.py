@@ -82,6 +82,69 @@ def _sandbox(tmp_path: Path) -> tuple[Path, Path]:
     return pipeline, chapter_dir
 
 
+def _make_progress(pipeline: Path, published_version: int = 4) -> None:
+    (pipeline / "progress.json").write_text(json.dumps({
+        "total_chapters": 2,
+        "published_version": published_version,
+        "published_at": "2026-12-13T07:22:36+00:00",
+        "chapters": [
+            {
+                "chapter_number": 1,
+                "topic": "One",
+                "status": "published",
+                "written": True,
+                "validated": True,
+                "published": True,
+                "published_sha256": "abc",
+                "published_version": published_version,
+            },
+            {
+                "chapter_number": 2,
+                "topic": "Two",
+                "status": "validated",
+                "written": True,
+                "validated": True,
+                "published": False,
+                "published_sha256": "def",
+                "published_version": published_version,
+            },
+        ],
+        "written_chapters": 2,
+        "completed_chapters": 2,
+        "published": False,
+    }), encoding="utf-8")
+
+
+def test_cleanup_resets_cleaned_chapter_progress_to_new(tmp_path, monkeypatch):
+    pipeline, chapter_dir = _sandbox(tmp_path)
+    _make_progress(pipeline)
+    fake_writer = _FakeWriter(pipeline / "chapters")
+    fake_workplan = _FakeWorkplan()
+    monkeypatch.setattr(
+        book,
+        "_load_module",
+        lambda name, filename: fake_writer if name == "writer_write_engine" else fake_workplan,
+    )
+
+    book.cleanup_workflow("sitabani", "all", cleanup_enrich=False)
+
+    progress = json.loads((pipeline / "progress.json").read_text(encoding="utf-8"))
+    cleaned = next(r for r in progress["chapters"] if r["chapter_number"] == 1)
+    untouched = next(r for r in progress["chapters"] if r["chapter_number"] == 2)
+    assert cleaned["status"] == "new"
+    assert cleaned["written"] is False
+    assert cleaned["validated"] is False
+    assert cleaned["published"] is False
+    assert cleaned["published_sha256"] is None
+    assert cleaned["published_version"] == 0
+    # Out-of-scope chapter is untouched.
+    assert untouched["status"] == "validated"
+    # Book-level marker is reset because a chapter was cleaned.
+    assert progress["published_version"] == 0
+    assert "published_at" not in progress
+    assert progress["updated_by"] == "cleanup"
+
+
 def test_cleanup_parser_accepts_enrich_switch():
     parser = book.build_parser()
     args = parser.parse_args(["cleanup", "sitabani", "all", "--enrich"])

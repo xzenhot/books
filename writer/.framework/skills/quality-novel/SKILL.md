@@ -76,6 +76,19 @@ The `filter.md` is **generated from the chapter models** — it is not a static 
 4. Revise any chapter that falls short, looping back to an earlier filter (research, correctness, theme, syntax, override) if the root cause lies there.
 5. Record the result in each chapter's model.
 
+## Planned Segment Completeness
+
+For any segmented chapter, a chapter-level review passes only when every planned
+`segment_index` in `chapter.json` has a non-empty `latest/segment.md`, falling
+back to a non-empty `editor/segment.md`. A chapter-root `chapter.md` draft does
+not substitute for missing planned segments.
+
+- If any planned segment is missing, record `quality_review.status: "incomplete"`
+  and list the missing segment indices in `quality_review.notes`.
+- Keep the chapter state `"written"`; do not mark it `"completed"` or publish-ready.
+- A partial segment review cannot pass the whole chapter until all planned
+  segments have been reviewed.
+
 ## Rules
 
 - **Depth over cleverness** — prioritize genuine insight over wordplay.
@@ -91,8 +104,11 @@ The `filter.md` is **generated from the chapter models** — it is not a static 
 
 For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`. Preserve all existing fields, and add or update:
 
-- `quality_review` — an object recording the result: `{ status, notes }`, where `status` is `"passed"` or `"revised"`, and `notes` is an array of the directives applied or defects fixed.
-- `state` — set to `"completed"` once the quality filter passes.
+- `quality_review` — an object recording the result: `{ status, notes }`, where
+  `status` is `"passed"`, `"revised"`, or `"incomplete"`, and `notes` is an
+  array of directives applied, defects fixed, or missing planned segments.
+- `state` — set to `"completed"` only when quality passes and every planned
+  segment has a non-empty publish-stage poem.
 
 Do not overwrite unrelated fields; merge the quality state into the existing model.
 
@@ -106,4 +122,4 @@ Do not overwrite unrelated fields; merge the quality state into the existing mod
 ## Output
 
 - **Command file** — create or update `workspaces/pipeline/<bookname>/filters/quality/filter.md`, generated from the chapter models' context.
-- **Chapter models** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` with the `quality_review` result for each chapter. A chapter is `completed` only when this filter passes.
+- **Chapter models** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` with the `quality_review` result for each chapter. A segmented chapter passes only when every planned segment is present and non-empty; it is `completed` only when this filter passes.

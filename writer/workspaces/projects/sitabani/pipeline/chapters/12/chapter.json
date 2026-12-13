@@ -1,5 +1,11 @@
 {
+  "chapter_index": 12,
+  "name": "12",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "ফিরে আসা",
+  "chapter_summary": "ঝরনা বারবার পৃথিবীর বুকে ফিরে আসে; শিকড়, প্রস্ফুটন, জল ও ক্ষয়ের মধ্য দিয়ে জীবন সর্বত্র ফিরে আসে। পথিক ছবি বা চিহ্ন না রেখে নীরবে ফেরে। অরণ্যের নবজাগরণ তার অপেক্ষায় থামে না।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,14 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "ঝরনা বারবার পৃথিবীর বুকে ফিরে আসে; শিকড়, প্রস্ফুটন, জল ও ক্ষয়ের মধ্য দিয়ে জীবন সর্বত্র ফিরে আসে। পথিক ছবি বা চিহ্ন না রেখে নীরবে ফেরে। অরণ্যের নবজাগরণ তার অপেক্ষায় থামে না।",
   "level": "chapter",
-  "further_references": [],
-  "name": "12",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 12,
   "creative_enrichment": {
     "angles": [
       "Focusing intensely on the physical sensation of damp moss against the skin during moments of contemplation.",
@@ -108,9 +107,5 @@
     ],
     "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
   },
-  "draft": {
-    "sha256": "25f2c4d543a51d657a04c137b0f93eadddf94650a41032c7e51fca35c6b146b8",
-    "written_at": "2026-12-13T17:30:50.866751+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }

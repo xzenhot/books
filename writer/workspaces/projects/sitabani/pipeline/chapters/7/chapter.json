@@ -1,5 +1,11 @@
 {
+  "chapter_index": 7,
+  "name": "7",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "সন্ধ্যার পাখি",
+  "chapter_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো সরে যায়; ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়। জল পাথরে আঘাত করে, আর পথিকের চোখ খোলা থাকে। আলো ও ছায়া মিলে এক ফাটলময়, অনিশ্চিত মুহূর্ত গড়ে।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,25 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো সরে যায়; ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়। জল পাথরে আঘাত করে, আর পথিকের চোখ খোলা থাকে। আলো ও ছায়া মিলে এক ফাটলময়, অনিশ্চিত মুহূর্ত গড়ে।",
   "level": "chapter",
-  "further_references": [
-    {
-      "no": "1",
-      "reference": "সন্ধ্যাপ্রচের আলোর গুণগত পরিবর্তন এবং ছায়া সৃষ্টির বৈজ্ঞানিক প্রভাব",
-      "weblink": ""
-    },
-    {
-      "no": "2",
-      "reference": "অরণ্যের পাখিদের সন্ধ্যাবেলার আচরণ—শব্দ বনাম নীরবতা",
-      "weblink": ""
-    }
-  ],
-  "name": "7",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 7,
   "creative_enrichment": {
     "angles": [
       "Addressing the invisible force of 'permanence' through the water, a silent dialogue with something eternal that never responds.",
@@ -119,9 +107,5 @@
     ],
     "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
   },
-  "draft": {
-    "sha256": "707ccea79984de6db992b8bf0add4b788dac3847590d34295c8f913d0dff8cbd",
-    "written_at": "2026-12-13T17:19:59.140047+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }

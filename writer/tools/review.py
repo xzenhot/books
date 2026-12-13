@@ -897,6 +897,46 @@ def audit_chapter(chapter_model: dict, chapter_md_path: Path) -> dict:
     }
 
 
+def audit_chapter_for_review(
+    chapter_model: dict,
+    chapter_dir: Path,
+    chapter_md_path: Path,
+    reviewed_at: str,
+) -> tuple[dict, bool]:
+    """Audit the publish source and reject segmented chapters with missing poems."""
+    from quality import (
+        assemble_publish_md,
+        missing_publish_segments,
+        planned_segment_count,
+    )
+
+    is_segmented = planned_segment_count(chapter_dir) > 0
+    if not is_segmented:
+        return audit_chapter(chapter_model, chapter_md_path), False
+
+    publish_md = assemble_publish_md(chapter_dir)
+    missing_segments = missing_publish_segments(chapter_dir)
+    if not publish_md:
+        review_result = {
+            "status": "incomplete",
+            "reviewer": "quality-agent",
+            "reviewed_at": reviewed_at,
+            "notes": [],
+        }
+    else:
+        review_result = audit_chapter(chapter_model, chapter_md_path)
+        review_result["sha256"] = hashlib.sha256(publish_md.encode("utf-8")).hexdigest()
+
+    if missing_segments:
+        review_result["status"] = "incomplete"
+        review_result.setdefault("notes", []).append(
+            "Review incomplete: missing or empty publish-stage segment(s): "
+            + ", ".join(str(index) for index in missing_segments)
+            + "."
+        )
+    return review_result, True
+
+
 def run_review(bookname: str, target: str, language: str | None = None) -> None:
     """Execute the quality review for the given chapter scope.
 
@@ -965,6 +1005,8 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
     # --- Step 3: Audit each chapter and update chapter.json ---
     passed = 0
     failed = 0
+    incomplete_chapters: list[dict] = []
+    failure_reasons: list[dict] = []
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
     for name in names:
@@ -975,11 +1017,21 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
         if not model:
             print(f"  [{name}] SKIP: no model found")
             failed += 1
+            failure_reasons.append({
+                "chapter": name,
+                "title": None,
+                "reasons": ["No chapter.json/model found for this chapter."],
+            })
             continue
 
         if not chapter_md_path.exists():
             print(f"  [{name}] SKIP: no chapter.md")
             failed += 1
+            failure_reasons.append({
+                "chapter": name,
+                "title": (model.get("chapter_title") or name) if model else None,
+                "reasons": ["No chapter.md draft exists; write the chapter first."],
+            })
             continue
 
         # --- Language normalization (foreign fragments → target language) ---
@@ -1009,8 +1061,10 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
                                       seg / "editor" / "segment.md",
                                       seg / "writer" / "segment.md"):
                         if candidate.is_file():
-                            seg_text = candidate.read_text(encoding="utf-8-sig")
-                            break
+                            text = candidate.read_text(encoding="utf-8-sig")
+                            if text.strip():
+                                seg_text = text
+                                break
                     if seg_text is None:
                         continue
                     original = seg_text
@@ -1073,18 +1127,10 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
         # Perform the audit. For a per-segment chapter the publish source (and
         # therefore the reviewed bytes) is the publish stage — latest/, falling
         # back to editor/ — otherwise it is chapter.md.
-        from quality import (planned_segment_count, publish_stage_is_complete,
-                             assemble_publish_md)
-        is_segmented = planned_segment_count(chapter_dir) > 0
-        if is_segmented:
-            publish_md = assemble_publish_md(chapter_dir)
-            if publish_md:
-                review_result = audit_chapter(model, chapter_md_path)
-                review_result["sha256"] = hashlib.sha256(publish_md.encode("utf-8")).hexdigest()
-            else:
-                review_result = audit_chapter(model, chapter_md_path)
-        else:
-            review_result = audit_chapter(model, chapter_md_path)
+        from quality import publish_stage_is_complete
+        review_result, is_segmented = audit_chapter_for_review(
+            model, chapter_dir, chapter_md_path, now
+        )
 
         # Update the chapter model. `draft.sha256` tracks the live chapter.md
         # (the writer anthology); `quality_review.sha256` tracks the publish
@@ -1095,9 +1141,9 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
         draft.setdefault("written_at", now)
         draft["origin"] = "review"
         model["quality_review"] = review_result
-        # A chapter is only "completed" once every planned segment has been
-        # promoted into the publish stage (a partial float-segment review leaves
-        # the rest un-reviewed).
+        # A segmented chapter passes only when every planned segment has a
+        # non-empty publish-stage poem. Partial float-segment reviews remain
+        # incomplete until the entire planned set is reviewed.
         if review_result["status"] == "passed":
             if not is_segmented or publish_stage_is_complete(chapter_dir):
                 model["state"] = "completed"
@@ -1105,7 +1151,33 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
                 model["state"] = "written"
             passed += 1
         else:
+            model["state"] = "written"
             failed += 1
+            if review_result["status"] == "incomplete":
+                from quality import missing_publish_segments
+                missing = missing_publish_segments(chapter_dir)
+                incomplete_chapters.append({
+                    "chapter": name,
+                    "title": model.get("chapter_title") or name,
+                    "missing": missing,
+                })
+                failure_reasons.append({
+                    "chapter": name,
+                    "title": model.get("chapter_title") or name,
+                    "reasons": [
+                        "Missing or empty publish-stage segment(s): "
+                        + ", ".join(str(index) for index in missing)
+                        + "."
+                    ],
+                })
+            else:
+                notes = review_result.get("notes") or []
+                failure_reasons.append({
+                    "chapter": name,
+                    "title": model.get("chapter_title") or name,
+                    "reasons": notes
+                    or [f"Quality review failed with status {review_result['status']!r}."],
+                })
 
         # Write back the updated model
         model_path = chapter_dir / "chapter.json"
@@ -1125,6 +1197,31 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
     print(f"Passed: {passed}")
     print(f"Failed/Revised: {failed}")
     print(f"filter.md: {filter_md_path}")
+
+    if incomplete_chapters:
+        print("\n--- Fix Missing Segments ---")
+        for entry in incomplete_chapters:
+            missing = entry["missing"] or []
+            segment_list = ", ".join(str(index) for index in missing)
+            if missing:
+                example_prompt = (
+                    f"/book write {bookname} chapter {entry['chapter']} "
+                    f"segment {segment_list}"
+                )
+            else:
+                example_prompt = f"/book write {bookname} {entry['chapter']}"
+            print(
+                f"  [{entry['chapter']}] {entry['title']} — missing segments: "
+                f"{segment_list or 'none identified'}"
+            )
+            print(f"    Fix prompt example: {example_prompt}")
+
+    if failure_reasons:
+        print("\n--- Failure Reasons ---")
+        for entry in failure_reasons:
+            print(f"  [{entry['chapter']}] {entry['title'] or entry['chapter']}")
+            for reason in entry["reasons"]:
+                print(f"    - {reason}")
 
 
 if __name__ == "__main__":

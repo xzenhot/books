@@ -1,5 +1,11 @@
 {
+  "chapter_index": 6,
+  "name": "6",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "দুপুরের নিঃস্তব্ধতা",
+  "chapter_summary": "দুপুরের পূর্ণ আলো পুরোনো পাথর আর পাতার ওপর স্থির হয়ে থাকে। প্রাঙ্গণে কোনো মানুষের ছায়া পড়ে না; তাপ আর নীরবতা একসঙ্গে বয়ে চলে। পথিক আলোয় দাঁড়িয়ে দেখে যে দৃশ্য কোনো দর্শকের অপেক্ষা করে না।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,14 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "দুপুরের পূর্ণ আলো পুরোনো পাথর আর পাতার ওপর স্থির হয়ে থাকে। প্রাঙ্গণে কোনো মানুষের ছায়া পড়ে না; তাপ আর নীরবতা একসঙ্গে বয়ে চলে। পথিক আলোয় দাঁড়িয়ে দেখে যে দৃশ্য কোনো দর্শকের অপেক্ষা করে না।",
   "level": "chapter",
-  "further_references": [],
-  "name": "6",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 6,
   "creative_enrichment": {
     "angles": [
       "The moment the light becomes so absolute that all subtle variations in color—like those seen in shaded orchids or dusky flowers—are flattened into a single, brilliant hue.",
@@ -108,9 +107,5 @@
     ],
     "variety_note": "This chapter centers entirely on temporal absolute zero—the cessation of rush—contrasting previous chapters which featured color saturation (Item 2) or the promise/threat of change (Neighbour Item 6)."
   },
-  "draft": {
-    "sha256": "967ccec5a4cadf5b44c1c72c91aa0f6d1ee702e96489de28e61799898078734e",
-    "written_at": "2026-12-13T17:18:33.318802+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }

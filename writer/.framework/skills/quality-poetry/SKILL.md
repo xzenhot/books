@@ -120,6 +120,19 @@ The `filter.md` is **generated from the chapter models** — it is not a static 
    then rebuild `chapters/<n>/chapter.md` from the editor poems.
 6. Record the result in each chapter's model.
 
+## Planned Segment Completeness
+
+A chapter-level review passes only when every planned `segment_index` in
+`chapter.json` has a non-empty `latest/segment.md`, falling back to a non-empty
+`editor/segment.md`. An absent or empty segment is not covered by a
+chapter-root `chapter.md` draft and must never be treated as reviewed.
+
+- If any planned segment is missing, record `quality_review.status: "incomplete"`
+  and list the missing segment indices in `quality_review.notes`.
+- Keep the chapter state `"written"`; do not mark it `"completed"` or publish-ready.
+- A partial `<n>.<m>` review may promote the selected segment, but the chapter
+  remains incomplete until all planned segments have passed review.
+
 ## Rules
 
 - **Depth over cleverness** — prioritize genuine insight over wordplay.
@@ -149,8 +162,11 @@ editor copy and is skipped by publish.
 
 For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`. Preserve all existing fields, and add or update:
 
-- `quality_review` — an object recording the result: `{ status, notes }`, where `status` is `"passed"` or `"revised"`, and `notes` is an array of the directives applied or defects fixed.
-- `state` — set to `"completed"` once the quality filter passes.
+- `quality_review` — an object recording the result: `{ status, notes }`, where
+  `status` is `"passed"`, `"revised"`, or `"incomplete"`, and `notes` is an
+  array of directives applied, defects fixed, or missing planned segments.
+- `state` — set to `"completed"` only when quality passes and every planned
+  segment has a non-empty publish-stage poem.
 
 Do not overwrite unrelated fields; merge the quality state into the existing model.
 
@@ -165,4 +181,4 @@ Do not overwrite unrelated fields; merge the quality state into the existing mod
 
 - **Command file** — create or update `workspaces/pipeline/<bookname>/filters/quality/filter.md`, generated from the chapter models' context.
 - **Editor stage** — promote each reviewed segment poem to `chapters/<n>/segments/<m>/editor/segment.md` (archiving the prior copy), and rebuild `chapters/<n>/chapter.md` from the editor poems.
-- **Chapter models** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` with the `quality_review` result for each chapter. A chapter is `completed` only when this filter passes.
+- **Chapter models** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` with the `quality_review` result for each chapter. A segmented chapter passes only when every planned segment is present and non-empty; it is `completed` only when this filter passes.

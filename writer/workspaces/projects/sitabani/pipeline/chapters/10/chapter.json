@@ -1,5 +1,11 @@
 {
+  "chapter_index": 10,
+  "name": "10",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "ঝরা ফুল ও বীজ",
+  "chapter_summary": "ঝরে-পড়া পাপড়ি মাটির বুকে আশ্রয় নেয়; ফুল বীজে পরিণত হয়। মারোর ফলির পাকানো ফল নিজের আকৃতি ব্যাখ্যা না করেই ঘোরে। পথিক দেখে যে ঝরা কোনো সমাপ্তি নয়, পরিণতির অন্য রূপ।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,14 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "ঝরে-পড়া পাপড়ি মাটির বুকে আশ্রয় নেয়; ফুল বীজে পরিণত হয়। মারোর ফলির পাকানো ফল নিজের আকৃতি ব্যাখ্যা না করেই ঘোরে। পথিক দেখে যে ঝরা কোনো সমাপ্তি নয়, পরিণতির অন্য রূপ।",
   "level": "chapter",
-  "further_references": [],
-  "name": "10",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 10,
   "creative_enrichment": {
     "angles": [
       "The silent narrative of seed dormancy: treating the underground seed not as waiting, but as an active, pressurized moment of potential energy.",
@@ -109,9 +108,5 @@
     ],
     "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
   },
-  "draft": {
-    "sha256": "76090593c08745a5ba405cab63901525677107246ad32ab2cf3cae73d57c22ab",
-    "written_at": "2026-12-13T17:26:42.028427+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }

@@ -457,13 +457,23 @@ def planned_segment_count(chapter):
     and legacy single-segment chapters carry none or a flat index list, so they
     return 0 (no per-segment completeness requirement).
     """
+    return len(planned_segment_indices(chapter))
+
+
+def planned_segment_indices(chapter):
+    """Return the planned 1-based segment indices for a chapter."""
     model = read_chapter_model(chapter)
     segments = model.get("segments")
     if isinstance(segments, list):
-        records = [s for s in segments if isinstance(s, dict) and "segment_index" in s]
-        if records:
-            return len(records)
-    return 0
+        indices = {
+            s["segment_index"]
+            for s in segments
+            if isinstance(s, dict)
+            and type(s.get("segment_index")) is int
+            and s["segment_index"] > 0
+        }
+        return sorted(indices)
+    return []
 
 
 def editor_is_complete(chapter):
@@ -525,10 +535,26 @@ def assemble_publish_md(chapter):
 
 def publish_stage_is_complete(chapter):
     """True when every planned segment has a non-empty publish-stage poem."""
-    planned = planned_segment_count(chapter)
-    if planned == 0:
+    planned = set(planned_segment_indices(chapter))
+    if not planned:
         return True
-    return len(publish_poems(chapter)) == planned
+    available = {
+        int(name)
+        for name, _data, _stage in publish_poem_sources(chapter)
+        if name.isdecimal()
+    }
+    return planned.issubset(available)
+
+
+def missing_publish_segments(chapter):
+    """Return planned segment indices without a non-empty latest/editor poem."""
+    planned = set(planned_segment_indices(chapter))
+    available = {
+        int(name)
+        for name, _data, _stage in publish_poem_sources(chapter)
+        if name.isdecimal()
+    }
+    return sorted(planned - available)
 
 
 def register_existing_book(pipeline, origin="legacy"):

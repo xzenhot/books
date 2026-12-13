@@ -1,5 +1,11 @@
 {
+  "chapter_index": 8,
+  "name": "8",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "রাতের ঝরনা",
+  "chapter_summary": "অন্ধকারে ঝরনার শব্দ আরও গভীর হয়; মন্দির তার নীরবতা ধরে রাখে। পাথরের ঠান্ডা আর জলের অবিরাম চলন রাতকে পূর্ণ করে। পথিক কোনো আলো জ্বালে না, শব্দের পাশে নীরব থাকে।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,14 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "অন্ধকারে ঝরনার শব্দ আরও গভীর হয়; মন্দির তার নীরবতা ধরে রাখে। পাথরের ঠান্ডা আর জলের অবিরাম চলন রাতকে পূর্ণ করে। পথিক কোনো আলো জ্বালে না, শব্দের পাশে নীরব থাকে।",
   "level": "chapter",
-  "further_references": [],
-  "name": "8",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 8,
   "creative_enrichment": {
     "angles": [
       "The internal oscillation between the sound of water (movement/life) and the silence of the ruins (stasis/memory)",
@@ -110,9 +109,5 @@
     ],
     "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
   },
-  "draft": {
-    "sha256": "89ed42a698f845d9144955541f487c3b2ad495337347b96062da4081899ecaff",
-    "written_at": "2026-12-13T17:21:19.412158+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }

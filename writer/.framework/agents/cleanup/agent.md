@@ -64,6 +64,23 @@ field:
 - Set `segment.json.state` to `pending`.
 - Preserve the layout-authored plan entry and inline `segments[]`.
 
+## Progress Reconciliation
+
+After resetting chapters, reconcile `progress.json` for the cleaned chapters:
+
+- `status` → `"new"`
+- `written` → `false`
+- `validated` → `false`
+- `published` → `false`
+- `published_sha256` → cleared (`null`)
+- `published_version` → `0`
+- `completed_date` → `null`
+
+Chapters outside the cleanup scope keep their existing progress rows. When any
+chapter is cleaned, reset the book-level `published_version` to `0` and drop
+`published_at`, because a cleanup invalidates the prior publication marker.
+Reconcile `progress.json` and `config.json` after the reset.
+
 ## Responsibility
 
 - Never touch `workspaces/backlog/`.

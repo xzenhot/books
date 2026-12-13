@@ -108,6 +108,12 @@ language has no mapped script, this step is skipped.
    partial `<n>.<m>` review promotes only the selected segments and leaves the
    others' editor copies untouched), then recompute the quality-review SHA-256
    against the rebuilt publish-stage bytes and keep `draft.sha256` in sync.
+6. **Require complete segment coverage for a chapter pass.** Compare the
+   non-empty `latest/` (falling back to `editor/`) poems with every planned
+   `segment_index` in `chapter.json`. If any planned segment is missing or empty,
+   record `quality_review.status: "incomplete"`, list the missing indices, and
+   keep the chapter state `"written"`. Never fall back to auditing chapter.md
+   as a passed review for a segmented chapter with no publish-stage poems.
 
 ## Editor Stage Is the Review Output (mandatory)
 
@@ -141,6 +147,7 @@ The selected skill owns:
 - applying the human's quality directives to every chapter;
 - auditing each chapter against the seed analysis's quality parameters;
 - **promoting** each reviewed segment poem into `segments/<m>/editor/segment.md` and mirroring it into `segments/<m>/latest/segment.md`;
+- verifying that every planned segment has a non-empty publish-stage poem before recording a chapter-level pass;
 - recording the `quality_review` result and setting `state` to `"completed"` on pass.
 
 The quality agent must not:

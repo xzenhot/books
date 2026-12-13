@@ -106,7 +106,7 @@ from pathlib import Path
 from promptkit import PromptSet, framework_layout_dir, render
 from pipeline_readme import write_for_pipeline
 from quality import (audit_timestamp, read_json, stamp_markdown_file,
-                     write_json)
+                     stamp_json, write_json)
 
 # Reconfigure stdio for UTF-8 so status arrows (e.g. U+2192) never crash on a
 # Windows console whose default codec (cp1252/charmap) cannot encode them.
@@ -2163,6 +2163,49 @@ def write_workflow(bookname: str, target: str, style: str | None = None) -> None
         raise RuntimeError(f"{failures} chapter(s) failed writing.")
 
 
+def _reset_cleaned_progress(pipeline, book, cleared_numbers) -> None:
+    """Reset progress.json rows for cleaned chapters to a clean, unpublished state.
+
+    Cleared chapters are recorded with ``status: "new"`` and
+    ``written``/``validated``/``published`` reset to ``False``, their
+    ``published_sha256`` cleared, and ``published_version`` set to ``0``.
+    Chapters outside the cleanup scope are left untouched. The book-level
+    ``published_version`` is reset to ``0`` whenever any chapter is cleaned
+    (a cleanup invalidates the prior publication marker).
+    """
+    path = pipeline / "progress.json"
+    progress = read_json(path) if path.exists() else {}
+    cleared = {str(n) for n in cleared_numbers}
+    rows = []
+    for row in progress.get("chapters", []):
+        chapter_number = row.get("chapter_number")
+        key = str(chapter_number) if chapter_number is not None else None
+        if key in cleared:
+            row = dict(row)
+            row.update(
+                status="new",
+                written=False,
+                validated=False,
+                published=False,
+                completed_date=None,
+                published_sha256=None,
+                published_version=0,
+            )
+        rows.append(row)
+    progress["chapters"] = rows
+    progress["written_chapters"] = sum(1 for r in rows if r.get("written"))
+    progress["completed_chapters"] = sum(1 for r in rows if r.get("validated"))
+    progress["published"] = bool(rows) and all(r.get("published") for r in rows)
+    progress["current_chapter"] = next(
+        (r.get("chapter_number") for r in rows if not r.get("written")), None
+    )
+    if cleared:
+        progress["published_version"] = 0
+        progress.pop("published_at", None)
+    stamp_json(progress, "cleanup")
+    write_json(path, progress)
+
+
 def cleanup_workflow(bookname: str, target: str, cleanup_enrich: bool = False) -> None:
     """Reset the selected pipeline chapters back to their scaffolded baseline.
 
@@ -2191,6 +2234,7 @@ def cleanup_workflow(bookname: str, target: str, cleanup_enrich: bool = False) -
     plan_by_name = {str(entry.get("name")): entry for entry in book.get("chapters", [])}
 
     cleared = 0
+    cleared_numbers: list = []
     for num in numbers:
         chapter_dir = chapters_root / str(num)
         if not chapter_dir.is_dir():
@@ -2310,9 +2354,11 @@ def cleanup_workflow(bookname: str, target: str, cleanup_enrich: bool = False) -
 
         print(f"  [{num}] Cleaned and reinitialized.")
         cleared += 1
+        cleared_numbers.append(num)
 
     workplan = _load_module("writer_cleanup_workplan", "workplan.py")
     workplan.sync_outputs(bookname, "cleanup")
+    _reset_cleaned_progress(pipeline, book, cleared_numbers)
     print(f"Cleanup complete. {cleared} chapter(s) reset, "
           f"{len(numbers) - cleared} skipped.")
 

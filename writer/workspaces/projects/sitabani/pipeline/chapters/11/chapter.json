@@ -1,5 +1,11 @@
 {
+  "chapter_index": 11,
+  "name": "11",
+  "word_target": 220,
+  "segment_count": 8,
   "chapter_title": "শীতের নীরবতা",
+  "chapter_summary": "শীতের গভীর নীরবতা প্রাঙ্গণকে ঢেকে রাখে; পাথর শ্যাওলার নিচে ঠান্ডা, ঝরনার জল তবু থামে না। পথিকের উপস্থিতি কোনো চিহ্ন রাখে না। নিস্তব্ধতা এখানে শূন্যতা নয়, জলের অবিরাম উপস্থিতি।",
+  "further_references": [],
   "segments": [
     {
       "segment_index": 1,
@@ -66,14 +72,7 @@
       "further_references": []
     }
   ],
-  "word_target": 220,
-  "chapter_summary": "শীতের গভীর নীরবতা প্রাঙ্গণকে ঢেকে রাখে; পাথর শ্যাওলার নিচে ঠান্ডা, ঝরনার জল তবু থামে না। পথিকের উপস্থিতি কোনো চিহ্ন রাখে না। নিস্তব্ধতা এখানে শূন্যতা নয়, জলের অবিরাম উপস্থিতি।",
   "level": "chapter",
-  "further_references": [],
-  "name": "11",
-  "state": "written",
-  "segment_count": 8,
-  "chapter_index": 11,
   "creative_enrichment": {
     "angles": [
       "Focusing the poem not on stillness, but on the internal vibration of the traveler's body against the cold (the 'ache' or breath as a resonant element).",
@@ -110,9 +109,5 @@
     ],
     "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
   },
-  "draft": {
-    "sha256": "f6908f14fca4deb4d15c98c41287663321a99dfc6c88aa8a5bd38ace5b156f53",
-    "written_at": "2026-12-13T17:28:46.891284+00:00",
-    "origin": "write"
-  }
+  "state": "enriched"
 }
