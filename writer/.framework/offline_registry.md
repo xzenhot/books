@@ -29,6 +29,7 @@ python tools/book.py <verb> <bookname> [options...]
 | `print` | Build `profile/{preface,author,index}.md` in the latest published version (requires a published book) | `python tools/book.py print <bookname>` |
 | `preview` | Same as publish but skips quality gate/review (publish --draft) | `python tools/book.py preview <bookname>` |
 | `cleanup` | Remove write/review output and history; preserve enrichment by default; optionally remove enrichment | `python tools/book.py cleanup <bookname> [all\|1\|1-5\|continue] [--enrich]` |
+| `status` | Report a complete read-only status of the book pipeline | `python tools/book.py status <bookname>` |
 
 Common flags: `-t/--type poetry|novel` (form override, default poetry),
 `-r/--refresh` (overwrite gist.md on init), `--gist "text"` (explicit seed text),

@@ -2598,8 +2598,8 @@ VERBS = (
     "build", "layout", "backlog", "init", "scaffold", "filter", "enrich",
     "review", "humanize", "eval", "write", "chapter", "story", "publish",
     "preview", "print", "cleanup", "style", "translate", "form", "config", "add",
-    "poet", "poetry", "poem", "poyar", "payar", "amitra", "line", "rhyme",
-    "lyrics", "limerick", "limeric", "haiku",
+    "status", "poet", "poetry", "poem", "poyar", "payar", "amitra", "line",
+    "rhyme", "lyrics", "limerick", "limeric", "haiku",
 )
 
 def build_parser() -> argparse.ArgumentParser:
@@ -2820,6 +2820,10 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
 
     if verb == "eval":
         run_tool("verify_pipeline.py", ["eval", bookname])
+        return
+
+    if verb == "status":
+        run_tool("status.py", ["status", bookname])
         return
 
     if verb in {"form", "config"}:

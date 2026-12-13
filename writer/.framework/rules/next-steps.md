@@ -48,6 +48,7 @@ Use this table to choose the recommended follow-up command. Remember the boundar
 | `/book publish <bookname> [<language>]` | Versioned output promoted to `workspaces/published/<bookname>/version<k>/` | Review `workspaces/published/<bookname>/version<k>/book.md` | Start a new book: `/book init <bookname>` |
 | `/book -o` / `--options` / `list` | Read-only list displayed | Choose any book and run its next logical command | `/book write <bookname> continue` |
 | `/book eval <bookname> all\|*\|<n>\|<range>\|continue` | Pipeline completeness evaluated (read-only) | `/book write <bookname> continue` | `/book publish <bookname>` |
+| `/book status <bookname>` | Complete book status reported (read-only) | `/book write <bookname> continue` (if unwritten chapters remain) | `/book publish <bookname>` |
 | `/book preview <bookname> [<language>]` | Draft version assembled, quality gate skipped | `/book review <bookname> all` | `/book publish <bookname>` |
 | `/book cleanup <bookname> <n>\|range\|all\|*\|continue [--enrich]` | Write/review output and history cleared; enrichment preserved unless `--enrich` is used | `/book write <bookname> <n>\|continue` | `/book enrich <bookname> *` |
 | `/book add <bookname> <chapter-title> <summary-seed>` | One fully-detailed chapter added and its stage reconciled | `/book write <bookname> continue` | `/book enrich <bookname> *` |

@@ -27,7 +27,7 @@ For every `/book [args...]` request, follow this procedure:
    - Anything else → an unknown verb. Stop and show the usage surface; do not guess a book name.
 3. Classify the verb (the first argument):
    - `init`, `backlog`, `layout`, `workshop` → **backlog.md**.
-   - `scaffold`, `add`, `filter`, `enrich`, `eval`, `review`, `write`, `chapter`, `story`, `style`, `translate`, `publish`, `preview`, `cleanup`, `form`, `config`, `poet`/`poetry`/`poem`, `poyar`/`payar`, `amitra`, `line`/`rhyme`/`sonnet`, `lyrics`, `limerick`/`limeric`, `haiku`, or a `<filter>`/`<agentname>` → **pipeline.md**.
+   - `scaffold`, `add`, `filter`, `enrich`, `eval`, `status`, `review`, `write`, `chapter`, `story`, `style`, `translate`, `publish`, `preview`, `cleanup`, `form`, `config`, `poet`/`poetry`/`poem`, `poyar`/`payar`, `amitra`, `line`/`rhyme`/`sonnet`, `lyrics`, `limerick`/`limeric`, `haiku`, or a `<filter>`/`<agentname>` → **pipeline.md**.
 4. Read the delegated workflow spec and execute its matching section.
 5. Stamp every `.md`/`.json` file written under `workspaces/` with `updated_by` and `updated_date`, per `.framework/rules/audit-metadata.md` — except the pipeline chapter tree and history/archive snapshots.
 6. Append the **Next Steps** section per `.framework/rules/next-steps.md` after **every** command (including read-only, no-op, and error stops).
@@ -55,6 +55,7 @@ For every `/book [args...]` request, follow this procedure:
 /book review <bookname> *|all|<n> [<language>]   # default language: bengali (bn)
 /book humanize <bookname> *|all|<n>
 /book eval <bookname> all|*|<n>|<range>|continue
+/book status <bookname>                                        # complete read-only status snapshot
 /book write <bookname> <n>|all|continue [<style>]        # four tasks: enrich -> draft -> transform -> compose
 /book chapter <bookname> <n>|all|continue [<style>]      # alias of write (four-task sequence)
 /book story <bookname> <n>|all|continue [<style>]         # alias of write (four-task sequence)
@@ -81,6 +82,7 @@ For every `/book [args...]` request, follow this procedure:
 /book -o | --options | list
 /book -h | --help
 /book eval-judge [--completeness] [--effectiveness] [--book <bookname>] [--all]
+/book status <bookname>                                 # complete read-only status snapshot
 ```
 
 ## Execution Mode
@@ -115,6 +117,7 @@ never be treated as a chapter count, form, gist, or prose.
 | `review <bookname> [<language>]` | Pipeline | `pipeline.md` | Audit chapters against quality parameters via the review agent; also normalize language — transform any foreign-language fragments (words/phrases) into the given `<language>` (default: Bengali). The review agent rewrites such fragments in-place, then runs the final quality gate before publish. |
 | `humanize <bookname>` | Pipeline | `pipeline.md` | Ensure content is in the target language only; remove non-relevant characters and replace with Bengali equivalents. |
 | `eval <bookname>` | Pipeline | `pipeline.md` | Evaluate pipeline completeness before write/publish. Read-only. |
+| `status <bookname>` | Pipeline | `pipeline.md` | Report a complete read-only status snapshot of the book. |
 | `write <bookname>` | Pipeline | `pipeline.md` | Write finished chapters via the write agent (→ poetry/novel skill). |
 | `chapter <bookname>` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
 | `story <bookname>` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |

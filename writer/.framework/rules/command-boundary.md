@@ -154,6 +154,7 @@ The pipeline commands are:
 | 15 | `/book review <bookname> *|all|<n>` | Quality gate; clean and promote to the editor stage |
 | 16 | `/book humanize <bookname> *|all|<n>` | Target-language-only polish |
 | 17 | `/book eval <bookname> all|*|<n>|<range>|continue` | Evaluate pipeline completeness (read-only) |
+| 17a | `/book status <bookname>` | Report a complete read-only status snapshot of the book |
 | 18 | `/book publish <bookname> [<language>]` | Promote to `workspaces/published/` |
 | 19 | `/book preview <bookname> [<language>]` | Draft preview (skips the quality gate) |
 | 20 | `/book cleanup <bookname> <n>|range|all|*|continue [--enrich]` | Remove write/review output and history; preserve enrichment unless `--enrich` is supplied |

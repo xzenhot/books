@@ -109,5 +109,25 @@
     ],
     "variety_note": "এই অধ্যায়টি পূর্ববর্তী অধ্যায়গুলির নির্দিষ্ট রঙের তীব্রতা ছেড়ে এসে বৈপরীত্য এবং সহাবস্থানের সূক্ষ্মতাকে কেন্দ্র করে; এখানে সংঘাত নয়, বরং ভারসাম্যের চিত্রায়ন হয়েছে।"
   },
-  "state": "enriched"
+  "state": "completed",
+  "draft": {
+    "sha256": "0ab455b5c9ace2bf161639dc48d9374ed9918f9df68f69bc14d6da4611a1509e",
+    "written_at": "2026-12-13T18:15:52.114148+00:00",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "sha256": "fc7fd683149c9a6be982d36baf6d409fd6731e9a858afaad01b4af71c9184d64",
+    "reviewer": "quality-agent",
+    "reviewed_at": "2026-12-13T18:33:57+00:00",
+    "notes": [
+      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
+      "Philosophical depth: present",
+      "Metaphorical richness: present",
+      "Human accessibility: present",
+      "Civilizational relevance: present",
+      "Literary quality: present",
+      "Ethical framework: present"
+    ]
+  }
 }

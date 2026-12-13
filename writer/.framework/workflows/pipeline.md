@@ -47,6 +47,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book filter <bookname> <filter> *|all|<n>                              # 6. run a single filter on a scope
 /book enrich <bookname> <count>|range|*                                              # 6a. fuse active filters into one combined agent and enrich chapters in one pass
 /book eval <bookname> all|*|<n>|<range>|continue                                     # 6b. evaluate pipeline completeness before write/publish (read-only)
+/book status <bookname>                                                              # 6b1. report a complete read-only snapshot of the book
 /book review <bookname> *|all|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>                              # 6c. audit chapters against quality parameters via the review agent (quality gate), promoting reviewed segments into the editor stage
 /book humanize <bookname> *|all|<n>                            # 6d. ensure content is in the target language only; remove non-relevant characters
 /book form <bookname> <formname>                                                     # 7. set/change the book's form
@@ -116,6 +117,7 @@ command has an `offline` execution route, the agent resolves the command from
 | `<agentname>` | `.framework/agents/<agentname>/agent.md` | (agent-selected) |
 | `enrich` | `.framework/agents/enrich/agent.md` | `enrich-novel` / `enrich-poetry` |
 | `eval` | `.framework/agents/eval/agent.md` | — (read-only) |
+| `status` | `.framework/agents/status/agent.md` | `.framework/skills/status/SKILL.md` (read-only) |
 | `review` | `.framework/agents/review/agent.md` | `quality-novel` / `quality-poetry` |
 | `humanize` | `.framework/agents/humanize/agent.md` | — |
 | `write` / `chapter` / `story` | `.framework/agents/write/agent.md` | `novel` / `poetry`, then `line` (transform), then the form skill (`sonnet` / `lyrics` / `limerick` / `haiku` / `poyar`) |
