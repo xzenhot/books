@@ -73,7 +73,7 @@
     }
   ],
   "level": "chapter",
-  "state": "completed",
+  "state": "written",
   "stereotype": {
     "signature": "dickinson",
     "style": "pijush"
@@ -154,23 +154,8 @@
     "quality_guidance": "বিষয়নিষ্ঠতা, দার্শনিক সংযম ও পুনরাবৃত্তি-বর্জনের বই-নির্ধারিত মান রাখুন; কোনো বিষয়-সেট নির্দিষ্ট নেই। এটি নির্দেশনা, অপ্রকাশিত কবিতার চূড়ান্ত মান-পরীক্ষা নয়।"
   },
   "draft": {
-    "sha256": "0c405fbf550f084d3dbde19662d3e28d8c2d9eba6f519f26419021390fbbaf5f",
-    "written_at": "2026-12-12T13:52:24.460169+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "08e969c81e57bc5a11a12922634ee989d2d5cbcb41429edefde4be2c1cd07532",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-12T16:04:47+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
+    "sha256": "a34f53fecc4f5a88245dcdbe3b48486b60248785079940a9a4a367effc4dea93",
+    "written_at": "2026-12-13T11:16:06.914508+00:00",
+    "origin": "write"
   }
 }
