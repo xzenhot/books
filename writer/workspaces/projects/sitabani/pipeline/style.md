@@ -62,9 +62,10 @@ The father-legacy — the body as temple, feeling as bodily intelligence — app
 
 ## 6. Rules
 
+সর্বদা একটি দার্শনিক উপসংহারমূলক ছোট বাক্য দিয়ে শুরু করো; বাক্যটি সোজাসাপ্টা এবং ব্লান্ট । এটা বিষয়ানুগ হলে উত্তম। পুরো কবিতাটি এই দর্শনের উপর ভিত্তি করে ।
+
 1. Open on something with weight — stone, water, flower, leaf, light, bird, bark, seed, or a bodily sensation. Never open on explanation.
 2. The traveller stays nameless and inward. No biography, profession, family, possessions, rescue mission, or relationship.
-3. Keep human society outside the scene: no crowd, car, road, traffic, chase, market, camera, photograph, memorial, or tourist activity.
 4. Let thought emerge from observation. No thesis lines ("we must learn", "this teaches us").
 5. Collapse time only through the poem's own materials — monsoon, geology, lichen, seed, old stone, ritual memory.
 6. Translate feeling into body and landscape: breath on cool stone, skin under dry heat, moss at the ankle, a throat stopped by mist.
