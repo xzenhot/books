@@ -107,25 +107,5 @@
     ],
     "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
   },
-  "state": "completed",
-  "draft": {
-    "sha256": "d3b48d6a8d6c724792d0bad7b5aaaf5920b91f0af47bca787db0a04b1d2a4bce",
-    "written_at": "2026-12-13T18:25:37.417472+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "30bcb97fd0bf56a2b7d40afacb252acecc10be287c22e6b7a5f02161c8a5418f",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-13T18:33:57+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "state": "enriched"
 }

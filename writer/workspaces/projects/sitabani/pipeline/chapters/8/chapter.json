@@ -109,25 +109,5 @@
     ],
     "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
   },
-  "state": "completed",
-  "draft": {
-    "sha256": "c1eaf321e43c3ae5ff260b0e0e4fd386f279dd97fe7c7f10190b6b9d8dd70716",
-    "written_at": "2026-12-13T18:24:24.226551+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "e147a47aaa798018d64bd5efe9f5ae8919334a02f5c570a6855581eb9a0a973f",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-13T18:33:57+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "state": "enriched"
 }

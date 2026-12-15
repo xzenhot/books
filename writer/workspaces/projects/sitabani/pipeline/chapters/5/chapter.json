@@ -107,25 +107,5 @@
     ],
     "variety_note": "এই অধ্যায় প্রতিবেশী অধ্যায়গুলির (যেগুলিতে রং বা গভীর প্রকৃতিগত মিথস্ক্রিয়া ছিল) বিপরীতে গিয়ে সম্পূর্ণভাবে 'আলোর আগমন' এবং বস্তুসমূহের উপর তার অনিবার্য প্রভাবকে কেন্দ্র করে স্থিরতা ও অনিবার্যতা প্রকাশ করছে। এখানে কোনো ঋতুগত বিস্ফোরক দৃশ্য নেই, কেবল ধীর গতির দার্শনিক প্রবেশ।"
   },
-  "state": "completed",
-  "draft": {
-    "sha256": "c6fcdaa227e116ed58a26c7b11a4e915e7732c0aa56dbe42238f6eeac5180b2f",
-    "written_at": "2026-12-13T18:12:01.600943+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "111280586e26fc9fb702df268c25e7575ff671a8ac81ec2a4e92827572d050bb",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-13T18:33:57+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
-  }
+  "state": "enriched"
 }
