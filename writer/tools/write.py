@@ -101,6 +101,23 @@ SYSTEM_PROMPT_EN: str = ""
 USER_PROMPT_TEMPLATE: str = ""
 USER_PROMPT_SEGMENT_TEMPLATE: str = ""
 
+POETRY_OUTPUT_MARKER = "POETRY SEGMENT OUTPUT CONTRACT"
+POETRY_OUTPUT_CONTRACT_BN = (
+    f"{POETRY_OUTPUT_MARKER}\n"
+    "এই অনুরোধের আগের format নির্দেশের সঙ্গে বিরোধ হলে এই নিয়মই চূড়ান্ত: "
+    "একটি Markdown সংস্করণ দাও—`##`-এর পরে user prompt-এর segment title, "
+    "একবার সম্পূর্ণ কবিতা, তারপর `## সারাংশঃ` ও এক লাইনের সারাংশ। কোনো plain-text "
+    "পূর্বলিখন, বিকল্প সংস্করণ, পুনরাবৃত্ত কবিতা বা কবিতার ভেতরে অতিরিক্ত heading দিও না।"
+)
+POETRY_OUTPUT_CONTRACT_EN = (
+    f"{POETRY_OUTPUT_MARKER}\n"
+    "If earlier format instructions conflict, this rule is authoritative: return "
+    "one Markdown version only—an H2 with the segment title from the user prompt, "
+    "the complete poem once, then `## Summary` and one concise summary line. Do not "
+    "include a plain-text preamble, alternate version, repeated poem, or extra "
+    "headings inside the poem."
+)
+
 # Use 127.0.0.1 (IPv4) explicitly. On this machine "localhost" resolves to
 # ::1 (IPv6) first, which hits a *different* Ollama server (native Windows)
 # that does NOT have the `writer-gemma` model. The WSL Ollama instance that
@@ -116,7 +133,14 @@ def _load_text(filename: str) -> str:
     path = _ACTIVE_DIR / filename
     if not path.is_file():
         raise FileNotFoundError(f"Missing writer template: {path}")
-    return path.read_text(encoding="utf-8-sig")
+    text = path.read_text(encoding="utf-8-sig")
+    return re.sub(
+        r"\A- \*\*updated_by:\*\* [^\r\n]+\r?\n"
+        r"- \*\*updated_date:\*\* [^\r\n]+\r?\n(?:\r?\n)?",
+        "",
+        text,
+        count=1,
+    )
 
 
 def _render(template: str, **values) -> str:
@@ -144,6 +168,11 @@ def load_templates(form: str, layout_dir: Path) -> None:
     SYSTEM_PROMPT_BN = _load_text("system_prompt_bn.md")
     SYSTEM_PROMPT_EN = _load_text("system_prompt_en.md")
     USER_PROMPT_TEMPLATE = _load_text("user_prompt_template.md")
+    if form == "poetry":
+        if POETRY_OUTPUT_MARKER not in SYSTEM_PROMPT_BN:
+            SYSTEM_PROMPT_BN = f"{SYSTEM_PROMPT_BN.rstrip()}\n\n{POETRY_OUTPUT_CONTRACT_BN}"
+        if POETRY_OUTPUT_MARKER not in SYSTEM_PROMPT_EN:
+            SYSTEM_PROMPT_EN = f"{SYSTEM_PROMPT_EN.rstrip()}\n\n{POETRY_OUTPUT_CONTRACT_EN}"
     # The novel form carries an extra per-segment prompt template (continuous
     # multi-segment chapters). Poetry never needs it; leave it empty there.
     if form == "novel":
@@ -505,14 +534,20 @@ def build_prompt(context: str, number: int, language: str = "bn",
     lang = language.strip().lower()
     is_en = lang in {"en", "english", "eng"}
     lang_word = "English" if is_en else "Bengali"
-    return _render(
+    rendered = _render(
         USER_PROMPT_TEMPLATE,
         number=number,
         title=title or "",
         word_target=word_target or 0,
         lang_word=lang_word,
+        summary_heading="Summary" if is_en else "সারাংশঃ",
         context=context,
     )
+    if _ACTIVE_DIR is not None and _ACTIVE_DIR.name == "write-poetry" \
+            and POETRY_OUTPUT_MARKER not in rendered:
+        contract = POETRY_OUTPUT_CONTRACT_EN if is_en else POETRY_OUTPUT_CONTRACT_BN
+        return f"{rendered.rstrip()}\n\n{contract}"
+    return rendered
 
 
 def segment_count_for(chapter_model: dict, form: str) -> int:
@@ -878,8 +913,46 @@ def _assemble_poetry_chapter(chapter_dir: Path, total: int, records: list[dict])
         title = str(
             seg_json.get("segment_title") or record.get("segment_title") or ""
         ).strip() or f"{chapter_title} — {idx}"
+        first_line_index = next(
+            (line_index for line_index, line in enumerate(body.splitlines()) if line.strip()),
+            None,
+        )
+        if first_line_index is not None:
+            first_line = body.splitlines()[first_line_index].strip()
+            heading = re.fullmatch(r"#{1,6}\s+(.+?)\s*#*\s*", first_line)
+            if heading and heading.group(1).strip() == title:
+                body_lines = body.splitlines()
+                del body_lines[first_line_index]
+                body = "\n".join(body_lines).strip()
         headings.append((title, body))
     return "\n\n".join(f"# {h}\n\n{body}" for h, body in headings)
+
+
+def _strip_duplicate_markdown_preamble(text: str) -> str:
+    """Keep the final Markdown block when a plain-text copy precedes it.
+
+    Only removes a substantial preamble when its complete normalized text is
+    repeated after a Markdown heading, avoiding changes to intentional short
+    refrains or ordinary single-version output.
+    """
+    lines = text.strip().splitlines()
+    for index, line in enumerate(lines):
+        if index == 0 or not re.match(r"^\s{0,3}#{1,6}\s+", line):
+            continue
+        preamble = "\n".join(lines[:index]).strip()
+        if len(preamble.split()) < 20:
+            continue
+        final_block = "\n".join(lines[index:]).strip()
+        normalized_preamble = re.sub(
+            r"(?m)^\s{0,3}#{1,6}\s*", "", preamble
+        )
+        normalized_final = re.sub(
+            r"(?m)^\s{0,3}#{1,6}\s*", "", final_block
+        )
+        if " ".join(normalized_preamble.split()) in " ".join(normalized_final.split()):
+            vlog("Removed an exact duplicate plain-text preamble from poetry output")
+            return final_block
+    return text.strip()
 
 
 def _poetry_total_target(chapter_dir: Path, total: int, records: list[dict],
@@ -1020,9 +1093,11 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
             seg_out = run_ollama(prompt, language, model, override, gist, storyline, poetry)
             if not seg_out.strip():
                 raise ValueError(f"Poem {idx}/{total} returned empty output")
+            seg_out = _strip_duplicate_markdown_preamble(seg_out)
             # Grow the poem to its own target when it comes back short.
             seg_out = _ensure_length(number, seg_out, int(seg_target), language, model,
                                      override, gist, storyline, poetry)
+            seg_out = _strip_duplicate_markdown_preamble(seg_out)
             _write_poetry_segment(chapter_dir, idx, seg_out.strip())
             vlog(f"[{number}] poem {idx}/{total}: {len(seg_out)} chars")
         # Assemble chapter.md from all written segment poems (new + preserved).
@@ -1204,19 +1279,33 @@ def _show_request(number: int, model: str, language: str, prompt: str,
 
 
 def _count_body_words(output: str) -> int:
-    """Count words in the poetry body, ignoring the title/summary headings."""
-    text = output.strip()
-    # If the output uses the structured format, drop the শিরোনাম and সারাংশ sections
-    # and count only the কবিতাঃ body. Headings may be "## " or "# " prefixed.
-    for marker in ("## কবিতাঃ", "# কবিতাঃ", "# কবিতা:", "## কবিতা:"):
-        if marker in text:
-            body = text.split(marker, 1)[1]
-            for end_marker in ("## সারাংশঃ", "# সারাংশঃ", "# সারাংশ:", "## সারাংশ:"):
-                if end_marker in body:
-                    body = body.split(end_marker, 1)[0]
-                    break
-            return len(body.split())
-    return len(text.split())
+    """Count poem words, excluding the title and summary in final Markdown."""
+    lines = output.strip().splitlines()
+    summary_heading = re.compile(r"^\s*#{1,6}\s*(?:সারাংশঃ?|Summary)\s*$", re.IGNORECASE)
+    summary_index = next(
+        (index for index, line in enumerate(lines) if summary_heading.match(line)),
+        len(lines),
+    )
+    poem_heading = re.compile(r"^\s*#{1,6}\s*(?:কবিতাঃ?|Poem)\s*$", re.IGNORECASE)
+    poem_index = next(
+        (index for index, line in enumerate(lines[:summary_index])
+         if poem_heading.match(line)),
+        None,
+    )
+    if poem_index is not None:
+        body_lines = lines[poem_index + 1:summary_index]
+    else:
+        first_content = next(
+            (index for index, line in enumerate(lines[:summary_index]) if line.strip()),
+            None,
+        )
+        if first_content is not None and re.match(
+            r"^\s{0,3}#{1,6}\s+", lines[first_content]
+        ):
+            body_lines = lines[first_content + 1:summary_index]
+        else:
+            body_lines = lines[:summary_index]
+    return len("\n".join(body_lines).split())
 
 
 def _ensure_length(number: int, output: str, word_target: int, language: str,
@@ -1248,12 +1337,14 @@ def _ensure_length(number: int, output: str, word_target: int, language: str,
             f"The poem above is currently {current} words but the required length "
             f"is {word_target} words. Continue and deepen the SAME poem — do not "
             f"restart, do not change its subject or imagery. Keep the same voice, "
-            f"language, and the same `## শিরোনামঃ`, `## কবিতাঃ`, `## সারাংশঃ` "
-            f"structure, and keep every place, plant and mythic echo already in it. "
+            f"language, and the same single-version Markdown structure: the segment "
+            f"title heading, one poem body, then the summary heading and one-line "
+            f"summary. Do not duplicate the poem or add a plain-text preamble. "
+            f"Keep every place, plant and mythic echo already in it. "
             f"Weave in more of the riverine and sensory imagery (flora, fauna, silt, "
             f"monsoon, folk-myth) until the body alone reaches close to "
             f"{word_target} words. Output only the complete, expanded poem in the "
-            f"same three-heading format.\n\nExisting poem:\n\n{text}"
+            f"same Markdown format as one complete block.\n\nExisting poem:\n\n{text}"
         )
         info(f"[{number}] Extending body (attempt {attempts}) ...")
         extended = run_ollama(extend_prompt, language, model, override,

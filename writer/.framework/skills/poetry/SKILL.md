@@ -28,6 +28,11 @@ holds more than one record), compose **one full poem per segment**:
 - Each segment poem is written to `segments/<m>/writer/segment.md`.
 - The finished `chapter.md` is the **ordered anthology** of those poems (each
   under its `segment_title`), not a single merged piece.
+- Each `writer/segment.md` contains one final Markdown version: the segment title
+  heading, the poem once, and a one-line summary. Never include a duplicate
+  unformatted draft before the Markdown version. If the generated response has
+  an exact repeated plain-text preamble before the title heading, retain only the
+  final Markdown block.
 
 A `segment_count: 1` chapter is the exception: a single poem written to
 `chapter.md` directly.

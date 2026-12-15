@@ -269,6 +269,19 @@ After every poem is written (or a partial target's selected poem), assemble
 artifact while each segment stays an individually complete poem. Archive any
 prior `chapter.md` first.
 
+### Segment Markdown Output
+
+Each `writer/segment.md` must contain one final Markdown version only, in this
+order: a `## <segment_title>` heading, the poem exactly once, then a
+`## সারাংশঃ` (or localized equivalent) heading and one concise summary. Do not
+include an unformatted copy before the Markdown, an alternate draft, or repeated
+poem text. If generation returns a plain-text preamble that exactly repeats the
+poem beneath the Markdown heading, discard only that duplicate preamble and keep
+the Markdown version from its title heading onward. Do not concatenate the
+preamble and formatted section. When assembling `chapter.md`, do not add another
+segment-title heading if the segment Markdown already begins with that exact
+heading.
+
 ## Dispatch
 
 Dispatch is a **strict per-chapter loop** — never batch, never parallelize. For
