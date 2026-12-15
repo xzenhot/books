@@ -268,6 +268,9 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
         plan_segments = _plan_segments(entry, segment_count)
         for folder in (chapter / "history",):
             folder.mkdir(parents=True, exist_ok=True)
+        chapter_override = chapter / "override.md"
+        if not chapter_override.exists():
+            chapter_override.write_text("", encoding="utf-8")
         if not (chapter / "chapter.json").exists() and not (chapter / "model.json").exists():
             write_json(chapter / "chapter.json", dict(
                 entry, level="chapter", state="scaffolded",

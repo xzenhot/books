@@ -292,8 +292,9 @@ Read, in order:
    `language`, `form`, `chapters[]` titles and summaries.
 5. `workspaces/pipeline/<bookname>/storyline.md` — premise, thematic threads,
    voice, imagery.
-6. `workspaces/pipeline/<bookname>/override.md` and
-   `filters/override/filter.md` — fold any transformation mandate in.
+6. Read the book-root `override.md` and `filters/override/filter.md` for the
+   shared, book-grounded style reference. Do not fold a chapter-specific
+   override into this reusable cache.
 7. `.framework/editor/subjects/registry.md` and the topic files the storyline
    suggests — for the subjects palette.
 
@@ -353,8 +354,10 @@ cache miss.
    A poyar that ignores `creative_enrichment` and re-writes the chapter summary in
    couplets has not been written.
 2. `book.json` — `language`, book `gist`, `book_summary`, `era`.
-3. `filters/override/filter.md` and `override.md` — craft directives. Binding.
-   Apply silently; never quote them as lines.
+3. The effective master override (chapter `override.md` when it has at least
+   20 whitespace-separated words, otherwise book-root `override.md`) and
+   `filters/override/filter.md` — binding craft directives. Apply silently;
+   never quote them as lines.
 4. `storyline.md` — thematic grounding. Invent nothing beyond it.
 5. `workspaces/pipeline/<bookname>/style.md` — the **cached, book-grounded poyar
    reference** (resolve it per *Style Resolution and Caching* above; synthesize it

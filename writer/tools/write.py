@@ -409,20 +409,28 @@ def load_context(model_file: Path) -> str:
 
 
 def load_override(model_file: Path) -> str:
-    """Read the book's human override mandate (override.md, if present).
+    """Read a sufficiently detailed chapter override, falling back to book root.
 
-    Returns the file's content, or an empty string when absent or holding only
-    the default "No transform required." line.
+    Chapter-local overrides need at least 20 whitespace-separated words to be
+    active. The book-root override retains its existing presence-based behavior.
     """
+    chapter_override = model_file.parent / "override.md"
+    if chapter_override.is_file():
+        chapter_text = chapter_override.read_text(encoding="utf-8-sig").strip()
+        if len(chapter_text.split()) >= 20:
+            vlog(f"Chapter override mandate loaded: {len(chapter_text)} chars")
+            return chapter_text
+        vlog("Chapter override ignored: fewer than 20 words")
+
     # model_file is chapters/<n>/chapter.json (or model.json), so the pipeline
     # root is two parents up.
-    override_file = model_file.parents[2] / "override.md"
-    if not override_file.exists():
+    book_override = model_file.parents[2] / "override.md"
+    if not book_override.is_file():
         return ""
-    text = override_file.read_text(encoding="utf-8-sig").strip()
+    text = book_override.read_text(encoding="utf-8-sig").strip()
     if not text or text == "No transform required.":
         return ""
-    vlog(f"Override mandate loaded: {len(text)} chars")
+    vlog(f"Book override mandate loaded: {len(text)} chars")
     return text
 
 

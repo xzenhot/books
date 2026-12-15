@@ -52,7 +52,7 @@ Before writing, read these files in order:
 
 1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model (the only per-chapter input; never `chapter.md`). Resolve `chapter_title` (the poem's title), `word_target`, `segment_count`, and the ordered `segments[]` plan from here. For a multi-segment chapter, each segment's own input is `workspaces/pipeline/<bookname>/chapters/<n>/segments/<m>/segment.json` — its `segment_title`, `segment_summary`, `word_target`, and `segment_enrichment`.
 2. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if you need broader context.
-3. `workspaces/pipeline/<bookname>/override.md` — the **master human override** (the author's craft directives). This is mandatory reading on every write; it takes precedence over every default in this skill, including the flatten/continuous-prose rule. Read it before writing.
+3. Resolve the **effective master override** for this chapter: use `workspaces/pipeline/<bookname>/chapters/<n>/override.md` only if it contains at least 20 whitespace-separated words; otherwise use `workspaces/pipeline/<bookname>/override.md`. This is mandatory on every write and takes precedence over every default in this skill, including the flatten/continuous-prose rule.
 4. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
 5. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
 6. `workspaces/pipeline/<bookname>/gist.md` — the **gist guardrail**: the author's declared essence (one-line high concept + expansion). Anchor the poem's consciousness to it; never drift away from it, and never quote it as your own lines.
@@ -175,10 +175,12 @@ the written content:
 
 ## The Master Override (`override.md`)
 
-`workspaces/pipeline/<bookname>/override.md` is the **master human override** — the
-author's own craft directives for the book. It is **always authoritative and binding**,
-and it overrides any conflicting default in this skill. Read it on **every** write
-(before `filters/override/filter.md`) and apply every directive exactly:
+The effective master override is the chapter's `override.md` when it contains at
+least 20 whitespace-separated words; otherwise it is the book-root
+`workspaces/pipeline/<bookname>/override.md`. The selected file carries the
+author's craft directives and is authoritative and binding, overriding any
+conflicting default in this skill. Resolve it on **every** write (before
+`filters/override/filter.md`) and apply every directive exactly:
 
 - If it says **"লাইন ব্রেক দিন" (give line breaks)**, break the poem into short
   lines — one clause or image per line — **overriding** the flat continuous-prose
@@ -238,8 +240,10 @@ mentions "translated to English"), the poem's language is determined solely by
 
 ## Override Is Craft, Not Content
 
-The pipeline override command file (`filters/override/filter.md`) and the master
-prompt (`override.md`) hold **craft directives**, never subject matter. Rules
+The pipeline override command file (`filters/override/filter.md`) and the
+effective master prompt (chapter `override.md` when it has at least 20
+whitespace-separated words, otherwise the book-root `override.md`) hold **craft
+directives**, never subject matter. Rules
 such as "start dramatically", "break lines", "do not repeat a word — use a
 synonym", "establish myth, wrap truth in symbol", "draw symbols from everyday
 life", "keep the muse present", and "make the mountain live" must shape the
@@ -273,7 +277,7 @@ Do not add extra metadata, comments, or explanation outside the chapter text.
 
 - Do not scaffold pipelines.
 - Do not run filters.
-- Do not consult the backlog `workspaces/backlog/<bookname>/override.md`; apply the pipeline override command file `workspaces/pipeline/<bookname>/filters/override/filter.md` and the master `workspaces/pipeline/<bookname>/override.md`.
+- Do not consult the backlog `workspaces/backlog/<bookname>/override.md`; apply the chapter-first effective master override and the pipeline override command file `workspaces/pipeline/<bookname>/filters/override/filter.md`.
 - Do not write a single-segment chapter into `segments/1/writer/` — its output is `chapters/<n>/chapter.md` only. For a multi-segment chapter, each segment poem is written to its own `segments/<m>/writer/segment.md` and then assembled into `chapters/<n>/chapter.md`. The writer stage is **not** versioned (no writer→version copies); only the chapter-root `chapter.md` is archived to `segments/1/version/` before overwrite.
 - Do not write to `workspaces/published/` — this skill produces the chapter in the pipeline only.
 - Do not update `progress.json` — progress tracking is the writer workflow's responsibility.

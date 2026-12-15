@@ -34,6 +34,8 @@ def _chapter_root_rows(form):
                            "`chapter_summary`, `word_target`, `state`, and the live `segments` list."),
         ("`chapter.md`", "The live working draft. Created and revised by the write/chapter/poet path "
                          "(workshop may seed it when absent). Filters never read it."),
+        ("`override.md`", "Optional chapter-specific writing override. Used when it has at least "
+                          "20 words; otherwise the book-root `override.md` applies."),
         ("`history/`", "Superseded `chapter.md` and model snapshots, written before anything overwrites "
                        "the live draft. Immutable; never audit-stamped."),
     ]

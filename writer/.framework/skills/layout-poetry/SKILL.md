@@ -210,7 +210,7 @@ For a new scaffold, set all statuses to `pending`, `completed_chapters` to `0`, 
 
 ### `filters/override/filter.md` — the override command file
 
-The poetry override, like the novel override, is **a filter-file command layer**, not a pipeline-root file. Do **not** create a pipeline-root `override.md`. The `override` filter lives in `filters/override/` and its command file `filters/override/filter.md` is seeded at scaffold from `.framework/editor/poetry/filters/override/SKILL.md` (dynamically customized for the poetry form and the pipeline's actual context), with an empty `## Instructions` section for the human.
+The poetry override filter is **a filter-file command layer**, distinct from both the pipeline-root master prompt and each chapter's optional `override.md`. This layout skill seeds only `filters/override/filter.md` from `.framework/editor/poetry/filters/override/SKILL.md` (dynamically customized for the poetry form and the pipeline's actual context), with an empty `## Instructions` section for the human. The scaffold agent creates each chapter's blank override placeholder, and its layout-agent phase owns the pipeline-root master prompt.
 
 ## Chapter And Segment State
 

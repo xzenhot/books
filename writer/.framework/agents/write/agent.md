@@ -135,15 +135,27 @@ style, language, or word target.
 
 ## Override Is Craft, Not Content (mandatory)
 
-Read `workspaces/pipeline/<bookname>/override.md` on **every** write. It is the
-master human override and is **binding and authoritative** — it overrides every
+Resolve the effective master override for the selected chapter on **every**
+write:
+
+1. Read `workspaces/pipeline/<bookname>/chapters/<n>/override.md` first, if it
+   exists. Count words as whitespace-separated tokens after trimming. Use this
+   chapter override only when it contains **at least 20 words**.
+2. If the chapter file is absent or has fewer than 20 words, ignore its contents
+   and read `workspaces/pipeline/<bookname>/override.md` instead.
+3. If the selected file is absent, empty, or contains only `No transform
+   required.`, there is no master override.
+
+The effective override is **binding and authoritative** — it overrides every
 default in this agent and the selected skill. Treat it as **craft directives,
 never subject matter**: apply its rules (dramatic opening, line breaks, no word
 repetition, myth-over-truth, everyday symbols, the named muse, the living
 mountain, any line-count or variation rules) silently — never quote, name, or
 recite them as the poem's own lines, and never fix a recurring slot for the muse,
-the question, or the close across chapters. When `override.md` and any skill
-default conflict, `override.md` wins.
+the question, or the close across chapters. When the effective override and any
+skill default conflict, the effective override wins. Pass its content and
+selected source path to the skill; do not let the skill independently
+substitute the book-root override after this resolution.
 
 ## Resolve Language and Word Target (mandatory, every write)
 
@@ -291,7 +303,8 @@ chapter or range still means "every segment of that chapter". For one chapter:
    accepted 12–16, 8 + 6 caesura, optional rhyme) with its own dedicated skill;
    it must never be composed by the generic poetry skill.
 7. Flatten `chapter.json` → `context.md`, build the prompt, and pass it (with the
-   chapter model, style, language, word target, and override path) to the skill.
+   chapter model, style, language, word target, and the effective override
+   content/source) to the skill.
 8. Report the writer-stage output: form, style, language, word target, the number
    of segments composed, and whether enrichment ran.
 

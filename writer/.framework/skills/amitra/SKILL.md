@@ -237,8 +237,9 @@ Read, in order:
    `language`, `form`, `chapters[]` titles and summaries.
 5. `workspaces/pipeline/<bookname>/storyline.md` — premise, thematic threads,
    voice, imagery.
-6. `workspaces/pipeline/<bookname>/override.md` and
-   `filters/override/filter.md` — fold any transformation mandate in.
+6. Read the book-root `override.md` and `filters/override/filter.md` for the
+   shared, book-grounded style reference. Do not fold a chapter-specific
+   override into this reusable cache.
 7. `.framework/editor/subjects/registry.md` and the topic files the storyline
    suggests — for the subjects palette.
 
@@ -274,9 +275,12 @@ river) into the reference — carry its **method** onto this book's subjects.
      when `chapter.md` is missing or empty.
 2. Read `book.json` for the chapter `chapter_summary`, and the book
    `book_summary`, `gist`, and `era`.
-3. Extract the thematic core: images, emotions, objects, verbs, and the chapter's
+3. Resolve the effective master override: use `chapters/<n>/override.md` only
+   when it has at least 20 whitespace-separated words; otherwise use the
+   book-root `override.md`. Apply it to this chapter only.
+4. Extract the thematic core: images, emotions, objects, verbs, and the chapter's
    argument. Write this down before composing.
-4. Fix the **through-line** — the single movement the whole poem makes — before
+5. Fix the **through-line** — the single movement the whole poem makes — before
    the first line, so every enjambed sentence advances it.
 
 ### Phase 1 — Compose the Sentence, Break It at the Metre

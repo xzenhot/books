@@ -23,6 +23,7 @@ The chapter output is **always flat, continuous prose** — never sectioned. Sec
 This skill works on **one chapter at a time** in an existing pipeline, driven by the chapter's metadata:
 
 - Chapter guidance (authoritative, carries every prior filter's result): `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the authoritative chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). This is the sole per-chapter input; `chapter.md` is not read as a source.
+- Effective master override: chapter `override.md` when it contains at least 20 whitespace-separated words; otherwise `workspaces/pipeline/<bookname>/override.md`.
 - Optional mood: `workspaces/pipeline/<bookname>/chapters/<n>/mood.json`
 - Human override instructions (always present; seeded at scaffold): `workspaces/pipeline/<bookname>/filters/override/filter.md`
 - Output: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`
@@ -37,9 +38,10 @@ Before writing, read these files in order:
 2. `workspaces/pipeline/<bookname>/chapters/<n>/mood.json` — the chapter mood.
 3. `workspaces/pipeline/<bookname>/characters.json` — the full character roster, if it exists.
 4. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if you need broader context.
-5. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
-6. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
-7. `workspaces/pipeline/<bookname>/bookseed.md` — the **book lexicon**: the author's staged vocabulary and phrases plus the `<!-- bookseed:derived -->` block that enrich derives from every chapter. Reuse these words, images, and refrains when they fit the chapter; prefer them over inventing fresh synonyms. Their presence never excuses drifting from `gist.md`/`storyline.md`, and never copy a phrase mechanically where the narration's own voice breaks it.
+5. Resolve the effective master override for this chapter. Read `chapters/<n>/override.md` first and use it only if it has at least 20 whitespace-separated words; otherwise read the book-root `override.md`. Apply the selected content as binding craft instructions.
+6. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
+7. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
+8. `workspaces/pipeline/<bookname>/bookseed.md` — the **book lexicon**: the author's staged vocabulary and phrases plus the `<!-- bookseed:derived -->` block that enrich derives from every chapter. Reuse these words, images, and refrains when they fit the chapter; prefer them over inventing fresh synonyms. Their presence never excuses drifting from `gist.md`/`storyline.md`, and never copy a phrase mechanically where the narration's own voice breaks it.
 
 ## Chapter Layout Contract
 

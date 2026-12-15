@@ -1766,7 +1766,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
         book.json, characters.json, override.md, signature.md (when available),
         bookseed.md (when available)
         filters/filters.json (registry only — no per-filter folders)
-        chapters/<name>/model.json, chapter.md, history/
+        chapters/<name>/{model.json, chapter.md, override.md, history/}
         chapters/<name>/segments/1/{segment.json, writer/, editor/, latest/, translator/, version/}
 
     Raises FileNotFoundError if the backlog book.json is missing (run init first).
@@ -1924,6 +1924,11 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
         ):
             sub.mkdir(parents=True, exist_ok=True)
 
+        chapter_override = chapter_dir / "override.md"
+        if not chapter_override.exists():
+            chapter_override.write_text("", encoding="utf-8")
+
+        # Seed the optional chapter-specific override as a blank file.
         # Chapter-level chapter.json (runtime metadata)
         chapter_model = {
             **ch,
