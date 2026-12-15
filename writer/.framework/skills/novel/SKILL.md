@@ -1,6 +1,6 @@
 ---
 name: novel
-description: Write or rewrite a novel chapter as flat, continuous prose (no section headings). Driven by the chapter's chapter.json, honoring the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) and any human override instructions as the final layer. Writes the chapter to chapters/<n>/chapter.md, archiving any prior copy to segments/1/version/.
+description: Write or rewrite a novel chapter as flat, continuous prose (no section headings). Driven by the chapter's chapter.json, honoring the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) as the voice and tone authority, with any human override applied as additional craft constraints within that voice. Writes the chapter to chapters/<n>/chapter.md, archiving any prior copy to segments/1/version/.
 ---
 
 # Novel Write — Flat Prose
@@ -65,7 +65,7 @@ Before writing, read these files in order:
 4. **lyricsal prose.** Use long, flowing sentences; precise sensory detail; embodied metaphor; and rhythmic closure. Elevate the register without becoming ornate or artificial.
 5. **Character interiority.** Reveal what the central figure does not say aloud: doubt, memory, longing, fatigue, resolve, tenderness, and the quiet choice to love again.
 6. **Civilizational weight.** Treat domestic acts — tea, food, listening, welcome, repair — as civilizational labor, not small chores.
-7. **Length.** Expand toward the novel's target word count (5,500+ words by default) by deepening scenes, adding dialogue, extending inner thought, and enriching setting and gesture. Do not pad with filler.
+7. **Length.** Aim near the novel's target word count (5,500+ words by default); any chapter count from 80% through 120% of the target, inclusive, is acceptable. Deepen scenes, add dialogue, extend inner thought, and enrich setting and gesture, but do not pad or trim solely to hit the exact count.
 8. **Thread the theme.** Weave the chapter's assigned theme and its essence into the story's images and turning points.
 9. **Hand the reader forward.** End with a resonant image or unresolved pull that leads naturally to the next chapter.
 
@@ -78,7 +78,7 @@ the written content:
 1. **Resolution.** Resolve `<style>` to `.framework/editor/poetry/styles/<style>/style.md`, using `pijush` when the invocation omits `<style>`. If the folder or `style.md` does not exist, stop and report, listing the available folders under `.framework/editor/poetry/styles/` — never silently write without the resolved style.
 2. **Authority.** If the style folder contains `signature.md`, read it and treat it as the interpretive authority for resolving ambiguity or tension within `style.md` (voice, identity, and tonal decisions).
 3. **Application.** Apply the style to the rewritten prose. The style governs voice, imagery, and register — it never changes the chapter's metadata-driven content requirements (topic, theme, figures, word target) and never re-introduces section headings.
-4. **Layer order.** Transformation layers apply in this order: chapter metadata (base) → style (voice/register) → override instructions (`filters/override/filter.md`, final and binding).
+4. **Layer order.** Chapter metadata determines content; the selected style is the authority for voice, tone, diction, and rhythm. The master `override.md` adds specific craft constraints within that style rather than replacing it. The separate pipeline command file `filters/override/filter.md` applies its own instructions without erasing the selected style's voice.
 
 ## The Override Layer (`filters/override/filter.md`)
 

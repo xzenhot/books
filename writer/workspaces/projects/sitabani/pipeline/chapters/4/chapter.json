@@ -106,25 +106,10 @@
     ],
     "variety_note": "পূর্ববর্তী অধ্যায়গুলোর নির্দিষ্ট ফুলকেন্দ্রিক চিত্রায়ণ থেকে সরে এসে এই অংশটি উদ্ভিদের 'অবস্থান' (উচ্চতা, ছায়া, নির্ভরতা) এবং রঙগুলির পারস্পরিক মিথস্ক্রিয়াকে কেন্দ্র করে দার্শনিক স্তর তৈরি করে।"
   },
-  "state": "completed",
+  "state": "written",
   "draft": {
-    "sha256": "4da0b1d4b8f91f1db5948049f180044339e76271d5a1675729a4fdb4b2c10621",
-    "written_at": "2026-12-13T18:10:32.545565+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "d6e63d2f21e389dfa1ff2832ced112dc531befd372c30f11beb9b1552ab62177",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-13T18:33:57+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
+    "sha256": "dedaea9b29b6cd2d9e579acf5b1d5b42b207165b24e7778d50700c2b41d9af7e",
+    "written_at": "2026-12-15T09:45:49.857137+00:00",
+    "origin": "write"
   }
 }

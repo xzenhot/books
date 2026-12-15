@@ -1,6 +1,6 @@
 ---
 name: poetry
-description: Write or rewrite a poetry chapter as a collection of independent poems — one poem per segment. Every segment is its own complete, standalone poem, authored from its own segments/<m>/segment.json (segment_title, segment_summary, word_target, segment_enrichment), written to segments/<m>/writer/segment.md, and assembled into chapters/<n>/chapter.md as an anthology. A segment_count: 1 chapter is a single poem. Driven by the chapter's chapter.json, honoring the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) and any human override instructions as the final layer.
+description: Write or rewrite a poetry chapter as a collection of independent poems — one poem per segment. Every segment is its own complete, standalone poem, authored from its own segments/<m>/segment.json (segment_title, segment_summary, word_target, segment_enrichment), written to segments/<m>/writer/segment.md, and assembled into chapters/<n>/chapter.md as an anthology. A segment_count: 1 chapter is a single poem. Driven by the chapter's chapter.json, honoring the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) as the voice and tone authority; applies any human override as additional craft constraints within that voice.
 ---
 
 # Poetry Write — One Poem Per Segment
@@ -117,10 +117,11 @@ heading.
 Resolve `word_target` per poem: for a multi-segment chapter, each
 `segments/<m>/segment.json` → `word_target` is authoritative for that poem (fall
 back to `chapter.json` → `word_target`, then `book.json` → `chapters[]` → the
-book-level value). Write each poem as close to its own length as you can — do
-not pad to inflate it, and do not cut the thought short to undershoot it. A
-line-count or other length directive in `override.md` or
-`filters/override/filter.md` wins over this target.
+book-level value). Treat the target as an acceptable ±20% band: any body count
+from 80% through 120% of the target, inclusive, is good. Aim near the target,
+but once inside the band do not pad, cut, or rewrite solely to reach the exact
+count. A specific line-count or length directive in `override.md` or
+`filters/override/filter.md` may refine or supersede this band.
 
 ## Chapter Layout Contract
 
@@ -165,7 +166,7 @@ not the writer).
 4. **Honor the signature.** Write in the chapter's assigned signature voice — its movement, motifs, and diction should carry the theme.
 5. **Thread the theme.** Weave the chapter's assigned theme and its essence into the prose's images and turning points. Keep that theme traceable to `storyline.md` — never invent subject matter, figures, places, or imagery beyond what the storyline and gist declare.
 6. **Stay inside the gist guardrail.** Your consciousness must never drift away from `gist.md`'s declared essence. Treat the gist as an anchor that bounds the poem's premise and tone; never quote it verbatim and never contradict it.
-7. **Length.** Write to the chapter's resolved `word_target` (see *The Word Target*) — reach that length without padding. When no `word_target` is declared, target 500–800 words.
+7. **Length.** Aim near the chapter's resolved `word_target` (see *The Word Target*); any count within its 80–120% band is acceptable. Do not pad or trim to hit the exact number. When no `word_target` is declared, target 500–800 words.
 
 ## The Style Layer (`<style>`, default `pijush`)
 
@@ -176,16 +177,17 @@ the written content:
 1. **Resolution.** Resolve `<style>` to `.framework/editor/poetry/styles/<style>/style.md`, using `pijush` when the invocation omits `<style>`. If the folder or `style.md` does not exist, stop and report, listing the available folders under `.framework/editor/poetry/styles/` — never silently write without the resolved style.
 2. **Authority.** If the style folder contains `signature.md`, read it and treat it as the interpretive authority for resolving ambiguity or tension within `style.md` (voice, identity, and tonal decisions).
 3. **Application.** Apply the style to the rewritten prose. The style governs voice, imagery, and register — it never changes the chapter's metadata-driven content requirements (topic, theme, figures, word target) and never re-introduces section headings.
-4. **Layer order.** Transformation layers apply in this order: chapter metadata (base) → style (voice/register) → override instructions (`filters/override/filter.md`, final and binding).
+4. **Layer order.** Chapter metadata determines content; the selected style is the authority for voice, tone, diction, and rhythm. The master `override.md` adds specific craft constraints within that style rather than replacing it. The separate pipeline command file `filters/override/filter.md` applies its own instructions without erasing the selected style's voice.
 
 ## The Master Override (`override.md`)
 
 The effective master override is the chapter's `override.md` when it contains at
 least 20 whitespace-separated words; otherwise it is the book-root
-`workspaces/pipeline/<bookname>/override.md`. The selected file carries the
-author's craft directives and is authoritative and binding, overriding any
-conflicting default in this skill. Resolve it on **every** write (before
-`filters/override/filter.md`) and apply every directive exactly:
+`workspaces/pipeline/<bookname>/override.md`. The selected file carries
+mandatory, book-specific craft constraints. Resolve it on **every** write
+(before `filters/override/filter.md`) and apply every directive within the
+selected style's voice and tone. It may refine a general craft choice but does
+not replace the style's identity, register, or tonal character:
 
 - If it says **"লাইন ব্রেক দিন" (give line breaks)**, break the poem into short
   lines — one clause or image per line — **overriding** the flat continuous-prose
@@ -218,7 +220,8 @@ conflicting default in this skill. Resolve it on **every** write (before
   everyday symbols, a named muse, the living mountain) must **shape** the prose
   silently — never be quoted, named, or recited as the poem's own content.
 
-When `override.md` and this skill's defaults conflict, **`override.md` wins.**
+When an override directive differs from a general skill default, apply that
+specific constraint while preserving the selected style's voice and tone.
 
 ## The Override Layer (`filters/override/filter.md`)
 
@@ -268,13 +271,15 @@ poem may read as a fragment, stanza, or continuation of another segment.
 For a **single-segment** chapter, write the poem to
 `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` as **flat, continuous
 poetic prose** — no section headings — **unless the master `override.md`
-instructs otherwise** (e.g. line breaks), in which case the override wins and the
-output follows it. Always begin the file with the chapter title as the single
-permitted heading (`# {chapter_title}`), resolved from `chapter.json`. Do not add
-`## Question`, `## Oration`, `## Benediction`, or any other section labels.
+instructs otherwise** (e.g. line breaks). Follow that format constraint while
+preserving the resolved style's voice and tone. Always begin the file with the
+chapter title as the single permitted heading (`# {chapter_title}`), resolved from
+`chapter.json`. Do not add `## Question`, `## Oration`, `## Benediction`, or any
+other section labels.
 
-Write to the chapter's resolved `word_target` (see *The Word Target*); do not
-undershoot it for brevity or pad it with filler.
+Aim near the chapter's resolved `word_target` (see *The Word Target*); any count
+within 80–120% is acceptable. Do not pad or trim solely to reach the exact
+number.
 
 Do not add extra metadata, comments, or explanation outside the chapter text.
 

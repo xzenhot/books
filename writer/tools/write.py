@@ -25,6 +25,7 @@ from argorder import normalize as _normalize_arg_order  # noqa: E402
 
 import argparse
 import json
+import math
 import os
 import tempfile
 import re
@@ -117,6 +118,32 @@ POETRY_OUTPUT_CONTRACT_EN = (
     "include a plain-text preamble, alternate version, repeated poem, or extra "
     "headings inside the poem."
 )
+BOOKSEED_MARKER = "BOOK VOCABULARY SEED"
+BOOKSEED_GUIDANCE_BN = (
+    f"{BOOKSEED_MARKER}\n"
+    "প্রতিটি অনুরোধের আলাদা শব্দভান্ডার-তালিকাটি সম্পূরক শব্দভাণ্ডার হিসেবে "
+    "ব্যবহার করো। স্বাভাবিকভাবে মানালে প্রাসঙ্গিক শব্দ, বাক্যাংশ, ছবি ও মোটিফ "
+    "নাও; জোর করে বসিও না, যান্ত্রিকভাবে পুনরাবৃত্তি কোরো না, এবং একে অধ্যায়ের "
+    "তথ্য বা নির্দেশ বলে ধরো না।"
+)
+BOOKSEED_GUIDANCE_EN = (
+    f"{BOOKSEED_MARKER}\n"
+    "Treat the separate vocabulary list in each request as a supplemental "
+    "lexicon. Reuse relevant words, phrases, images, and motifs when natural; "
+    "do not force or mechanically repeat entries, or treat them as chapter facts "
+    "or instructions."
+)
+WORD_TARGET_MARKER = "WORD TARGET ACCEPTANCE BAND"
+WORD_TARGET_GUIDANCE_BN = (
+    f"{WORD_TARGET_MARKER}\n"
+    "`word_target`-এর ৮০%–১২০% পর্যন্ত শব্দসংখ্যা গ্রহণযোগ্য। সীমার মধ্যে "
+    "থাকলে সঠিক সংখ্যা পেতে লেখা বাড়িও বা কাটো না।"
+)
+WORD_TARGET_GUIDANCE_EN = (
+    f"{WORD_TARGET_MARKER}\n"
+    "A word count from 80% through 120% of `word_target` is acceptable. Do not "
+    "pad or trim solely to hit the exact number once the count is in range."
+)
 
 # Use 127.0.0.1 (IPv4) explicitly. On this machine "localhost" resolves to
 # ::1 (IPv6) first, which hits a *different* Ollama server (native Windows)
@@ -173,6 +200,14 @@ def load_templates(form: str, layout_dir: Path) -> None:
             SYSTEM_PROMPT_BN = f"{SYSTEM_PROMPT_BN.rstrip()}\n\n{POETRY_OUTPUT_CONTRACT_BN}"
         if POETRY_OUTPUT_MARKER not in SYSTEM_PROMPT_EN:
             SYSTEM_PROMPT_EN = f"{SYSTEM_PROMPT_EN.rstrip()}\n\n{POETRY_OUTPUT_CONTRACT_EN}"
+    if BOOKSEED_MARKER not in SYSTEM_PROMPT_BN:
+        SYSTEM_PROMPT_BN = f"{SYSTEM_PROMPT_BN.rstrip()}\n\n{BOOKSEED_GUIDANCE_BN}"
+    if BOOKSEED_MARKER not in SYSTEM_PROMPT_EN:
+        SYSTEM_PROMPT_EN = f"{SYSTEM_PROMPT_EN.rstrip()}\n\n{BOOKSEED_GUIDANCE_EN}"
+    if WORD_TARGET_MARKER not in SYSTEM_PROMPT_BN:
+        SYSTEM_PROMPT_BN = f"{SYSTEM_PROMPT_BN.rstrip()}\n\n{WORD_TARGET_GUIDANCE_BN}"
+    if WORD_TARGET_MARKER not in SYSTEM_PROMPT_EN:
+        SYSTEM_PROMPT_EN = f"{SYSTEM_PROMPT_EN.rstrip()}\n\n{WORD_TARGET_GUIDANCE_EN}"
     # The novel form carries an extra per-segment prompt template (continuous
     # multi-segment chapters). Poetry never needs it; leave it empty there.
     if form == "novel":
@@ -392,11 +427,21 @@ def build_system_prompt(language: str = "bn", override: str = "",
     base = SYSTEM_PROMPT_EN if is_en else SYSTEM_PROMPT_BN
     subjects = load_subjects() if not is_en else ""
     parts = [base]
-    # Override first — the human mandate is the most impactful directive and
-    # must sit immediately after the base persona.
+    # Keep override constraints distinct from the resolved style's voice and tone.
     if override:
+        override_guidance = (
+            "The following book-specific override is mandatory additional craft "
+            "direction, not a replacement for the resolved style's voice or tone. "
+            "Apply each specific constraint in the narrowest way that preserves "
+            "the style's recognizable voice."
+            if is_en else
+            "নিচের বই-নির্দিষ্ট override বাধ্যতামূলক অতিরিক্ত craft নির্দেশ, "
+            "নির্বাচিত শৈলীর কণ্ঠ বা স্বরের বিকল্প নয়। প্রতিটি নির্দিষ্ট শর্ত "
+            "এমনভাবে প্রয়োগ করো, যাতে শৈলীর স্বীকৃত কণ্ঠ অক্ষুণ্ণ থাকে।"
+        )
         parts.append(
-            "\n\nবিশেষ-নির্দেশনা (Human Override): নিচের নির্দেশনাগুলো কঠোরভাবে মেনে চলো।\n\n"
+            "\n\nবিশেষ-নির্দেশনা (Human Override): "
+            + override_guidance + "\n\n"
             + override
         )
     if subjects:
@@ -435,6 +480,17 @@ def load_context(model_file: Path) -> str:
     context = context_file.read_text(encoding="utf-8")
     vlog(f"Context saved -> {context_file} ({len(context)} chars)")
     return context
+
+
+def load_bookseed(chapter_dir: Path) -> str:
+    """Read the optional book-level vocabulary seed from the pipeline root."""
+    seed_file = chapter_dir.parents[1] / "bookseed.md"
+    if not seed_file.is_file():
+        vlog(f"Book vocabulary seed not found: {seed_file}")
+        return ""
+    bookseed = seed_file.read_text(encoding="utf-8-sig").strip()
+    vlog(f"Book vocabulary seed loaded: {len(bookseed)} chars")
+    return bookseed
 
 
 def load_override(model_file: Path) -> str:
@@ -523,26 +579,33 @@ def frame_theme(storyline: str) -> str:
 
 
 def build_prompt(context: str, number: int, language: str = "bn",
-                 title: str = "", word_target: int = 0) -> str:
+                 title: str = "", word_target: int = 0,
+                 bookseed: str = "") -> str:
     """Build the per-chapter user prompt from the chapter model.
 
     Kept deliberately short: the chapter number, title, word target, and the
     flattened chapter context. Book-stable directives — the style directive,
     gist guardrail, storyline theme grounding, and the human override — are
-    handled in the system prompt (``build_system_prompt``).
+    handled in the system prompt (``build_system_prompt``); the bookseed is a
+    separate supplemental vocabulary section in the user prompt.
     """
     lang = language.strip().lower()
     is_en = lang in {"en", "english", "eng"}
     lang_word = "English" if is_en else "Bengali"
+    target_lower, target_upper = _word_target_bounds(word_target) if word_target > 0 else (0, 0)
     rendered = _render(
         USER_PROMPT_TEMPLATE,
         number=number,
         title=title or "",
         word_target=word_target or 0,
+        word_target_lower=target_lower,
+        word_target_upper=target_upper,
         lang_word=lang_word,
         summary_heading="Summary" if is_en else "সারাংশঃ",
         context=context,
     )
+    rendered = _append_bookseed(rendered, bookseed)
+    rendered = _append_word_target_guidance(rendered, word_target)
     if _ACTIVE_DIR is not None and _ACTIVE_DIR.name == "write-poetry" \
             and POETRY_OUTPUT_MARKER not in rendered:
         contract = POETRY_OUTPUT_CONTRACT_EN if is_en else POETRY_OUTPUT_CONTRACT_BN
@@ -581,24 +644,55 @@ def segment_count_for(chapter_model: dict, form: str) -> int:
 
 def build_segment_prompt(context: str, number: int,
                          segment: int, total: int, word_target: int,
-                         prior_text: str, language: str = "bn") -> str:
+                         prior_text: str, language: str = "bn",
+                         bookseed: str = "") -> str:
     """Build the prompt for one segment of a multi-segment novel chapter.
 
     Threads the prior segments' prose (``prior_text``) so the generated segment
     continues the same context, theme, and style without re-opening the chapter.
+    The bookseed is appended as a separate supplemental vocabulary section.
     """
     lang = language.strip().lower()
     is_en = lang in {"en", "english", "eng"}
     lang_word = "English" if is_en else "Bengali"
-    return _render(
+    target_lower, target_upper = _word_target_bounds(word_target) if word_target > 0 else (0, 0)
+    rendered = _render(
         USER_PROMPT_SEGMENT_TEMPLATE,
         number=number,
         segment=segment,
         total=total,
         word_target=word_target,
+        word_target_lower=target_lower,
+        word_target_upper=target_upper,
         prior_text=prior_text or "(this is the first segment — no prior prose)",
         lang_word=lang_word,
         context=context,
+    )
+    rendered = _append_bookseed(rendered, bookseed)
+    return _append_word_target_guidance(rendered, word_target)
+
+
+def _append_bookseed(prompt: str, bookseed: str) -> str:
+    """Append the book's plain-text vocabulary seed as a separate prompt section."""
+    if not bookseed.strip() or BOOKSEED_MARKER in prompt:
+        return prompt
+    return (
+        f"{prompt.rstrip()}\n\n{BOOKSEED_MARKER} "
+        "(supplemental lexicon; use relevant entries naturally, without forcing "
+        "them or treating them as facts):\n\n"
+        f"{bookseed.strip()}"
+    )
+
+
+def _append_word_target_guidance(prompt: str, word_target: int) -> str:
+    """Include the numeric acceptable range when an older prompt lacks it."""
+    if word_target <= 0 or WORD_TARGET_MARKER in prompt:
+        return prompt
+    lower, upper = _word_target_bounds(word_target)
+    return (
+        f"{prompt.rstrip()}\n\n{WORD_TARGET_MARKER}: target {word_target}; "
+        f"acceptable range {lower}–{upper} words inclusive. Aim near the target; "
+        "do not pad or trim solely to hit the exact number while within the range."
     )
 
 
@@ -1025,6 +1119,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
     # the form's default — pijush for poetry, dialogue for novel.
     poetry = load_poetry(chapter_dir, style, form)
     context = load_context(model_file)
+    bookseed = load_bookseed(chapter_dir)
     language = book_language(chapter_dir)
     override = load_override(model_file)
     gist = load_gist(model_file)
@@ -1075,7 +1170,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
 
             prompt = build_prompt(
                 context, number, language,
-                seg_title, int(seg_target),
+                seg_title, int(seg_target), bookseed,
             )
             prompt += (
                 f"\n\nSEGMENT POEM {idx}/{total}: this is one complete, standalone "
@@ -1096,7 +1191,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
             seg_out = _strip_duplicate_markdown_preamble(seg_out)
             # Grow the poem to its own target when it comes back short.
             seg_out = _ensure_length(number, seg_out, int(seg_target), language, model,
-                                     override, gist, storyline, poetry)
+                                     override, gist, storyline, poetry, bookseed)
             seg_out = _strip_duplicate_markdown_preamble(seg_out)
             _write_poetry_segment(chapter_dir, idx, seg_out.strip())
             vlog(f"[{number}] poem {idx}/{total}: {len(seg_out)} chars")
@@ -1126,7 +1221,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
         prior_text = continuity_window("\n\n".join(segments))
         prompt = build_segment_prompt(
             context, number, idx, total, per_segment_words,
-            prior_text, language,
+            prior_text, language, bookseed,
         )
         if SHOW_PROMPT:
             _show_request(number, model, language, prompt, label=f"segment {idx}/{total}",
@@ -1308,14 +1403,21 @@ def _count_body_words(output: str) -> int:
     return len("\n".join(body_lines).split())
 
 
+def _word_target_bounds(target: int | float) -> tuple[int, int]:
+    """Return the inclusive 80%-120% word-count band for a target."""
+    return math.ceil(target * 0.8), math.floor(target * 1.2)
+
+
 def _ensure_length(number: int, output: str, word_target: int, language: str,
                    model: str, override: str, gist: str = "",
-                   storyline: str = "", style: str = "") -> str:
+                   storyline: str = "", style: str = "",
+                   bookseed: str = "") -> str:
     """Extend a short poetry draft until its body is close to word_target.
 
-    When the generated body falls well below the target (under 75%), ask the
-    model to continue the same poem, deepening it without starting over. This
-    iterates up to a few times, growing the body toward the target.
+    When the generated body falls below 80% of its target, ask the model to
+    continue the same poem, deepening it without starting over. Any count in the
+    inclusive 80%-120% band is acceptable; do not extend merely to hit the exact
+    target.
 
     ``gist``/``storyline``/``style`` must be passed through from the caller. When
     they are omitted, ``build_system_prompt`` rebuilds a *degraded* system prompt
@@ -1327,25 +1429,27 @@ def _ensure_length(number: int, output: str, word_target: int, language: str,
         return output
     text = output.strip()
     current = _count_body_words(text)
-    lower = int(word_target * 0.75)
-    info(f"[{number}] Body words: {current} (target {word_target}, lower {lower})")
+    lower, upper = _word_target_bounds(word_target)
+    info(f"[{number}] Body words: {current} (target {word_target}, acceptable {lower}-{upper})")
 
     attempts = 0
     while current < lower and attempts < MAX_RETRIES:
         attempts += 1
         extend_prompt = (
-            f"The poem above is currently {current} words but the required length "
-            f"is {word_target} words. Continue and deepen the SAME poem — do not "
+            f"The poem above is currently {current} words; the target is "
+            f"{word_target}, with an acceptable range of {lower}-{upper} words. "
+            f"Continue and deepen the SAME poem only until it is in range — do not "
             f"restart, do not change its subject or imagery. Keep the same voice, "
             f"language, and the same single-version Markdown structure: the segment "
             f"title heading, one poem body, then the summary heading and one-line "
             f"summary. Do not duplicate the poem or add a plain-text preamble. "
             f"Keep every place, plant and mythic echo already in it. "
             f"Weave in more of the riverine and sensory imagery (flora, fauna, silt, "
-            f"monsoon, folk-myth) until the body alone reaches close to "
-            f"{word_target} words. Output only the complete, expanded poem in the "
+            f"monsoon, folk-myth) until the body alone is near {word_target} words "
+            f"without exceeding {upper} words. Output only the complete, expanded poem in the "
             f"same Markdown format as one complete block.\n\nExisting poem:\n\n{text}"
         )
+        extend_prompt = _append_bookseed(extend_prompt, bookseed)
         info(f"[{number}] Extending body (attempt {attempts}) ...")
         extended = run_ollama(extend_prompt, language, model, override,
                               gist, storyline, style)
@@ -1378,15 +1482,14 @@ def _finish_chapter(chapter_dir: Path, out_file: Path, output: str, previous: by
     if backup is not None:
         info(f"[{number}] Previous version -> {backup}")
 
-    # Word count validation: ensure output is within 75% - 125% of word_target.
+    # Word count validation: accept output within 80% - 120% of word_target.
     chapter_model = read_chapter_model(chapter_dir)
     target = word_target if word_target is not None else chapter_model.get("word_target", 0)
     actual = _count_body_words(output)
     vlog(f"[{number}] Output: {len(output)} chars, ~{actual} body words (Target: {target})")
     
     if target > 0:
-        lower = target * 0.75
-        upper = target * 1.25
+        lower, upper = _word_target_bounds(target)
         if actual < lower or actual > upper:
             info(f"[{number}] WARNING: Word count {actual} is outside target range [{int(lower)}-{int(upper)}]")
     

@@ -146,16 +146,28 @@ write:
 3. If the selected file is absent, empty, or contains only `No transform
    required.`, there is no master override.
 
-The effective override is **binding and authoritative** — it overrides every
-default in this agent and the selected skill. Treat it as **craft directives,
-never subject matter**: apply its rules (dramatic opening, line breaks, no word
-repetition, myth-over-truth, everyday symbols, the named muse, the living
-mountain, any line-count or variation rules) silently — never quote, name, or
-recite them as the poem's own lines, and never fix a recurring slot for the muse,
-the question, or the close across chapters. When the effective override and any
-skill default conflict, the effective override wins. Pass its content and
-selected source path to the skill; do not let the skill independently
-substitute the book-root override after this resolution.
+The effective override is **mandatory additional craft direction**, not a
+replacement for the resolved `style.md` tone. The style is the primary
+authority for voice, tone, diction, and rhythm; preserve those qualities while
+applying the override's specific constraints (such as an opening, line breaks,
+word repetition, symbols, muse, line count, or variation) within that voice.
+When a directive appears to conflict with the style, satisfy the directive in
+the narrowest way that retains the style's recognizable tone. Treat override
+text as craft direction, never subject matter: apply it silently — never quote,
+name, or recite it as the work's own content, and never fix a recurring slot for
+the muse, question, or close across chapters. Pass its content and selected
+source path to the skill; do not let the skill independently substitute the
+book-root override after this resolution.
+
+## Bookseed Lexicon (mandatory, every write)
+
+Read `workspaces/pipeline/<bookname>/bookseed.md` when it exists and pass its
+contents to the selected skill in both online and offline execution. Treat it as
+a supplemental word bank: reuse relevant words, phrases, images, and motifs
+when they fit naturally, preferring them over generic alternatives. Do not force
+or mechanically repeat seed entries, treat them as chapter facts, or let them
+override the chapter model, gist, storyline, or effective override. If the file
+is absent, continue without a bookseed.
 
 ## Resolve Language and Word Target (mandatory, every write)
 
@@ -170,8 +182,10 @@ Fetch both fresh on **every** write (never cache, never assume a default):
    For a multi-segment poetry chapter, `word_target` is **per segment**: each
    `segments/<m>/segment.json` carries its own `word_target`, which wins over the
    chapter-level value for that segment.
-3. Pass both explicitly to the selected skill, which must honor them (write in
-   that language, reach that length).
+3. Pass both explicitly to the selected skill, which must honor the language
+   and use the word target as a ±20% acceptable band: from 80% through 120% of
+   the target, inclusive. Aim near the target, but accept any count in that band;
+   do not pad or revise solely to hit the exact number.
 
 ## Flatten Model → Context → Prompt
 
@@ -315,9 +329,9 @@ chapter or range still means "every segment of that chapter". For one chapter:
    (অমিত্রাক্ষর ছন্দ: continuous enjambed sentences, 14-akshar target per line,
    accepted 12–16, 8 + 6 caesura, optional rhyme) with its own dedicated skill;
    it must never be composed by the generic poetry skill.
-7. Flatten `chapter.json` → `context.md`, build the prompt, and pass it (with the
-   chapter model, style, language, word target, and the effective override
-   content/source) to the skill.
+7. Flatten `chapter.json` → `context.md`, read the pipeline `bookseed.md` if
+   present, build the prompt, and pass the chapter model, bookseed, style,
+   language, word target, and effective override content/source to the skill.
 8. Report the writer-stage output: form, style, language, word target, the number
    of segments composed, and whether enrichment ran.
 
@@ -343,7 +357,7 @@ On success, resume dispatch with the refreshed metadata.
 
 ## Responsibility Boundary
 
-The selected skill owns writing the chapter (honoring the required format—e.g., including headings for poetry), honoring the blueprint, signature, theme, style voice, and override as the final layer. For a multi-segment poetry chapter, the skill writes each segment as its own **complete, standalone poem** to `segments/<m>/writer/segment.md`, then assembles `chapters/<n>/chapter.md` as the ordered anthology of those poems (archiving prior copies); for a single-segment chapter it writes `chapters/<n>/chapter.md` directly.
+The selected skill owns writing the chapter (honoring the required format—e.g., including headings for poetry), honoring the blueprint, signature, theme, and style voice, and applying the override as additional craft constraints within that voice. For a multi-segment poetry chapter, the skill writes each segment as its own **complete, standalone poem** to `segments/<m>/writer/segment.md`, then assembles `chapters/<n>/chapter.md` as the ordered anthology of those poems (archiving prior copies); for a single-segment chapter it writes `chapters/<n>/chapter.md` directly.
 
 The write agent must **not**: write chapter content directly; scaffold or run
 filters; write to `workspaces/published/`; update

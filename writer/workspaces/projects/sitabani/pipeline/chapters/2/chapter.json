@@ -108,25 +108,10 @@
     ],
     "variety_note": "এই অধ্যায়টি পার্শ্ববর্তীchapters থেকে আলাদা কারণ এখানে কোনো একক ঐতিহাসিক বা ব্যক্তিগত স্মৃতির অনুসন্ধান নেই; এটি সম্পূর্ণরূপে রঙ এবং ঋতুগত শক্তির স্বতঃস্ফূর্ত প্রকাশকে মহিমান্বিত করে, যা পূর্বের বিভেদ-সন্ধানী অনুসন্ধানের বিপরীতে এক বিশুদ্ধ 'গ্রহণ' প্রদর্শন করে।"
   },
-  "state": "completed",
+  "state": "written",
   "draft": {
-    "sha256": "28f28a9cf1075184f741e9ec00ca5fa23a39b4fa4c68337707f035c19901b932",
-    "written_at": "2026-12-13T18:14:41.133525+00:00",
-    "origin": "review"
-  },
-  "quality_review": {
-    "status": "passed",
-    "sha256": "b7c22b1a7bb9ddd339c7429295f6a5603c9929290aa320e083a633d6f23d53e5",
-    "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-13T18:33:57+00:00",
-    "notes": [
-      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
-      "Philosophical depth: present",
-      "Metaphorical richness: present",
-      "Human accessibility: present",
-      "Civilizational relevance: present",
-      "Literary quality: present",
-      "Ethical framework: present"
-    ]
+    "sha256": "a821fe9c8fdf702a5d059f1feeeab7a799e195b7da14c46ad489985850322702",
+    "written_at": "2026-12-15T09:08:11.407057+00:00",
+    "origin": "write"
   }
 }

@@ -44,6 +44,22 @@ def test_plain_text_poem_length_keeps_first_line():
     assert write._count_body_words("first line\nsecond line") == 4
 
 
+def test_word_target_band_is_twenty_percent():
+    assert write._word_target_bounds(100) == (80, 120)
+
+
+def test_poem_at_lower_word_target_boundary_is_not_extended(monkeypatch):
+    def unexpected_extension(*args, **kwargs):
+        raise AssertionError("an in-band poem should not be extended")
+
+    monkeypatch.setattr(write, "run_ollama", unexpected_extension)
+    poem = " ".join(["word"] * 80)
+
+    result = write._ensure_length(1, poem, 100, "en", "model", "")
+
+    assert result == poem
+
+
 def test_poetry_assembler_does_not_duplicate_segment_title(tmp_path):
     chapter = tmp_path / "chapters" / "1"
     segment = chapter / "segments" / "1"
@@ -79,12 +95,66 @@ def test_legacy_pipeline_prompt_gets_authoritative_output_contract(tmp_path, mon
     monkeypatch.setattr(write, "USER_PROMPT_TEMPLATE", "")
 
     write.load_templates("poetry", tmp_path)
-    prompt = write.build_prompt("poem context", 1, language="en", title="Title")
+    prompt = write.build_prompt(
+        "poem context", 1, language="en", title="Title", word_target=100
+    )
 
     assert write.POETRY_OUTPUT_MARKER in write.SYSTEM_PROMPT_BN
     assert write.POETRY_OUTPUT_MARKER in write.SYSTEM_PROMPT_EN
+    assert write.BOOKSEED_MARKER in write.SYSTEM_PROMPT_BN
+    assert write.BOOKSEED_MARKER in write.SYSTEM_PROMPT_EN
+    assert write.WORD_TARGET_MARKER in write.SYSTEM_PROMPT_BN
+    assert write.WORD_TARGET_MARKER in write.SYSTEM_PROMPT_EN
     assert "Summary" in prompt
     assert write.POETRY_OUTPUT_MARKER in prompt
+    assert "80–120 words inclusive" in prompt
+
+
+def test_pipeline_bookseed_is_loaded_and_added_as_a_separate_prompt_section(
+    tmp_path, monkeypatch
+):
+    pipeline = tmp_path / "pipeline"
+    chapter = pipeline / "chapters" / "1"
+    chapter.mkdir(parents=True)
+    seed = "শালবন\nমাইকোরাইজা\nবনের ছাউনির স্তর"
+    (pipeline / "bookseed.md").write_text(seed, encoding="utf-8")
+    monkeypatch.setattr(write, "USER_PROMPT_TEMPLATE", "Chapter context:\n{context}")
+    monkeypatch.setattr(write, "_ACTIVE_DIR", None)
+
+    bookseed = write.load_bookseed(chapter)
+    prompt = write.build_prompt("Chapter model", 1, bookseed=bookseed)
+
+    assert bookseed == seed
+    assert "Chapter model" in prompt
+    assert write.BOOKSEED_MARKER in prompt
+    assert seed in prompt
+
+
+def test_novel_segment_prompt_receives_bookseed(monkeypatch):
+    seed = "শালবন\nবাঁকা শিকড়"
+    monkeypatch.setattr(
+        write, "USER_PROMPT_SEGMENT_TEMPLATE", "Chapter context:\n{context}"
+    )
+
+    prompt = write.build_segment_prompt(
+        "Chapter model", 1, 1, 2, 500, "", bookseed=seed
+    )
+
+    assert write.BOOKSEED_MARKER in prompt
+    assert seed in prompt
+    assert "400–600 words inclusive" in prompt
+
+
+def test_system_prompt_keeps_override_additional_to_style_tone(monkeypatch):
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_EN", "Base writer instructions.")
+    monkeypatch.setattr(write, "load_subjects", lambda: "")
+
+    prompt = write.build_system_prompt(
+        "en", override="Add a required opening.", style="Selected style tone."
+    )
+
+    assert "not a replacement for the resolved style's voice or tone" in prompt
+    assert prompt.index("Add a required opening.") < prompt.index("Selected style tone.")
 
 
 def test_prompt_loader_strips_workspace_audit_metadata(tmp_path, monkeypatch):
