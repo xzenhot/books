@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 6,
+  "total_segments": 8,
+  "segment_title": "মন্দিরের ধীর ক্ষয়",
+  "segment_summary": "মন্দির শীতে স্থির থাকে; তার ক্ষয় থামে না, বরং ধীর হয়, আর সেই ধীর ক্ষয় পাথরের উপর সময়ের নীরব লেখা হয়ে থাকে। শীতের বাতাস, আর্দ্রতা আর ঠান্ডা পাথরের ভাঙনকে আরও একটু এগিয়ে দেয়, তবু তা চোখে পড়ে না। পথিক দেখে, এই ক্ষয় কোনো ধ্বংস নয়, বরং একটি চিরন্তন প্রক্রিয়া, যা মন্দিরকে মাটির দিকে ফিরিয়ে নিয়ে যায়। সে বুঝে যায়, সবকিছু ক্ষয়ের নিয়মে চলে, আর সেই নিয়মই প্রকৃতির ভারসাম্য; যা গড়া হয়েছে, তা একদিন মাটিতে মিশবে। এই ধীর ক্ষয় পথিকের চোখে শোকের নয়, বরং একটি শান্ত সত্য, আর সে শেখে, অসমাপ্তি রেখে যাওয়াই কখনো কখনো প্রকৃতির প্রতি শ্রদ্ধা। এই ক্ষয়ে পথিক শেখে, অসমাপ্তি রেখে যাওয়াই প্রকৃতির প্রতি শ্রদ্ধা।",
+  "name": "6",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Structuring the piece around one specific tactile sensation—the texture difference between mossy stone and dry, brittle leaves.",
+    "story_option": "Setting: Beside the stream where ice might have formed momentarily on a submerged rock; Desire: To observe the precise point where fluidity yields to crystalline structure and back again; Obstacle: The fear that this cyclical locking/unlocking implies a rigid timeline; Turn: Recognizing the cycle as an infinite permutation, not progress.",
+    "subject_rotation": "Shifting the focus from the external landscape's quiescence to the internal rhythm of the traveler slowing down until their own biological processes synchronize with nature.",
+    "sensory_detail": "The sound of a single drop falling into collected water on a stone surface during the deepest quiet.",
+    "research_question": "Are there known forms of moss or lichen native to Sitatbani that exhibit unique thermal retention properties?",
+    "structural_variant": "An immersive, stream-of-consciousness style where the philosophical conclusion is revealed only as a subconscious realization within a single prolonged sensory moment.",
+    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
+  }
+}

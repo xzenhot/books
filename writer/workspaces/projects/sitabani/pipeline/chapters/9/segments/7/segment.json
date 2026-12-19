@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 9,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "বৃষ্টির নবায়ন-মন্ত্র",
   "segment_summary": "বৃষ্টি পাথরে নামে; শ্যাওলা খোদাই ঢেকে দেয়, মাটি জল শুষে নেয়, আর অরণ্য যেন একটি নিঃশব্দ মন্ত্রে নিজেকে নতুন করে গড়ে। প্রতিটি ফোঁটা একটি অক্ষর, আর সেই অক্ষরে মাটি, পাতা, শিকড়—সবই নতুন জীবন পায়। পথিক দেখে, বৃষ্টি কোনো ধ্বংস নয়, বরং নবায়নের ভাষা; যা শুকিয়ে গিয়েছিল, তা আবার ভিজে সবুজ হয়ে ওঠে। সে বুঝে যায়, প্রকৃতির পুনর্জন্ম প্রায়ই বৃষ্টির হাত ধরে আসে; ঝড়ের ভয় দেখানো রূপের ভেতরেই লুকিয়ে থাকে প্রাণের প্রতিশ্রুতি। এই নবায়ন-মন্ত্র পথিকের ভেতর একটি আশা জাগায়, আর সে দেখে, যা হারায় তা-ও ফিরে আসতে পারে, যদি বৃষ্টির মতো ধৈর্য থাকে। এই মন্ত্রে পথিক দেখে, যা হারায় তা-ও ফিরে আসতে পারে।",
   "name": "7",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Shifting the Volta: Instead of recognizing 'renewal' (as presented in segments 7 and 8), the traveler realizes that the storm itself *is* the necessary pattern, not just a transitional event. The silence post-storm is merely the pause before the next atmospheric tension.",
-    "story_option": "Setting: A patch of deep mud near the edge of the clearing; Desire: To feel the ground absorb the first heavy drops, anchoring the transient sky-event to solid earth; Obstacle: The fear that this perfect moment will simply wash away, dissolving definition.",
-    "subject_rotation": "Treating the storm not through cyclical renewal, but through sheer *inertia*—the way nature refuses to relinquish its current state even when violently interrupted.",
-    "sensory_detail": "The coppery scent of heated rock dust mixing with the first sharp, metallic tang of atmospheric moisture.",
-    "research_question": "What specific, non-human element (lichen type, particular moss) on Sitatbani rock faces is most demonstrably resilient to high-velocity moisture events?",
-    "structural_variant": "A heavily fragmented poem relying on abrupt shifts between extreme auditory focus and visual description of the darkening sky.",
-    "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
-  }
+  "word_target": 180
 }

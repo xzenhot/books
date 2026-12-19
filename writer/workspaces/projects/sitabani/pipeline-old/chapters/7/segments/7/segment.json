@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "সন্ধ্যার টুকরো মুহূর্ত",
+  "segment_summary": "সন্ধ্যা কোনো এক রেখায় থামে না; সে টুকরো টুকরো হয়ে আসে—একটি পাখির আশ্রয়, একটি জলের আঘাত, একটি আলোর সরে যাওয়া। এই মুহূর্তগুলো পরস্পরের সঙ্গে জুড়ে এক অসম্পূর্ণ, তবু পূর্ণ দৃশ্য গড়ে। পথিক দেখে, সন্ধ্যার সৌন্দর্য তার খণ্ডিতভাবেই; পুরোটা একসঙ্গে ধরা যায় না, বরং এক-একটি টুকরোয় চিনে নিতে হয়। সে বুঝে যায়, অনেক অভিজ্ঞতা এমনই—একটানা নয়, বরং ছড়ানো মুহূর্তের সমষ্টি, যা মন পরে জোড়া লাগায়। এই টুকরো মুহূর্তে পথিক কোনো ধারাবাহিকতা খোঁজে না; সে প্রতিটি টুকরোকে তার নিজের সময়ে দেখে। সন্ধ্যার এই খণ্ডিত সৌন্দর্য তাকে শেখায়, সম্পূর্ণতা সবসময় একসঙ্গে আসে না—কখনো কখনো সে ছোট ছোট টুকরোয় ফিরে ফিরে আসে। এই টুকরো মুহূর্তে পথিক দেখে, সম্পূর্ণতা ছোট ছোট খণ্ডেই ফিরে আসে।",
+  "name": "7",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Addressing the invisible force of 'permanence' through the water, a silent dialogue with something eternal that never responds.",
+    "story_option": "Setting: The darkest corner near a moss-covered stone; Desire: To find the precise point where the sound of water merges into absolute silence, an impossible locus; Obstacle: The brain's urge to assign duration/pacing; Turn: Realizing the confluence IS the pause itself.",
+    "subject_rotation": "Framing silence not as absence, but as a dense pressure or weight that requires active sensory filtering (hearing/touch) to perceive.",
+    "sensory_detail": "The cool, mineral taste of damp air clinging near a shadow line.",
+    "research_question": "What specific acoustic properties allow water sounds to seem 'deeper' or more resonant when ambient light and external noise diminish?",
+    "structural_variant": "A heavily fragmented structure, prioritizing abrupt shifts between auditory focus (water) and visual focus (shadows).",
+    "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
+  }
+}

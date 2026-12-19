@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 9,
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ভেজা পাথরের স্মৃতি",
   "segment_summary": "পাথর বৃষ্টিতে ভেজে; তার খোদাই আরও স্পষ্ট হয়ে ওঠে, আর পুরোনো দাগগুলো জেগে উঠে বলে দেয় পাথরের প্রাচীন ইতিহাস। জল পাথরের প্রতিটি খাঁজে ঢুকে তাকে গাঢ় করে, আর আলো কমে যাওয়ায় সেই ভেজা রং আরও গভীর দেখায়। পথিক দেখে, বৃষ্টি পাথরকে ধুয়ে দেয়, তবু তার স্মৃতি মুছে না—বরং শ্যাওলা আর খোদাই আরও প্রকট হয়। সে বুঝে যায়, কিছু স্মৃতি জলেও যায় না; পাথরের ভাঁজে জমে থাকা সময় বৃষ্টিতে নতুন করে ফুটে ওঠে। এই ভেজা পাথর পথিককে মনে করিয়ে দেয়, ক্ষয় আর স্মৃতি একসঙ্গে চলে; যা পুরোনো, তা বৃষ্টির পর আরও স্পষ্ট হয়। সে ভেজা পাথরের দিকে তাকিয়ে তার নীরব স্মৃতি পড়ে, তবু কোনো ইতিহাস বানিয়ে বলে না।",
   "name": "4",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Shifting the Volta: Instead of recognizing 'renewal' (as presented in segments 7 and 8), the traveler realizes that the storm itself *is* the necessary pattern, not just a transitional event. The silence post-storm is merely the pause before the next atmospheric tension.",
-    "story_option": "Setting: A patch of deep mud near the edge of the clearing; Desire: To feel the ground absorb the first heavy drops, anchoring the transient sky-event to solid earth; Obstacle: The fear that this perfect moment will simply wash away, dissolving definition.",
-    "subject_rotation": "Treating the storm not through cyclical renewal, but through sheer *inertia*—the way nature refuses to relinquish its current state even when violently interrupted.",
-    "sensory_detail": "The coppery scent of heated rock dust mixing with the first sharp, metallic tang of atmospheric moisture.",
-    "research_question": "What specific, non-human element (lichen type, particular moss) on Sitatbani rock faces is most demonstrably resilient to high-velocity moisture events?",
-    "structural_variant": "An arc where each segment builds tension not towards a storm, but toward the *moment* immediately preceding it.",
-    "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
-  }
+  "word_target": 180
 }

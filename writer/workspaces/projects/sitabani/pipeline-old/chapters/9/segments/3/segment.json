@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 9,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "প্রথম ফোঁটার নাম",
+  "segment_summary": "প্রথম বৃষ্টির ফোঁটা পাথরে ও শ্যাওলায় পড়ে; সেই স্পর্শের কোনো নাম নেই, তবু তা পুরো প্রাঙ্গণকে বদলে দেয়। এক ফোঁটা পড়ে, তারপর আরেকটি, তারপর বহু—পাথরের গায়ে ভেজা দাগ ছড়িয়ে পড়ে। পথিক দেখে, প্রথম ফোঁটা এত নিঃশব্দে আসে যে শোনা যায় না, তবু তার উপস্থিতি স্পষ্ট; শ্যাওলা জেগে ওঠে, ধুলো নামে, বাতাসে মাটির গন্ধ ভাসে। সে বুঝে যায়, অনেক বড় পরিবর্তন শুরু হয় ছোট, অপ্রকাশ্য স্পর্শে; ঝড় আসার আগে এই প্রথম ফোঁটাই তার সূচনা। পথিক এই ফোঁটার নাম রাখে না, তাকে আটকেও রাখে না; সে শুধু দেখে, কীভাবে এক ফোঁটা দিয়ে আকাশ মাটিকে ফিরে পায়। এই নামহীন ফোঁটায় পথিক দেখে, আকাশ মাটিকে ফিরে পায়।",
+  "name": "3",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing on the Temple's Materiality during Chaos: Examining how the constant vibration from the surge in the stream (Segment 5) affects the physical stability of the ruined stone structure itself, shifting focus from spiritual acceptance to geological endurance.",
+    "story_option": "Setting: Close inspection of a single, fallen leaf from one of the ten flowering plants caught in the gusting wind; Desire: To track its trajectory as it resists and submits to the overwhelming atmospheric pressure; Obstacle: The inability to fix its movement against the backdrop of massive, unchanging stone.",
+    "subject_rotation": "Framing the 'silence' post-storm as not a lack of sound, but an overwhelming saturation by previously unheard micro-sounds within the damp environment.",
+    "sensory_detail": "The low-frequency pressure felt in the inner ear from the displaced air mass before the first drops fall.",
+    "research_question": "What specific, non-human element (lichen type, particular moss) on Sitatbani rock faces is most demonstrably resilient to high-velocity moisture events?",
+    "structural_variant": "A heavily fragmented poem relying on abrupt shifts between extreme auditory focus and visual description of the darkening sky.",
+    "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
+  }
+}

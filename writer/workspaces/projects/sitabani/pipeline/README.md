@@ -1,9 +1,9 @@
 # Pipeline — sitabani
 
 - **updated_by:** scaffold
-- **updated_date:** 2026-12-10T05:17:14Z
+- **updated_date:** 2026-12-19T17:32:51Z
 
-This folder is the live **poetry pipeline** for `sitabani`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/projects/sitabani/backlog/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
+This folder is the live **poetry pipeline** for `sitabani`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/backlog/sitabani/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
 
 ## Book facts
 
@@ -12,7 +12,7 @@ This folder is the live **poetry pipeline** for `sitabani`. It is a self-contain
 | Book | `sitabani` |
 | Form | `poetry` |
 | Poems scaffolded | 12 |
-| Word target per poem | 220 |
+| Word target per poem | 180 |
 | Style | `pijush` |
 | Execution mode (`factory`) | `online` |
 
@@ -44,6 +44,7 @@ This folder is the live **poetry pipeline** for `sitabani`. It is a self-contain
 |---|---|
 | `chapter.json` | Runtime state for this chapter: identity, `chapter_title`, `chapter_summary`, `word_target`, `state`, and the live `segments` list. |
 | `chapter.md` | The live working draft. Created and revised by the write/chapter/poet path (workshop may seed it when absent). Filters never read it. |
+| `override.md` | Optional chapter-specific writing override. Used when it has at least 20 words; otherwise the book-root `override.md` applies. |
 | `history/` | Superseded `chapter.md` and model snapshots, written before anything overwrites the live draft. Immutable; never audit-stamped. |
 | `model.json` | Legacy chapter-model name. Still read when `chapter.json` is absent; scaffold does not create it for new pipelines. |
 

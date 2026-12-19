@@ -1,4 +1,5 @@
 {
+  "form": "poetry",
   "qualities": [
     {
       "order": 1,
@@ -27,5 +28,5 @@
     }
   ],
   "updated_by": "scaffold",
-  "updated_date": "2026-12-07T13:22:51Z"
+  "updated_date": "2026-12-19T17:32:52Z"
 }

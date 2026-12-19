@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 10,
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "পাকানো ফলের ঘূর্ণি",
   "segment_summary": "মারোর ফলির পাকানো বীজফল নিজের আকৃতি ব্যাখ্যা না করেই ঘুরে থাকে; তার প্রতিটি প্যাঁচ একটি নীরব ঘূর্ণি, যা বীজকে ভেতরে ধরে রাখে। এই পেঁচানো রূপ কোনো অলংকরণ নয়, বরং প্রকৃতির নির্ভুল নকশা—যাতে বীজ সুরক্ষিত থাকে, আর ছড়িয়ে পড়ার সময়ও ঠিক থাকে। পথিক দেখে, ফল ঝুলে থাকে, বাতাসে দোলে, তার ঘূর্ণি আলোয় ছায়া আঁকে। সে বুঝে যায়, প্রকৃতির অনেক রূপ কাজের জন্য গড়া; সৌন্দর্য সেখানে গৌণ, প্রয়োজনই প্রধান। এই পাকানো ফলের ঘূর্ণি পথিককে শেখায়, জটিলতা প্রায়ই সরলতারই আরেক নাম—যা বাইরে থেকে আঁকাবাঁকা, ভেতরে থেকে সুনির্দিষ্ট। সে ফলটি ছুঁয়ে দেখে না, শুধু তার ঘূর্ণির নকশা চোখে ধরে। এই ঘূর্ণিতে পথিক পড়ে, জটিলতা প্রায়ই সরলতারই আরেক নাম।",
   "name": "3",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Focusing on the specific tactile sensation of fallen petal dust mixing with damp soil particles.",
-    "story_option": "Setting: The base of a fallen branch covered in small fruits/seeds; Desire: To witness the exact moment one seed detaches under strain, without visual prompting (relying on sound); Obstacle: The difficulty in isolating that minute mechanical event from background water noise.",
-    "subject_rotation": "Treating the relationship between flower and seed not as cause/effect, but as a continuous mirroring of form across different temporal scales.",
-    "sensory_detail": "The barely perceptible stickiness of sap lingering on the curve of a mature Marora fruit.",
-    "research_question": "What specific characteristics define 'silent preparation' in plant life, distinct from periods of stasis or dormancy?",
-    "structural_variant": "A segmented piece where each segment describes a different biological phase (petal-fall, pollination, seed hardening, germination promise) without explicit transition phrases.",
-    "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
-  }
+  "word_target": 180
 }

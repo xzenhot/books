@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "আলোহীন দর্শন",
+  "segment_summary": "পথিক আলো জ্বালে না; অন্ধকারেই দেখা চালিয়ে যায়, চোখকে ধীরে ধীরে রাতের সঙ্গে মানিয়ে নেয়। প্রথমে কিছুই দেখা যায় না, তারপর ধীরে পাথরের রূপরেখা, জলের ঝিকিমিকি, গাছের কালো ছায়া ফুটে ওঠে। সে বুঝে যায়, দর্শন আলোর উপর নির্ভরশীল নয়—ধৈর্য থাকলে অন্ধকারও নিজের ছবি দেখায়। এই আলোহীন দেখা কোনো অক্ষমতা নয়, বরং এক ভিন্ন দৃষ্টি, যা চোখের বদলে মন দিয়ে দেখে। পথিক প্রদীপ বা টর্চ না জ্বেলে রাতকে তার নিজের রূপে থাকতে দেয়; সে ভাবে, আলো জ্বাললে রাতের গভীরতা হারিয়ে যায়। এই আলোহীন দর্শন তাকে শেখায়, কিছু সৌন্দর্য কেবল অন্ধকারেই ধরা দেয়, আর তা দেখতে হলে আলো ছাড়তে হয়। এই আলোহীন দর্শনে পথিক পায়, কিছু সৌন্দর্য কেবল অন্ধকারে ধরা পড়ে।",
+  "name": "5",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the 'darkness' not as absence, but as a dense accumulation of potential energy resisting definition",
+    "story_option": "Hypothetical Scene: The traveler observes the shadow cast by one of the ruins under minimal ambient light, interpreting the shadow's 'form' as a memory rather than a projection.",
+    "subject_rotation": "Focusing exclusively on the sensory negotiation between intense cold (stone) and humid warmth (air/moss).",
+    "sensory_detail": "A specific, sustained drone of falling water that bypasses visual processing and registers directly in the inner ear.",
+    "research_question": "How does extreme temperature differential (hot day to cold night) alter the perceived texture of moss on stone in a forested environment?",
+    "structural_variant": "A purely auditory piece where visual descriptions are replaced by layered sound events.",
+    "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
+  }
+}

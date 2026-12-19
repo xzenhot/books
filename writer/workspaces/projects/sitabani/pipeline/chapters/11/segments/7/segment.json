@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 11,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "শীতের ধীর দর্শন",
   "segment_summary": "পথিক শীতে দৃশ্য দেখে; ঠান্ডা দর্শনকে ধীর করে, আর সেই ধীরতায় প্রতিটি বিবরণ আরও স্পষ্ট হয়। গ্রীষ্মের তাড়া নেই, তাই চোখ প্রতিটি পাথর, প্রতিটি শ্যাওলা, প্রতিটি জলধ্বনি আলাদা করে দেখতে পায়। পথিক দেখে, শীতের আলো নরম, তার রং ম্লান, তবু সেই ম্লানতায় গভীরতা বেশি। সে বুঝে যায়, ধীরে দেখা মানে বেশি দেখা; তাড়াহুড়ো চোখকে ছোট করে, ধীরতা চোখকে বড় করে। এই শীতের ধীর দর্শন পথিককে শেখায়, সৌন্দর্যের অনেক স্তর থাকে, যা শুধু সময় দিলে ধরা পড়ে। ঠান্ডার এই প্রশান্তিতে সে স্থির হয়ে দেখে, আর দৃশ্য তার কাছে আরও গভীর, আরও অর্থবহ হয়ে ওঠে। এই ধীরতায় পথিক পায়, সৌন্দর্যের স্তর কেবল সময় দিলে ধরা পড়ে।",
   "name": "7",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Focusing the poem not on stillness, but on the internal vibration of the traveler's body against the cold (the 'ache' or breath as a resonant element).",
-    "story_option": "Setting: Near a fissure in the stone where mineral-rich moisture never entirely freezes; Desire: To feel the slight heat radiating from this constant subterranean seepage; Obstacle: The mental urge to categorize or name this specific geological phenomenon; Turn: Acceptance of its purely physical continuity.",
-    "subject_rotation": "Treating 'silence' less as quietude and more as a hyper-sensory state where every near sound is magnified tenfold.",
-    "sensory_detail": "The scent of damp, chilled minerals rising faintly from sun-dappled patches of wet rock.",
-    "research_question": "What is the precise atmospheric pressure and temperature gradient typically found in deep, shaded valleys during peak winter?",
-    "structural_variant": "A highly fragmented approach where segments are separated by abrupt shifts in focus—e.g., Stone -> Breath -> Water -> Silence.",
-    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
-  }
+  "word_target": 180
 }

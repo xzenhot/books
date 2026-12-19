@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 12,
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ক্ষয়ের জন্মদান",
   "segment_summary": "ক্ষয় নতুন রূপের জন্ম দেয়; যা ভাঙে, যা ঝরে, যা মাটিতে মেশে—সবই নতুন কিছুর খাদ্য বা ভিত্তি হয়। পথিক দেখে, মন্দিরের ভাঙা পাথর শ্যাওলাকে আশ্রয় দেয়, ঝরা পাতা মাটিকে পুষ্ট করে, আর শুকনো ডাল পাখির আশ্রয় হয়। সে বুঝে যায়, কিছুই শেষ হয় না; ক্ষয় কেবল রূপের বদল, আর সেই বদলেই নতুন প্রাণ জাগে। এই ক্ষয়ের জন্মদান পথিকের চোখে ধ্বংসের নয়, বরং সৃষ্টিরই অন্য নাম; যা মরে বলে মনে হয়, তা-ই নতুন জীবনের বীজ। সে শেখে, অসমাপ্তি রেখে যাওয়াও প্রকৃতির এক পূর্ণতা, আর ক্ষয়কে শোক দিয়ে নয়, বোঝার চোখে দেখতে হয়। এই জন্মদানে পথিক দেখে, ক্ষয় সৃষ্টিরই অন্য নাম, আর এই চক্রে কিছুই চিরতরে শেষ হয় না।",
   "name": "4",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Focusing intensely on the physical sensation of damp moss against the skin during moments of contemplation.",
-    "story_option": "A specific interaction with a solitary bird nesting near a crumbling temple archway; desire is understanding its migratory rhythm, obstacle is the weight of unspoken judgment from the traveler.",
-    "subject_rotation": "Shifting the focus from macro-cycles (water/life) to micro-instances—the way a single beetle navigates detritus.",
-    "sensory_detail": "The low, persistent thrumming sound beneath the visible sounds—a deep vibration felt through the soles of his worn footwear.",
-    "research_question": "What specific types of lichen or moss are mentioned in the local dialect when describing ancient stonework?",
-    "structural_variant": "Employing a strict strophe structure where each stanza mirrors one cycle (water, root, bloom, decay).",
-    "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
-  }
+  "word_target": 180
 }

@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 10,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "ঝরার অন্য রূপ",
+  "segment_summary": "ঝরা সমাপ্তি নয়, পরিণতির অন্য রূপ; ফুল ঝরে বীজে যায়, পাতা ঝরে মাটিতে ফেরে, আর সেই ঝরাই নতুন জন্মের পথ খুলে দেয়। পথিক দেখে, যা পড়ে যায়, তা হারিয়ে যায় না; মাটিতে মিশে সে আবার শিকড়ে, কাণ্ডে, নতুন ফুলে ফিরে আসে। সে বুঝে যায়, প্রকৃতিতে কিছুই নষ্ট হয় না, শুধু রূপ বদলায়; ঝরাকে তাই শোক দিয়ে নয়, বরং বোঝার চোখে দেখতে হয়। এই ঝরার অন্য রূপ পথিকের ভেতর একটি সান্ত্বনা জাগায়, আর সে শেখে, ক্ষয়ও সৃষ্টিরই অংশ। শরতের বনে এই ঝরা কোনো বিষাদ নয়, বরং একটি শান্ত প্রতিশ্রুতি—যা শেষ হয়, তা আবার নতুন হয়ে ফিরবে। এই অন্য রূপে পথিক দেখে, ক্ষয়ও সৃষ্টিরই অংশ।",
+  "name": "5",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Juxtaposing the organic pattern of a curled Marora fruit against the rigid lines of the broken temple stonework.",
+    "story_option": "Setting: An area where a single Palash petal has landed on lichen-covered stone; Desire: To observe the subtle chemical interaction between the pigment and the moss, marking the transition from living color to inert stain; Obstacle: Wind interference disrupting this slow molecular exchange.",
+    "subject_rotation": "Examining 'process' (the curve, the sleep, the fall) over 'result' (the bloom, the sprout), emphasizing the journey itself.",
+    "sensory_detail": "The mineral scent rising from the damp earth where seeds settle after shedding their outer sheath.",
+    "research_question": "What specific characteristics define 'silent preparation' in plant life, distinct from periods of stasis or dormancy?",
+    "structural_variant": "A segmented piece where each segment describes a different biological phase (petal-fall, pollination, seed hardening, germination promise) without explicit transition phrases.",
+    "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
+  }
+}

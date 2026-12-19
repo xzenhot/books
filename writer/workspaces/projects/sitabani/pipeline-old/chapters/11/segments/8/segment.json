@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 8,
+  "total_segments": 8,
+  "segment_title": "চিহ্নহীন নীরব থাকা",
+  "segment_summary": "পথিক চিহ্ন না রেখে নীরবে থাকে; শীত তার উপস্থিতি ভুলে যায়, তবু সে দৃশ্যের সঙ্গে থেকে যায়। এই চিহ্নহীন থাকা কোনো মুছে যাওয়া নয়, বরং একটি পূর্ণ উপস্থিতি, যা দাবি ছাড়াই গভীর। পথিক দেখে, তার চারপাশে পাথর, শ্যাওলা, জল—সবাই নিজের জায়গায়, আর সেও তাদের পাশে, কোনো হস্তক্ষেপ ছাড়া। সে বুঝে যায়, প্রকৃতির সঙ্গে থাকার গভীরতম উপায় অধিকার নয়, বরং নীরব সহাবস্থান; যা রেখে যাওয়া যায়, তা প্রায়ই চিহ্ন নয়, মনোযোগ। এই চিহ্নহীন নীরব থাকা পথিককে শেখায়, জীবনের গভীরতম সাক্ষী হওয়া যায় শব্দহীনভাবে। শীতের প্রাঙ্গণে এই নীরব উপস্থিতিই তার সবচেয়ে বড় প্রাপ্তি। এই নীরবতায় পথিক জানে, সাক্ষী হওয়া যায় শব্দহীনভাবে, আর এই উপস্থিতিই তার সবচেয়ে গভীর প্রাপ্তি হয়ে থাকে।",
+  "name": "8",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the shadow of the ruins under minimal winter light less as absence and more as solidified memory resisting erasure.",
+    "story_option": "Setting: A place where lichen has formed a thick, velvety patch on a temple wall fragment; Desire: To map the microscopic boundaries between life (lichen) and inert matter (stone); Obstacle: The overwhelming temptation to study it scientifically rather than perceive it philosophically; Turn: Rejection of knowledge in favour of pure contemplation.",
+    "subject_rotation": "Re-examining the ruins not as subjects of decay, but as anchors—points that allow the fluid reality of water and winter to be perceived against a defined boundary.",
+    "sensory_detail": "The visual texture of lichen spreading like an aged cartography across gray stone.",
+    "research_question": "Are there known forms of moss or lichen native to Sitatbani that exhibit unique thermal retention properties?",
+    "structural_variant": "An immersive, stream-of-consciousness style where the philosophical conclusion is revealed only as a subconscious realization within a single prolonged sensory moment.",
+    "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
+  }
+}

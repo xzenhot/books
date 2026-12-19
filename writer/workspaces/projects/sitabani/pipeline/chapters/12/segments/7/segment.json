@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 12,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "অরণ্যের নিজস্ব ছন্দ",
   "segment_summary": "অরণ্য দর্শকের অপেক্ষায় থামে না; সে নিজের ছন্দে চলে—ফুল ফোটে, পাতা ঝরে, জল বয়, পাখি আসে-যায়। পথিক দেখে, এই ছন্দ কোনো দর্শকের প্রশংসা বা ক্যামেরার অপেক্ষা করে না; তা প্রকৃতির নিজস্ব, আর তাতেই তা চিরন্তন। সে বুঝে যায়, মানুষের উপস্থিতি অরণ্যের জন্য অপরিহার্য নয়; বরং মানুষই অরণ্যের ছন্দে নিজেকে মেলাতে পারে। এই অরণ্যের নিজস্ব ছন্দ পথিককে শেখায়, জীবনের গভীরতম তাল প্রায়ই আমাদের বাইরে; তাকে নিয়ন্ত্রণ করা যায় না, কেবল শোনা যায়। সে এই ছন্দের সঙ্গে কিছুক্ষণ চলে, আর বুঝে যায়, সৌন্দর্য তার জন্য তৈরি হয়নি, তবু চোখ খোলা রাখলে সে তার পাশে নীরব হতে পারে। এই ছন্দে পথিক শেখে, জীবনের গভীরতম তাল প্রায়ই আমাদের বাইরে।",
   "name": "7",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Focusing intensely on the physical sensation of damp moss against the skin during moments of contemplation.",
-    "story_option": "A specific interaction with a solitary bird nesting near a crumbling temple archway; desire is understanding its migratory rhythm, obstacle is the weight of unspoken judgment from the traveler.",
-    "subject_rotation": "Shifting the focus from macro-cycles (water/life) to micro-instances—the way a single beetle navigates detritus.",
-    "sensory_detail": "The cool, earthy scent of decomposing leaves mingled with the sharp metallic tang from wet stone.",
-    "research_question": "What specific types of lichen or moss are mentioned in the local dialect when describing ancient stonework?",
-    "structural_variant": "Employing a strict strophe structure where each stanza mirrors one cycle (water, root, bloom, decay).",
-    "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
-  }
+  "word_target": 180
 }

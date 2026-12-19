@@ -1,0 +1,21 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "পাখির নিঃশব্দ ভাষা",
+  "segment_summary": "সন্ধ্যায় পাখিরা ডাকে না; আশ্রয়ই তাদের ভাষা, আর সেই আশ্রয় নিঃশব্দে ঘটে। দিনের গান শেষ হলে পাখিরা ডানা গুটিয়ে নেয়, কোনো শব্দ না করেই ডালে বা দেওয়ালের খাঁজে মিশে যায়। পথিক দেখে, এই নিঃশব্দতা কোনো অভাব নয়—তা বিশ্রামের, ফেরার ভাষা, যা শব্দের চেয়ে গভীর। সে বুঝে যায়, সব কথা বলা হয় না; অনেক সত্য নিঃশব্দে প্রকাশ পায়, যেমন পাখির আশ্রয়, জলের পড়া, আলোর সরে যাওয়া। পাখিদের এই নীরব ভাষা পথিকের ভেতর একটি প্রশান্তি জাগায়, আর সে নিজেও শব্দহীন হয়ে সেই ভাষা শুনতে শেখে। সন্ধ্যার এই নিঃশব্দ সংলাপ তাকে মনে করিয়ে দেয়, গভীরতম বোঝাপড়া প্রায়ই শব্দ ছাড়াই ঘটে। এই নিঃশব্দ ভাষায় পথিক শেখে, গভীর বোঝাপড়া শব্দ ছাড়াই ঘটে।",
+  "name": "5",
+  "word_target": 180,
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the dissolution of light not as an end, but as a gradual transition into a deeper, textural layer of existence (shadows gaining presence).",
+    "story_option": "Setting: A broken section of the temple wall facing west; Desire: To see the final ray catch a specific leaf (e.g., one of the ten described flowers) before it vanishes entirely; Obstacle: The light's rapidity; Turn: Witnessing the reflection not on the flower, but in the wet stone near its base.",
+    "subject_rotation": "Treating the transition from light to shadow as a slow cultural memory fading—the grandeur of the ruin shifting from 'history' to 'natural object'.",
+    "sensory_detail": "The abrasive texture of stone against worn leather/skin where dusk settles on the path.",
+    "research_question": "What specific acoustic properties allow water sounds to seem 'deeper' or more resonant when ambient light and external noise diminish?",
+    "structural_variant": "A heavily fragmented structure, prioritizing abrupt shifts between auditory focus (water) and visual focus (shadows).",
+    "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
+  }
+}

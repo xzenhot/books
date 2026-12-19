@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 10,
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "ফুল থেকে বীজের যাত্রা",
   "segment_summary": "কুঁড়ি ফুল হয়, ফুল বীজে পরিণত হয়—এই চক্র অরণ্যে অবিরত চলে, কোনো ঘোষণা ছাড়াই। ফুল তার পাপড়ি খোলে, পরাগায়ণ ঘটে, তারপর ধীরে ধীরে বীজ গড়ে ওঠে; সৌন্দর্য এখানে কাজেরই একটি ধাপ। পথিক দেখে, ফুলের রং আর গন্ধ নিছক শোভা নয়, তা বীজের জন্মের পথ; প্রতিটি ফুল ভবিষ্যতের একটি বীজ বহন করে। সে বুঝে যায়, জীবনের ধারাবাহিকতা লুকিয়ে থাকে এই ছোট যাত্রায়; যা আজ ফুল, তা কাল বীজ, পরশু আবার কুঁড়ি। এই ফুল থেকে বীজের যাত্রা পথিককে মনে করিয়ে দেয়, কিছুই স্থির নয়; রূপ বদলায়, তবু প্রাণ চলে। সে এই যাত্রাকে প্রমাণ করতে চায় না, শুধু চোখ মেলে তার প্রতিটি ধাপ দেখে যায়।",
   "name": "2",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "Juxtaposing the organic pattern of a curled Marora fruit against the rigid lines of the broken temple stonework.",
-    "story_option": "Setting: An area where a single Palash petal has landed on lichen-covered stone; Desire: To observe the subtle chemical interaction between the pigment and the moss, marking the transition from living color to inert stain; Obstacle: Wind interference disrupting this slow molecular exchange.",
-    "subject_rotation": "Examining 'process' (the curve, the sleep, the fall) over 'result' (the bloom, the sprout), emphasizing the journey itself.",
-    "sensory_detail": "The mineral scent rising from the damp earth where seeds settle after shedding their outer sheath.",
-    "research_question": "How does water penetration affect the perceived texture and resilience of dead organic matter resting on mineral stone?",
-    "structural_variant": "An inverted structure: beginning with the deep earth's silence and concluding with the visible scattering of light across fallen petals.",
-    "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
-  }
+  "word_target": 180
 }

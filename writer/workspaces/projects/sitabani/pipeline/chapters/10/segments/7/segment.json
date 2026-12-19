@@ -1,21 +1,11 @@
 {
   "level": "segment",
-  "state": "enriched",
+  "state": "pending",
   "chapter_index": 10,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "প্রমাণহীন ধারাবাহিকতা",
   "segment_summary": "কেউ ফুল ফোটার প্রমাণ রাখে না; বীজই তার ধারাবাহিকতা, আর সেই ধারাবাহিকতা কোনো নথি বা ছবি ছাড়াই চলে। পথিক দেখে, অরণ্য নিজের ইতিহাস মুখে বলে না—তা বীজে, শিকড়ে, মাটিতে লেখা থাকে, আর প্রতিটি ঋতু সেই লেখা নতুন করে পড়ে। সে বুঝে যায়, সবচেয়ে টেকসই ধারাবাহিকতা প্রমাণের উপর নির্ভর করে না; ফুল ফোটার সত্য তার নিজের উপস্থিতিতেই আছে। এই প্রমাণহীন ধারাবাহিকতা পথিকের চোখে এক গভীর সত্য, আর সে শেখে, কিছু জিনিস চিহ্ন বা স্বীকৃতি চায় না। শরতের বনে বীজ মাটিতে পড়ে, কেউ তা গোনে না, তবু অরণ্য বেঁচে থাকে। এই নীরব উত্তরাধিকার পথিককে মনে করিয়ে দেয়, জীবনের গভীরতম ধারা প্রায়ই অদৃশ্য, তবু অবিচ্ছিন্ন।",
   "name": "7",
-  "word_target": 180,
-  "segment_enrichment": {
-    "status": "enriched",
-    "angle": "The silent narrative of seed dormancy: treating the underground seed not as waiting, but as an active, pressurized moment of potential energy.",
-    "story_option": "Setting: A patch of dark, loamy earth near the water's edge; Desire: To understand if the seed requires moisture *or* complete desiccation to initiate its hidden process; Obstacle: The cyclical nature of the forest canopy preventing consistent direct light.",
-    "subject_rotation": "Shifting focus entirely to the process of decomposition—treating falling flowers as organic machines whose function is solely to enrich substrate.",
-    "sensory_detail": "The dry, papery friction sound made when a desiccated Palash petal brushes against coarse soil grains.",
-    "research_question": "What specific characteristics define 'silent preparation' in plant life, distinct from periods of stasis or dormancy?",
-    "structural_variant": "A segmented piece where each segment describes a different biological phase (petal-fall, pollination, seed hardening, germination promise) without explicit transition phrases.",
-    "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
-  }
+  "word_target": 180
 }
