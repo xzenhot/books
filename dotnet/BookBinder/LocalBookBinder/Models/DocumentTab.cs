@@ -7,6 +7,7 @@ namespace LocalBookBinder.Models;
 public sealed class DocumentTab : INotifyPropertyChanged
 {
     private bool _isDirty;
+    private bool _loading;
     private string? _text;
     private string _title;
 
@@ -55,6 +56,15 @@ public sealed class DocumentTab : INotifyPropertyChanged
 
     public string FilePath { get; }
 
+    /// <summary>Full path of the file shown in the footer of the tab; empty for pages and settings.</summary>
+    public string FullName => FilePath;
+
+    /// <summary>Name of the file without its folder, used in status messages.</summary>
+    public string FileName => string.IsNullOrEmpty(FilePath) ? string.Empty : Path.GetFileName(FilePath);
+
+    /// <summary>True when the tab shows a file, which is when the footer is shown.</summary>
+    public bool IsFile => !string.IsNullOrEmpty(FilePath);
+
     public string Title
     {
         get => _title;
@@ -83,10 +93,34 @@ public sealed class DocumentTab : INotifyPropertyChanged
             _text = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsText));
+
+            if (!_loading)
+                IsDirty = true;
         }
     }
 
     public bool IsText => _text is not null;
+
+    /// <summary>
+    /// Sets the text read from disk. The tab starts unedited, so the save button stays hidden
+    /// until the user types.
+    /// </summary>
+    public void LoadText(string? text)
+    {
+        _loading = true;
+        try
+        {
+            Text = text;
+        }
+        finally
+        {
+            _loading = false;
+            IsDirty = false;
+        }
+    }
+
+    /// <summary>Clears the edited mark once the text is back on disk.</summary>
+    public void MarkSaved() => IsDirty = false;
 
     public string Placeholder { get; init; } = "Preview is not available for this file type.";
 

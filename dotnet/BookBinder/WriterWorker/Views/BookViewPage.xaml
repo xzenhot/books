@@ -17,6 +17,16 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
+    <UserControl.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save"
+                        CanExecute="SaveBindingCommand_CanExecute"
+                        Executed="SaveBindingCommand_Executed" />
+    </UserControl.CommandBindings>
+
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="ApplicationCommands.Save" />
+    </UserControl.InputBindings>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -66,6 +76,18 @@
                               BorderBrush="{DynamicResource PanelBorderBrush}"
                               ToolTip="Pipeline folder the book design page reads segment text from"
                               SelectionChanged="ContentSourceBox_SelectionChanged" />
+                    <Button Content="Save"
+                            Style="{StaticResource BookButtonStyle}"
+                            Visibility="{Binding BindingSaveVisibility}"
+                            Click="SaveBinding_Click">
+                        <Button.ToolTip>
+                            <StackPanel>
+                                <TextBlock Text="Write the binding of the book (Ctrl+S)" />
+                                <TextBlock Text="{Binding BindingPath}"
+                                           Foreground="{DynamicResource MutedTextBrush}" />
+                            </StackPanel>
+                        </Button.ToolTip>
+                    </Button>
                     <Button Content="Export PDF..."
                             Style="{StaticResource BookButtonStyle}"
                             ToolTip="Export the assembled book as a PDF file"
@@ -77,11 +99,13 @@
             </Grid>
         </Border>
 
-        <ctl:RichTextToolbar Grid.Row="2" Target="{Binding ElementName=BookReader}" />
+        <ctl:RichTextToolbar Grid.Row="2"
+                             Target="{Binding ElementName=BookReader}"
+                             Visibility="{Binding FormattingToolbarVisibility}" />
 
         <RichTextBox Grid.Row="3"
                      x:Name="BookReader"
-                     IsReadOnly="False"
+                     IsReadOnly="{Binding IsReaderReadOnly}"
                      AcceptsTab="True"
                      IsDocumentEnabled="True"
                      VerticalScrollBarVisibility="Auto"
@@ -93,13 +117,76 @@
                      FontFamily="Segoe UI"
                      FontSize="13"
                      SelectionBrush="{DynamicResource SelectionBrush}"
-                     TextChanged="BookReader_TextChanged" />
+                     TextChanged="BookReader_TextChanged"
+                     SelectionChanged="BookReader_SelectionChanged"
+                     ContextMenuOpening="BookReader_ContextMenuOpening">
+            <RichTextBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="RephraseItem" Header="Rephrase" Click="Rephrase_Click" />
+                    <MenuItem x:Name="TranslateItem" Header="Translate" Click="Translate_Click" />
+                    <MenuItem x:Name="SaveSectionItem" Header="Save" Click="SaveSection_Click" />
+                    <MenuItem x:Name="RefreshSectionItem" Header="Refresh" Click="RefreshSection_Click" />
+                    <Separator x:Name="WriteSeparator" />
+                    <MenuItem x:Name="CutItem" Header="Cut" Click="Cut_Click" InputGestureText="Ctrl+X" />
+                    <MenuItem x:Name="CopyItem" Header="Copy" Click="Copy_Click" InputGestureText="Ctrl+C" />
+                    <MenuItem x:Name="PasteItem" Header="Paste" Click="Paste_Click" InputGestureText="Ctrl+V" />
+                    <Separator x:Name="EditSeparator" />
+                    <MenuItem x:Name="CountWordsItem" Header="Count Words" Click="CountWords_Click" />
+                    <MenuItem x:Name="RewriteItem" Header="ReWrite" Click="Rewrite_Click" />
+                </ContextMenu>
+            </RichTextBox.ContextMenu>
+        </RichTextBox>
 
         <Border Grid.Row="4" Style="{StaticResource BookStatusBarStyle}">
             <Grid>
-                <TextBlock Text="{Binding StatusText}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
-                <TextBlock Text="{Binding EditStatus}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Center" />
-                <TextBlock Text="{Binding FolderPath}"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Background="{DynamicResource InputBackgroundBrush}"
+                            BorderBrush="{DynamicResource PanelBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="6,0"
+                            VerticalAlignment="Center"
+                            ToolTip="Where the reader's text was read from: the pipeline working copy or a published edition">
+                        <TextBlock Text="{Binding EditionText}" Style="{StaticResource BookKindStyle}" />
+                    </Border>
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding StatusText}"
+                               Style="{StaticResource BookLabelStyle}"
+                               HorizontalAlignment="Left"
+                               Margin="10,0,0,0" />
+                </Grid>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="{Binding EditStatus}" Style="{StaticResource BookLabelStyle}" />
+                    <TextBlock Text="{Binding SectionIdentifier}"
+                               ToolTip="Section of the segment the caret is in (BookName#ChapterID#Segment)">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource BookLabelStyle}">
+                                <Setter Property="Margin" Value="16,0,0,0" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <TextBlock Grid.Column="2"
+                           Text="{Binding FolderPath}"
                            Style="{StaticResource BookLabelStyle}"
                            HorizontalAlignment="Right" />
             </Grid>

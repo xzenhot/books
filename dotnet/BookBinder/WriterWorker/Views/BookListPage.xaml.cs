@@ -364,7 +364,7 @@ namespace WriterWorker.Views
                 Title = edition.DisplayName,
                 Glyph = BookGlyphs.Book,
                 Key = $"published:{edition.FolderPath}",
-                Content = new BookViewPage(book, edition.FolderPath),
+                Content = new PublishedBookViewPage(book, edition.FolderPath),
             });
         }
 

@@ -269,10 +269,10 @@ public partial class MainWindow : Window, IBookPageHost
                     OpenBookPage(BookGlyphs.Book, key, new BookPage(folder, this));
                     break;
                 case "bookview":
-                    OpenBookPage(BookGlyphs.Book, key, new BookViewPage(folder));
+                    OpenBookPage(BookGlyphs.Book, key, new PipelineBookViewPage(folder));
                     break;
                 case "published":
-                    OpenBookPage(BookGlyphs.Book, key, new BookViewPage(folder));
+                    OpenBookPage(BookGlyphs.Book, key, new PublishedBookViewPage(folder));
                     break;
             }
         }
@@ -629,7 +629,7 @@ public partial class MainWindow : Window, IBookPageHost
         if (parser.Source == BookSource.Published)
         {
             _viewModel.StatusMessage = $"Binding published book {node.Name}";
-            OpenBookPage(BookGlyphs.Book, $"published:{bookFolder}", new BookViewPage(bookFolder), node.Name);
+            OpenBookPage(BookGlyphs.Book, $"published:{bookFolder}", new PublishedBookViewPage(bookFolder), node.Name);
             return;
         }
 

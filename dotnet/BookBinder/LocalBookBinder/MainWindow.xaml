@@ -41,38 +41,78 @@
 
         <DataTemplate x:Key="DocumentContentTemplate" DataType="{x:Type models:DocumentTab}">
             <Grid Background="{DynamicResource EditorBackgroundBrush}">
-                <ContentControl Content="{Binding Page}"
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                Visibility="{Binding IsPage, Converter={StaticResource BoolToVis}}" />
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-                <Grid Visibility="{Binding IsPage, Converter={StaticResource InverseBoolToVis}}">
-                    <Grid Visibility="{Binding IsSettings, Converter={StaticResource InverseBoolToVis}}">
-                        <TextBox Style="{StaticResource EditorTextBoxStyle}"
-                                 Text="{Binding Text, Mode=OneWay}"
-                                 Visibility="{Binding IsText, Converter={StaticResource BoolToVis}}" />
-                        <StackPanel VerticalAlignment="Center"
-                                    HorizontalAlignment="Center"
-                                    Visibility="{Binding IsText, Converter={StaticResource InverseBoolToVis}}">
-                            <TextBlock Text="{Binding Glyph}"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="48"
-                                       Foreground="{DynamicResource PlaceholderGlyphBrush}"
-                                       HorizontalAlignment="Center" />
-                            <TextBlock Text="{Binding Title}"
-                                       FontSize="16"
-                                       Margin="0,14,0,6"
-                                       HorizontalAlignment="Center" />
-                            <TextBlock Text="{Binding Placeholder}"
-                                       Foreground="{DynamicResource MutedTextBrush}"
-                                       HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </Grid>
+                <Grid Grid.Row="0">
+                    <ContentControl Content="{Binding Page}"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    Visibility="{Binding IsPage, Converter={StaticResource BoolToVis}}" />
 
-                    <Grid Visibility="{Binding IsSettings, Converter={StaticResource BoolToVis}}">
-                        <views:SettingsView DataContext="{Binding DataContext.Settings, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Grid Visibility="{Binding IsPage, Converter={StaticResource InverseBoolToVis}}">
+                        <Grid Visibility="{Binding IsSettings, Converter={StaticResource InverseBoolToVis}}">
+                            <TextBox Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     IsReadOnly="False"
+                                     Visibility="{Binding IsText, Converter={StaticResource BoolToVis}}" />
+                            <StackPanel VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"
+                                        Visibility="{Binding IsText, Converter={StaticResource InverseBoolToVis}}">
+                                <TextBlock Text="{Binding Glyph}"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="48"
+                                           Foreground="{DynamicResource PlaceholderGlyphBrush}"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="16"
+                                           Margin="0,14,0,6"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding Placeholder}"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Visibility="{Binding IsSettings, Converter={StaticResource BoolToVis}}">
+                            <views:SettingsView DataContext="{Binding DataContext.Settings, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        </Grid>
                     </Grid>
                 </Grid>
+
+                <!-- Footer of a file tab: the full name of the file, and Save once it is edited. -->
+                <Border Grid.Row="1"
+                        Background="{DynamicResource StatusBarBrush}"
+                        BorderBrush="{DynamicResource PanelBorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="12,3"
+                        Visibility="{Binding IsFile, Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding FullName}"
+                                   Foreground="{DynamicResource StatusBarTextBrush}"
+                                   FontSize="11"
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding FullName}" />
+
+                        <Button Grid.Column="1"
+                                Content="Save"
+                                Style="{StaticResource LinkButtonStyle}"
+                                Foreground="{DynamicResource StatusBarTextBrush}"
+                                Command="{Binding DataContext.SaveDocumentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding}"
+                                Visibility="{Binding IsDirty, Converter={StaticResource BoolToVis}}"
+                                ToolTip="Save the file (Ctrl+S)" />
+                    </Grid>
+                </Border>
             </Grid>
         </DataTemplate>
     </Window.Resources>
@@ -81,6 +121,7 @@
         <KeyBinding Key="O" Modifiers="Control" Command="{Binding OpenFolderCommand}" />
         <KeyBinding Key="O" Modifiers="Control+Shift" Command="{Binding OpenFileCommand}" />
         <KeyBinding Key="W" Modifiers="Control" Command="{Binding CloseDocumentCommand}" CommandParameter="{Binding SelectedDocument}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveDocumentCommand}" CommandParameter="{Binding SelectedDocument}" />
         <KeyBinding Key="B" Modifiers="Control" Command="{Binding ToggleSideBarCommand}" />
         <KeyBinding Key="E" Modifiers="Control+Shift" Command="{Binding ShowExplorerCommand}" />
         <KeyBinding Key="B" Modifiers="Control+Shift" Command="{Binding BookListCommand}" />
@@ -301,6 +342,7 @@
                                 <TextBlock Text="Ctrl+O          Open folder" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6" />
                                 <TextBlock Text="Ctrl+Shift+O    Open file" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6" />
                                 <TextBlock Text="Ctrl+B          Toggle side bar" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6" />
+                                <TextBlock Text="Ctrl+S          Save the open file" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,6" />
                                 <TextBlock Text="Ctrl+W          Close tab" Foreground="{DynamicResource MutedTextBrush}" />
                             </StackPanel>
                         </Grid>

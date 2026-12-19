@@ -24,16 +24,31 @@ namespace WriterWorker.Views
 
         public static FlowDocument Build(string? markdown, string fontFamily = DefaultFontFamily, double baseFontSize = DefaultFontSize)
         {
-            var document = new FlowDocument
+            var document = CreateDocument(fontFamily, baseFontSize);
+            Append(document.Blocks, markdown, baseFontSize);
+            return document;
+        }
+
+        /// <summary>Creates an empty reader document with the typography the reader shares.</summary>
+        public static FlowDocument CreateDocument(string fontFamily = DefaultFontFamily, double baseFontSize = DefaultFontSize)
+            => new()
             {
                 FontFamily = new FontFamily(fontFamily),
                 FontSize = baseFontSize,
                 PagePadding = new Thickness(14, 10, 14, 14),
             };
 
+        /// <summary>
+        /// Appends the blocks <paramref name="markdown"/> describes to <paramref name="blocks"/>, so
+        /// the same conversion fills a whole document or one <see cref="Section"/> of it.
+        /// </summary>
+        public static void Append(BlockCollection blocks, string? markdown, double baseFontSize = DefaultFontSize)
+        {
+            ArgumentNullException.ThrowIfNull(blocks);
+
             if (string.IsNullOrWhiteSpace(markdown))
             {
-                return document;
+                return;
             }
 
             foreach (var rawLine in markdown.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
@@ -47,21 +62,19 @@ namespace WriterWorker.Views
                 var heading = HeadingPattern.Match(line);
                 if (heading.Success)
                 {
-                    document.Blocks.Add(CreateHeading(heading.Groups[2].Value.Trim(), heading.Groups[1].Value.Length, baseFontSize));
+                    blocks.Add(CreateHeading(heading.Groups[2].Value.Trim(), heading.Groups[1].Value.Length, baseFontSize));
                     continue;
                 }
 
                 var bullet = BulletPattern.Match(line);
                 if (bullet.Success)
                 {
-                    document.Blocks.Add(CreateParagraph(bullet.Groups[1].Value.Trim(), baseFontSize, bullet: true));
+                    blocks.Add(CreateParagraph(bullet.Groups[1].Value.Trim(), baseFontSize, bullet: true));
                     continue;
                 }
 
-                document.Blocks.Add(CreateParagraph(line, baseFontSize));
+                blocks.Add(CreateParagraph(line, baseFontSize));
             }
-
-            return document;
         }
 
         private static Paragraph CreateHeading(string text, int level, double baseFontSize)

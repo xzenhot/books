@@ -39,6 +39,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OpenFileCommand = new RelayCommand(OpenFile);
         CloseDocumentCommand = new RelayCommand(parameter => CloseDocument(parameter as DocumentTab));
         CloseAllDocumentsCommand = new RelayCommand(CloseAllDocuments, () => Documents.Count > 0);
+        SaveDocumentCommand = new RelayCommand(parameter => SaveDocument(parameter as DocumentTab));
         ToggleSideBarCommand = new RelayCommand(() => IsSideBarVisible = !IsSideBarVisible);
         ShowExplorerCommand = new RelayCommand(ShowExplorer);
         RefreshCommand = new RelayCommand(RefreshExplorer);
@@ -60,6 +61,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand OpenFileCommand { get; }
     public ICommand CloseDocumentCommand { get; }
     public ICommand CloseAllDocumentsCommand { get; }
+    public ICommand SaveDocumentCommand { get; }
     public ICommand ToggleSideBarCommand { get; }
     public ICommand ShowExplorerCommand { get; }
     public ICommand RefreshCommand { get; }
@@ -74,12 +76,26 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set
         {
             if (ReferenceEquals(_selectedDocument, value)) return;
+
+            if (_selectedDocument is not null)
+                _selectedDocument.PropertyChanged -= SelectedDocument_PropertyChanged;
+
             _selectedDocument = value;
+
+            if (_selectedDocument is not null)
+                _selectedDocument.PropertyChanged += SelectedDocument_PropertyChanged;
+
             OnPropertyChanged();
             OnPropertyChanged(nameof(SelectedPath));
             OnPropertyChanged(nameof(SelectedLanguage));
             OnPropertyChanged(nameof(SelectedLineCount));
         }
+    }
+
+    private void SelectedDocument_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DocumentTab.Text))
+            OnPropertyChanged(nameof(SelectedLineCount));
     }
 
     public string? SelectedPath => SelectedDocument is { IsSettings: false, IsPage: false } document ? document.FilePath : null;
@@ -350,6 +366,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void CloseDocument(DocumentTab? tab)
     {
         if (tab is null || !Documents.Contains(tab)) return;
+        if (!ConfirmUnsaved(tab)) return;
 
         var index = Documents.IndexOf(tab);
         Documents.Remove(tab);
@@ -363,12 +380,83 @@ public sealed class MainViewModel : INotifyPropertyChanged
         StatusMessage = $"Closed {tab.Title}";
     }
 
+    /// <summary>
+    /// Writes the text of a file tab back to its file. The tab keeps no encoding of its own, so the
+    /// text is written as UTF-8 without a byte order mark, which every reader of the pipeline reads.
+    /// Returns false when there is nothing to save or the write failed.
+    /// </summary>
+    public bool SaveDocument(DocumentTab? tab)
+    {
+        if (tab is null || !tab.IsFile || tab.Text is null) return false;
+
+        try
+        {
+            File.WriteAllText(tab.FilePath, tab.Text, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            tab.MarkSaved();
+            StatusMessage = $"Saved {tab.FileName}";
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+            or NotSupportedException or ArgumentException)
+        {
+            StatusMessage = $"Could not save {tab.FileName}: {ex.Message}";
+            return false;
+        }
+    }
+
     private void CloseAllDocuments()
     {
+        var dirty = Documents.Where(document => document.IsDirty).ToList();
+        if (dirty.Count > 0)
+        {
+            var answer = MessageBox.Show(
+                $"Save changes to {dirty.Count} file(s) before closing?",
+                "Unsaved changes",
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Warning,
+                MessageBoxResult.Yes);
+
+            if (answer == MessageBoxResult.Cancel)
+                return;
+
+            if (answer == MessageBoxResult.Yes)
+            {
+                foreach (var document in dirty)
+                    SaveDocument(document);
+
+                // A save that failed keeps its tab open, so the text is not lost.
+                if (Documents.Any(document => document.IsDirty))
+                    return;
+            }
+        }
+
         Documents.Clear();
         SelectedDocument = null;
         OnPropertyChanged(nameof(HasDocuments));
         StatusMessage = "All tabs closed";
+    }
+
+    /// <summary>
+    /// Asks what to do with the edits of <paramref name="tab"/> before it closes. Returns false when
+    /// the tab must stay open, either because the user cancelled or because saving failed.
+    /// </summary>
+    private bool ConfirmUnsaved(DocumentTab tab)
+    {
+        if (!tab.IsDirty) return true;
+
+        var answer = MessageBox.Show(
+            $"Save changes to {tab.FileName}?",
+            "Unsaved changes",
+            MessageBoxButton.YesNoCancel,
+            MessageBoxImage.Warning,
+            MessageBoxResult.Yes);
+
+        return answer switch
+        {
+            MessageBoxResult.Yes => SaveDocument(tab) || !tab.IsDirty,
+            MessageBoxResult.No => true,
+            _ => false,
+        };
     }
 
     private void ShowExplorer()
@@ -413,7 +501,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             stream.Position = 0;
             using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
-            tab.Text = reader.ReadToEnd();
+            tab.LoadText(reader.ReadToEnd());
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
