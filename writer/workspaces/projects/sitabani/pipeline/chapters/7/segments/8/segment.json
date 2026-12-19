@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 7,
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "আলো শেষ, জল বহমান",
   "segment_summary": "আলো শেষ হয়, জল থামে না; দিনের অবসানের পরও ঝরনা তার নিজের গতিতে চলে। এই দুই ছন্দ—আলোর নিভে যাওয়া আর জলের চালু থাকা—একসঙ্গে সন্ধ্যাকে পূর্ণ করে। পথিক দেখে, কিছু জিনিস দিনের সঙ্গে শেষ হয়, আর কিছু জিনিস দিনের সীমানা মানে না; জল সেই অটল শ্রেণির। সে বুঝে যায়, জীবনেও এমন—কিছু আলো নিভে যায়, তবু কিছু স্রোত বয়ে চলে, তাদের গতি অন্ধকারে থামে না। এই আলো শেষ আর জল বহমানের মিলন পথিককে একটি গভীর ভরসা দেয়; যা চিরন্তন, তা কোনো সন্ধ্যায় হারায় না। সে অন্ধকারে দাঁড়িয়ে জলের শব্দ শোনে, আর বুঝে যায়, সমাপ্তি আর ধারাবাহিকতা একই দৃশ্যে পাশাপাশি বাঁচতে পারে। এই দুই ছন্দে পথিক জানে, সমাপ্তি আর ধারাবাহিকতা পাশাপাশি বাঁচে।",
   "name": "8",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "পাখির গতি দেখা, তাকে প্রতীকে না নামানো",
+  "life_cycle_variation": "গ্লানি — পুরোনো দেওয়ালে বৃষ্টির গাঢ় দাগ, নৈতিক দোষারোপ নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing on the specific texture of shadow—not just darkness, but the palpable 'weight' or viscosity of encroaching gloom across stone surfaces.",
+    "story_option": "A small, specific bird call echoes from beyond the ruined wall; the traveler does not track its origin but lets the sound dissolve into the continuous rush of the waterfall before it fades entirely.",
+    "subject_rotation": "Analyzing the *quality* of silence: contrasting the deep, heavy sound absorption near the ruin with the sharper acoustics near the rushing water.",
+    "sensory_detail": "The fine, dry texture of loose soil caught beneath lichen growth on the shadowed stonework.",
+    "research_question": "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?",
+    "structural_variant": "Developing stanzas that shift perspective from 'sight' (light/shadow) to 'sound' (water/silence), then back, creating a sensory loop.",
+    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+  }
 }

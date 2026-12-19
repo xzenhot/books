@@ -1981,11 +1981,20 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
 # Sub-module loaders
 # ---------------------------------------------------------------------------
 
+# Dynamically loaded engines, keyed by (module name, script). Reusing the loaded
+# module keeps in-process dispatch on the same module state the command-start
+# reset clears; without the cache each call would exec a fresh copy and the
+# reset would have nothing to act on.
+_MODULE_CACHE: dict[tuple[str, str], object] = {}
+
+
 def _load_module(name: str, script: str):
     """Dynamically load a tools/ Python module by file path.
 
     This avoids adding tools/ to sys.path while still allowing book.py to
     dispatch to enrich.py, write.py, and publish.py without subprocess overhead.
+    Loaded modules are cached for the life of the process so repeated commands
+    share one module state (which ``reset_writer_session`` clears per command).
 
     Args:
         name:   Internal module identifier (used as the module's __name__).
@@ -1993,6 +2002,10 @@ def _load_module(name: str, script: str):
 
     Raises RuntimeError if the module file is not found or cannot be loaded.
     """
+    key = (name, script)
+    cached = _MODULE_CACHE.get(key)
+    if cached is not None:
+        return cached
     module_path = BASE_DIR / script
     if not module_path.exists():
         raise RuntimeError(
@@ -2004,7 +2017,21 @@ def _load_module(name: str, script: str):
         raise RuntimeError(f"Unable to create module spec for {module_path}.")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)  # type: ignore[union-attr]
+    _MODULE_CACHE[key] = module
     return module
+
+
+def reset_writer_session() -> None:
+    """Begin a new session for this command: clear writer history and prompts.
+
+    Every ``book.py`` invocation is a new session. When the writer engine has
+    already been loaded in this process, its cached conversation history and
+    system prompt are dropped so the command rebuilds both from the current
+    book files. A cold process has nothing to clear and is left untouched.
+    """
+    writer = _MODULE_CACHE.get(("writer_write_engine", "write.py"))
+    if writer is not None:
+        writer.reset_writer_state()
 
 
 def _chapter_model_file(chapter_dir: Path) -> Path:
@@ -2136,8 +2163,9 @@ def write_workflow(bookname: str, target: str, style: str | None = None) -> None
 
     failures = 0
     total = len(numbers)
-    # Style is announced once for the whole run, not once per chapter.
-    writer.reset_style_announcement()
+    # Each write workflow invocation is its own session: no prior history and no
+    # prompt cached by an earlier command (also announces the style once).
+    writer.reset_writer_state()
     # Plan of works before the first per-chapter Ollama call.
     from workplan import print_plan
     print_plan(
@@ -2917,6 +2945,11 @@ def main() -> int:
     """
     parser = build_parser()
     args = parser.parse_args(normalize_legacy_order(sys.argv[1:]))
+
+    # Every command is a new session: discard any writer conversation history and
+    # cached prompts left behind by an earlier command in this process. On a cold
+    # process there is nothing to clear and no engine is loaded.
+    reset_writer_session()
 
     if not args.verb:
         parser.error(

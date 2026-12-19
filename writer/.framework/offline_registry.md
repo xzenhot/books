@@ -35,6 +35,11 @@ Common flags: `-t/--type poetry|novel` (form override, default poetry),
 `-r/--refresh` (overwrite gist.md on init), `--gist "text"` (explicit seed text),
 `--layout`, `--draft`.
 
+Every invocation is a new writer session: `book.py` clears the writer's
+conversation history and cached prompt templates before dispatching, so the
+system prompt is rebuilt from the current `style.md`, `override.md`, `gist.md`,
+and `storyline.md` rather than carried over from an earlier command.
+
 ---
 
 ## Dedicated engine tools

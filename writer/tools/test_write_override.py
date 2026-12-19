@@ -84,3 +84,53 @@ def test_gist_conflict_response_stops_instead_of_becoming_chapter_text():
         )
 
     write.raise_on_gist_conflict("A compatible draft.", 5, 2)
+
+
+def test_reset_writer_state_clears_history_and_cached_prompts(monkeypatch):
+    session = write.WriteSession("previous command's system prompt")
+    session.messages.append({"role": "user", "content": "previous command"})
+    monkeypatch.setattr(write, "_ACTIVE_SESSION", session)
+    monkeypatch.setattr(write, "_ACTIVE_DIR", Path("stale-layout"))
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_EN", "stale system prompt")
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_BN", "পুরোনো সিস্টেম প্রম্পট")
+    monkeypatch.setattr(write, "USER_PROMPT_TEMPLATE", "stale template")
+    monkeypatch.setattr(write, "USER_PROMPT_SEGMENT_TEMPLATE", "stale segment template")
+    monkeypatch.setattr(write, "_STYLE_ANNOUNCED", True)
+
+    write.reset_writer_state()
+
+    assert write._ACTIVE_SESSION is None
+    assert write._ACTIVE_DIR is None
+    assert write.SYSTEM_PROMPT_EN == ""
+    assert write.SYSTEM_PROMPT_BN == ""
+    assert write.USER_PROMPT_TEMPLATE == ""
+    assert write.USER_PROMPT_SEGMENT_TEMPLATE == ""
+    assert write._STYLE_ANNOUNCED is False
+
+
+def test_run_ollama_starts_fresh_after_a_reset(monkeypatch):
+    prompts: list[list[str]] = []
+
+    def fake_chat_once(model, messages):
+        prompts.append([m["role"] for m in messages])
+        return "draft"
+
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_EN", "base")
+    monkeypatch.setattr(write, "load_subjects", lambda: "")
+    monkeypatch.setattr(write, "_chat_once", fake_chat_once)
+
+    write.run_ollama("first command", "en", "model")
+    write.run_ollama("still first command", "en", "model")
+
+    # Within one command the rolling window carries the earlier turn forward.
+    assert prompts[0] == ["system", "user"]
+    assert prompts[1] == ["system", "user", "assistant", "user"]
+
+    write.reset_writer_state()
+    write.run_ollama("second command", "en", "model")
+
+    # The next command opens a new session, so no earlier turn is replayed.
+    assert prompts[2] == ["system", "user"]
+    assert [m["role"] for m in write._ACTIVE_SESSION.messages] == [
+        "system", "user", "assistant"
+    ]

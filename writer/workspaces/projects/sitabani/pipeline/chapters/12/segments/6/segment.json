@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 12,
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "সঙ্গে থাকা পরিবর্তন",
   "segment_summary": "যেখানে পথিকের কাছ থেকে কিছুই চাওয়া হয়নি, সেখানে পূর্ণ মনোযোগে থাকার পরিবর্তনটুকুই তার সঙ্গে থাকে; বস্তু নয়, ছবি নয়, কেবল একটি ভেতরের বদল। এই পরিবর্তন কোনো দৃশ্যমান প্রাপ্তি নয়, তবু তা সবচেয়ে স্থায়ী; পথিকের চোখ এখন আরও খোলা, মন আরও ধীর। সে বুঝে যায়, গভীর অভিজ্ঞতা প্রায়ই কোনো বস্তু দেয় না, বরং দৃষ্টি বদলে দেয়; যা সঙ্গে থাকে, তা জিনিস নয়, উপলব্ধি। এই সঙ্গে থাকা পরিবর্তন পথিককে শেখায়, সৌন্দর্যের কাছে যাওয়ার আসল ফল পাওয়া যায় ভেতরে, বাইরে নয়। সে ফেরে, আর জানে, দৃশ্য তার পিছনে রয়ে গেলেও তার দৃষ্টি চিরকাল বদলে গেছে। এই পরিবর্তনে পথিক পায়, গভীর অভিজ্ঞতা দৃষ্টি বদলে দেয়।",
   "name": "6",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "অসমাপ্ত ক্ষতকে প্রকৃতির কাছে ছেড়ে দেওয়া",
+  "life_cycle_variation": "অনুপ্রেরণা — কোনো নির্দেশ না-দেওয়া ঝরনার অবিরত গতি।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the cycle (water/seed) through a purely cosmological lens—as eternal cosmic mechanism rather than local ecology.",
+    "story_option": "Setting: The exact junction point of the temple ruin and the watercourse. Desire: To reconcile human narrative (the myth) with natural process (erosion). Obstacle: The pressure to find a singular, concluding metaphor. Turn: Recognizing that the conflict *is* the unending rhythm.",
+    "subject_rotation": "De-emphasizing the physical forms (seed, water) and focusing solely on the *pattern* of recurrence itself.",
+    "sensory_detail": "The faint, persistent ozone tang left in the air after constant spray meeting dry minerals.",
+    "research_question": "Are there textual analogs within Bengali nature poetry that describe existential return without utilizing overtly spiritual vocabulary?",
+    "structural_variant": "An A-B-A-C structure where C (the traveler's realization) interrupts and then resolves the B section.",
+    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+  }
 }

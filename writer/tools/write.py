@@ -243,8 +243,8 @@ def announce_style(label: str) -> None:
 
     Style resolution happens inside ``write_chapter`` (per chapter), so the
     per-chapter ``Style:`` line would repeat for every chapter in a range. The
-    first chapter announces it; the rest stay quiet. Reset with
-    ``reset_style_announcement()`` at the start of a run.
+    first chapter announces it; the rest stay quiet. ``reset_writer_state()``
+    re-arms it at the start of a run.
     """
     global _STYLE_ANNOUNCED
     if _STYLE_ANNOUNCED:
@@ -760,6 +760,10 @@ class WriteSession:
     window of the last ``rolling`` chapters (user+assistant pairs) is retained for
     cross-chapter continuity, and older turns are trimmed so the context does not
     grow unbounded.
+
+    A session never outlives its command: ``book.py`` calls
+    ``reset_writer_state()`` before dispatching, so every command starts with a
+    freshly built system prompt and an empty history.
     """
 
     def __init__(self, system_prompt: str, model: str = MODEL, rolling: int = 2):
@@ -850,6 +854,28 @@ def reset_write_session() -> None:
     """Drop the active session so a fresh one starts for the next write command."""
     global _ACTIVE_SESSION
     _ACTIVE_SESSION = None
+
+
+def reset_writer_state() -> None:
+    """Start a new writer session: clear history and every cached prompt.
+
+    Every ``book.py`` command is a new session. Dropping the active session
+    discards the conversation history (system + user/assistant turns), and
+    clearing the template caches forces the next write to reload the writer
+    templates and rebuild the system prompt from the current ``style.md``,
+    ``override.md``, ``gist.md`` and ``storyline.md`` rather than reusing the
+    prompt captured by an earlier command.
+    """
+    global _ACTIVE_SESSION, _ACTIVE_DIR, _STYLE_ANNOUNCED
+    global SYSTEM_PROMPT_BN, SYSTEM_PROMPT_EN
+    global USER_PROMPT_TEMPLATE, USER_PROMPT_SEGMENT_TEMPLATE
+    _ACTIVE_SESSION = None
+    _ACTIVE_DIR = None
+    SYSTEM_PROMPT_BN = ""
+    SYSTEM_PROMPT_EN = ""
+    USER_PROMPT_TEMPLATE = ""
+    USER_PROMPT_SEGMENT_TEMPLATE = ""
+    _STYLE_ANNOUNCED = False
 
 
 def run_ollama(prompt: str, language: str = "bn", model: str = MODEL, override: str = "",
@@ -1674,8 +1700,9 @@ Paths are resolved relative to the repository, regardless of your current direct
         describe.append(str(spec))
     info(f"Processing {args.bookname}: {len(specs)} target(s): {', '.join(describe)}")
 
-    # Style is announced once for the whole run, not once per chapter.
-    reset_style_announcement()
+    # A CLI invocation is a new session: no cached prompts, no prior history.
+    # (Also announces the style once for the whole run, not once per chapter.)
+    reset_writer_state()
 
     # Print the plan of works before the first Ollama call. No CLI model override
     # exists in write.py, so the planner resolves it from the book plan itself.

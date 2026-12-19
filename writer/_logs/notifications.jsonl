@@ -1286,3 +1286,18 @@
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "5", "title": "ভোরের আলো", "message": "Chapter 5 written (8511 chars).", "ts": "2026-12-19T15:34:30.131803+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "5", "title": "ভোরের আলো", "message": "Chapter 5 written (8498 chars).", "ts": "2026-12-19T15:41:14.450542+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "5", "title": "ভোরের আলো", "message": "Chapter 5 written (8505 chars).", "ts": "2026-12-19T16:28:41.823102+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "1", "title": "ভাঙা মন্দির ও ঝর্ণা", "message": "Chapter 1 enriched.", "ts": "2026-12-19T17:36:46.315793+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "2", "title": "বাসন্তের তিন শিখা", "message": "Chapter 2 enriched.", "ts": "2026-12-19T17:37:09.052863+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "3", "title": "কাঁটা ও সুগন্ধির বন", "message": "Chapter 3 enriched.", "ts": "2026-12-19T17:37:26.696716+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "4", "title": "উঁচু ডাল ও খোলা চোখ", "message": "Chapter 4 enriched.", "ts": "2026-12-19T17:37:48.593795+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "5", "title": "ভোরের আলো", "message": "Chapter 5 enriched.", "ts": "2026-12-19T17:38:10.348481+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "6", "title": "দুপুরের নিঃস্তব্ধতা", "message": "Chapter 6 enriched.", "ts": "2026-12-19T17:38:32.177745+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "7", "title": "সন্ধ্যার পাখি", "message": "Chapter 7 enriched.", "ts": "2026-12-19T17:38:53.637590+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "8", "title": "রাতের ঝরনা", "message": "Chapter 8 enriched.", "ts": "2026-12-19T17:39:14.425200+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "9", "title": "কালবৈশাখীর মেঘ", "message": "Chapter 9 enriched.", "ts": "2026-12-19T17:39:36.572461+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "10", "title": "ঝরা ফুল ও বীজ", "message": "Chapter 10 enriched.", "ts": "2026-12-19T17:39:58.410284+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "11", "title": "শীতের নীরবতা", "message": "Chapter 11 enriched.", "ts": "2026-12-19T17:40:23.298927+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "12", "title": "ফিরে আসা", "message": "Chapter 12 enriched.", "ts": "2026-12-19T17:40:44.308637+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "1", "title": "ভাঙা মন্দির ও ঝর্ণা", "message": "Chapter 1 written (8398 chars).", "ts": "2026-12-19T17:45:31.163809+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "2", "title": "বাসন্তের তিন শিখা", "message": "Chapter 2 written (8482 chars).", "ts": "2026-12-19T17:53:57.530153+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "3", "title": "কাঁটা ও সুগন্ধির বন", "message": "Chapter 3 written (8661 chars).", "ts": "2026-12-19T17:56:50.173672+00:00"}

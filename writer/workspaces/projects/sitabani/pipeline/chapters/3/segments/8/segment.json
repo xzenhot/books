@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 3,
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "বনভূমির অলিখিত গান",
   "segment_summary": "কাঞ্চন, মাদার, মারোর ফলি ও করৌন্দা—চারটি উদ্ভিদ তাদের কাঁটা, ফুল, গন্ধ ও পাকানো ফলে বনপ্রান্তকে পূর্ণ করে; মাটির নিজস্ব কাব্য এই চার কণ্ঠে বাজে। পথিক দেখে, এই বনভূমি কোনো মানবিক নিয়ন্ত্রণ ছাড়াই তার নিজের ছন্দে চলে; কেউ রচনা করে না, তবু সবকিছু এক অলিখিত গানে মিলে যায়। ফুল ফোটে, কাঁটা বাড়ে, ফল পাকে, বীজ ছড়ায়—প্রতিটি কাজ তার নিজের সময়ে ঘটে। পথিক এই গানের কোনো সুর ধরতে চায় না, তাকে লিখেও রাখে না; সে কেবল শোনে। বনপ্রান্তের এই নীরব সংগীত তাকে মনে করিয়ে দেয়, জীবনের গভীরতম সুর প্রায়ই শব্দের বাইরে থাকে, আর তা শোনার জন্য কান নয়, খোলা মন ও স্থির চোখ লাগে।",
   "name": "8",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "বনপ্রান্তের নানা গুল্মের পৃথক ঋতুচিহ্ন",
+  "life_cycle_variation": "কর্তব্য — ঋতু বদলালে ফুল ও ফলের স্বাভাবিক ক্রম, মানবিক আদেশ নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focus on how the scent molecules from different flowers interact chemically in the humid air—one becoming a carrier for another’s note.",
+    "story_option": "Hypothetically encountering an old animal (perhaps related to the local fauna) lingering near the fruit cluster; its silent consumption mirrors the garden's natural indifference to observation.",
+    "subject_rotation": "Analyzing the specific biological language exchanged between the fruit (Maror Fali) and the decomposing loam beneath it—a silent conversation of sustenance.",
+    "sensory_detail": "The cool, wet slickness found beneath the shadow cast by Madar's dense crimson canopy.",
+    "research_question": "Can the visual structure of Jackaranda or Borlbush petals be broken down to understand how their perceived 'shape' influences pollinator attraction patterns?",
+    "structural_variant": "A strict juxtaposition structure: dedicating short stanzas entirely to contrast pairs—(Soft vs. Hard; Sweet vs. Bitter; Bright vs. Hidden).",
+    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+  }
 }

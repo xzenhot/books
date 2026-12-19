@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 3,
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "তারার মতো ফুল",
   "segment_summary": "করৌন্দার সাদা-গোলাপি ফুল তারার আকৃতিতে খোলে; কাঁটাযুক্ত শাখায় এই কোমলতা অন্য চিহ্নে জেগে ওঠে। পাঁচটি পাপড়ি মিলে একটি ছোট তারা, যার ভেতর থেকে সুগন্ধ বাতাসে ছড়ায়। পথিক দেখে, কাঁটার পাশেই এমন নরম সৌন্দর্য ফোটে—প্রকৃতির এই বৈপরীত্য কোনো দ্বন্দ্ব নয়, বরং এক গভীর ভারসাম্য। ফুল তার গন্ধে দূরের পতঙ্গকে ডাকে, তার রঙে পথিকের দৃষ্টি আটকায়। পথিক এই তারার মতো ফুলকে তুলে আনে না; সে বুঝে যায়, কোমলতা তখনই অক্ষত থাকে যখন তাকে নিজের কাঁটা-ঘেরা শাখায় ছেড়ে দেওয়া হয়। এই ফুলের নিঃশব্দ প্রস্ফুটন শালবনের নিচে একটি ছোট, উজ্জ্বল সত্য হয়ে ফোটে। তারার মতো এই ফুল কাঁটার মাঝেই সবচেয়ে উজ্জ্বল, আর পথিক তা মেনে নেয়।",
   "name": "6",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "শালবনের কিনারায় ঝোপের স্তরবিন্যাস",
+  "life_cycle_variation": "ত্যাগ — গাছ থেকে বিচ্ছিন্ন হয়ে মাটিতে পড়া ফুলগুচ্ছ, নীতিকথা নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Position the traveler's internal hesitation about documentation (i.e., not photographing) as an active, necessary ritual to honor the flora's self-contained cycle.",
+    "story_option": "The traveler focuses entirely on the color saturation of a single, decaying petal against the dark backdrop of the stone structure, allowing texture and entropy to dominate over form.",
+    "subject_rotation": "Examining how the cyclical relationship between bloom and decay is mirrored in a non-botanical element, like the slow weathering pattern on a piece of discarded temple pottery.",
+    "sensory_detail": "The subtle granular shift in footing as one walks over ground composed of decayed Maror Fali husks.",
+    "research_question": "Can the visual structure of Jackaranda or Borlbush petals be broken down to understand how their perceived 'shape' influences pollinator attraction patterns?",
+    "structural_variant": "A strict juxtaposition structure: dedicating short stanzas entirely to contrast pairs—(Soft vs. Hard; Sweet vs. Bitter; Bright vs. Hidden).",
+    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+  }
 }

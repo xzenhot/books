@@ -92,5 +92,42 @@
     }
   ],
   "level": "chapter",
-  "state": "scaffolded"
+  "state": "scaffolded",
+  "creative_enrichment": {
+    "angles": [
+      "Focusing entirely on the tactile experience of decaying matter—the spongy give of humus versus the slickness of stone covered in shed petals.",
+      "Treating each seed as a miniature, silent historical archive of its parent plant's entire cycle.",
+      "Framing the act of 'letting go' (of the petal/fruit) not as passive decay but as an active redirection of vital energy into the soil matrix."
+    ],
+    "story_options": [
+      "A specific, brightly colored Maror fruit falls and lands perfectly against a piece of dark slate; its pattern mirrors the geological fault lines visible on the stone.",
+      "The traveler focuses intently on one single seed encased in dry mud, tracing its contours with their gaze until it seems to shift internally.",
+      "Hypothetical: The scent released by rotting leaves is described not as decay, but as a dense, complex note—a specific odor map of the monsoon's slow retreat."
+    ],
+    "subject_rotations": [
+      "Examining the relationship between visible 'beauty' (the bloom) and invisible 'function' (the seed/soil exchange).",
+      "A meditation on time as a material process—the physical transformation from rigid flower to flexible seed.",
+      "The cycle viewed through the lens of absence: what is *not* growing, but resting in potential."
+    ],
+    "sensory_details": [
+      "The cool, velvety dampness clinging to the underside of shed Damk petals against the forest floor.",
+      "The dry, papery rustle created by a cascade of fine, dead leaf debris shifting under minimal air movement.",
+      "The subtle, sweet-sour musk emanating from ground where multiple layers of fallen fruit/leaf mingle."
+    ],
+    "research_questions": [
+      "Are there specific microscopic or chemical markers in the local soil that signify rapid decomposition vs. slow integration?",
+      "What is the precise structural integrity and durability of seeds from species like Maror when exposed to variable moisture levels?"
+    ],
+    "structural_variants": [
+      "A purely iterative structure, repeating a core observation (e.g., 'falls,' 'rests,' 'holds') across all eight segments.",
+      "Interweaving the macroscopic view (the tree/fruit) with an imagined microscopic perspective on the cell's transformation.",
+      "A structure built around rhythmic pauses—where the visual description halts entirely before moving to the next phase of decay or dormancy."
+    ],
+    "unused_angles": [
+      "Focusing on how light interacts specifically with desiccated organic matter versus living foliage (the golden vs. matte quality).",
+      "Exploring the sound profile of dry leaves/fruits moving—a brittle, high-frequency texture contrasting the water's low hum.",
+      "A direct contrast between the rapid life cycle shown by flowers and the geologically slow process implied by the ancient stone."
+    ],
+    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+  }
 }

@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 8,
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "অন্ধকারের গভীর শব্দ",
   "segment_summary": "অন্ধকারে ঝরনার শব্দ দূর থেকে আরও গভীর হয়ে আসে; রাতের নিস্তব্ধতায় সেই জলধ্বনি যেন অন্ধকারেরই নিজস্ব স্বর। দিনের অন্য শব্দ থেমে গেলে ঝরনা একা বেজে চলে, আর তার সুর রাতের বাতাসে ছড়িয়ে পড়ে। পথিক শোনে, এই শব্দ কোনো ভয় জাগায় না, বরং একটি চেনা সান্ত্বনা দেয়—যা অন্ধকারেও বয়ে যায়, তা হারিয়ে যায় না। সে বুঝে যায়, রাত দৃশ্য ঢেকে দেয়, কিন্তু শব্দ ঢাকতে পারে না; জলধ্বনি অন্ধকার ভেদ করে কানে আসে। এই গভীর শব্দ পথিকের ভেতরের নীরবতাকে পূর্ণ করে, আর সে চোখ বন্ধ না করেই সেই অন্ধকারের সুর শুনতে থাকে। রাতের ঝরনা তাকে শেখায়, কিছু উপস্থিতি আলো ছাড়াই গভীরতর হয়।",
   "name": "1",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "দেখা না গেলেও ঝরনার ধারাবাহিক শব্দ",
+  "life_cycle_variation": "অস্তিত্ব — অন্ধকারে শোনা ঝরনার অবিচ্ছিন্ন শব্দ।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The pilgrim’s physical reaction to the cold rock as a memory-anchor (anchoring the abstract philosophy in embodied sensation).",
+    "story_option": "A seed scene: The traveler stops by the mossy stone and intentionally presses their palm flat against it for three measured breaths before withdrawing, noticing how the residual chill maps itself onto their skin.",
+    "subject_rotation": "Shifting focus from *sound* to the resonant quality of silence created by water's constant erosion.",
+    "sensory_detail": "The specific metallic, damp scent rising from submerged mineral deposits near the flow point.",
+    "research_question": "What are common species of small, nocturnal invertebrates found near perpetually moist ruins in forest environments?",
+    "structural_variant": "A purely auditory structure where each segment is defined by the dominant pitch/volume pattern of the water, minimizing visual description.",
+    "variety_note": "This chapter contrasts strongly with previous sections by minimizing light entirely, relying instead on the deep layering of sound and tactile coldness to build philosophical texture."
+  }
 }

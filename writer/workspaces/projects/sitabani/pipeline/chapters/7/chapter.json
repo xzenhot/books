@@ -92,5 +92,39 @@
     }
   ],
   "level": "chapter",
-  "state": "scaffolded"
+  "state": "scaffolded",
+  "creative_enrichment": {
+    "angles": [
+      "Treating the boundary between visible light and unseen vibrational energy (sound) as equal partners in establishing evening's presence.",
+      "Focusing on the specific texture of shadow—not just darkness, but the palpable 'weight' or viscosity of encroaching gloom across stone surfaces.",
+      "Framing the birds not just as occupants, but as transient echoes caught between day and night cycles."
+    ],
+    "story_options": [
+      "The traveler remains so still near a particular patch of moss that the slow descent of an insect—unseen by others—becomes his sole point of focus in the deepening shadow.",
+      "A small, specific bird call echoes from beyond the ruined wall; the traveler does not track its origin but lets the sound dissolve into the continuous rush of the waterfall before it fades entirely.",
+      "The traveler watches as a single beam of residual light catches an unusual fungal growth near the damp stone, momentarily illuminating complex mycelial structures that defy easy categorization."
+    ],
+    "subject_rotations": [
+      "Shifting focus from 'birds' to the subtle patterns created by air movement against the ruins during twilight—a kinetic study of entropy.",
+      "Analyzing the *quality* of silence: contrasting the deep, heavy sound absorption near the ruin with the sharper acoustics near the rushing water.",
+      "Exploring the transition as a moment where time slows down so intensely it feels cyclical rather than linear."
+    ],
+    "sensory_details": [
+      "The specific mineral scent released by wet slate or shaded rock when temperature drops rapidly in the evening air.",
+      "The fine, dry texture of loose soil caught beneath lichen growth on the shadowed stonework.",
+      "The subtle metallic taste perceived from mist settling near the waterfall's spray."
+    ],
+    "research_questions": [
+      "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?"
+    ],
+    "structural_variants": [
+      "Employing an extreme focus on caesura: using stark pauses in rhythm to mimic the gaps between visible light and auditory experience.",
+      "Developing stanzas that shift perspective from 'sight' (light/shadow) to 'sound' (water/silence), then back, creating a sensory loop."
+    ],
+    "unused_angles": [
+      "A deliberate exploration of how the *memory* of daylight clings to the edges of twilight, even when it is gone.",
+      "The role of inorganic matter—the stone itself—in mediating or amplifying these transient natural shifts."
+    ],
+    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+  }
 }

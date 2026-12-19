@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 1,
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "শ্যাওলার লিপি",
   "segment_summary": "ভাঙা পাথরের খোদাইয়ের উপর শ্যাওলা সবুজ লিপি বিছিয়ে দিয়েছে; ক্ষয় আর আবরণ একসঙ্গে দৃশ্যের অংশ হয়ে উঠেছে। প্রতিটি ভাঙন ধীরে ঢেকে যায় শ্যাওলার নরম আস্তরণে, আর বৃষ্টির দাগ পাথরের বুকে পুরোনো মানচিত্র এঁকে রাখে। পথিক বুঝতে পারে, ভগ্নতা এখানে সমাপ্তি নয়—তা নতুন রূপ ধারণের প্রস্তুতি। শ্যাওলা প্রতিদিন পাথরকে একটু একটু করে নিজের করে নেয়, তার ঠান্ডা সবুজে পুরোনো ভাঙনকে আবৃত করে। এই লিপি কোনো ইতিহাস গ্রথিত করে না, বরং দেখায় কীভাবে ক্ষয় ও নবায়ন একই দৃশ্যে সহাবস্থান করে, আর সময় তার নীরব হাতে সবকিছুকে ধীরে ধীরে নতুন ভাষায় অনুবাদ করে চলেছে। শ্যাওলার এই লিপিতে পথিক ক্ষয়কে নয়, বরং নীরব পুনর্জন্মের ইশারা পড়ে।",
   "name": "4",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "খোদাই ঢেকে-দেওয়া শ্যাওলা ও ক্ষয়ের স্তর",
+  "life_cycle_variation": "অনুরাগ — ঝরনার জল বারবার একই পাথুরে খাঁজ বেছে নেয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing solely on the acoustics: how the continuous sound of the water acts as a non-narrative, unbroken rhythm against the material silence of the ruin.",
+    "story_option": "The traveler traces a hairline fracture on a stone wall, momentarily imagining it as an ancient map before realizing it is only slow dissolution.",
+    "subject_rotation": "Emphasizing the *weight* of stone versus the *lightness* of water/mist; a physical dialectic.",
+    "sensory_detail": "The gritty, cool texture of centuries-old dust settled on unworked stone surfaces.",
+    "research_question": "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?",
+    "structural_variant": "Ending with a question addressed not to nature, but to the *act* of perception itself.",
+    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+  }
 }

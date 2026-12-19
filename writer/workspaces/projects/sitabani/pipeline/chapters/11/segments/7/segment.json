@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 11,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "শীতের ধীর দর্শন",
   "segment_summary": "পথিক শীতে দৃশ্য দেখে; ঠান্ডা দর্শনকে ধীর করে, আর সেই ধীরতায় প্রতিটি বিবরণ আরও স্পষ্ট হয়। গ্রীষ্মের তাড়া নেই, তাই চোখ প্রতিটি পাথর, প্রতিটি শ্যাওলা, প্রতিটি জলধ্বনি আলাদা করে দেখতে পায়। পথিক দেখে, শীতের আলো নরম, তার রং ম্লান, তবু সেই ম্লানতায় গভীরতা বেশি। সে বুঝে যায়, ধীরে দেখা মানে বেশি দেখা; তাড়াহুড়ো চোখকে ছোট করে, ধীরতা চোখকে বড় করে। এই শীতের ধীর দর্শন পথিককে শেখায়, সৌন্দর্যের অনেক স্তর থাকে, যা শুধু সময় দিলে ধরা পড়ে। ঠান্ডার এই প্রশান্তিতে সে স্থির হয়ে দেখে, আর দৃশ্য তার কাছে আরও গভীর, আরও অর্থবহ হয়ে ওঠে। এই ধীরতায় পথিক পায়, সৌন্দর্যের স্তর কেবল সময় দিলে ধরা পড়ে।",
   "name": "7",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "বাস্তব সীতাবনী তীর্থ ও কল্পিত ভগ্ন মন্দিরের পার্থক্য",
+  "life_cycle_variation": "শান্তি — শীতের প্রাঙ্গণে পাথরের পাশ দিয়ে চলতে থাকা জল।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The stone surfaces not as passive observers but as repositories of trapped winter temperature differentials, where the moss acts as a thermal insulator against the ancient structure's core.",
+    "story_option": "Setting: The precise point where runoff water pools in an unnoticed indentation on the ruined plinth. Desire: To discern if this pooling is stagnation or temporary stasis. Obstacle: The inherent coldness of the stone drawing all ambient heat away. Turn: The traveler realizes the pool reflects only the texture of the underside of a cloud, not the sky itself.",
+    "subject_rotation": "Shifting focus entirely from 'silence' as absence of noise, to silence as a high-density state of sustained auditory perception (hearing only the water’s foundational hum).",
+    "sensory_detail": "The sharp, almost metallic tang on the tongue from breathing the intensely cold, damp air near the stream bank.",
+    "research_question": "What is the typical spectral analysis of light diffused through extreme winter fog or heavy cloud cover over high altitudes in Uttarakhand?",
+    "structural_variant": "A cyclical segment structure where each segment starts by naming a physical property (e.g., 'Cold', 'Dampness', 'Still'), proceeds with its observation, and ends by dissolving that term into the next segment's subject.",
+    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+  }
 }

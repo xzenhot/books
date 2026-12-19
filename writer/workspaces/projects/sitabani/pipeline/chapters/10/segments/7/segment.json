@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 10,
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "প্রমাণহীন ধারাবাহিকতা",
   "segment_summary": "কেউ ফুল ফোটার প্রমাণ রাখে না; বীজই তার ধারাবাহিকতা, আর সেই ধারাবাহিকতা কোনো নথি বা ছবি ছাড়াই চলে। পথিক দেখে, অরণ্য নিজের ইতিহাস মুখে বলে না—তা বীজে, শিকড়ে, মাটিতে লেখা থাকে, আর প্রতিটি ঋতু সেই লেখা নতুন করে পড়ে। সে বুঝে যায়, সবচেয়ে টেকসই ধারাবাহিকতা প্রমাণের উপর নির্ভর করে না; ফুল ফোটার সত্য তার নিজের উপস্থিতিতেই আছে। এই প্রমাণহীন ধারাবাহিকতা পথিকের চোখে এক গভীর সত্য, আর সে শেখে, কিছু জিনিস চিহ্ন বা স্বীকৃতি চায় না। শরতের বনে বীজ মাটিতে পড়ে, কেউ তা গোনে না, তবু অরণ্য বেঁচে থাকে। এই নীরব উত্তরাধিকার পথিককে মনে করিয়ে দেয়, জীবনের গভীরতম ধারা প্রায়ই অদৃশ্য, তবু অবিচ্ছিন্ন।",
   "name": "7",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "লাইখেনের ধীর বিস্তারে পাথরের রূপান্তর",
+  "life_cycle_variation": "সহিষ্ণুতা — শীতলতার মধ্যেও খোলা দেওয়ালের ফাঁকে টিকে থাকা ঘাস।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing entirely on the tactile experience of decaying matter—the spongy give of humus versus the slickness of stone covered in shed petals.",
+    "story_option": "A specific, brightly colored Maror fruit falls and lands perfectly against a piece of dark slate; its pattern mirrors the geological fault lines visible on the stone.",
+    "subject_rotation": "Examining the relationship between visible 'beauty' (the bloom) and invisible 'function' (the seed/soil exchange).",
+    "sensory_detail": "The cool, velvety dampness clinging to the underside of shed Damk petals against the forest floor.",
+    "research_question": "Are there specific microscopic or chemical markers in the local soil that signify rapid decomposition vs. slow integration?",
+    "structural_variant": "A purely iterative structure, repeating a core observation (e.g., 'falls,' 'rests,' 'holds') across all eight segments.",
+    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+  }
 }

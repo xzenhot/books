@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 4,
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "জাকারান্ডার বেগুনি মেঘ",
   "segment_summary": "বনবিশ্রামাগারের প্রান্তে জাকারান্ডার বেগুনি-নীল ফুল মেঘের মতো ফুটে থাকে; দূর থেকে মনে হয়, গাছের ডালে একটি নীল মেঘ আটকে গেছে। এই রং বনের সবুজের মধ্যে এক অপ্রত্যাশিত গভীরতা আনে, যা পথিকের চোখকে কিছুক্ষণ থামিয়ে দেয়। জাকারান্ডার গুচ্ছ ঝুলে থাকে, তার ছায়া মাটিতে ছড়িয়ে পড়ে; প্রতিটি ফুল নলাকার, যেন অনেকগুলো ছোট ঘণ্টা নিঃশব্দে বাজছে। পথিক দেখে, এই প্রবর্তিত গাছও বনের ছন্দে মিশে গেছে; তার বেগুনি রং কোনো ভিনদেশি আভা নয়, বরং এই প্রান্তরেরই একটি অংশ হয়ে উঠেছে। সে ফুল ছিঁড়ে আনে না, শুধু সেই নীল মেঘের নিচে দাঁড়িয়ে তার ছায়া মাথায় নেয়। এই নীল মেঘের নিচে পথিকের মনে হয়, বনও আকাশের এক টুকরো ধরে রেখেছে।",
   "name": "3",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "বনবিশ্রামাগারের প্রান্তে জাকারান্ডার বেগুনি-নীল গুচ্ছ",
+  "life_cycle_variation": "সঞ্চয় — মারোর ফলির আবরণের মধ্যে থাকা বীজ।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Interpreting the scent (Jaccaranda/Orchid) not as drawing insects, but as a subtle pressure wave shifting the ambient silence.",
+    "story_option": "The traveler focuses on the minute details of a single leaf from an epiphytic plant, seeing its structure as miniature geology.",
+    "subject_rotation": "The contrast between the fragile, transient organic structure and the enduring mineral base of the distant ruins.",
+    "sensory_detail": "The cooling sensation felt when standing directly beneath the dense shadow cast by the Jaccaranda.",
+    "research_question": "What are the specific characteristics of reflected light off different pigment structures (e.g., wax vs. chlorophyll) in highly humid, shaded forest environments?",
+    "structural_variant": "A strictly hierarchical structure mimicking the vertical stratification of the canopy—starting at ground level and ascending.",
+    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+  }
 }

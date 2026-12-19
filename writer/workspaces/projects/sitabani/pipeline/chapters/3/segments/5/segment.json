@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 3,
   "segment_index": 5,
   "total_segments": 8,
   "segment_title": "করৌন্দার কাঁটা",
   "segment_summary": "শালবনের নিচে করৌন্দার কাঁটাযুক্ত ডাল নিচু হয়ে বেড়ে ওঠে; সেই কাঁটা কোনো রাসায়নিক নয়, বনমৃত্তিকার এক সতর্ক আড়াল। পথিক দেখে, কাঁটা গাছের নিজের রক্ষা—তা আক্রমণ নয়, কেবল নিজেকে বাঁচিয়ে রাখার নিঃশব্দ ব্যবস্থা। এই কাঁটার ভেতর দিয়েই গাছ আলো আর জল খোঁজে, আর তার মাঝে ফুল ফোটে। পথিক বুঝতে পারে, কঠোরতা আর কোমলতা একই জীবনে থাকতে পারে; কাঁটা ফুলকে বাঁচায়, ফুল কাঁটাকে অর্থ দেয়। সে শালবনের ছায়ায় এই ডাল দেখে, তাকে মন্দ বা ভয়ংকর ভাবে না; বরং তার প্রয়োজনকে বোঝে। বনপ্রান্তে এই কাঁটা কোনো বাধা নয়, বরং মাটির নিজস্ব কাব্যের একটি অক্ষর, যা পথিকের চোখে শান্ত ও প্রয়োজনীয়। এই কাঁটাকে পথিক ভয় নয়, বরং জীবনের এক প্রয়োজনীয় রক্ষা হিসেবে বোঝে।",
   "name": "5",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "কাঁটাযুক্ত ডালে ফুল ও সুগন্ধের সহাবস্থান",
+  "life_cycle_variation": "আপস — একই করৌন্দা ডালে কাঁটা ও সুগন্ধি ফুলের সহাবস্থান।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focus on how the scent molecules from different flowers interact chemically in the humid air—one becoming a carrier for another’s note.",
+    "story_option": "Hypothetically encountering an old animal (perhaps related to the local fauna) lingering near the fruit cluster; its silent consumption mirrors the garden's natural indifference to observation.",
+    "subject_rotation": "Analyzing the specific biological language exchanged between the fruit (Maror Fali) and the decomposing loam beneath it—a silent conversation of sustenance.",
+    "sensory_detail": "The cool, wet slickness found beneath the shadow cast by Madar's dense crimson canopy.",
+    "research_question": "What is the typical interaction frequency between different aromatic species (like those found near flowers) in a high humidity environment like Sitatbani?",
+    "structural_variant": "Structure dictated by scent trails: beginning with the overwhelming sweet notes, moving into sharp tangs (thorns/minerals), and concluding with lingering earthiness.",
+    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+  }
 }

@@ -1,11 +1,24 @@
 {
   "level": "segment",
-  "state": "pending",
+  "state": "enriched",
   "chapter_index": 9,
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ভেজা পাথরের স্মৃতি",
   "segment_summary": "পাথর বৃষ্টিতে ভেজে; তার খোদাই আরও স্পষ্ট হয়ে ওঠে, আর পুরোনো দাগগুলো জেগে উঠে বলে দেয় পাথরের প্রাচীন ইতিহাস। জল পাথরের প্রতিটি খাঁজে ঢুকে তাকে গাঢ় করে, আর আলো কমে যাওয়ায় সেই ভেজা রং আরও গভীর দেখায়। পথিক দেখে, বৃষ্টি পাথরকে ধুয়ে দেয়, তবু তার স্মৃতি মুছে না—বরং শ্যাওলা আর খোদাই আরও প্রকট হয়। সে বুঝে যায়, কিছু স্মৃতি জলেও যায় না; পাথরের ভাঁজে জমে থাকা সময় বৃষ্টিতে নতুন করে ফুটে ওঠে। এই ভেজা পাথর পথিককে মনে করিয়ে দেয়, ক্ষয় আর স্মৃতি একসঙ্গে চলে; যা পুরোনো, তা বৃষ্টির পর আরও স্পষ্ট হয়। সে ভেজা পাথরের দিকে তাকিয়ে তার নীরব স্মৃতি পড়ে, তবু কোনো ইতিহাস বানিয়ে বলে না।",
   "name": "4",
-  "word_target": 180
+  "word_target": 180,
+  "subject_focus": "বৃষ্টিতে গাঢ় হওয়া দেওয়াল ও শ্যাওলা",
+  "life_cycle_variation": "বিস্মৃতি — জলের পুনরাবৃত্ত চলনে খাঁজের রেখা আড়াল হওয়া।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focus on the stone's internal vibration: describing how the impact of water creates a perceptible, low-frequency hum within the rock itself.",
+    "story_option": "Hypothetical: The traveler notices one specific leaf—perhaps from the পলাশ or কাঞ্চন—that retains its color unnaturally after being drenched, suggesting an unexpected resilience.",
+    "subject_rotation": "Shifting focus entirely from storm to aftermath: emphasizing only the slow drip and residual dampness days after the event.",
+    "sensory_detail": "The metallic scent rising from warmed minerals slicked by sudden spray.",
+    "research_question": "How does prolonged saturation alter the acoustic properties (reverberation time) of porous stone architecture?",
+    "structural_variant": "Circular framing using only colors present in the cloud/rain transition: slate-grey, iron-rust, deep veridian.",
+    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+  }
 }

@@ -8,7 +8,18 @@
   "subject_focus": "কালবৈশাখীর মেঘ, উন্মুক্ত ধ্বংসাবশেষ এবং ঝড়ের মুখে পথিকের দ্বিধা",
   "poetry_strand": "ন্যূনতম নাটকীয় গতির কবিতা: কালবৈশাখীকে দৃশ্যমান আবহে রাখো; ঝড়কে অলৌকিক, নৈতিক বা অতিনাটকীয় ঘটনা কোরো না।",
   "poet_strand": "দ্বিধা ও দায়িত্ববোধ: আশ্রয়, হস্তক্ষেপ ও চলে যাওয়ার ভাবনা বস্তুগত পরিস্থিতি থেকে উঠুক; কবির বিজয়গাথা নয়।",
-  "further_references": [],
+  "further_references": [
+    {
+      "no": "1",
+      "reference": "আকাশের মেঘ গঠন এবং কালবৈশাখী আগমনীর পূর্বাভাস (বিশেষত তামাটে আভা)",
+      "weblink": ""
+    },
+    {
+      "no": "2",
+      "reference": "বৃষ্টির জল দ্বারা শ্যাওলার রঙের পরিবর্তন ও খোদাইয়ের দৃশ্যমানতা",
+      "weblink": ""
+    }
+  ],
   "segments": [
     {
       "segment_index": 1,
@@ -92,5 +103,40 @@
     }
   ],
   "level": "chapter",
-  "state": "scaffolded"
+  "state": "scaffolded",
+  "creative_enrichment": {
+    "angles": [
+      "Focus on the stone's internal vibration: describing how the impact of water creates a perceptible, low-frequency hum within the rock itself.",
+      "Contrast between the visual saturation of post-rain foliage and the dull, matte texture of the ancient, saturated ruin walls.",
+      "Treating the momentary cessation of sound *after* the downpour as a more profound state than the noise itself—a moment of pure acoustic recovery."
+    ],
+    "story_options": [
+      "Hypothetical: The traveler notices one specific leaf—perhaps from the পলাশ or কাঞ্চন—that retains its color unnaturally after being drenched, suggesting an unexpected resilience.",
+      "Hypothetical: During the peak rainfall, a momentary break in the cloud cover allows a single shaft of light to pierce through, illuminating the dust particles suspended mid-air near the stone floor.",
+      "Hypothetical: The traveler observes one specific patch of moss absorbing water so completely that it temporarily changes its perceived geometry, becoming unnervingly flat or porous."
+    ],
+    "subject_rotations": [
+      "Shifting focus entirely from storm to aftermath: emphasizing only the slow drip and residual dampness days after the event.",
+      "Framing the stones not as recorders of history, but as filters that diffuse the chaotic energy of the sky into steady, measurable droplets.",
+      "A purely tactile approach: focusing on the feeling of water running down skin/clothing while standing immobile in the deluge."
+    ],
+    "sensory_details": [
+      "The metallic scent rising from warmed minerals slicked by sudden spray.",
+      "The sound described as wet, heavy silk tearing against hard stone during high winds.",
+      "The visual texture of soil turning deep umber under saturated runoff paths."
+    ],
+    "research_questions": [
+      "What is the typical spectral shift in light filtering through thick, storm-laden monsoon clouds versus general cloud cover?",
+      "How does prolonged saturation alter the acoustic properties (reverberation time) of porous stone architecture?"
+    ],
+    "structural_variants": [
+      "A sustained focus on rhythm: mapping the segment flow not by narrative beats, but strictly according to the increasing intensity (quiet -> heavy drumming -> receding drip).",
+      "Circular framing using only colors present in the cloud/rain transition: slate-grey, iron-rust, deep veridian."
+    ],
+    "unused_angles": [
+      "The transient nature of chemical change in wet vegetation—the shift from dull green to high saturation.",
+      "Exploring the non-human geometry that emerges when falling water interacts with carved stone edges."
+    ],
+    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+  }
 }

@@ -92,5 +92,45 @@
     }
   ],
   "level": "chapter",
-  "state": "scaffolded"
+  "state": "written",
+  "creative_enrichment": {
+    "angles": [
+      "Focusing solely on the acoustics: how the continuous sound of the water acts as a non-narrative, unbroken rhythm against the material silence of the ruin.",
+      "Treating 'decay' not as loss, but as a specific form of geological inscription—the way moss and erosion mimic script without intention.",
+      "Shifting the focus from the *absence* of human activity to the sheer density of nature's self-sufficiency in that space."
+    ],
+    "story_options": [
+      "The traveler traces a hairline fracture on a stone wall, momentarily imagining it as an ancient map before realizing it is only slow dissolution.",
+      "A brief interaction with the moss: one patch seems unusually vibrant, suggesting microscopic growth patterns independent of light/water cycle timing.",
+      "Hypothetically pausing to feel the moisture seeping from the damp earth into his clothing, grounding the abstract philosophy in visceral sensation."
+    ],
+    "subject_rotations": [
+      "Emphasizing the *weight* of stone versus the *lightness* of water/mist; a physical dialectic.",
+      "Analyzing the light not as illumination but as a visible medium—how it fractures through dust motes in the doorway.",
+      "Using the sound of dripping (beyond the waterfall) to measure non-linear time."
+    ],
+    "sensory_details": [
+      "The gritty, cool texture of centuries-old dust settled on unworked stone surfaces.",
+      "The sharp, metallic tang of minerals leaching from saturated rock after the spray of the falling water.",
+      "The low hum created by minute insect life moving just beneath the leaf litter at the threshold."
+    ],
+    "research_questions": [
+      "What is the precise color gradient of lichen growth (pale green to ochre) on granite vs. schist in monsoon-damp environments?",
+      "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?"
+    ],
+    "structural_variants": [
+      "A very short opening composed only of imperative verbs describing geological processes (e.g., 'Erode. Soak. Hold.')",
+      "Ending with a question addressed not to nature, but to the *act* of perception itself."
+    ],
+    "unused_angles": [
+      "The philosophical burden of naming the specific flora/fauna that might occasionally pass through without being noticed by the traveler.",
+      "A focus on how the shadows lengthen and shift across the temple's broken architecture throughout a single, brief period."
+    ],
+    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+  },
+  "draft": {
+    "sha256": "8fbcdfdf6bee5aea4a9059dba85be5df37de89e54f1bda9b3d2ebb9c524614ac",
+    "written_at": "2026-12-19T17:45:31.145043+00:00",
+    "origin": "write"
+  }
 }
