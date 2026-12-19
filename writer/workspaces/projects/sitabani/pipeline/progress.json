@@ -58,10 +58,10 @@
       "chapter_number": 5,
       "topic": "ভোরের আলো",
       "category": "",
-      "status": "pending",
+      "status": "written",
       "file_path": "chapters/5/chapter.md",
       "completed_date": null,
-      "written": false,
+      "written": true,
       "validated": false,
       "published": false
     },
@@ -143,6 +143,6 @@
       "published": false
     }
   ],
-  "written_chapters": 3,
+  "written_chapters": 4,
   "published": false
 }

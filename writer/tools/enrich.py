@@ -36,14 +36,12 @@ import re
 import secrets
 import sys
 import tempfile
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 import notify
 from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, parse_target_spec
+from chatmodel import anychat
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 # The active form's template folder, resolved per book from the pipeline's own
@@ -52,7 +50,6 @@ _ACTIVE_DIR: Path | None = None
 STYLE_BASE = REPO_ROOT / ".framework" / "editor" / "poetry" / "styles" / "pijush" / "style.md"
 
 MODEL = "gemma4:latest"
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 TIMEOUT = 900
 CONTEXT_WINDOW = 64000
 DEFAULT_TEMPERATURE = 0.95
@@ -492,7 +489,7 @@ def resolve_model(bookname):
     )
 
 
-def regenerate_style_md(bookname, book, model_name=None):
+def regenerate_style_md(bookname, book, model_name=None, chat_context=None):
     """Ensure the pipeline style.md exists and regenerate it from the current book.
 
     Mirrors the quality/enrich agents' style-reference step. The rewrite is driven
@@ -550,6 +547,7 @@ def regenerate_style_md(bookname, book, model_name=None):
                 model_name,
                 system=STYLE_REGENERATE_SYSTEM_PROMPT,
                 format_json=False,
+                chat_context=chat_context,
             )
             regenerated = (raw or "").strip()
             if regenerated and len(regenerated) > 200:
@@ -1025,42 +1023,48 @@ def repair_prompt(previous, problems):
     )
 
 
-def run_ollama(prompt, seed, temperature, model_name, system=None, format_json=True):
-    payload = {
-        "model": model_name,
-        "system": system if system is not None else ENRICH_SYSTEM_PROMPT,
-        "prompt": prompt,
-        "stream": False,
-        "think": False,
-        "options": {"num_ctx": CONTEXT_WINDOW, "temperature": temperature, "top_p": 0.95,
-                    "top_k": 60, "repeat_penalty": 1.12, "seed": seed},
-    }
-    if format_json:
-        payload["format"] = "json"
-    vlog(f"[ollama] POST {OLLAMA_URL} model={model_name} seed={seed} temperature={temperature} prompt={len(prompt)} chars")
-    for attempt in range(MAX_RETRIES):
-        request = urllib.request.Request(OLLAMA_URL, data=json.dumps(payload).encode("utf-8"),
-                                         headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-                result = json.loads(response.read().decode("utf-8"))
-            if result.get("error"):
-                raise ValueError(result["error"])
-            return result["response"]
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == MAX_RETRIES - 1:
-                raise
-            time.sleep(5 * (attempt + 1))
+def run_ollama(prompt, seed, temperature, model_name, system=None, format_json=True,
+               chat_context=None):
+    """Send one completion request through the shared transport.
+
+    The caller keeps every sampling decision (seed, temperature, JSON mode); the
+    HTTP call, retry back-off and error mapping live in ``chatmodel.anychat``.
+    """
+    options = anychat.Options(
+        model=model_name,
+        temperature=temperature,
+        top_p=0.95,
+        top_k=60,
+        repeat_penalty=1.12,
+        num_ctx=CONTEXT_WINDOW,
+        seed=seed,
+        json_format=format_json,
+        timeout=TIMEOUT,
+        retries=MAX_RETRIES - 1,
+        retry_delay=5.0,
+    )
+    vlog(f"[ollama] model={model_name} seed={seed} temperature={temperature} "
+         f"prompt={len(prompt)} chars")
+    if chat_context is not None:
+        return chat_context.generate(
+            prompt, system=system if system is not None else ENRICH_SYSTEM_PROMPT,
+            options=options,
+        )
+    return anychat.generate(
+        prompt, system=system if system is not None else ENRICH_SYSTEM_PROMPT,
+        options=options,
+    )
 
 
 def request_patch(prompt, seed, temperature, model_name, segment_count=None,
-                  word_target=None):
+                  word_target=None, chat_context=None):
     """Ask for a patch, and give the model a couple of chances to repair a bad reply."""
     reply = None
     last_error = None
     for attempt in range(MAX_REPAIRS + 1):
         ask = prompt if reply is None else repair_prompt(reply, last_error)
-        reply = run_ollama(ask, seed + attempt, temperature, model_name)
+        reply = run_ollama(ask, seed + attempt, temperature, model_name,
+                           chat_context=chat_context)
         try:
             patch = validate_patch(reply)
             if segment_count is not None:
@@ -1097,7 +1101,7 @@ def _show_request(index, model_name, temperature, prompt):
 
 def enrich_chapter(model_file, book, models, show_prompt=False, seed=None, lens_name=None,
                    temperature=DEFAULT_TEMPERATURE, model_name=MODEL, sources="", voice="",
-                   selected_segments=None):
+                   selected_segments=None, chat_context=None):
     """Enrich one chapter model.json in place and return a short result record.
 
     *sources* is the author's declared subject world (gist.md + storyline.md) and
@@ -1139,6 +1143,7 @@ def enrich_chapter(model_file, book, models, show_prompt=False, seed=None, lens_
         prompt, chapter_seed, temperature, model_name,
         segment_count=expected_segments,
         word_target=chapter.get("word_target"),
+        chat_context=chat_context,
     )
     patch = trim_patch(patch, chapter, form=form)
     patch, dropped = enforce_novelty(patch, chapter, pool)

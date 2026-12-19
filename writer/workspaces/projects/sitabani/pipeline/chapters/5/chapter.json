@@ -92,7 +92,7 @@
     }
   ],
   "level": "chapter",
-  "state": "scaffolded",
+  "state": "written",
   "creative_enrichment": {
     "angles": [
       "Focusing on the thermal variance: detailing how the specific temperature difference between the dark stone and the morning mist affects the perception of light transmission.",
@@ -127,5 +127,10 @@
       "How the density of the shadows at dawn creates temporary pockets where sound seems muffled and non-existent."
     ],
     "variety_note": "Unlike neighboring chapters which focus on specific floral elements or sharp contrasts, this chapter emphasizes temporal physics—the slow, undeniable passage from night to day through light and moisture dynamics."
+  },
+  "draft": {
+    "sha256": "53b22bedbb6349392b7a11bf3b1f76a8728fbefee06a243c48ab04814473773b",
+    "written_at": "2026-12-19T19:07:45.251335+00:00",
+    "origin": "write"
   }
 }

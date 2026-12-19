@@ -37,13 +37,11 @@ import re
 import secrets
 import sys
 import tempfile
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 from promptkit import PromptSet, framework_layout_dir, render
+from chatmodel import anychat
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
@@ -53,7 +51,6 @@ EXPAND_SCHEMA = (
 EXPAND_PROMPTS = PromptSet(framework_layout_dir(REPO_ROOT), "expand")
 
 MODEL = "gemma4:latest"
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 TIMEOUT = 900
 CONTEXT_WINDOW = 64000
 MAX_RETRIES = 3
@@ -91,40 +88,27 @@ def write_json(path, value):
             tmp.unlink()
 
 
-def run_ollama(prompt, system, temperature=0.5):
-    """POST a prompt to the local Ollama instance and return the response text."""
-    payload = {
-        "model": MODEL,
-        "system": system,
-        "prompt": prompt,
-        "stream": False,
-        "think": False,
-        "format": "json",
-        "options": {
-            "num_ctx": CONTEXT_WINDOW,
-            "temperature": temperature,
-            "top_p": 0.9,
-            "seed": secrets.randbelow(2**31),
-        },
-    }
-    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    last = None
-    for attempt in range(1, MAX_RETRIES + 1):
-        req = urllib.request.Request(
-            OLLAMA_URL, data=encoded, headers={"Content-Type": "application/json"}
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            if body.get("error"):
-                raise ValueError(body["error"])
-            return body.get("response", "")
-        except (urllib.error.URLError, TimeoutError, ValueError) as e:
-            last = e
-            vlog(f"[ollama] attempt {attempt}/{MAX_RETRIES} failed: {e}")
-            if attempt < MAX_RETRIES:
-                time.sleep(5 * attempt)
-    raise RuntimeError(f"Ollama request failed after {MAX_RETRIES} attempts: {last}")
+def run_ollama(prompt, system, temperature=0.5, chat_context=None):
+    """Send one completion request through the shared transport.
+
+    The caller keeps the sampling policy (temperature, JSON mode, random seed);
+    HTTP, retries and error mapping live in ``chatmodel.anychat``.
+    """
+    options = anychat.Options(
+        model=MODEL,
+        temperature=temperature,
+        top_p=0.9,
+        num_ctx=CONTEXT_WINDOW,
+        seed=secrets.randbelow(2**31),
+        json_format=True,
+        timeout=TIMEOUT,
+        retries=MAX_RETRIES - 1,
+        retry_delay=5.0,
+    )
+    vlog(f"[ollama] model={MODEL} temperature={temperature} prompt={len(prompt)} chars")
+    if chat_context is not None:
+        return chat_context.generate(prompt, system=system, options=options)
+    return anychat.generate(prompt, system=system, options=options)
 
 
 def _extract_json(raw):
@@ -273,13 +257,14 @@ def lookup_references(topics):
 # Core expansion
 # ---------------------------------------------------------------------------
 
-def expand_chapter(gist, chapter, quality_names, verbs):
+def expand_chapter(gist, chapter, quality_names, verbs, chat_context=None):
     """Run the requested dimensions on one chapter and return a merged dict."""
     result = dict(chapter)
 
     if "summary" in verbs:
         try:
-            data = _extract_json(run_ollama(summary_prompt(gist, chapter), SYSTEM))
+            data = _extract_json(run_ollama(summary_prompt(gist, chapter), SYSTEM,
+                                           chat_context=chat_context))
             if isinstance(data, dict) and data.get("chapter_summary"):
                 result["chapter_summary"] = data["chapter_summary"]
                 print(f"  [summary] {chapter.get('chapter_title')} — expanded")
@@ -289,7 +274,8 @@ def expand_chapter(gist, chapter, quality_names, verbs):
     if "character" in verbs:
         roster = [c.get("name", "") for c in chapter.get("characters", [])]
         try:
-            data = _extract_json(run_ollama(character_prompt(gist, chapter, roster), SYSTEM))
+            data = _extract_json(run_ollama(character_prompt(gist, chapter, roster), SYSTEM,
+                                           chat_context=chat_context))
             new = data.get("characters") if isinstance(data, dict) else None
             if isinstance(new, list) and new:
                 existing = list(chapter.get("characters", []))
@@ -324,6 +310,7 @@ def expand_chapter(gist, chapter, quality_names, verbs):
                     qualities_prompt(gist, chapter, quality_names,
                                      chapter.get("characters", [])),
                     SYSTEM,
+                    chat_context=chat_context,
                 )
             )
             if isinstance(data, dict) and data:
@@ -335,7 +322,7 @@ def expand_chapter(gist, chapter, quality_names, verbs):
     return result
 
 
-def main(argv=None):
+def main(argv=None, orchestrator_chat_context=None):
     global VERBOSE, MODEL
     parser = argparse.ArgumentParser(
         prog="expand.py workshop",
@@ -380,6 +367,17 @@ def main(argv=None):
         print(f"Error: no chapters matched scope '{args.scope}'", file=sys.stderr)
         return 1
 
+    # Standalone use builds its own context; book.py passes one instead.
+    context = None
+    if orchestrator_chat_context is None:
+        try:
+            context = anychat.ChatContext.from_env(model=MODEL)
+        except anychat.ChatConfigError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+    else:
+        context = orchestrator_chat_context
+
     print(f"Expanding '{args.bookname}' — verb {verb}, {len(selected)} chapter(s)")
     before = json.dumps(plan, ensure_ascii=False, sort_keys=True)
     for ch in selected:
@@ -388,7 +386,8 @@ def main(argv=None):
         name = ch.get("name")
         for i, entry in enumerate(chapters):
             if entry.get("chapter_index") == idx and entry.get("name") == name:
-                chapters[i] = expand_chapter(gist, ch, quality_names, verbs)
+                chapters[i] = expand_chapter(gist, ch, quality_names, verbs,
+                                             chat_context=context)
                 break
 
     plan["chapters"] = chapters

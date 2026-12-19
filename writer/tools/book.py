@@ -98,8 +98,6 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -107,6 +105,7 @@ from promptkit import PromptSet, framework_layout_dir, render
 from pipeline_readme import write_for_pipeline
 from quality import (audit_timestamp, read_json, stamp_markdown_file,
                      stamp_json, write_json)
+from chatmodel import anychat
 
 # Reconfigure stdio for UTF-8 so status arrows (e.g. U+2192) never crash on a
 # Windows console whose default codec (cp1252/charmap) cannot encode them.
@@ -175,18 +174,42 @@ def _template_filter_chain() -> list[str]:
     return []
 
 # ---------------------------------------------------------------------------
-# Ollama configuration
+# LLM configuration and routing
+#
+# book.py is the orchestrator: it builds exactly one ChatContext per command,
+# resets it at command start, and passes it to every engine module. The engines
+# never build a URL, read provider env vars, or run a retry loop themselves --
+# all of that lives in tools/chatmodel/anychat.py.
 # ---------------------------------------------------------------------------
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-OLLAMA_MODEL = "gemma4:latest"
-OLLAMA_TIMEOUT = 900       # seconds — large books need time
-OLLAMA_BATCH_SIZE = 10     # chapters per Ollama call when count > 10
+OLLAMA_BATCH_SIZE = 10     # chapters per model call when count > 10
 OLLAMA_TEMPERATURE = 0.2   # low temperature → consistent, structured output
 OLLAMA_TOP_P = 0.9
 OLLAMA_MAX_RETRIES = 3     # retries per chapter batch and completeness pass
 SUMMARY_MIN_WORDS = 150    # minimum chapter_summary length in words (target 150–200)
 GIST_MIN_WORDS = 400       # minimum gist.md seed length in words (canonical gist + expansion)
+
+# The active command's LLM context. ``None`` until the command resolves a book.
+_CHAT: "anychat.ChatContext | None" = None
+
+
+def chat_context(bookname: str) -> "anychat.ChatContext":
+    """Return this command's LLM context, building it on first use.
+
+    Provider/model resolve from ``book.json`` first, then the environment, so a
+    book that declares no model still gets a usable one. A provider other than
+    ``ollama`` raises here instead of failing later with a confusing HTTP error.
+    """
+    global _CHAT
+    if _CHAT is None:
+        _CHAT = anychat.ChatContext.for_book(bookname)
+    return _CHAT
+
+
+def reset_chat_context() -> None:
+    """Drop the command's LLM context (called at the start of every command)."""
+    global _CHAT
+    _CHAT = None
 
 # ---------------------------------------------------------------------------
 # Filter chains — canonical defaults per form
@@ -356,7 +379,7 @@ def _expand_gist_seed(seed: str) -> tuple[str, str, str] | None:
     last_error: Exception | None = None
     for attempt in range(1, OLLAMA_MAX_RETRIES + 1):
         try:
-            raw = _ollama_post(_ollama_payload(prompt, system=IDEA_SYSTEM_PROMPT))
+            raw = _generate(prompt, system=IDEA_SYSTEM_PROMPT, bookname=bookname)
             data = extract_json(raw, expect_list=False)
             if not isinstance(data, dict):
                 raise ValueError("gist seed response must be a JSON object.")
@@ -712,7 +735,7 @@ def generate_epic(
                 "\n\nRESEARCH MATERIALS (ground the storyline in these; "
                 "never contradict them):\n" + materials + "\n"
             )
-        body = _ollama_post(_ollama_payload(prompt, system=EPIC_SYSTEM_PROMPT))
+        body = _generate(prompt, system=EPIC_SYSTEM_PROMPT, bookname=bookname)
         body = body.strip()
         if not body:
             raise ValueError("Ollama returned an empty epic.")
@@ -933,59 +956,29 @@ def _validate_chapter_segments(chapter: dict[str, object], index: int) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Ollama communication
-# ---------------------------------------------------------------------------
-
-def _ollama_post(payload: dict[str, object]) -> str:
-    """Send a POST request to the local Ollama endpoint and return the response text.
-
-    Raises RuntimeError on network errors, timeouts, or non-JSON API responses.
-    """
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    request = urllib.request.Request(
-        OLLAMA_URL,
-        data=data,
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=OLLAMA_TIMEOUT) as resp:
-            body = resp.read().decode("utf-8")
-    except urllib.error.URLError as exc:
-        raise RuntimeError(
-            f"Cannot reach Ollama at {OLLAMA_URL}. Is it running?\n  Detail: {exc}"
-        ) from exc
-    except TimeoutError as exc:
-        raise RuntimeError(
-            f"Ollama request timed out after {OLLAMA_TIMEOUT}s. "
-            "Try reducing the chapter count or increasing OLLAMA_TIMEOUT."
-        ) from exc
-
-    try:
-        response_obj = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError("Ollama returned a non-JSON API response.") from exc
-
-    return response_obj.get("response", "")
-
-
-def _ollama_payload(prompt: str, system: str = LAYOUT_SYSTEM_PROMPT) -> dict[str, object]:
-    """Build a standard Ollama generate payload dict."""
-    return {
-        "model": OLLAMA_MODEL,
-        "prompt": prompt,
-        "system": system,
-        "stream": False,
-        "think": False,
-        "options": {
-            "temperature": OLLAMA_TEMPERATURE,
-            "top_p": OLLAMA_TOP_P,
-        },
-    }
-
-
-# ---------------------------------------------------------------------------
 # Layout generation
 # ---------------------------------------------------------------------------
+
+def _generate(prompt: str, *, system: str = LAYOUT_SYSTEM_PROMPT,
+              bookname: str = "") -> str:
+    """Send one layout/gist prompt through the command's LLM context.
+
+    Routing and transport live in ``chatmodel.anychat``; this helper only pins
+    the layout call's sampling policy, which is cooler and narrower than the
+    writer's.
+    """
+    context = chat_context(bookname) if bookname else _CHAT
+    options = anychat.Options(
+        model=context.model if context is not None else anychat.resolve_default_model(),
+        temperature=OLLAMA_TEMPERATURE,
+        top_p=OLLAMA_TOP_P,
+        timeout=context.defaults.timeout if context is not None else anychat.resolve_timeout(),
+        retries=0,
+    )
+    if context is not None:
+        return context.generate(prompt, system=system, options=options)
+    return anychat.generate(prompt, system=system, options=options)
+
 
 def _summary_word_target(summary: object) -> int:
     """Count whitespace-separated words in a chapter_summary value."""
@@ -1036,7 +1029,7 @@ def _generate_chapter_batch(
     last_error: Exception | None = None
     for attempt in range(1, OLLAMA_MAX_RETRIES + 1):
         try:
-            generated = _ollama_post(_ollama_payload(prompt))
+            generated = _generate(prompt, bookname=bookname)
             chapters = extract_json(generated, expect_list=True)
             chapters = [
                 ch for ch in chapters
@@ -1156,7 +1149,7 @@ def _generate_chapter_one(
     last_error: Exception | None = None
     for attempt in range(1, OLLAMA_MAX_RETRIES + 1):
         try:
-            generated = _ollama_post(_ollama_payload(prompt))
+            generated = _generate(prompt, bookname=bookname)
             data = extract_json(generated)
             if isinstance(data, list):
                 data = data[0] if data else {}
@@ -1274,7 +1267,7 @@ def _generate_layout_single(
     last_error: Exception | None = None
     for attempt in range(1, OLLAMA_MAX_RETRIES + 1):
         try:
-            generated = _ollama_post(_ollama_payload(prompt))
+            generated = _generate(prompt, bookname=bookname)
             layout = extract_json(generated)
             if form == "poetry" and isinstance(layout, dict):
                 word_target = layout.get("word_target")
@@ -1356,7 +1349,9 @@ def generate_layout(
             except (json.JSONDecodeError, OSError):
                 chapter_count = None
 
-    print(f"Generating layout via Ollama ({OLLAMA_MODEL}) — form: {form}, {chapter_count} chapters (one per request)")
+    print(f"Generating layout via {chat_context(bookname).provider} "
+          f"({chat_context(bookname).model}) — form: {form}, {chapter_count} "
+          "chapters (one per request)")
 
     schema = _min_chapter_schema()
     chapters_by_index: dict[int, dict[str, object]] = {}
@@ -1428,7 +1423,8 @@ def generate_layout(
     )
     print(
         f"Layout written → {out_file}\n"
-        f"  model: {OLLAMA_MODEL} | chapters: {layout['chapter_count']} | form: {layout['form']}"
+        f"  model: {_CHAT.model if _CHAT else anychat.resolve_default_model()} | "
+        f"chapters: {layout['chapter_count']} | form: {layout['form']}"
     )
 
 
@@ -1485,7 +1481,7 @@ def rewrite_gist_idea(bookname: str) -> None:
     prompt = render(_GIST_IDEA_PROMPT, seed=seed)
 
     try:
-        raw = _ollama_post(_ollama_payload(prompt, system=IDEA_SYSTEM_PROMPT))
+        raw = _generate(prompt, system=IDEA_SYSTEM_PROMPT, bookname=bookname)
         data = extract_json(raw, expect_list=False)
         if not isinstance(data, dict):
             raise ValueError("Idea response must be a JSON object.")
@@ -2108,7 +2104,8 @@ def enrich_workflow(bookname: str, target: str) -> None:
     )
 
     # Ensure the pipeline style.md exists and is grounded in the current book.
-    enrich.regenerate_style_md(bookname, book, model_name=model_name)
+    enrich.regenerate_style_md(bookname, book, model_name=model_name,
+                               chat_context=chat_context(bookname))
 
     # Pre-load all chapter models to give the enrich engine cross-chapter context
     all_models: dict[int, object] = {}
@@ -2124,7 +2121,8 @@ def enrich_workflow(bookname: str, target: str) -> None:
         try:
             enrich.enrich_chapter(_chapter_model_file(chapters_root / str(num)), book, all_models,
                                   model_name=model_name, sources=sources, voice=override,
-                                  selected_segments=segment_map.get(num))
+                                  selected_segments=segment_map.get(num),
+                                  chat_context=chat_context(bookname))
         except Exception as exc:  # noqa: BLE001
             print(f"  [{num}] FAILED: {exc}", file=sys.stderr)
             failures += 1
@@ -2181,6 +2179,7 @@ def write_workflow(bookname: str, target: str, style: str | None = None) -> None
                 _chapter_model_file(chapters_root / str(num)),
                 style=style,
                 segments=segment_map.get(num),
+                chat_context=chat_context(bookname),
             )
             print(f"[{position}/{total}] Chapter {num} done.", flush=True)
         except Exception as exc:  # noqa: BLE001
@@ -2607,7 +2606,8 @@ def review_workflow(bookname: str, target: str, language: str | None = None) -> 
         return
     book = review.load_book_model(bookname)
     review.regenerate_style_md(bookname, book)
-    review.run_review(bookname, target, language=language)
+    review.run_review(bookname, target, language=language,
+                      chat_context=chat_context(bookname))
 
 
 def humanize_workflow(bookname: str, target: str) -> None:
@@ -2947,9 +2947,10 @@ def main() -> int:
     args = parser.parse_args(normalize_legacy_order(sys.argv[1:]))
 
     # Every command is a new session: discard any writer conversation history and
-    # cached prompts left behind by an earlier command in this process. On a cold
-    # process there is nothing to clear and no engine is loaded.
+    # cached prompts left behind by an earlier command in this process, and drop
+    # the LLM context so provider/model resolve afresh from book.json + .env.
     reset_writer_session()
+    reset_chat_context()
 
     if not args.verb:
         parser.error(

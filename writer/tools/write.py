@@ -31,13 +31,12 @@ import tempfile
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from quality import (register_draft, read_json, digest, read_chapter_model,
                      chapter_model_file, write_chapter_model, write_json)
 import notify
 from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, parse_target_spec
+from chatmodel import anychat
 
 BASE_DIR = Path(__file__).resolve().parent
 # Repo root is one level above tools/
@@ -146,11 +145,6 @@ WORD_TARGET_GUIDANCE_EN = (
     "pad or trim solely to hit the exact number once the count is in range."
 )
 
-# Use 127.0.0.1 (IPv4) explicitly. On this machine "localhost" resolves to
-# ::1 (IPv6) first, which hits a *different* Ollama server (native Windows)
-# that does NOT have the `writer-gemma` model. The WSL Ollama instance that
-# does host `writer-gemma` is bound to 127.0.0.1 only.
-OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"
 TIMEOUT = 900  # seconds; long chapters can take a while
 
 
@@ -766,10 +760,12 @@ class WriteSession:
     freshly built system prompt and an empty history.
     """
 
-    def __init__(self, system_prompt: str, model: str = MODEL, rolling: int = 2):
+    def __init__(self, system_prompt: str, model: str = MODEL, rolling: int = 2,
+                 chat_context: "anychat.ChatContext | None" = None):
         self.system_prompt = system_prompt
         self.model = model
         self.rolling = max(0, rolling)
+        self.chat_context = chat_context
         self.messages: list[dict[str, str]] = []
         if system_prompt:
             self.messages.append({"role": "system", "content": system_prompt})
@@ -780,7 +776,7 @@ class WriteSession:
     def chat(self, user_prompt: str) -> str:
         """Send one user turn and return the assistant's reply."""
         self.messages.append({"role": "user", "content": user_prompt})
-        reply = _chat_once(self.model, self.messages)
+        reply = _chat_once(self.model, self.messages, chat_context=self.chat_context)
         self.messages.append({"role": "assistant", "content": reply})
         self._trim()
         return reply
@@ -796,58 +792,38 @@ class WriteSession:
         self.messages = self.messages[:head] + body
 
 
-def _chat_once(model: str, messages: list[dict[str, str]]) -> str:
-    """POST one /api/chat request and return the assistant text (with retries)."""
-    payload = {
-        "model": model,
-        "messages": messages,
-        "stream": False,
-        "think": False,
-        "keep_alive": "30m",
-        "options": {
-            "num_ctx": CONTEXT_WINDOW,
-            "temperature": TEMPERATURE,
-            "top_p": TOP_P,
-        },
-    }
-    vlog(f"[ollama] POST {OLLAMA_CHAT_URL} model='{model}' think=False stream=False "
-         f"keep_alive=30m num_ctx={CONTEXT_WINDOW} temperature={TEMPERATURE} top_p={TOP_P}")
-    encoded = json.dumps(payload).encode("utf-8")
+def _chat_once(model: str, messages: list[dict[str, str]],
+               *, chat_context: "anychat.ChatContext | None" = None) -> str:
+    """Send one /api/chat request through the shared transport and return the text.
 
-    last_error = None
-    for attempt in range(1, MAX_RETRIES + 1):
-        req = urllib.request.Request(
-            OLLAMA_CHAT_URL,
-            data=encoded,
-            headers={"Content-Type": "application/json"},
-        )
-        t0 = time.time()
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                body = resp.read().decode("utf-8")
-        except (urllib.error.URLError, TimeoutError) as e:
-            last_error = e
-            vlog(f"[ollama] attempt {attempt}/{MAX_RETRIES} failed: {e}")
-            if attempt < MAX_RETRIES:
-                delay = RETRY_DELAY * attempt
-                vlog(f"[ollama] retrying in {delay:.1f}s ...")
-                time.sleep(delay)
-                continue
-            raise RuntimeError(f"Ollama request failed after {MAX_RETRIES} attempts: {e}") from e
-
-        elapsed = time.time() - t0
-        vlog(f"[ollama] Completed in {elapsed:.2f}s (attempt {attempt})")
-        data = json.loads(body)
-        content = (data.get("message") or {}).get("content", "")
-        if not content:
-            # Fall back to the /api/generate-style "response" field just in case.
-            content = data.get("response", "")
-        cleaned = strip_ansi(content)
-        if cleaned != content:
-            vlog(f"[ollama] Removed {len(content) - len(cleaned)} ANSI escape chars")
-        return cleaned.strip()
-
-    raise RuntimeError(f"Ollama request failed: {last_error}")
+    The writer keeps only *session* policy (system prompt, rolling window); HTTP,
+    retries and error mapping live in ``chatmodel.anychat``.
+    """
+    options = anychat.Options(
+        model=model,
+        temperature=TEMPERATURE,
+        top_p=TOP_P,
+        num_ctx=CONTEXT_WINDOW,
+        keep_alive="30m",
+        timeout=TIMEOUT,
+        retries=MAX_RETRIES - 1,
+        retry_delay=RETRY_DELAY,
+    )
+    vlog(f"[ollama] chat model='{model}' keep_alive=30m num_ctx={CONTEXT_WINDOW} "
+         f"temperature={TEMPERATURE} top_p={TOP_P} retries={MAX_RETRIES - 1}")
+    started = time.time()
+    try:
+        if chat_context is not None:
+            reply = chat_context.chat(messages, options=options)
+        else:
+            reply = anychat.chat(messages, options=options)
+    except anychat.ChatModelError as exc:
+        raise RuntimeError(f"Ollama request failed: {exc}") from exc
+    vlog(f"[ollama] Completed in {time.time() - started:.2f}s")
+    cleaned = strip_ansi(reply)
+    if cleaned != reply:
+        vlog(f"[ollama] Removed {len(reply) - len(cleaned)} ANSI escape chars")
+    return cleaned.strip()
 
 
 def reset_write_session() -> None:
@@ -879,7 +855,8 @@ def reset_writer_state() -> None:
 
 
 def run_ollama(prompt: str, language: str = "bn", model: str = MODEL, override: str = "",
-               gist: str = "", storyline: str = "", style: str = "") -> str:
+               gist: str = "", storyline: str = "", style: str = "",
+               chat_context: "anychat.ChatContext | None" = None) -> str:
     """Send one user turn within the book's shared write session.
 
     Builds the book-stable system prompt, reuses the active session when its
@@ -887,10 +864,12 @@ def run_ollama(prompt: str, language: str = "bn", model: str = MODEL, override: 
     prompt sent once). Returns the generated text.
     """
     global _ACTIVE_SESSION
+    if chat_context is not None:
+        model = chat_context.model
     sys_prompt = build_system_prompt(language, override, gist, storyline, style)
     if _ACTIVE_SESSION is None or _ACTIVE_SESSION.model != model \
             or _ACTIVE_SESSION.system_prompt != sys_prompt:
-        _ACTIVE_SESSION = WriteSession(sys_prompt, model)
+        _ACTIVE_SESSION = WriteSession(sys_prompt, model, chat_context=chat_context)
     return _ACTIVE_SESSION.chat(prompt)
 
 
@@ -1160,7 +1139,8 @@ def _write_poetry_segment(chapter_dir: Path, index: int, text: str) -> Path:
 
 
 def write_chapter(model_file: Path, segment: int | None = None, style: str | None = None,
-                  segments: set[int] | None = None) -> None:
+                  segments: set[int] | None = None,
+                  chat_context: "anychat.ChatContext | None" = None) -> None:
     number = int(model_file.parent.name)
     info(f"\n=== Chapter {number} ===")
     chapter_dir = model_file.parent
@@ -1250,14 +1230,16 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
                               label=f"poem {idx}/{total}", override=override,
                               gist=gist, storyline=storyline, style=poetry)
             info(f"[{number}] Generating poem {idx}/{total} ({seg_title}) ...")
-            seg_out = run_ollama(prompt, language, model, override, gist, storyline, poetry)
+            seg_out = run_ollama(prompt, language, model, override, gist, storyline,
+                                 poetry, chat_context=chat_context)
             raise_on_gist_conflict(seg_out, number, idx)
             if not seg_out.strip():
                 raise ValueError(f"Poem {idx}/{total} returned empty output")
             seg_out = _strip_duplicate_markdown_preamble(seg_out)
             # Grow the poem to its own target when it comes back short.
             seg_out = _ensure_length(number, seg_out, int(seg_target), language, model,
-                                     override, gist, storyline, poetry, bookseed)
+                                     override, gist, storyline, poetry, bookseed,
+                                     chat_context=chat_context)
             seg_out = _strip_duplicate_markdown_preamble(seg_out)
             _write_poetry_segment(chapter_dir, idx, seg_out.strip())
             vlog(f"[{number}] poem {idx}/{total}: {len(seg_out)} chars")
@@ -1294,7 +1276,8 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
             _show_request(number, model, language, prompt, label=f"segment {idx}/{total}",
                           override=override, gist=gist, storyline=storyline, style=poetry)
         info(f"[{number}] Generating segment {idx}/{total} ...")
-        seg_out = run_ollama(prompt, language, model, override, gist, storyline, poetry)
+        seg_out = run_ollama(prompt, language, model, override, gist, storyline,
+                             poetry, chat_context=chat_context)
         raise_on_gist_conflict(seg_out, number, idx)
         if not seg_out.strip():
             raise ValueError(f"Segment {idx}/{total} returned empty output")
@@ -1509,7 +1492,8 @@ def _word_target_bounds(target: int | float) -> tuple[int, int]:
 def _ensure_length(number: int, output: str, word_target: int, language: str,
                    model: str, override: str, gist: str = "",
                    storyline: str = "", style: str = "",
-                   bookseed: str = "") -> str:
+                   bookseed: str = "",
+                   chat_context: "anychat.ChatContext | None" = None) -> str:
     """Extend a short poetry draft until its body is close to word_target.
 
     When the generated body falls below 80% of its target, ask the model to
@@ -1550,7 +1534,7 @@ def _ensure_length(number: int, output: str, word_target: int, language: str,
         extend_prompt = _append_bookseed(extend_prompt, bookseed)
         info(f"[{number}] Extending body (attempt {attempts}) ...")
         extended = run_ollama(extend_prompt, language, model, override,
-                              gist, storyline, style)
+                              gist, storyline, style, chat_context=chat_context)
         if not extended.strip():
             break
         text = extended.strip()

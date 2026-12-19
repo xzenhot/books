@@ -111,10 +111,9 @@ def test_reset_writer_state_clears_history_and_cached_prompts(monkeypatch):
 def test_run_ollama_starts_fresh_after_a_reset(monkeypatch):
     prompts: list[list[str]] = []
 
-    def fake_chat_once(model, messages):
+    def fake_chat_once(model, messages, **kwargs):
         prompts.append([m["role"] for m in messages])
         return "draft"
-
     monkeypatch.setattr(write, "SYSTEM_PROMPT_EN", "base")
     monkeypatch.setattr(write, "load_subjects", lambda: "")
     monkeypatch.setattr(write, "_chat_once", fake_chat_once)

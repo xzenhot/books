@@ -26,8 +26,6 @@ import os
 import re
 import sys
 import tempfile
-import urllib.error
-import urllib.request
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,7 +41,9 @@ REPO_ROOT = BASE_DIR.parent
 PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
 FILTERS_DIR = REPO_ROOT / ".framework" / "editor" / "poetry"
 
-OLLAMA_CHAT_URL = "http://127.0.0.1:11434/api/chat"
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+from chatmodel import anychat  # noqa: E402
 
 def _pipeline(bookname):
     if PIPELINE_ROOT.name.lower() == "projects":
@@ -691,13 +691,14 @@ def find_foreign_fragments(text: str) -> list[str]:
     return fragments
 
 
-def _ollama_translate(fragments: list[str], language: str, model: str) -> dict[str, str]:
-    """Ask Ollama to rewrite a batch of foreign fragments into *language*.
+def _ollama_translate(fragments: list[str], language: str, model: str,
+                      chat_context: "anychat.ChatContext | None" = None) -> dict[str, str]:
+    """Ask the model to rewrite a batch of foreign fragments into *language*.
 
     Handles both Latin word runs and mixed-script tokens (a Bengali word with a
     stray Devanagari/Tamil/Sinhala/CJK/etc. letter). Returns a mapping
-    ``{original: cleaned}``. If Ollama is unavailable or returns nothing usable,
-    returns an empty mapping (caller keeps originals).
+    ``{original: cleaned}``. If the model is unavailable or returns nothing
+    usable, returns an empty mapping (caller keeps originals).
     """
     if not fragments:
         return {}
@@ -716,30 +717,19 @@ def _ollama_translate(fragments: list[str], language: str, model: str) -> dict[s
         f"Rewrite each fragment below into clean {language} (no foreign-script "
         f"letters). Output only a JSON object mapping original -> cleaned form.\n\n{listing}"
     )
-    payload = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": prompt},
-        ],
-        "stream": False,
-        "think": False,
-        "format": "json",
-        "options": {"temperature": 0.3},
-    }
-    req = urllib.request.Request(
-        OLLAMA_CHAT_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    options = anychat.Options(model=model, temperature=0.3, json_format=True,
+                             timeout=TIMEOUT, retries=0)
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError):
+        if chat_context is not None:
+            content = chat_context.chat(messages, options=options)
+        else:
+            content = anychat.chat(messages, options=options)
+    except anychat.ChatModelError:
         return {}
-    content = (data.get("message") or {}).get("content", "")
-    if not content:
-        content = data.get("response", "")
     try:
         parsed = json.loads(content)
     except (json.JSONDecodeError, TypeError):
@@ -765,7 +755,8 @@ def _strip_foreign_letters(token: str) -> str:
     return kept.strip(" \t\n\r-–—,;:.!?()[]{}'\"")
 
 
-def _repair_text(text: str, language: str, model: str) -> tuple[str, int]:
+def _repair_text(text: str, language: str, model: str,
+                 chat_context: "anychat.ChatContext | None" = None) -> tuple[str, int]:
     """Repair foreign-script fragments in *text* into *language*.
 
     Primary fix is an Ollama rewrite of each foreign fragment; any fragment it
@@ -780,7 +771,7 @@ def _repair_text(text: str, language: str, model: str) -> tuple[str, int]:
         fragments = find_foreign_fragments(new_text)
         if not fragments:
             break
-        mapping = _ollama_translate(fragments, language, model)
+        mapping = _ollama_translate(fragments, language, model, chat_context)
         for original in fragments:
             cleaned = mapping.get(original)
             # Never trust an Ollama "cleaned" form that still carries a foreign
@@ -843,7 +834,8 @@ def _write_editor_segment(chapter_dir: Path, index: int, text: str) -> Path:
     return editor_file
 
 
-def normalize_language(chapter_md_path: Path, language: str, model: str) -> int:
+def normalize_language(chapter_md_path: Path, language: str, model: str,
+                       chat_context: "anychat.ChatContext | None" = None) -> int:
     """Rewrite foreign-language fragments in a chapter into *language*.
 
     Reads the chapter, finds foreign fragments (Latin words and mixed-script
@@ -852,7 +844,7 @@ def normalize_language(chapter_md_path: Path, language: str, model: str) -> int:
     number of fragments replaced. Returns 0 when there is nothing to do.
     """
     text = chapter_md_path.read_text(encoding="utf-8-sig")
-    new_text, replaced = _repair_text(text, language, model)
+    new_text, replaced = _repair_text(text, language, model, chat_context)
     if not replaced or new_text == text:
         return 0
 
@@ -937,7 +929,8 @@ def audit_chapter_for_review(
     return review_result, True
 
 
-def run_review(bookname: str, target: str, language: str | None = None) -> None:
+def run_review(bookname: str, target: str, language: str | None = None,
+               chat_context: "anychat.ChatContext | None" = None) -> None:
     """Execute the quality review for the given chapter scope.
 
     Before the audit, each scoped segment poem is *cleaned*: a trailing
@@ -958,7 +951,10 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
     # Load book model
     book = load_book_model(bookname)
     form = book.get("form", "poetry")
-    ollama_model = (book.get("model") or "").strip() or "gemma4:latest"
+    if chat_context is not None:
+        ollama_model = chat_context.model
+    else:
+        ollama_model = (book.get("model") or "").strip() or "gemma4:latest"
     # Target language + the Unicode script its text must use. The book plan is
     # the authority; an explicit argument may narrow this run.
     language, language_script = resolve_target_language(bookname, language)
@@ -1080,7 +1076,7 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
                         seg_cleaned += 1
                     # 2. Normalization: rewrite any remaining foreign fragments
                     #    (e.g. Latin words when the target script is Latin-less).
-                    seg_text, n = _repair_text(seg_text, language, ollama_model)
+                    seg_text, n = _repair_text(seg_text, language, ollama_model, chat_context)
                     if n:
                         seg_replaced += n
                     # Promote the reviewed poem into editor/ and latest/.
@@ -1118,7 +1114,7 @@ def run_review(bookname: str, target: str, language: str | None = None) -> None:
                     print(f"  [{name}] stripped non-{language} script content ({len(removed_frags)} fragment(s))")
                 if cleaned_text != original_text:
                     chapter_md_path.write_text(cleaned_text, encoding="utf-8")
-                replaced = normalize_language(chapter_md_path, language, ollama_model)
+                replaced = normalize_language(chapter_md_path, language, ollama_model, chat_context)
                 if replaced:
                     print(f"  [{name}] normalized {replaced} foreign fragment(s) → {language}")
         except OSError as exc:
