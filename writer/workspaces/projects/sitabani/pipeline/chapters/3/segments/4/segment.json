@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "পেঁচানো বীজের ভ্রমণ",
-  "segment_summary": "মারোর ফুল ঝরে গেলে সর্পিল প্যাঁচানো বীজফল থাকে; সেই পেঁচানো ফল নিজের আকৃতি ব্যাখ্যা না করেই ঘুরে থাকে। প্রতিটি প্যাঁচ যেন সময়ের একটি বাঁক, যা অতীত থেকে ভবিষ্যতে যায় না, কেবল নিজের ভেতরে ঘোরে। পথিক দেখে, এই পেঁচনই রূপ—কোনো অলংকরণ নয়, বীজ ধারণের একটি নির্ভুল উপায়। ফল ঝুলে থাকে, বাতাসে দোলে, তার ভেতর বীজ ঘুমায়; কেউ তার অর্থ খোঁজে না, তবু তা নিজের কাজে নিমগ্ন। পথিক এই প্যাঁচানো ফলকে কোনো প্রতীক বানায় না; সে কেবল দেখে কীভাবে প্রকৃতি সরল রেখার বদলে ঘূর্ণির ভাষায় বংশধর রাখে। এই ভ্রমণ কোনো গন্তব্যের দিকে নয়—তা জীবনেরই একটি ধীর, বৃত্তাকার পথ, যা মাটিতে নেমে আবার নতুন ফুলের জন্ম দেয়।",
+  "segment_summary": "মারোর ফলির ফুল ঝরলে তার জায়গায় পাকানো সর্পিল বীজফল দেখা দেয়। মোচড়ানো এই ফলের প্রতিটি ভাঁজ নিজস্ব বীজ ধরে রাখে, ব্যাখ্যাহীন এক জৈবিক নকশায়।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "করৌন্দার কাঁটার পাশে তারার মতো ফুল",
-  "life_cycle_variation": "সংগ্রাম — কাঁকুরে স্তর ভেদ করে যাওয়া মূলের দৃশ্যমান চাপ।",
+  "_subject_focus": "মারোর ফলির সর্পিল পাকানো শুকনো বীজফল ও গঠন",
+  "_poetry_strand": "ব্যুৎপত্তি ও শব্দনির্মাণ — ফলের আকৃতির মতো শব্দের গড়ন-সন্ধান, ভাষার শিকড় খোঁজা।",
+  "_poet_strand": "অন্বেষণ ও সাধনা — রূপের পেছনের কাঠামো বোঝার নীরব পর্যবেক্ষণ-সাধনা।",
+  "_life_cycle_cue": "সংগ্রাম — কাঁকুরে স্তর ভেদ করে যাওয়া মূলের দৃশ্যমান চাপ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treat the contrasting textures (spiny vs. velvet petals) not as visual opposition, but as tactile dissonance that shapes the perceived 'music' of the forest.",
-    "story_option": "A momentary shift where the path seems momentarily obscured by a thick plume of pollen from Amaltas drifting into the periphery, forcing the traveler to reorient based on scent alone.",
-    "subject_rotation": "Reframing the 'thorns' not as defense mechanisms, but as highly specialized conductors channeling environmental energy into reproductive structures.",
-    "sensory_detail": "The sharp, almost resinous scent released when one brushes against dry Korounda thorns.",
-    "research_question": "Can the visual structure of Jackaranda or Borlbush petals be broken down to understand how their perceived 'shape' influences pollinator attraction patterns?",
-    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+    "variety_note": "এই অধ্যায়টি পূর্ববর্তী chapters গুলোর বস্তুনিষ্ঠ বর্ণনা থেকে সরে এসে, কাঁটা ও সুগন্ধের মধ্য দিয়ে জৈব উপাদানগুলির সহাবস্থানের দার্শনিক স্থিতিস্থাপকতা তুলে ধরবে, কোনো নির্দিষ্ট রঙের তীব্রতাকে চূড়ান্ত করতে না চাইবে।"
   }
 }

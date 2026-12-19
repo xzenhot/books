@@ -5,19 +5,16 @@
   "segment_index": 7,
   "total_segments": 8,
   "segment_title": "রাতের উপস্থিতি",
-  "segment_summary": "রাত কোনো অনুপস্থিতি নয়; শব্দ আর ঠান্ডায় তার উপস্থিতি স্পষ্ট, যেমন দিনের উপস্থিতি আলোয়। অন্ধকার কেবল আলোর অভাব নয়—তা নিজের অধিকারে একটি পূর্ণ অবস্থা, যেখানে ঝরনা বাজে, পাথর ঠান্ডা হয়, শ্যাওলা ভেজে। পথিক দেখে, রাতের নিজস্ব জীবন আছে; পাখিরা ঘুমায়, কিন্তু জল জেগে থাকে, বাতাস চলে, পাতা নড়ে। সে বুঝে যায়, মানুষ প্রায়ই রাতকে শূন্য ভাবে, অথচ রাত পূর্ণ—শুধু তার পূর্ণতা আলোয় নয়, শব্দে ও নিস্তব্ধতায়। এই রাতের উপস্থিতি পথিককে অভয় দেয়, আর সে অন্ধকারকে শত্রু নয়, একটি ভিন্ন জগৎ হিসেবে গ্রহণ করে। রাত এখানে দিনের প্রতিপক্ষ নয়, বরং দিনেরই অন্য অর্ধেক। এই উপস্থিতিতে পথিক অন্ধকারকে শত্রু নয়, দিনেরই অপর অর্ধেক ভাবে।",
+  "segment_summary": "কোনো কৃত্রিম আলো ছাড়া রাতের পরিবেশ শূন্য নয়—পাতার আস্তরণে মিশে থাকা ঝরা ফুল, বাতাস ও জলধ্বনিতে তা পূর্ণ। অন্ধকার দিনের অনুপস্থিতি নয়, বরং স্বতন্ত্র এক প্রহর।",
   "name": "7",
   "word_target": 180,
-  "subject_focus": "প্রদীপ বা কৃত্রিম আলো ছাড়া রাতের পরিবেশ",
-  "life_cycle_variation": "মৃত্যু — পাতার আস্তরণে মিশে যাওয়া একটি ঝরা ফুল।",
+  "_subject_focus": "প্রদীপহীন রাতের পরিপূর্ণ জৈব পরিবেশ ও ঝরা ফুলের স্তর",
+  "_poetry_strand": "মৃত্যুচেতনা ও নৈসর্গিকতা — অন্ধকারকে ভয় বা শূন্যতা না ভেবে দিনের সমান মর্যাদা দেওয়া।",
+  "_poet_strand": "অনিদ্রা ও জাগরণ — রাতের দীর্ঘ প্রহরে ভয়হীন, নিস্পৃহ জাগ্রত উপস্থিতি।",
+  "_life_cycle_cue": "মৃত্যু — পাতার আস্তরণে মিশে যাওয়া একটি ঝরা ফুল।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The pilgrim’s physical reaction to the cold rock as a memory-anchor (anchoring the abstract philosophy in embodied sensation).",
-    "story_option": "A seed scene: The traveler stops by the mossy stone and intentionally presses their palm flat against it for three measured breaths before withdrawing, noticing how the residual chill maps itself onto their skin.",
-    "subject_rotation": "Shifting focus from *sound* to the resonant quality of silence created by water's constant erosion.",
-    "sensory_detail": "The specific metallic, damp scent rising from submerged mineral deposits near the flow point.",
-    "research_question": "What are common species of small, nocturnal invertebrates found near perpetually moist ruins in forest environments?",
-    "variety_note": "This chapter contrasts strongly with previous sections by minimizing light entirely, relying instead on the deep layering of sound and tactile coldness to build philosophical texture."
+    "variety_note": "এই অধ্যায়টি পূর্ববর্তী পর্বগুলির দৃশ্যমান সৌন্দর্যকে ত্যাগ করে সম্পূর্ণ অডিও-ট্যাক্টাইল অভিজ্ঞতার দিকে মনোযোগ দেয়; এখানে 'দেখা' গৌণ এবং 'শুনা/অনুভব করা' প্রধান চালিকাশক্তি। এটি সময়ের ধারণাকে স্থিতাবস্থায় নিয়ে যায়।"
   }
 }

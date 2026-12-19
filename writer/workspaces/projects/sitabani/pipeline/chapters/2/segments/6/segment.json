@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "জলের আয়নায় হলুদ",
-  "segment_summary": "অমলতাসের পীতবর্ণ মুকুল ঝরনার পাশে জলের নিঃশব্দ প্রতিচ্ছবিতে পড়ে; হলুদ রং ঢেউয়ে ঢেউয়ে ভেঙে আবার জোড়া লাগে। জল এই ছবি ধরে রাখে না, তবু মুহূর্তে মুহূর্তে তাকে নতুন করে এঁকে যায়। পথিক দেখে, কোনো নামের আড়ালে ফুল আটকে থাকে না; প্রতিফলন তার আসল রূপের চেয়ে বেশি দিন বাঁচে না, তবু তার সৌন্দর্য কম নয়। হলুদ আর জলের নীলাভ ছায়া একসঙ্গে মিশে এক অস্থির ছবি তৈরি করে, যা ক্যামেরায় বাঁধা যায় না। পথিক এই প্রতিফলনকে প্রমাণ বানায় না, সংগ্রহও করে না; সে শুধু দেখে কীভাবে ফুল আর জল একে অপরকে ছুঁয়ে, কোনো মালিকানা না রেখেই, পাশাপাশি বয়ে চলে। প্রতিফলনের এই ক্ষণস্থায়ী হলুদ পথিকের চোখে থেকে যায়, যদিও জল তা রাখে না।",
+  "segment_summary": "ঝরনার পাশের স্থির জলে অমলতাসের হলুদ ফুলের প্রতিচ্ছবি পড়ে ঢেউয়ে ভেঙে আবার জোড়া লাগে। পাপড়িতে জমা শিশিরবিন্দুর মতো এই প্রতিবিম্বকেও জল ধরে রাখে না।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "ঝরনার পাশে অমলতাসের রঙের প্রতিফলন",
-  "life_cycle_variation": "সোহাগ — অমলতাসের পাপড়িতে জমা শিশিরের ক্ষণস্থায়ী বিন্দু।",
+  "_subject_focus": "ঝরনাকুণ্ডে অমলতাসের ভেঙে-যাওয়া প্রতিবিম্ব ও শিশিরবিন্দু",
+  "_poetry_strand": "ছাপবাদ ও অনুপ্রাস — ক্ষণস্থায়ী আলোছায়ার ছাপবাদী চিত্র ও জল-শব্দের মৃদু অনুপ্রাস।",
+  "_poet_strand": "মাধুর্য ও লালিত্য — দৃশ্যের তরল কোমলতাকে অতিনাটকীয়তা ছাড়াই ধরে রাখা।",
+  "_life_cycle_cue": "সোহাগ — অমলতাসের পাপড়িতে জমা শিশিরের ক্ষণস্থায়ী বিন্দু।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing intensely on one single stem: observing how the internal structure of the flower resists gravity even when its pigment is purely visual.",
-    "story_option": "The traveler becomes obsessed with a single speck of pollen caught in a patch of damp earth, viewing it as both utterly insignificant and infinitely complex.",
-    "subject_rotation": "A shift from cataloging colors to mapping how light travels *through* the layers of overlapping petal structure.",
-    "sensory_detail": "The faint, slightly metallic aftertaste in the air following the passage of a heavily perfumed flower.",
-    "research_question": "How does the spectral reflection of orange pigments differ when viewed through saturated moisture versus clear air?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }

@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "চিহ্নহীন নীরব থাকা",
-  "segment_summary": "পথিক চিহ্ন না রেখে নীরবে থাকে; শীত তার উপস্থিতি ভুলে যায়, তবু সে দৃশ্যের সঙ্গে থেকে যায়। এই চিহ্নহীন থাকা কোনো মুছে যাওয়া নয়, বরং একটি পূর্ণ উপস্থিতি, যা দাবি ছাড়াই গভীর। পথিক দেখে, তার চারপাশে পাথর, শ্যাওলা, জল—সবাই নিজের জায়গায়, আর সেও তাদের পাশে, কোনো হস্তক্ষেপ ছাড়া। সে বুঝে যায়, প্রকৃতির সঙ্গে থাকার গভীরতম উপায় অধিকার নয়, বরং নীরব সহাবস্থান; যা রেখে যাওয়া যায়, তা প্রায়ই চিহ্ন নয়, মনোযোগ। এই চিহ্নহীন নীরব থাকা পথিককে শেখায়, জীবনের গভীরতম সাক্ষী হওয়া যায় শব্দহীনভাবে। শীতের প্রাঙ্গণে এই নীরব উপস্থিতিই তার সবচেয়ে বড় প্রাপ্তি। এই নীরবতায় পথিক জানে, সাক্ষী হওয়া যায় শব্দহীনভাবে, আর এই উপস্থিতিই তার সবচেয়ে গভীর প্রাপ্তি হয়ে থাকে।",
+  "segment_summary": "গিস্টে থাকা দূরবর্তী গড়ওয়াল বসতি বা নিষাদ-প্রসঙ্গকে স্থান-তথ্য প্রমাণ করে না বলে পথিক সেসব নিয়ে কোনো নিশ্চয়তা রচনা করে না। অমীমাংসিত ইতিহাস ও নীরব অরণ্যের পাশে সে কেবল থাকে।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "বিভিন্ন আখ্যানের অনিশ্চয়তা অমীমাংসিত রাখা",
-  "life_cycle_variation": "উদ্বেগ — কালবৈশাখীর আগে আশ্রয় ও হস্তক্ষেপ নিয়ে পথিকের থমকে থাকা।",
+  "_subject_focus": "গড়ওয়াল-নিষাদ প্রসঙ্গের ঐতিহাসিক অনিশ্চয়তা ও নীরব সহাবস্থান",
+  "_poetry_strand": "পরোক্ষতা ও আধুনিকতা — যে তথ্য অপ্রমাণিত তাকে জোর করে সম্পূর্ণ না করে অমীমাংসিত রাখা।",
+  "_poet_strand": "স্বীকারোক্তি ও প্রজ্ঞা — না-জানার সীমাকে বিনম্রভাবে স্বীকার করার প্রজ্ঞা।",
+  "_life_cycle_cue": "উদ্বেগ — কালবৈশাখীর আগে আশ্রয় ও হস্তক্ষেপ নিয়ে পথিকের থমকে থাকা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Examining the 'thinness' of the light in deep cold—how it doesn't illuminate details but instead abstracts them into pure tonal fields of grey and muted green.",
-    "story_option": "Setting: A patch of lichen growing exclusively on the north-facing wall fragment of the temple structure. Desire: To trace the ancient patterns of its growth without interfering. Obstacle: The encroaching wind carrying ultra-fine grit that threatens to abrade the life pattern. Turn: The traveler finds the lichen’s patterned structure mimics an infinitely complex, yet utterly unreadable, script.",
-    "subject_rotation": "Reframing the temple decay not as *loss* towards earth, but as an active process of integration where architecture becomes geology.",
-    "sensory_detail": "The gritty sensation of micro-dust being lifted by the minimal movement of a cold current across bare, exposed stone surfaces.",
-    "research_question": "How does prolonged exposure to sub-freezing dampness affect the microbial composition and visible growth patterns of specific lichen species found on ancient masonry?",
-    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+    "variety_note": "এই অধ্যায়টি আগের অধ্যায়গুলোর মতো দৃশ্যমান ঋতু পরিবর্তনকে তুলে না এনে, শীতলতার মাধ্যমে সময়ের গতি ও মানবিক ধারণার উপর আরোপিত সীমাবদ্ধতাগুলো প্রতিষ্ঠা করছে। শব্দগত দিক থেকে এটি 'স্থিরতা'র অনুভূতির উপর মনোনিবেশ করে।"
   }
 }

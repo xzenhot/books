@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "শ্যাওলার প্রথম জাগরণ",
-  "segment_summary": "ভেজা শ্যাওলা প্রথম আলোয় ধীরে জেগে ওঠে; খোদাই ঢাকা পাথরের রং বদলায়, সবুজ আরও গাঢ় ও উজ্জ্বল হয়। রাতের আর্দ্রতা শ্যাওলার গায়ে জমে ছিল, এখন আলো সেই ফোঁটাগুলোকে ঝিকিয়ে তোলে। পথিক দেখে, শ্যাওলা পাথরের উপর একটি নরম, জীবন্ত আবরণ; তা ক্ষয়ের চিহ্নও ঢাকে, আবার পাথরের প্রাচীনত্বকেও প্রকাশ করে। এই জাগরণ কোনো শব্দ করে না, তবু তার রং বদলের মধ্যেই ভোরের আগমন ধরা পড়ে। পথিক বুঝে যায়, কিছু জীবন খুব ধীরে, খুব নিঃশব্দে জেগে ওঠে—তাদের প্রভাত কোনো চিৎকারে নয়, রঙের মৃদু পরিবর্তনে ঘোষিত হয়। শ্যাওলার এই প্রথম জাগরণ পথিকের চোখে এক অত্যন্ত কোমল, অথচ গভীর সত্য হয়ে থাকে। এই জাগরণে পথিক দেখে, প্রভাতের ঘোষণা রঙেই লেখা থাকে।",
+  "segment_summary": "শিশিরে ভেজা শ্যাওলার পৃষ্ঠে রোদ পড়তেই তার ফিকে সবুজ ধীরে গাঢ় হয়ে ওঠে। কোনো শোরগোল ছাড়াই প্রতিদিন আলোর এই বদলে পাথরের গায়ে নতুন স্তর ফুটে ওঠে।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "ভাঙা দেওয়ালের ফাটলে প্রথম আলোর রেখা",
-  "life_cycle_variation": "প্রাত্যহিকতা — প্রতিদিনের আলোয় ভেজা পাথরের রঙ বদল।",
+  "_subject_focus": "শিশিরসিক্ত শ্যাওলার পৃষ্ঠে আলোর সূক্ষ্ম রঙবদল",
+  "_poetry_strand": "নবজাগরণ ও সংহতি — মহাকাব্যিক বিপ্লব নয়, শ্যাওলার দৈনন্দিন ক্ষুদ্র জাগরণ।",
+  "_poet_strand": "সংবেদনশীলতা ও বোধ — রঙের সূক্ষ্ম মাত্রাভেদ ধরার সংবেদনশীল চক্ষুবোধ।",
+  "_life_cycle_cue": "প্রাত্যহিকতা — প্রতিদিনের আলোয় ভেজা পাথরের রঙ বদল।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Exploring the contrast in 'vitality': juxtaposing the slow, geological vitality of the stone against the ephemeral, rapid cycle of dew evaporation.",
-    "story_option": "Hypothetical interaction with sound: The subtle shift in air pressure caused by the temperature change at dawn is felt more strongly than any auditory event.",
-    "subject_rotation": "Shifting the focus from *what* is seen to *how* vision itself changes—from nocturnal sensitivity to sharp dawn acuity.",
-    "sensory_detail": "The tactile sensation of mist clinging to clothing in the transition zone between true night and day.",
-    "research_question": "What specific types of lichen or moss thrive in the saturated, transitional microclimate found near perpetually damp ruins?",
-    "variety_note": "Unlike neighboring chapters which focus on specific floral elements or sharp contrasts, this chapter emphasizes temporal physics—the slow, undeniable passage from night to day through light and moisture dynamics."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতুগত রঙের তীব্রতার পরিবর্তে এই অধ্যায়টি আলোক-অনুভূতি এবং টেক্সচারাল পরিবর্তনের সূক্ষ্মতাকে কেন্দ্র করে স্থিরতা রক্ষা করার দিকে মনোযোগ দেয়।"
   }
 }

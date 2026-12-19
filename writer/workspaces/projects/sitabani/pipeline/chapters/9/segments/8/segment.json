@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "ঝড়-পেরোনো জল",
-  "segment_summary": "ঝড় থামলে জল বয়ে চলে; মেঘ সরে যায়, আকাশ পরিষ্কার হয়, আর ঝরনা তার নতুন, পূর্ণ স্রোতে চলতে থাকে। ঝড়ের কোলাহল শেষ, এখন কেবল জলের অবিরাম গান, যা আগের চেয়েও সতেজ। পথিক দেখে, ঝড় পেরিয়ে গেলেও জল থেকে যায়; আকাশের মেঘ চলে যায়, মাটির জল থেকেই যায়। সে বুঝে যায়, অনেক ঝড় সাময়িক, কিন্তু তার পরের প্রবাহ দীর্ঘস্থায়ী; যা বয়ে যায়, তা-ই সত্যের মতো টিকে থাকে। এই ঝড়-পেরোনো জল পথিককে শান্তি দেয়, আর সে ভেজা প্রাঙ্গণে দাঁড়িয়ে দেখে, কীভাবে ঝড়ের পর প্রকৃতি আরও পরিষ্কার, আরও জীবন্ত। বর্ষার এই শেষ দৃশ্য তাকে শেখায়, বিপর্যয়ের পরেও ধারাবাহিকতা থাকে—জল থামে না। এই জলে পথিক জানে, বিপর্যয়ের পরেও ধারাবাহিকতা থাকে।",
+  "segment_summary": "কালবৈশাখী সরে গেলে ডালের ডগা থেকে শেষ বৃষ্টির ফোঁটা ঝরে, আর ঢাল বেয়ে নামা জল নির্দিষ্ট পথে বয়ে চলে। আকাশ পরিষ্কার হলেও প্রাঙ্গণের ভেজা শান্তি অটুট থাকে।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "ঝড়ের পরে পাথর-জলে থেকে যাওয়া বৃষ্টি",
-  "life_cycle_variation": "নিয়তি — ঢাল বেয়ে নেমে আসা জলের নির্দিষ্ট পথ, ভাগ্যবাণী নয়।",
+  "_subject_focus": "ঝড়-শেষে পাতার ডগায় আটকে থাকা ফোঁটা ও শান্ত জলস্রোত",
+  "_poetry_strand": "ধ্রুপদীবাদ ও সংহতি — ঝড়ের পরের পরিচ্ছন্ন আকাশ ও স্থির জলের ধ্রুপদী সমতা।",
+  "_poet_strand": "উত্তরকাল ও প্রশান্তি — ভবিষ্যতের হিসাব না কষে ঝড়-পরবর্তী শান্ত মুহূর্তে থাকা।",
+  "_life_cycle_cue": "নিয়তি — ঢাল বেয়ে নেমে আসা জলের নির্দিষ্ট পথ, ভাগ্যবাণী নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Contrast between the visual saturation of post-rain foliage and the dull, matte texture of the ancient, saturated ruin walls.",
-    "story_option": "Hypothetical: During the peak rainfall, a momentary break in the cloud cover allows a single shaft of light to pierce through, illuminating the dust particles suspended mid-air near the stone floor.",
-    "subject_rotation": "Framing the stones not as recorders of history, but as filters that diffuse the chaotic energy of the sky into steady, measurable droplets.",
-    "sensory_detail": "The sound described as wet, heavy silk tearing against hard stone during high winds.",
-    "research_question": "How does prolonged saturation alter the acoustic properties (reverberation time) of porous stone architecture?",
-    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+    "variety_note": "পূর্ববর্তী শান্ত, স্থির দর্শন থেকে সরে এসে এই পর্বটি আকস্মিকতা, শক্তির আগমন এবং দার্শনিক সহনশীলতার মাধ্যমে প্রকৃতির অনিবার্য 'উন্মোচন'কে কেন্দ্র করে।"
   }
 }

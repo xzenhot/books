@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 6,
+  "segment_index": 8,
+  "total_segments": 8,
+  "segment_title": "দুপুরের নীরব অতিথি",
+  "segment_summary": "দুপুর কারও জন্য থামে না; পথিক এই আলোয় এক নীরব অতিথির মতো থাকে, যার আগমনে কিছু বদলায় না। সে প্রাঙ্গণে আসে, দাঁড়ায়, দেখে—তবু ঝরনা যেমন পড়ছিল, তেমনি পড়ে; আলো যেমন পড়ছিল, তেমনি পড়ে। এই অতিথিভাব পথিকের কাছে মুক্তির মতো; সে বোঝে, তার উপস্থিতি দৃশ্যের জন্য অপরিহার্য নয়, আর তাতেই কোনো ক্ষতি নেই। প্রকৃতি তার নিজের সময়ে চলে, আর দর্শক কেবল কিছুক্ষণ সেই সময়ের পাশে থাকতে পারে। পথিক এই নীরব অতিথিভাবকে লজ্জা নয়, বরং সম্মান মনে করে; সে কিছু দাবি না করে, কিছু রেখে না গিয়ে, শুধু উপস্থিত থেকে যায়। দুপুরের এই শিক্ষা তাকে মনে করিয়ে দেয়, জীবনের গভীরতম মুহূর্ত প্রায়ই আসে যখন আমরা নিজেদের গুরুত্ব ছেড়ে দিয়ে কেবল দেখি।",
+  "name": "8",
+  "word_target": 180,
+  "subject_focus": "দুপুরে দৃশ্যমান প্রাণের বদলে আবহের পরিবর্তন",
+  "life_cycle_variation": "অবসাদ — গরমে ঝিমিয়ে থাকা প্রাঙ্গণের আলো-ছায়া।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the midday light as a form of absolute truth-telling, where ambiguity is physically impossible for the duration it lasts.",
+    "story_option": "A single patch of moss absorbs so much heat that it appears momentarily scorched at the edges before cooling into deeper green.",
+    "subject_rotation": "Analyzing shadow not as absence of light, but as a tangible substance that momentarily pools in geological depressions.",
+    "sensory_detail": "The specific sound frequency of water impacting different densities of moss (soft vs. hard lichen).",
+    "research_question": "How does the acoustic impedance of saturated moss differ from that of dry leaf litter when struck by moderate water droplets?",
+    "variety_note": "This chapter contrasts with its neighbours by isolating time to its absolute peak—midday—focusing less on cyclical change and more on static, harsh observation of pure presence against a backdrop of intense stillness."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 12,
+  "segment_index": 8,
+  "total_segments": 8,
+  "segment_title": "সর্বত্র ফিরে-আসা জীবন",
+  "segment_summary": "শিকড়, ফুল, জল ও ক্ষয়ের মধ্য দিয়ে জীবন সর্বত্র ফিরে আসে; মানুষের ইতিহাসের সরল রেখা নয়, বরং এক বৃত্তাকার গতি, যা প্রতিটি সমাপ্তিতে নতুন শুরু আনে। পথিক দেখে, ঝরনা ফেরে, বীজ ফেরে, শ্যাওলা ফেরে—সবকিছুই কোনো না কোনোভাবে পুনর্জন্ম নেয়। সে বুঝে যায়, প্রকৃতির ধারাবাহিকতা এই ফিরে আসাতেই; যা চলে যায়, তা-ই অন্য রূপে ফিরে আসে, আর তাতে অরণ্য কখনো শূন্য হয় না। এই সর্বত্র ফিরে-আসা জীবন পথিককে গভীর ভরসা দেয়, আর সে শেখে, সমাপ্তি আর শুরু একই মুদ্রার দুই পিঠ। সে এই চক্রের ভেতর দিয়ে ফেরে, আর জানে, সীতাবনী তার জন্য থামবে না, তবু তার মধ্যে ফিরে আসার চিরন্তন ছন্দ বয়ে যাবে।",
+  "name": "8",
+  "word_target": 180,
+  "subject_focus": "ঝরনার এক ফোঁটায় অনির্ণীত সমাপ্তি",
+  "life_cycle_variation": "পরিপূর্ণতা — শেষ ফোঁটা ঝরার পরও খোলা থাকা অনির্ণীত দৃশ্য।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the traveler's movement as an ontological shift: not merely walking away, but ceasing to exist relative to the scene.",
+    "story_option": "Setting: A pocket of deep shadow beneath a crumbling archway, untouched by sunlight for ages. Desire: To witness stasis itself—a place where time seems to fail entirely. Obstacle: The temptation to define 'failure' or 'cessation.' Turn: The traveler acknowledges that definition is an intrusion.",
+    "subject_rotation": "Treating the cycle not as life/death, but as energy/entropy transfer across a boundary (stone/water).",
+    "sensory_detail": "The faint, persistent ozone tang left in the air after constant spray meeting dry minerals.",
+    "research_question": "Are there textual analogs within Bengali nature poetry that describe existential return without utilizing overtly spiritual vocabulary?",
+    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+  }
+}

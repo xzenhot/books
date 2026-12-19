@@ -5,19 +5,16 @@
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "আলোর সরে যাওয়া",
-  "segment_summary": "সন্ধ্যা ঘনিয়ে এলে মন্দির থেকে আলো ধীরে সরে যায়; পাথরের ছায়া লম্বা হয়ে প্রাঙ্গণ জুড়ে বিছিয়ে পড়ে। এই সরে যাওয়া কোনো ক্ষতি নয়, বরং দিনের একটি স্বাভাবিক নিঃশ্বাস—আলো তার কাজ শেষ করে পশ্চিমে ফেরে। পথিক দেখে, আলো সরে গেলেও দৃশ্য ফাঁকা হয় না; ছায়া সেই জায়গা নেয়, আর নীরবতা আরও গভীর হয়। ভাঙা দেওয়ালের ফাটল দিয়ে শেষ আলো ঝরে পড়ে, তাকে মুহূর্তের জন্য সোনালি করে তোলে। পথিক বুঝে যায়, প্রতিটি বিদায় নতুন কিছুর জন্য পথ করে; আলোর সরে যাওয়া অন্ধকারের আগমন নয়, বরং সন্ধ্যারই সূচনা। সে এই আলো-বিদায় দেখে, আর শেখে কীভাবে কিছুকে যেতে দেওয়া যায়—অধিকার না করে, আটকে না রেখে।",
+  "segment_summary": "গোধূলি নামলে মন্দিরের ভাঙা দেওয়াল থেকে শেষ হলদে আলো সরে যায়, আর ওপারের ফাঁকা আকাশ বড় হয়ে ওঠে। পথিক এই আলোর সরে যাওয়াকে ক্ষতি বা শোক হিসেবে দেখে না।",
   "name": "1",
   "word_target": 180,
-  "subject_focus": "মন্দিরের পাথর থেকে সন্ধ্যার আলো সরে যাওয়া",
-  "life_cycle_variation": "শূন্যতা — সন্ধ্যার পরে ভাঙা দেওয়ালের ওপারের ফাঁকা আকাশ।",
+  "_subject_focus": "মন্দিরের পাথর থেকে সন্ধ্যার শেষ আলো সরে যাওয়া",
+  "_poetry_strand": "শোকগাথা ও গীতিকবিতা — শোকগাথার কান্না বর্জন করে আলোর বিদায়কে শান্ত গীতিকল্পে ধরা।",
+  "_poet_strand": "রিক্ততা ও সমর্পণ — দিনের আলো ফুরোনোয় কোনো অভিযোগ না রাখা।",
+  "_life_cycle_cue": "শূন্যতা — সন্ধ্যার পরে ভাঙা দেওয়ালের ওপারের ফাঁকা আকাশ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the boundary between visible light and unseen vibrational energy (sound) as equal partners in establishing evening's presence.",
-    "story_option": "The traveler remains so still near a particular patch of moss that the slow descent of an insect—unseen by others—becomes his sole point of focus in the deepening shadow.",
-    "subject_rotation": "Shifting focus from 'birds' to the subtle patterns created by air movement against the ruins during twilight—a kinetic study of entropy.",
-    "sensory_detail": "The specific mineral scent released by wet slate or shaded rock when temperature drops rapidly in the evening air.",
-    "research_question": "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?",
-    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+    "variety_note": "পূর্বের চিত্রকল্পগুলিতে ফুল ও উদ্ভিদের প্রস্ফুটনের ওপর জোর দেওয়া হয়েছিল; এই অধ্যায়ে মনোযোগ সম্পূর্ণরূপে সরিয়ে আনা হয়েছে 'আলোর বিলুপ্তি' এবং 'শ্রবণ দ্বারা স্থানকে সংজ্ঞায়িত করা'—এই দুটি মৌলিক অনুভূতির দিকে।"
   }
 }

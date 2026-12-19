@@ -5,19 +5,16 @@
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "তামাটে মেঘের ভ্রুকুটি",
-  "segment_summary": "আসন্ন কালবৈশাখীর তামাটে মেঘ আকাশে ঘনিয়ে আসে; দিগন্তের উপর সেই মেঘের ভ্রুকুটি ধীরে ধীরে অন্ধকার করে তোলে। বাতাস গরম, ভারী, আর গাছের পাতা থমকে যায়—প্রকৃতি যেন ঝড়ের আগের নিঃশ্বাস আটকে রেখেছে। পথিক দেখে, এই মেঘ কোনো ভয়ের নয়, বরং বৃষ্টির আগমনী; তামাটে রং সূর্যের আলোকে ঢেকে এক অদ্ভুত আভা ছড়ায়। সে বুঝে যায়, প্রকৃতির অনেক বদল আসে আগে থেকেই—মেঘ, বাতাস, আলো সবই সংকেত দেয়। এই তামাটে মেঘের নিচে পথিক আশ্রয় নেয় না; সে খোলা প্রাঙ্গণে দাঁড়িয়ে সেই ভ্রুকুটি দেখে, আর জানতে পারে, ঝড় আসছে, তবু তা ধ্বংস নয়, বৃষ্টিরই ভূমিকা। এই ভ্রুকুটিতে পথিক পড়ে, ঝড় আসছে, তবু তা ধ্বংস নয়, বৃষ্টিরই ভূমিকা।",
+  "segment_summary": "পশ্চিমের পাহাড়চূড়ায় কালবৈশাখীর তামাটে মেঘ জমাট বাঁধে, বাতাস হঠাৎ থমকে আসে। জলের ওপর ভাসমান ছায়া আলোর সঙ্গে মিলিয়ে যায়, আর পথিক ঝড় আসার আগের গুমোট আবহ দেখে।",
   "name": "1",
   "word_target": 180,
-  "subject_focus": "কালবৈশাখীর আগে তামাটে মেঘের জমাট হওয়া",
-  "life_cycle_variation": "উপলব্ধি — জলে দেখা ছায়া আলো সরে গেলে মিলিয়ে যাওয়া।",
+  "_subject_focus": "পশ্চিম আকাশে তামাটে মেঘের জমাট ও গুমোট বাতাস",
+  "_poetry_strand": "নাটকীয়তা ও কালচেতনা — প্রকৃতির নিজস্ব চাপ থেকেই আসা সংযত, অতিনাটকীয়তা-হীন টানাপড়েন।",
+  "_poet_strand": "মেঘ ও দিগন্ত — দিগন্তজোড়া মেঘের নিচে মানুষের ক্ষুদ্র অবস্থান মাপা।",
+  "_life_cycle_cue": "উপলব্ধি — জলে দেখা ছায়া আলো সরে গেলে মিলিয়ে যাওয়া।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focus on the stone's internal vibration: describing how the impact of water creates a perceptible, low-frequency hum within the rock itself.",
-    "story_option": "Hypothetical: The traveler notices one specific leaf—perhaps from the পলাশ or কাঞ্চন—that retains its color unnaturally after being drenched, suggesting an unexpected resilience.",
-    "subject_rotation": "Shifting focus entirely from storm to aftermath: emphasizing only the slow drip and residual dampness days after the event.",
-    "sensory_detail": "The metallic scent rising from warmed minerals slicked by sudden spray.",
-    "research_question": "What is the typical spectral shift in light filtering through thick, storm-laden monsoon clouds versus general cloud cover?",
-    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+    "variety_note": "পূর্ববর্তী শান্ত, স্থির দর্শন থেকে সরে এসে এই পর্বটি আকস্মিকতা, শক্তির আগমন এবং দার্শনিক সহনশীলতার মাধ্যমে প্রকৃতির অনিবার্য 'উন্মোচন'কে কেন্দ্র করে।"
   }
 }

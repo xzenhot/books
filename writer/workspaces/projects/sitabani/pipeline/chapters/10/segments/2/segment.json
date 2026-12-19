@@ -5,19 +5,16 @@
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "ফুল থেকে বীজের যাত্রা",
-  "segment_summary": "কুঁড়ি ফুল হয়, ফুল বীজে পরিণত হয়—এই চক্র অরণ্যে অবিরত চলে, কোনো ঘোষণা ছাড়াই। ফুল তার পাপড়ি খোলে, পরাগায়ণ ঘটে, তারপর ধীরে ধীরে বীজ গড়ে ওঠে; সৌন্দর্য এখানে কাজেরই একটি ধাপ। পথিক দেখে, ফুলের রং আর গন্ধ নিছক শোভা নয়, তা বীজের জন্মের পথ; প্রতিটি ফুল ভবিষ্যতের একটি বীজ বহন করে। সে বুঝে যায়, জীবনের ধারাবাহিকতা লুকিয়ে থাকে এই ছোট যাত্রায়; যা আজ ফুল, তা কাল বীজ, পরশু আবার কুঁড়ি। এই ফুল থেকে বীজের যাত্রা পথিককে মনে করিয়ে দেয়, কিছুই স্থির নয়; রূপ বদলায়, তবু প্রাণ চলে। সে এই যাত্রাকে প্রমাণ করতে চায় না, শুধু চোখ মেলে তার প্রতিটি ধাপ দেখে যায়।",
+  "segment_summary": "প্রথম বৃষ্টির পর স্রোত বাড়ার সঙ্গে সঙ্গে ঝরা ফুলের জায়গায় মারোর ফলির সবুজ থেকে বাদামি প্যাঁচানো আবরণ দেখা দেয়। রঙ আর সুগন্ধির ধাপ পেরিয়ে উদ্ভিদ নিজের বীজ গড়ে।",
   "name": "2",
   "word_target": 180,
-  "subject_focus": "মারোর ফলির পাকানো আবরণে বীজ",
-  "life_cycle_variation": "পরিবর্তন — প্রথম বৃষ্টিতে ঝরনার স্রোতের দৃশ্যমান বৃদ্ধি।",
+  "_subject_focus": "মারোর ফলির ফুল-পরবর্তী প্যাঁচানো আবরণের ভেতর বীজের গঠন",
+  "_poetry_strand": "বিবর্তন ও পরিভাষা — পাপড়ি থেকে বীজকোষে রূপান্তরের নিখুঁত, বস্তুনিষ্ঠ বর্ণনা।",
+  "_poet_strand": "সৃষ্টি ও অন্বেষণ — উজ্জ্বল ফুলের আড়ালে থাকা বীজ-গঠনের নীরব সৃষ্টি-প্রক্রিয়া।",
+  "_life_cycle_cue": "পরিবর্তন — প্রথম বৃষ্টিতে ঝরনার স্রোতের দৃশ্যমান বৃদ্ধি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating each seed as a miniature, silent historical archive of its parent plant's entire cycle.",
-    "story_option": "The traveler focuses intently on one single seed encased in dry mud, tracing its contours with their gaze until it seems to shift internally.",
-    "subject_rotation": "A meditation on time as a material process—the physical transformation from rigid flower to flexible seed.",
-    "sensory_detail": "The dry, papery rustle created by a cascade of fine, dead leaf debris shifting under minimal air movement.",
-    "research_question": "What is the precise structural integrity and durability of seeds from species like Maror when exposed to variable moisture levels?",
-    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+    "variety_note": "এই অধ্যায়টিprevious chapters-এর দৃশ্যগত বহিরঙ্গন থেকে সরে এসে সম্পূর্ণ অভ্যন্তরীণ জৈব প্রক্রিয়ার গভীরে প্রবেশ করে; এটি 'দেখা'র পরিবর্তে 'হওয়া' এবং 'রূপান্তর'-এর উপর মনোনিবেশ করে, যা পূর্ববর্তী ঋতুভিত্তিক বর্ণনাগুলোর চেয়ে আলাদা।"
   }
 }

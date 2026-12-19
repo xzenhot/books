@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "রাতের উপস্থিতি",
+  "segment_summary": "রাত কোনো অনুপস্থিতি নয়; শব্দ আর ঠান্ডায় তার উপস্থিতি স্পষ্ট, যেমন দিনের উপস্থিতি আলোয়। অন্ধকার কেবল আলোর অভাব নয়—তা নিজের অধিকারে একটি পূর্ণ অবস্থা, যেখানে ঝরনা বাজে, পাথর ঠান্ডা হয়, শ্যাওলা ভেজে। পথিক দেখে, রাতের নিজস্ব জীবন আছে; পাখিরা ঘুমায়, কিন্তু জল জেগে থাকে, বাতাস চলে, পাতা নড়ে। সে বুঝে যায়, মানুষ প্রায়ই রাতকে শূন্য ভাবে, অথচ রাত পূর্ণ—শুধু তার পূর্ণতা আলোয় নয়, শব্দে ও নিস্তব্ধতায়। এই রাতের উপস্থিতি পথিককে অভয় দেয়, আর সে অন্ধকারকে শত্রু নয়, একটি ভিন্ন জগৎ হিসেবে গ্রহণ করে। রাত এখানে দিনের প্রতিপক্ষ নয়, বরং দিনেরই অন্য অর্ধেক। এই উপস্থিতিতে পথিক অন্ধকারকে শত্রু নয়, দিনেরই অপর অর্ধেক ভাবে।",
+  "name": "7",
+  "word_target": 180,
+  "subject_focus": "প্রদীপ বা কৃত্রিম আলো ছাড়া রাতের পরিবেশ",
+  "life_cycle_variation": "মৃত্যু — পাতার আস্তরণে মিশে যাওয়া একটি ঝরা ফুল।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "The pilgrim’s physical reaction to the cold rock as a memory-anchor (anchoring the abstract philosophy in embodied sensation).",
+    "story_option": "A seed scene: The traveler stops by the mossy stone and intentionally presses their palm flat against it for three measured breaths before withdrawing, noticing how the residual chill maps itself onto their skin.",
+    "subject_rotation": "Shifting focus from *sound* to the resonant quality of silence created by water's constant erosion.",
+    "sensory_detail": "The specific metallic, damp scent rising from submerged mineral deposits near the flow point.",
+    "research_question": "What are common species of small, nocturnal invertebrates found near perpetually moist ruins in forest environments?",
+    "variety_note": "This chapter contrasts strongly with previous sections by minimizing light entirely, relying instead on the deep layering of sound and tactile coldness to build philosophical texture."
+  }
+}

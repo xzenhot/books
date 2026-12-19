@@ -4,20 +4,17 @@
   "chapter_index": 2,
   "segment_index": 5,
   "total_segments": 8,
-  "segment_title": "অমলতাসের সোনালি ঝর্ণা",
-  "segment_summary": "অমলতাসের ডাল থেকে ঝুলে থাকা সোনালি গুচ্ছ ঝরনার মতো নিচের দিকে ঝোঁকে; প্রতিটি মুকুল আলোয় ঝিকিয়ে ওঠে, যেন হলুদের একটি নীরব প্রপাত। মন্দিরের নিস্তব্ধতা থেকে কোনো ধ্বনি আসে না, তবু এই রং নিজেই এক বর্ণময় শুশ্রূষা হয়ে প্রাঙ্গণকে পূর্ণ করে। পথিক দেখে, ফুলের সৌন্দর্য শব্দের প্রয়োজন করে না—তা চোখের ভাষায় নিজেকে প্রকাশ করে। ঝুলে থাকা গুচ্ছ বাতাসে মৃদু দোলে, তার ছায়া পাথরে কাঁপে, আর সেই কাঁপন অমলতাসের নিজস্ব নিঃশব্দ গান। পথিক কোনো ফুল ছিঁড়ে আনে না; সে বুঝে যায়, সোনালি রং তখনই সুন্দর থাকে যখন তা ডালে ঝুলে আলোয় জ্বলে, হাতে উঠে এলে তার প্রাণ ফুরিয়ে যায়। এই সোনালি প্রপাত পথিককে শেখায়, সৌন্দর্য নিজের স্থানে থাকলেই পূর্ণ।",
+  "segment_title": "অমলতাসের সোনালি ঝরনা",
+  "segment_summary": "পাতাঝরা ডালে অমলতাসের দীর্ঘ সোনালি মঞ্জরি বাতাসে মৃদু দোলে। ঝুলে থাকা এই হলুদ ছড়া হাতে তুললে ম্লান হয়, কেবল শাখায় স্থির থাকলে রোদের ভেতর স্বচ্ছ দেখায়।",
   "name": "5",
   "word_target": 180,
-  "subject_focus": "অমলতাসের ঝুলন্ত হলুদ মঞ্জরি",
-  "life_cycle_variation": "বাঁধন — শাখায় ধরে থাকা অমলতাসের ঝুলন্ত মঞ্জরি।",
+  "_subject_focus": "পাতা-শূন্য ডালে অমলতাসের ঝুলন্ত হলুদ মঞ্জরি ও দোল",
+  "_poetry_strand": "গীতিময়তা ও মাত্রাবৃত্ত — ঝুলন্ত মঞ্জরির দোলের সমান্তরাল মাত্রাবৃত্ত-সদৃশ ধ্বনিগতি (গদ্যে)।",
+  "_poet_strand": "সুর ও মূর্ছনা — নিঃশব্দ রঙের আন্দোলনে কাব্যের অভ্যন্তরীণ সুর-মূর্ছনা।",
+  "_life_cycle_cue": "বাঁধন — শাখায় ধরে থাকা অমলতাসের ঝুলন্ত মঞ্জরি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the colors (orange/red/gold) not against each other, but as specific frequencies interacting with the damp stone to produce an audible 'hum' felt more than heard.",
-    "story_option": "A very brief imagined flash where the colors seem momentarily saturated beyond nature’s capacity (hyper-reality), before snapping back to subdued reality due to the passage of a slow shadow across the scene.",
-    "subject_rotation": "Treating the interaction between the flowers and their predators (birds/monkeys) not as food consumption, but as a reciprocal exchange of 'life-energy' necessary for perpetuation.",
-    "sensory_detail": "The specific, abrasive grit texture of decomposed petals mixed into wet loam.",
-    "research_question": "Are there specific micro-climates within the ruined temple area that disproportionately affect bloom duration for tropical species like Jackaranda (even if not present in this chapter, it's a background context reference)?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }

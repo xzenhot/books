@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "আশ্রয়হীন ঝড়-দর্শন",
-  "segment_summary": "ঝড় আসে; পথিক আশ্রয় না নিয়ে নীরবে দেখে, কীভাবে বাতাস গাছকে কাঁপায়, বৃষ্টি মাটিকে ভেজায়, আর মেঘ আকাশকে ঢেকে দেয়। এই আশ্রয়হীনতা কোনো বেপরোয়া সাহস নয়, বরং দৃশ্যের প্রতি পূর্ণ আস্থা—ঝড় ধ্বংস করতে আসে না, সে কেবল বয়ে যায়। পথিক দেখে, তার শরীর বৃষ্টিতে ভিজছে, তবু ভয় নেই; কারণ সে এই ঝড়কে শত্রু নয়, ঋতুরই একটি মুহূর্ত ভাবে। সে বুঝে যায়, কিছু অভিজ্ঞতা কেবল বাইরে দাঁড়িয়ে আসে; ছাদের নিচে থেকে ঝড় দেখা যায়, কিন্তু বোঝা যায় না। এই আশ্রয়হীন ঝড়-দর্শন পথিককে শেখায়, প্রকৃতির কাছে যেতে হলে আশ্রয়ের নিরাপত্তা কিছুক্ষণের জন্য ছাড়তে হয়, আর তাতেই দৃশ্য খুলে যায়। এই আশ্রয়হীনতায় পথিক শেখে, প্রকৃতির কাছে যেতে হলে নিরাপত্তা কিছুক্ষণ ছাড়তে হয়।",
+  "segment_summary": "ঝোড়ো হাওয়ায় সেমল-অমলতাসের ডাল প্রবলভাবে দুলে ওঠে, শুকনো শুঁটি ঝরে পড়ে। স্থির জলে মেঘের প্রতিবিম্ব ভেঙে যায়, আর পথিক দেয়ালের আড়ালে না লুকিয়ে বৃষ্টিতে ভিজেই থাকে।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "ঝড়ে ডাল ও ফুলের নড়াচড়া",
-  "life_cycle_variation": "স্বপ্ন — স্থির জলে ভেঙে যাওয়া মেঘের প্রতিবিম্ব।",
+  "_subject_focus": "ঝড়ে ডাল-শুঁটির নড়াচড়া ও স্থির জলে ভাঙা মেঘছায়া",
+  "_poetry_strand": "গদ্যছন্দ ও চিত্রকল্প — ঝড়ের আঘাতে দোলায়মান শাখা ও ভাঙা প্রতিবিম্বের গতিশীল চিত্র।",
+  "_poet_strand": "আপসহীনতা ও অস্থিরতা — নিরাপদ ছাদের আরামের সঙ্গে আপস না করে ঝড়ের সামনে দাঁড়ানো।",
+  "_life_cycle_cue": "স্বপ্ন — স্থির জলে ভেঙে যাওয়া মেঘের প্রতিবিম্ব।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the momentary cessation of sound *after* the downpour as a more profound state than the noise itself—a moment of pure acoustic recovery.",
-    "story_option": "Hypothetical: The traveler observes one specific patch of moss absorbing water so completely that it temporarily changes its perceived geometry, becoming unnervingly flat or porous.",
-    "subject_rotation": "A purely tactile approach: focusing on the feeling of water running down skin/clothing while standing immobile in the deluge.",
-    "sensory_detail": "The visual texture of soil turning deep umber under saturated runoff paths.",
-    "research_question": "How does prolonged saturation alter the acoustic properties (reverberation time) of porous stone architecture?",
-    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+    "variety_note": "পূর্ববর্তী শান্ত, স্থির দর্শন থেকে সরে এসে এই পর্বটি আকস্মিকতা, শক্তির আগমন এবং দার্শনিক সহনশীলতার মাধ্যমে প্রকৃতির অনিবার্য 'উন্মোচন'কে কেন্দ্র করে।"
   }
 }

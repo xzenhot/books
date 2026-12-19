@@ -5,19 +5,16 @@
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "মাদারের রক্তিম থোকা",
-  "segment_summary": "কাঁটাঝরা মাদারগাছের ডালে লাল ফুলের ঘন থোকা ধরে থাকে; সেই রং ঝরনার পাশে দুর্গম তবু দৃশ্যমান। কাঁটার ভেতর দিয়েই এই রক্তিম প্রস্ফুটন বেরিয়ে আসে, যেন কঠোরতার মাঝেও প্রাণ জ্বলে। পথিক দেখে, মাদারের লাল কোনো কোমল আবেদন নয়—তা তীব্র, প্রায় নীরব প্রতিবাদের মতো উজ্জ্বল। ফুলের এই সমষ্টি দূর থেকে একটি রঙের ঘোষণা, কাছে গেলে কাঁটার সতর্কবার্তা। পথিক বুঝতে পারে, সৌন্দর্য সবসময় নরম হয় না; কখনো কখনো তা কাঁটা ঘেরা ডালেই ফোটে, আর তবুও দৃষ্টি টানে। সে দূর থেকে এই থোকা দেখে, স্পর্শের লোভ সামলায়, আর লাল রংকে তার নিজের স্থানে জ্বলতে দেয়। এই রক্তিম থোকার কাছে পথিক স্পর্শের বদলে দূরত্বই সম্মান ভাবে।",
+  "segment_summary": "কালো-খয়েরি কাঁটাযুক্ত মাদারগাছের পাতাহীন ডালে ঘন প্রবাল-লাল থোকা ঝুলে থাকে। পথিক হাত বাড়ানোর ঝুঁকি না নিয়ে দূর থেকেই তীব্র রঙের উজ্জ্বলতা লক্ষ করে।",
   "name": "2",
   "word_target": 180,
-  "subject_focus": "মাদারের ঘন লাল-কমলা ফুলের থোকা",
-  "life_cycle_variation": "কৃতজ্ঞতা — পাকানো ফলির বীজ মাটিতে ফিরে যাওয়ার чিত্র; শব্দটি সরাসরি বলার দরকার নেই।",
+  "_subject_focus": "কাঁটাযুক্ত মাদারের ডালে ঘন সিঁদুরে-লাল পুষ্পমঞ্জরি",
+  "_poetry_strand": "অভিব্যক্তিবাদ ও তদ্ভব — প্রবাল-রঙের তীব্র প্রকাশ ও খাঁটি তদ্ভব শব্দের স্বাভাবিকতা।",
+  "_poet_strand": "দহন ও চেতনা — ব্যক্তিগত যন্ত্রণার বদলে রঙের তাপে জাগা তীব্র ইন্দ্রিয়-চেতনা।",
+  "_life_cycle_cue": "কৃতজ্ঞতা — পাকানো ফলির বীজ মাটিতে ফিরে যাওয়ার চিত্র; শব্দটি সরাসরি বলার দরকার নেই।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focus on how the scent molecules from different flowers interact chemically in the humid air—one becoming a carrier for another’s note.",
-    "story_option": "Hypothetically encountering an old animal (perhaps related to the local fauna) lingering near the fruit cluster; its silent consumption mirrors the garden's natural indifference to observation.",
-    "subject_rotation": "Analyzing the specific biological language exchanged between the fruit (Maror Fali) and the decomposing loam beneath it—a silent conversation of sustenance.",
-    "sensory_detail": "The cool, wet slickness found beneath the shadow cast by Madar's dense crimson canopy.",
-    "research_question": "Can the visual structure of Jackaranda or Borlbush petals be broken down to understand how their perceived 'shape' influences pollinator attraction patterns?",
-    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+    "variety_note": "এই অধ্যায়টি পূর্ববর্তী chapters গুলোর বস্তুনিষ্ঠ বর্ণনা থেকে সরে এসে, কাঁটা ও সুগন্ধের মধ্য দিয়ে জৈব উপাদানগুলির সহাবস্থানের দার্শনিক স্থিতিস্থাপকতা তুলে ধরবে, কোনো নির্দিষ্ট রঙের তীব্রতাকে চূড়ান্ত করতে না চাইবে।"
   }
 }

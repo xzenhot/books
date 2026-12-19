@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "প্রথম ফোঁটার নাম",
-  "segment_summary": "প্রথম বৃষ্টির ফোঁটা পাথরে ও শ্যাওলায় পড়ে; সেই স্পর্শের কোনো নাম নেই, তবু তা পুরো প্রাঙ্গণকে বদলে দেয়। এক ফোঁটা পড়ে, তারপর আরেকটি, তারপর বহু—পাথরের গায়ে ভেজা দাগ ছড়িয়ে পড়ে। পথিক দেখে, প্রথম ফোঁটা এত নিঃশব্দে আসে যে শোনা যায় না, তবু তার উপস্থিতি স্পষ্ট; শ্যাওলা জেগে ওঠে, ধুলো নামে, বাতাসে মাটির গন্ধ ভাসে। সে বুঝে যায়, অনেক বড় পরিবর্তন শুরু হয় ছোট, অপ্রকাশ্য স্পর্শে; ঝড় আসার আগে এই প্রথম ফোঁটাই তার সূচনা। পথিক এই ফোঁটার নাম রাখে না, তাকে আটকেও রাখে না; সে শুধু দেখে, কীভাবে এক ফোঁটা দিয়ে আকাশ মাটিকে ফিরে পায়। এই নামহীন ফোঁটায় পথিক দেখে, আকাশ মাটিকে ফিরে পায়।",
+  "segment_summary": "তপ্ত পাথর আর শুকনো কাঁকুরে মাটিতে কালবৈশাখীর প্রথম মোটা ফোঁটাগুলো স্পষ্ট গোল দাগ ফেলে। ধুলো বসে যায়, মাটির সোঁদা গন্ধ ওঠে, আর পুরোনো খোদাইয়ের ওপর শ্যাওলা সজীব হয়।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "পাথর ও মাটিতে বৃষ্টির প্রথম ফোঁটা",
-  "life_cycle_variation": "স্মৃতি — পুরোনো খোদাইয়ের উপর নতুন শ্যাওলার স্তর।",
+  "_subject_focus": "শুকনো পাথর-মাটিতে প্রথম ভারী ফোঁটার দাগ ও সোঁদা গন্ধ",
+  "_poetry_strand": "মুদ্রণ ও গদ্যছন্দ — তপ্ত পাথরে বৃষ্টির ফোঁটার ছাপ যেন অক্ষর-মুদ্রণের স্পষ্ট বিন্দু।",
+  "_poet_strand": "বৃষ্টি ও অন্বেষণ — বৃষ্টির প্রথম স্পর্শে ভূমির বদলে যাওয়া রূপের সজাগ অন্বেষণ।",
+  "_life_cycle_cue": "স্মৃতি — পুরোনো খোদাইয়ের উপর নতুন শ্যাওলার স্তর।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the momentary cessation of sound *after* the downpour as a more profound state than the noise itself—a moment of pure acoustic recovery.",
-    "story_option": "Hypothetical: The traveler observes one specific patch of moss absorbing water so completely that it temporarily changes its perceived geometry, becoming unnervingly flat or porous.",
-    "subject_rotation": "A purely tactile approach: focusing on the feeling of water running down skin/clothing while standing immobile in the deluge.",
-    "sensory_detail": "The visual texture of soil turning deep umber under saturated runoff paths.",
-    "research_question": "What is the typical spectral shift in light filtering through thick, storm-laden monsoon clouds versus general cloud cover?",
-    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+    "variety_note": "পূর্ববর্তী শান্ত, স্থির দর্শন থেকে সরে এসে এই পর্বটি আকস্মিকতা, শক্তির আগমন এবং দার্শনিক সহনশীলতার মাধ্যমে প্রকৃতির অনিবার্য 'উন্মোচন'কে কেন্দ্র করে।"
   }
 }

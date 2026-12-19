@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 4,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "বটলব্রাশের লাল বুরুশ",
+  "segment_summary": "বটলব্রাশের লম্বা, কুঞ্চিত লাল ফুল ডালের মাথায় ব্রাশের রূপ নেয়; দূর থেকে মনে হয়, গাছটি লাল বুরুশে বাতাসে কিছু লিখছে। প্রতিটি ফুল অসংখ্য ছোট লাল তন্তুতে ভরা, যা আলোয় ঝিকিয়ে ওঠে আর পতঙ্গকে কাছে টানে। পথিক দেখে, এই রোপিত গাছ মানুষের হাতে লাগানো হলেও তার প্রস্ফুটন বনেরই ভাষায় কথা বলে; লাল রং কোনো মালিকানা মানে না। সে এই বুরুশের মতো ফুলকে ছুঁয়ে দেখার লোভ সামলায়; বুঝে যায়, কিছু সৌন্দর্য দূর থেকেই পূর্ণ। বটলব্রাশ তার লাল আভায় খোলা জায়গাকে উজ্জ্বল করে, আর পথিক সেই রঙের ভেতর দিয়ে বনের নিজস্ব গতি চিনে নেয়—যা রোপণ আর বন্যতার সীমানা মানে না। এই লাল বুরুশে পথিক পড়ে, রোপণ আর বন্যতার সীমানা ফুল মানে না।",
+  "name": "5",
+  "word_target": 180,
+  "subject_focus": "বটলব্রাশের লাল নলাকার পুষ্পগুচ্ছ",
+  "life_cycle_variation": "ক্লান্তি — প্রস্ফুটনের শেষে নুয়ে পড়া ফুলগুচ্ছ; অনুভূতি আরোপ নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing intensely on one single stem: observing how its internal moisture refracts light differently than air-exposed stems.",
+    "story_option": "A sudden, almost imperceptible movement in the highest branches (a bird or small animal) that forces a shift of gaze without breaking the contemplative state.",
+    "subject_rotation": "Revisiting the act of 'seeing' through a lens of complete non-judgment; seeing the colors without assigning emotional value (joy/sadness).",
+    "sensory_detail": "The distinct, fine grain texture of dried, dusty particulate matter caught on a waxy leaf surface.",
+    "research_question": "What are the specific characteristics of reflected light off different pigment structures (e.g., wax vs. chlorophyll) in highly humid, shaded forest environments?",
+    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+  }
+}

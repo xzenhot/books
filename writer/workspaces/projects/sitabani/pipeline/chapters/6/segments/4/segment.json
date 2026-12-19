@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ঝরনার গভীর দুপুর",
-  "segment_summary": "দুপুরের নিস্তব্ধতায় ঝরনার শব্দ আরও গভীর শোনায়; দিনের আলো চরমে, তবু জল তার নিজের ছন্দে পড়তে থাকে। প্রতিটি ফোঁটার আঘাত পাথরে প্রতিধ্বনিত হয়, আর সেই শব্দ দুপুরের ভারী বাতাসে ধীরে ধীরে ছড়ায়। পথিক দেখে, আলো যত তীব্র, জলের গতি ততই স্পষ্ট—যেন জল আলোর প্রতিযোগী নয়, তার সঙ্গী। এই গভীর দুপুরে ঝরনা কোনো ক্লান্তি জানে না; সে সকাল থেকে সন্ধ্যা, রাত থেকে ভোর একইভাবে চলে। পথিক বুঝে যায়, কিছু জিনিস সময়ের চরমতায়ও অটল থাকে; ঝরনার জল মানুষের দুপুরের মতো থামে না, বিশ্রামও নেয় না। সে জলের পাশে বসে সেই অবিরাম শব্দ শোনে, আর তার ভেতরের তাড়াও ধীরে ধীরে স্তিমিত হয়। এই গভীর শব্দে পথিকের ভেতরের তাড়া ধীরে থেমে যায়।",
+  "segment_summary": "প্রবল রোদের মধ্যেও ঝরনার তলদেশের নুড়িপাথর আর ঠান্ডা জলধারা ক্লান্তিহীন বয়ে চলে। দেয়ালের ফাটল দিয়ে বয়ে যাওয়া গরম বাতাসের ক্ষীণ শব্দের পাশে জলের সুর স্থির থাকে।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "দুপুরের আলোয় ঝরনার জল ও পাথরের বৈপরীত্য",
-  "life_cycle_variation": "দীর্ঘশ্বাস — দেওয়ালের ফাটল দিয়ে বয়ে যাওয়া বাতাসের ক্ষীণ শব্দ।",
+  "_subject_focus": "দুপুরের আলোয় ঝরনার তলদেশের নুড়ি ও চলমান জল",
+  "_poetry_strand": "শব্দসৃজন ও প্রবহমানতা — মধ্যাহ্নের তপ্ত স্থিরতার বিপরীতে জলের ধ্বনিময় চলন।",
+  "_poet_strand": "বাউণ্ডুলেপনা ও ধৈর্য — উদ্দেশ্যহীন ভ্রমণীর ধৈর্যে জলের বিরতিহীন পথ দেখা।",
+  "_life_cycle_cue": "দীর্ঘশ্বাস — দেওয়ালের ফাটল দিয়ে বয়ে যাওয়া বাতাসের ক্ষীণ শব্দ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing the interiority entirely on vestibular sensation—the feeling of stillness in relation to movement (water/leaves) without naming emotion.",
-    "story_option": "The traveler notices a specific, iridescent insect clinging to wet stone during peak heat; it seems entirely oblivious to human presence.",
-    "subject_rotation": "Treating the temperature gradient (hot stone/cool moss) as an analogy for coexistence between memory and immediate experience.",
-    "sensory_detail": "The dry, hot scent emanating from sun-baked mineral dust clinging to the stone surfaces.",
-    "research_question": "How does the acoustic impedance of saturated moss differ from that of dry leaf litter when struck by moderate water droplets?",
-    "variety_note": "This chapter contrasts with its neighbours by isolating time to its absolute peak—midday—focusing less on cyclical change and more on static, harsh observation of pure presence against a backdrop of intense stillness."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতু ও রংভিত্তিক বর্ণনা থেকে সরে এসে এই অংশটি সম্পূর্ণভাবে 'তাপমাত্রা', 'আলোর স্থিরতা' এবং মানুষের উপস্থিতি অনুপস্থিত থাকার কারণে সৃষ্ট গভীর স্থিতিশীলতার উপর জোর দেয়।"
   }
 }

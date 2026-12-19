@@ -5,19 +5,16 @@
   "segment_index": 5,
   "total_segments": 8,
   "segment_title": "অপেক্ষার মুক্তি",
-  "segment_summary": "পথিক ধীরে ধীরে বুঝতে থাকে, অপেক্ষা আসলে ভবিষ্যতের প্রতি আকাঙ্ক্ষার আরেক নাম; কিন্তু এই স্থানে এমন কোনো পরবর্তী মুহূর্তকে মানা হয় না। ঝরনা তার নিজের ছন্দে পড়ে, পাথর তার ভাঙা অবস্থায় থাকে, আর আলো পশ্চিমে নামার আগে কাউকে ডাকে না। এখানে ঘড়ির কাঁটা মাপা যায় না, কারণ অরণ্য চলে সাক্ষাৎ বা স্মৃতির চেয়ে প্রাচীন এক ছন্দে। পথিক তার ভেতরের তাড়া নামিয়ে রাখে; ভবিষ্যৎকে প্রমাণ করার বাসনাও স্তিমিত হয়ে আসে। অপেক্ষা মুক্ত হয়ে গেলে শুধু দর্শন থাকে—একটি মন্দির, একটি ঝরনা, আর খোলা চোখে ধরা বর্তমান, যা কোনো মালিকানা বা গন্তব্যের দাবি করে না। অপেক্ষা ছেড়ে দিলে পথিকের চোখে কেবল বর্তমান থাকে, আর তা-ই যথেষ্ট।",
+  "segment_summary": "কাঁকুরে মাটি ও শুকনো খাদের ধারে দাঁড়িয়ে পথিক বোঝে, এখানে ঘড়ির কাঁটা বা আগামী মুহূর্তের তাড়া কাজ করে না। খসে-পড়া পাথরের ফাঁক যেমন আছে তেমন রেখেই সে অপেক্ষার বোঝা নামায়।",
   "name": "5",
   "word_target": 180,
-  "subject_focus": "কাঁকুরে মাটি, শুকনো খাদ ও ভগ্ন ভিত্তি",
-  "life_cycle_variation": "বিরাগ — খসে-পড়া পাথরের ফাঁকটি মেরামত না করে দৃশ্যমান রাখা।",
+  "_subject_focus": "কাঁকুরে মাটি, শুকনো খাদ ও খসে-পড়া ভগ্ন ভিত্তি",
+  "_poetry_strand": "কালচেতনা ও মুক্তছন্দ — সময়ের যান্ত্রিক মাপকাঠি ভেঙে অসমান মুক্তগতিতে বয়ন।",
+  "_poet_strand": "উদাসীনতা ও বোধ — তাড়াহুড়োর প্রতি মৃদু উদাসীনতা ও বর্তমানমুখী বোধ।",
+  "_life_cycle_cue": "বিরাগ — খসে-পড়া পাথরের ফাঁকটি মেরামত না করে দৃশ্যমান রাখা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating 'decay' not as loss, but as a specific form of geological inscription—the way moss and erosion mimic script without intention.",
-    "story_option": "A brief interaction with the moss: one patch seems unusually vibrant, suggesting microscopic growth patterns independent of light/water cycle timing.",
-    "subject_rotation": "Analyzing the light not as illumination but as a visible medium—how it fractures through dust motes in the doorway.",
-    "sensory_detail": "The sharp, metallic tang of minerals leaching from saturated rock after the spray of the falling water.",
-    "research_question": "What is the precise color gradient of lichen growth (pale green to ochre) on granite vs. schist in monsoon-damp environments?",
-    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+    "variety_note": "এই অধ্যায়টি পরবর্তী capítulos-গুলির তুলনায় দৃশ্যত অধিক স্থির এবং গভীর; এটি গতিশীল ফুলের ঋতুচক্রের আগে প্রকৃতির নিছক স্থায়িত্বকে প্রতিষ্ঠা করে।"
   }
 }

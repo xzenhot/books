@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "মন্দিরের নীরব মন্ত্র",
-  "segment_summary": "জলের শব্দ আর পাথরের চুপ থাকা মন্দিরকে একসঙ্গে পূর্ণ করে; কোনো শঙ্খ বাজে না, কোনো ধূপ জ্বলে না, তবু প্রাঙ্গণ ভরা থাকে এক নীরব মন্ত্রে। ঝরনা তার অবিরাম গানে মন্দিরের প্রাচীন নিস্তব্ধতাকে জাগিয়ে রাখে, আর ভাঙা দেওয়াল সেই শব্দকে নিজের ভেতর ধরে রাখে। পথিক বোঝে, এখানে পবিত্রতা কোনো আচারে নয়, উপস্থিতিতে নিহিত—জল যে বয়ে যায়, পাথর যে থাকে, আর আলো যে প্রতিদিন ফিরে আসে। সমাপ্তি এখানে নেই, আছে উপস্থিতির এক অচিহ্নিত কক্ষ, যা কাউকে ডাকে না, তবু সবাইকে ধারণ করে। সে নত হয় না, মন্ত্রও উচ্চারণ করে না; শুধু শোনে, আর নীরবে সেই নীরব মন্ত্রে নিজেকে মিশিয়ে দেয়। এই মন্ত্রে পথিকের ভেতরের কোলাহল ধীরে ধীরে থেমে যায়, আর সে নীরবতারই অংশ হয়ে ওঠে।",
+  "segment_summary": "ভাঙা সিঁড়ির ধারে ঝরনার জল ছিটকে ওঠে, অথচ গর্ভগৃহে কোনো শঙ্খ বাজে না বা ধূপ জ্বলে না। পথিক নত না হয়ে, মন্ত্র উচ্চারণ না করে জলের শব্দের পাশে চুপ থাকে।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "ভাঙা সিঁড়ি পেরিয়ে জলধ্বনির দিকে দৃষ্টি",
-  "life_cycle_variation": "উচ্ছ্বাস — ভাঙা সিঁড়ির ধারে ঝরনার জলের ছিটকে ওঠা।",
+  "_subject_focus": "শঙ্খ-ধূপহীন ভাঙা সিঁড়ি ও জলছিটের নীরব ধ্বনি",
+  "_poetry_strand": "আধ্যাত্মিকতা ও স্বগতোক্তি — প্রাতিষ্ঠানিক আচার ছাড়াই অন্তর্গত, অনুচ্চ স্বগতোক্তির সুর।",
+  "_poet_strand": "মৌনতা ও নিস্তব্ধতা — স্তব-স্তুতি নয়, পরিপার্শ্বের নীরবতায় মিশে যাওয়ার ক্ষমতা।",
+  "_life_cycle_cue": "উচ্ছ্বাস — ভাঙা সিঁড়ির ধারে ঝরনার জলের ছিটকে ওঠা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating 'decay' not as loss, but as a specific form of geological inscription—the way moss and erosion mimic script without intention.",
-    "story_option": "A brief interaction with the moss: one patch seems unusually vibrant, suggesting microscopic growth patterns independent of light/water cycle timing.",
-    "subject_rotation": "Analyzing the light not as illumination but as a visible medium—how it fractures through dust motes in the doorway.",
-    "sensory_detail": "The sharp, metallic tang of minerals leaching from saturated rock after the spray of the falling water.",
-    "research_question": "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?",
-    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+    "variety_note": "এই অধ্যায়টি পরবর্তী capítulos-গুলির তুলনায় দৃশ্যত অধিক স্থির এবং গভীর; এটি গতিশীল ফুলের ঋতুচক্রের আগে প্রকৃতির নিছক স্থায়িত্বকে প্রতিষ্ঠা করে।"
   }
 }

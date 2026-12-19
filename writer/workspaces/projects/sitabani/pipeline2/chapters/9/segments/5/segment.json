@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 9,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "ফুলে ওঠা ঝরনার গর্জন",
+  "segment_summary": "বৃষ্টিতে ঝরনার জল ফুলে ওঠে; তার শব্দ প্রবল হয়, গর্জনের মতো গভীর হয়ে প্রাঙ্গণকে কাঁপায়। যে ঝরনা এতদিন মৃদু বাজছিল, সে এখন বৃষ্টির জলে আরও শক্তিশালী হয়ে পাথরে আছড়ে পড়ে। পথিক দেখে, জলের এই প্রবলতা কোনো হিংসা নয়—তা পূর্ণতার চিহ্ন, আকাশের জল মাটির জলে মিশে এক বড় স্রোত হয়। সে বুঝে যায়, সব শক্তি ধ্বংস নয়; ফুলে ওঠা ঝরনা মাটিকে ভেজায়, শ্যাওলাকে খাওয়ায়, আর অরণ্যকে নবায়ন করে। এই গর্জন পথিকের ভেতর এক বিস্ময় জাগায়, আর সে দেখে কীভাবে একই জল নরমেও পারে, প্রবলও হতে পারে। ঝরনার এই ফুলে ওঠা বর্ষারই ভাষা, যা থামার নয়, বয়ে যাওয়ার। এই গর্জনে পথিক বুঝে যায়, একই জল নরমেও পারে, প্রবলও হতে পারে।",
+  "name": "5",
+  "word_target": 180,
+  "subject_focus": "বৃষ্টির জলে ফুলে ওঠা ঝরনার স্রোত",
+  "life_cycle_variation": "কল্পনা — চাঁদের আলোয় ছায়ার ক্ষণিক অন্যরূপ, বাস্তব ঘটনা নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Contrast between the visual saturation of post-rain foliage and the dull, matte texture of the ancient, saturated ruin walls.",
+    "story_option": "Hypothetical: During the peak rainfall, a momentary break in the cloud cover allows a single shaft of light to pierce through, illuminating the dust particles suspended mid-air near the stone floor.",
+    "subject_rotation": "Framing the stones not as recorders of history, but as filters that diffuse the chaotic energy of the sky into steady, measurable droplets.",
+    "sensory_detail": "The sound described as wet, heavy silk tearing against hard stone during high winds.",
+    "research_question": "What is the typical spectral shift in light filtering through thick, storm-laden monsoon clouds versus general cloud cover?",
+    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+  }
+}

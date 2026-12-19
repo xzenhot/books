@@ -5,19 +5,16 @@
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "পাথরে জলের বর্ণমালা",
-  "segment_summary": "পুরোনো পাথরের গায়ে ঝরনার জল ক্রমাগত পড়ে; প্রতিটি ফোঁটা এক-একটি অক্ষর হয়ে মসৃণ খোদাই এঁকে যায়। জল থামে না, ব্যাখ্যাও মাগে না—সে শুধু তার নিজের বর্ণমালায় পাথরের উপর লিখে চলে। পথিক সেই লেখা পড়ে, কিন্তু কোনো শব্দের অর্থ খোঁজে না; জলধ্বনিই তার পাঠ, আর সেই পাঠে ভবিষ্যতের অপেক্ষা নেই। শ্যাওলা আর্দ্র পাথরের ফাঁকে জমে, প্রতিটি ঢেউ একটি পুরোনো চিহ্ন মুছে নতুন চিহ্ন রাখে। এই নিরন্তর লেখা কোনো কাহিনির শুরু বা শেষ নয়; তা জলের অবিরত উপস্থিতি, যা পাথরকে প্রতিদিন নতুন করে স্পর্শ করে এবং কোনো নাম ছাড়াই নিজের চলন বয়ে নিয়ে যায়। এই বর্ণমালা পড়তে কোনো শিক্ষা লাগে না, কেবল নিঃশব্দে শোনা লাগে, আর পথিক তাই শোনে।",
+  "segment_summary": "ঝরনার ধারাবাহিক ধারা পাথরের পুরোনো খোদাই মসৃণ করে বয়ে যায়। প্রতিটি জলবিন্দু নতুন চিহ্ন আঁকে, আর পথিক শব্দার্থ না খুঁজে কেবল জলের পতনধ্বনি শোনে।",
   "name": "2",
   "word_target": 180,
-  "subject_focus": "ঝরনার জলে ক্ষয়ে যাওয়া মন্দির-পাথর",
-  "life_cycle_variation": "মমতা — শ্যাওলার নরম আস্তরণ ভাঙন ঢাকে না, কেবল পাথরের গায়ে থাকে।",
+  "_subject_focus": "ঝরনার জলে ক্ষয়ে যাওয়া খোদাই ও মসৃণ পাথুরে খাঁজ",
+  "_poetry_strand": "শিলালিপি ও ধ্বন্যাত্মক — পাথুরে ক্ষয় ও জলপতনের প্রাকৃতিক ধ্বনিবিন্যাস।",
+  "_poet_strand": "অক্ষর ও শব্দ — লিখিত অক্ষরের বদলে জলখোদাই পাঠের সংযত কাব্যদৃষ্টি।",
+  "_life_cycle_cue": "মমতা — শ্যাওলার নরম আস্তরণ ভাঙন ঢাকে না, কেবল পাথরের গায়ে থাকে।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating 'decay' not as loss, but as a specific form of geological inscription—the way moss and erosion mimic script without intention.",
-    "story_option": "A brief interaction with the moss: one patch seems unusually vibrant, suggesting microscopic growth patterns independent of light/water cycle timing.",
-    "subject_rotation": "Analyzing the light not as illumination but as a visible medium—how it fractures through dust motes in the doorway.",
-    "sensory_detail": "The sharp, metallic tang of minerals leaching from saturated rock after the spray of the falling water.",
-    "research_question": "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?",
-    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+    "variety_note": "এই অধ্যায়টি পরবর্তী capítulos-গুলির তুলনায় দৃশ্যত অধিক স্থির এবং গভীর; এটি গতিশীল ফুলের ঋতুচক্রের আগে প্রকৃতির নিছক স্থায়িত্বকে প্রতিষ্ঠা করে।"
   }
 }

@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "মাটিতে ছায়ার নাচ",
-  "segment_summary": "জাকারান্ডার ফুলের ছায়া মাটিতে ছড়িয়ে পড়ে; আলো আর পাতার ভেতর দিয়ে সেই ছায়া দোলে, যেন ছায়া নিজেই একটি নিঃশব্দ নাচ করছে। পথিক দেখে, ছায়াও কোনো অস্বীকৃত রঙে বননীরবতা ধরে রাখে—তা গাছের নিচের মাটিতে একটি শান্ত বিস্তার। এই ছায়া কোনো গভীর অন্ধকার নয়, বরং আলোর অন্য মুখ, যা দৃশ্যকে নরম করে। পথিক ছায়ার ভেতর দাঁড়িয়ে দেখে, কীভাবে আলো ও ছায়া একই জায়গায় বাস করে, কেউ কাউকে মুছে ফেলে না। সে বুঝে যায়, সৌন্দর্যের অনেকটাই ছায়ার কাজ—যা পূর্ণ করে, আড়াল দেয়, আর দৃশ্যকে একটি কোমল গভীরতা দেয়। জাকারান্ডার নিচে এই ছায়ার নাচ পথিকের কাছে এক নীরব সঙ্গীত হয়ে থেকে যায়। ছায়ার এই নাচে পথিক দেখে, আলো আর অন্ধকার একসঙ্গেই দৃশ্য আঁকে।",
+  "segment_summary": "জাকারান্ডা গাছের নিচে ঝরা বিবর্ণ বেগুনি পাপড়ি ও রোদ-ছায়ার কোণাকুণি নকশা মাটি ঢেকে দেয়। বাতাসে ছায়া নড়ে, আর ঝরা ফুলগুলো মাটিতে স্থির থাকে।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "ঝরা জাকারান্ডা ফুলের মাটিতে ছড়িয়ে থাকা",
-  "life_cycle_variation": "অপচয় — মাটিতে পড়ে থাকা বিবর্ণ পাপড়ি, বর্জ্য হিসেবে নয়।",
+  "_subject_focus": "মাটিতে ছড়ানো ঝরা জাকারান্ডা পাপড়ি ও আলোর জ্যামিতিক ছায়া",
+  "_poetry_strand": "কিউবিজম ও অমিত্রাক্ষর — পাতা ও আলোর ভাঙা কোণাকুণি বিন্যাস ও প্রবাহিত অমিত্রাক্ষর-লয়।",
+  "_poet_strand": "ছায়া ও প্রকৃতি — আলো ও ছায়ার সমান মর্যাদায় প্রকৃতির অখণ্ড রূপ দেখা।",
+  "_life_cycle_cue": "অপচয় — মাটিতে পড়ে থাকা বিবর্ণ পাপড়ি, বর্জ্য হিসেবে নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The hand remaining completely still; the traveler’s grip on nothingness as a form of absolute possession.",
-    "story_option": "The traveler sits motionless under the Jaccaranda canopy for an extended period, letting the shadow pattern completely wash over his vision, forcing perception inward.",
-    "subject_rotation": "Treating height not just as spatial distance, but as temporal separation—the higher flowers existing outside human chronological reckoning.",
-    "sensory_detail": "The high-pitched, almost inaudible hum created by the microscopic pressure differences around large orchid blooms.",
-    "research_question": "How do epiphytic roots adjust their structural integrity when anchored to decaying wood versus healthy bark?",
-    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী অধ্যায়গুলির তুলনায় অপেক্ষাকৃতভাবে কম 'গতিশীল ঘটনা' (যেমন ফুল ঝরা বা আলো ম্লান হওয়া) এবং অধিকতর স্থির, দূর-দূরান্তের চিত্রকল্পকে কেন্দ্র করে গড়ে উঠবে, যেখানে উচ্চতা ও রঙের বিস্তৃতির মাধ্যমে দর্শন উপস্থাপিত হবে।"
   }
 }

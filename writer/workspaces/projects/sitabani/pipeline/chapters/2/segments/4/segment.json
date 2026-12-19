@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "মধুর অতিথি",
-  "segment_summary": "সেমলের ফুল থেকে বীজের দিকে ঋতু বদলায়; ফুল ঝরে, বীজ ছড়ায়, আর সেই বীজ ঘিরে পাখি ও হনুমানের মৃদু আনাগোনা থাকে। শুকনো ফুল মাটিতে পড়ে, তবু তার রসের স্মৃতি বাতাসে কিছুক্ষণ থেকে যায়। পথিক দেখে, এই সরগরম কোনো উৎসব নয়—তা ক্ষুধা, গন্ধ ও প্রাণের শান্ত হিসাব, যা প্রকৃতি নিজেই মেলায়। ফুল থেকে চেতন পরিবেশে প্রাণ ও সময় যুক্ত হয়ে থাকে; কিছুই নিছক আশ্চর্য নয়, বরং একটি বৃহৎ চক্রের অংশ। পথিক এই অতিথিদের নামকরণ করে না, তাদের গতিবিধিও টুকে রাখে না; সে কেবল লক্ষ করে কীভাবে একটি ফুলের নিঃশেষ হওয়া অন্য প্রাণের জীবনকে পূর্ণ করে, আর কোনো প্রমাণ ছাড়াই সেই চক্র চলতে থাকে।",
+  "segment_summary": "সেমলফুলের মধু খেতে হর্নবিল, বুলবুল ও হনুমান ডালে এসে বসে; শুকনো পাপড়ি মাটিতে পড়ে যায়। পথিক এই খাদ্য-যাতায়াত দেখে বোঝে, ফুল কেবল চোখের শোভা নয়, প্রাণের খাদ্যচক্র।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "সেমলফুলে পাখি ও বানরের আকর্ষণ",
-  "life_cycle_variation": "টান — ফুলের কাছে পাখি ও বানরের যাতায়াত, তাদের নিজস্ব খাদ্য-চলন।",
+  "_subject_focus": "সেমলফুলে হর্নবিল-হনুমানের মধু-আহার ও ঝরা রসাল পাপড়ি",
+  "_poetry_strand": "বাস্তববাদ ও লোকায়ত — প্রকৃতির নির্মোহ খাদ্যচক্রকে সহজ লোকায়ত দৃষ্টিতে দেখা।",
+  "_poet_strand": "তাল ও অনুভব — পাখি ও বানরের যাতায়াতের প্রাকৃতিক তালে দর্শকের নিরবচ্ছিন্ন অনুভব।",
+  "_life_cycle_cue": "টান — ফুলের কাছে পাখি ও বানরের যাতায়াত, তাদের নিজস্ব খাদ্য-চলন।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the scent of semel flowers not as attraction, but as a chemical signature that subtly alters the immediate air pressure around the ruins.",
-    "story_option": "The traveler, instead of merely looking at the petals falling onto the moss near the shrine steps, pauses to listen exclusively to how each individual petal lands—a sound different from the water's rush.",
-    "subject_rotation": "A rotational focus on how 'dampness' acts as an agent: it arrests the color temporarily (semel) or intensifies it (palaash), rather than just being a setting element.",
-    "sensory_detail": "The slick, almost oily feel of morning dew on an untouched semel bloom surface.",
-    "research_question": "What is the observed rate at which pollen from *Amaltas* releases when exposed to ambient humidity versus dry air?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }

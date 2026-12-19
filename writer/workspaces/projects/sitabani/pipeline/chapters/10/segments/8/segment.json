@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "নবরূপের ঘুমন্ত অপেক্ষা",
-  "segment_summary": "বীজের মধ্যে নতুন কুঁড়ির সম্ভাবনা ঘুমিয়ে থাকে; সেই সম্ভাবনা কোনো তাড়ায় ফোটে না, বরং নিজের সময়ের অপেক্ষায় থাকে। অরণ্য এই অপেক্ষাকে জানে, আর মাটি বীজকে আগলে রাখে, যতক্ষণ না ঋতু ডাকে। পথিক দেখে, এই ঘুমন্ত অপেক্ষা নিষ্ক্রিয় নয়—তা পূর্ণ সম্ভাবনার, যা ঠিক মুহূর্তে জেগে উঠবে। সে বুঝে যায়, প্রতিটি সমাপ্তির ভেতরে একটি শুরুর বীজ লুকিয়ে থাকে; যা ঝরে, তা-ই আবার ফোটার প্রতিশ্রুতি বহন করে। এই নবরূপের ঘুমন্ত অপেক্ষা পথিককে আশা দেয়, আর সে শেখে, ধৈর্য আর আস্থা প্রকৃতিরই গভীর ভাষা। শরতের শেষে বনে এই নীরব অপেক্ষা থাকে, আর পথিক জানে, অরণ্য ফিরবে—তার নিজের সময়ে, তার নিজের নিয়মে। এই অপেক্ষায় পথিক জানে, অরণ্য নিজের সময়েই ফিরবে।",
+  "segment_summary": "শীতের ঠিক আগে পাথরের ফাটল থেকে বেরোনো ক্ষুদ্র চারার দৃঢ় রেখা আর সুপ্ত বীজ স্থির হয়ে থাকে। অরণ্য কোনো দর্শকের তাড়ায় নয়, নিজের ঋতুর ডাকেই পরের বসন্তে জাগবে।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "শীতের আগে সুপ্ত থাকা বীজের স্থিতি",
-  "life_cycle_variation": "সাহস — পাথরের ফাটল থেকে বেরোনো ক্ষুদ্র চারার দৃঢ় রেখা; ব্যক্তিকরণ নয়।",
+  "_subject_focus": "শীত-পূর্ব সুপ্ত বীজ ও পাথরের ফাটলের ক্ষুদ্র চারারেখা",
+  "_poetry_strand": "নবজাগরণ ও সংহতি — আসন্ন প্রস্ফুটনের প্রতিশ্রুতিকে ছোট একটি অঙ্কুরেই সংহত রাখা।",
+  "_poet_strand": "প্রজ্ঞা ও মনন — সমাপ্তির ভেতরেই সুপ্ত শুরুর ধৈর্যময় প্রজ্ঞা।",
+  "_life_cycle_cue": "সাহস — পাথরের ফাটল থেকে বেরোনো ক্ষুদ্র চারার দৃঢ় রেখা; ব্যক্তিকরণ নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating each seed as a miniature, silent historical archive of its parent plant's entire cycle.",
-    "story_option": "The traveler focuses intently on one single seed encased in dry mud, tracing its contours with their gaze until it seems to shift internally.",
-    "subject_rotation": "A meditation on time as a material process—the physical transformation from rigid flower to flexible seed.",
-    "sensory_detail": "The dry, papery rustle created by a cascade of fine, dead leaf debris shifting under minimal air movement.",
-    "research_question": "What is the precise structural integrity and durability of seeds from species like Maror when exposed to variable moisture levels?",
-    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+    "variety_note": "এই অধ্যায়টিprevious chapters-এর দৃশ্যগত বহিরঙ্গন থেকে সরে এসে সম্পূর্ণ অভ্যন্তরীণ জৈব প্রক্রিয়ার গভীরে প্রবেশ করে; এটি 'দেখা'র পরিবর্তে 'হওয়া' এবং 'রূপান্তর'-এর উপর মনোনিবেশ করে, যা পূর্ববর্তী ঋতুভিত্তিক বর্ণনাগুলোর চেয়ে আলাদা।"
   }
 }

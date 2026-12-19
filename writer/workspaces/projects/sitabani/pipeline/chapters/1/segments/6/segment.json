@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "অ-তোলা ছবির আলো",
-  "segment_summary": "পথিক ছবি তোলে না, মুহূর্তটিকে ফ্ল্যাশের ঝলকে বেঁধে রাখে না; বস্তুকে প্রমাণ বা স্মারক বানানোর ইচ্ছা এই প্রান্তরে এসে থেমে যায়। আলো পাথরের উপর পড়ে, তার রং ও ছায়া বদলায়, কিন্তু ক্যামেরার লেন্স তাকে আটকে রাখতে পারে না। পথিক বোঝে, দেখা মানেই ধারণ নয়—দৃশ্য নিজের গতিতে বয়ে যায়, আর দর্শক কেবল কিছুক্ষণ তার পাশে নীরব থাকতে পারে। এই অ-তোলা ছবি কোনো অভাব নয়, বরং এক গভীর মুক্তি: যা কেউ সংগ্রহ করেনি, তা কারও সম্পত্তিও হয় না। সূর্যের আলো মন্দিরের গায়ে সরে যায়, পাখির ডাক দূরে মিলিয়ে আসে, আর পথিক কেবল চোখ মেলে সেই আলোকে যেতে দেয়। এই অ-তোলা ছবি পথিকের মনে থেকে যায়, কারণ যা দখল করা হয়নি, তা-ই সবচেয়ে স্পষ্ট।",
+  "segment_summary": "কল্পিত গর্ভগৃহের উন্মুক্ত অন্ধকার ও ভগ্ন বেদির সামনে পথিকের হাত ক্যামেরার দিকে গিয়েও থেমে যায়। ফ্ল্যাশের ঝলকে বাঁধা না পড়ায় সূর্যের আলোর সরে যাওয়া স্বাভাবিক থাকে।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "কল্পিত গর্ভগৃহের উন্মুক্ত অন্ধকার",
-  "life_cycle_variation": "অভিমান — ভগ্ন বেদির সামনে পথিকের থেমে-যাওয়া হাত; অনুভূতি পথিকের, স্থাপত্যের নয়।",
+  "_subject_focus": "উন্মুক্ত গর্ভগৃহের অন্ধকার, ভগ্ন বেদি ও ফ্ল্যাশহীন আলো",
+  "_poetry_strand": "আড়াল ও আধুনিকতা — যান্ত্রিক সংরক্ষণ-বাসনা বর্জন করে আলোর আড়ালকে অক্ষত রাখা।",
+  "_poet_strand": "প্রত্যাখ্যান ও সংযম — ছবি তোলার বা দৃশ্যকে প্রমাণ বানানোর লোভ প্রত্যাখ্যান।",
+  "_life_cycle_cue": "অভিমান — ভগ্ন বেদির সামনে পথিকের থেমে-যাওয়া হাত; অনুভূতি পথিকের, স্থাপত্যের নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Shifting the focus from the *absence* of human activity to the sheer density of nature's self-sufficiency in that space.",
-    "story_option": "Hypothetically pausing to feel the moisture seeping from the damp earth into his clothing, grounding the abstract philosophy in visceral sensation.",
-    "subject_rotation": "Using the sound of dripping (beyond the waterfall) to measure non-linear time.",
-    "sensory_detail": "The low hum created by minute insect life moving just beneath the leaf litter at the threshold.",
-    "research_question": "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?",
-    "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
+    "variety_note": "এই অধ্যায়টি পরবর্তী capítulos-গুলির তুলনায় দৃশ্যত অধিক স্থির এবং গভীর; এটি গতিশীল ফুলের ঋতুচক্রের আগে প্রকৃতির নিছক স্থায়িত্বকে প্রতিষ্ঠা করে।"
   }
 }

@@ -5,19 +5,16 @@
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "আগুনের পর্বত-রেখা",
-  "segment_summary": "বনবাঁক ধরে পলাশের শাখাগুলো দূর থেকে পাহাড়ের আগুন-রেখা হয়ে ওঠে; একটির পর একটি গাছ সেই কমলার শিখায় মিলে যায়। দিগন্তের দিকে তাকালে মনে হয়, বসন্ত নিজেই ঢাল বেয়ে নেমে আসছে, আর তার রং পাহাড়ের ভাঁজে ভাঁজে জমা হচ্ছে। পথিক দাঁড়িয়ে দেখে, কীভাবে একটি ফুল আরেকটি ফুলের সঙ্গে মিশে এক বিস্তৃত আভা তৈরি করে, যার কোনো সীমানা নেই। এই ফুলের উপস্থিতি কোনো দর্শকের প্রশংসা চায় না; তা দূরের পাখি, বাতাস আর আলোর জন্য যথেষ্ট। পথিক বুঝতে পারে, সৌন্দর্য প্রায়ই দূর থেকে দেখা যায় ভালো—খুব কাছে গেলে তার বিস্তার ভেঙে যায়, আর নাম জানা হলে তার নিঃশব্দতা হারিয়ে যায়। দূরের এই আগুন-রেখায় পথিক দেখে, সৌন্দর্য প্রায়ই বিস্তারেই ধরা পড়ে।",
+  "segment_summary": "দূরের বনবাঁকে সারিবদ্ধ পলাশগাছ কাঁকুরে মাটির শুষ্কতার ভেতর থেকে রক্তাভ কমলা রেখা তোলে। কাছে গিয়ে পাপড়ি গুনার চেয়ে দূর থেকে এই বিস্তার দেখাই পথিকের চোখে পরিচ্ছন্ন লাগে।",
   "name": "2",
   "word_target": 180,
-  "subject_focus": "পলাশের পাপড়ি ও ঋতুর ক্ষণস্থায়িত্ব",
-  "life_cycle_variation": "তৃষ্ণা — কাঁকুরে মাটির শুষ্কতা ও পলাশের গাঢ় রং পাশাপাশি।",
+  "_subject_focus": "পাহাড়ি ঢাল বরাবর পলাশের বিস্তৃত রেখা ও শুষ্ক কাঁকুরে মাটি",
+  "_poetry_strand": "আঙ্গিক ও রোমান্টিকতা — আবেগাপ্লুত বিস্ময় এড়িয়ে দূরদৃশ্যের সুগঠিত রোমান্টিক বিস্তৃতি।",
+  "_poet_strand": "দিগন্ত ও দূরদৃষ্টি — নিকট দখলের বদলে দূর-দিগন্ত থেকে সমগ্রতা দেখার প্রজ্ঞা।",
+  "_life_cycle_cue": "তৃষ্ণা — কাঁকুরে মাটির শুষ্কতা ও পলাশের গাঢ় রং পাশাপাশি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the colors (orange/red/gold) not against each other, but as specific frequencies interacting with the damp stone to produce an audible 'hum' felt more than heard.",
-    "story_option": "A very brief imagined flash where the colors seem momentarily saturated beyond nature’s capacity (hyper-reality), before snapping back to subdued reality due to the passage of a slow shadow across the scene.",
-    "subject_rotation": "Treating the interaction between the flowers and their predators (birds/monkeys) not as food consumption, but as a reciprocal exchange of 'life-energy' necessary for perpetuation.",
-    "sensory_detail": "The specific, abrasive grit texture of decomposed petals mixed into wet loam.",
-    "research_question": "Are there specific micro-climates within the ruined temple area that disproportionately affect bloom duration for tropical species like Jackaranda (even if not present in this chapter, it's a background context reference)?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }

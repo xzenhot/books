@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "শরতের ম্লান রং",
-  "segment_summary": "শরতে ফুলের রং ম্লান হয়, বীজের রূপ স্পষ্ট হয়; উজ্জ্বল পাপড়ি ঝরে যায়, আর গাছ তার শক্তি বীজে জমা করে। এই ম্লানতা ক্ষয় নয়, বরং মৌসুমের স্বাভাবিক বদল—যা রং হারায়, তা বীজে প্রাণ ধরে রাখে। পথিক দেখে, শরতের আলো নরম, আর সেই আলোয় ম্লান রংগুলোও এক আলাদা সৌন্দর্য পায়। সে বুঝে যায়, সব ঋতুতে পূর্ণতা এক রকম নয়; বসন্তের উজ্জ্বলতা শেষ হলে শরতের সংযম আসে, আর দুটোই প্রয়োজনীয়। এই শরতের ম্লান রং পথিককে শেখায়, সৌন্দর্য কেবল চটকদার নয়; কখনো কখনো তা নিঃশব্দ, ম্লান, তবু গভীর। সে এই ম্লান রংকে কোনো হতাশা নয়, একটি পূর্ণ ঋতুর মুখ হিসেবে দেখে। এই ম্লান রঙে পথিক পায়, সৌন্দর্য কেবল চটকদার নয়।",
+  "segment_summary": "বসন্তের উজ্জ্বলতা সরে যাওয়ার পর শরতে বীজফলের ভারে ডাল নুয়ে থাকে এবং বুনো ঘাস ম্লান হয়। পাথরের গায়ে ধূসর-সবুজ লাইখেনের বিস্তার ধীরে ধীরে স্পষ্ট হতে থাকে।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "ফল ও ডালের ভারে গঠনের পরিবর্তন",
-  "life_cycle_variation": "ধৈর্য — পাথরে লাইখেনের ধীর বিস্তার।",
+  "_subject_focus": "ফল-ভারে নুয়ে থাকা ডাল, ম্লান ঘাস ও শরতের আলো",
+  "_poetry_strand": "মেদহীনতা ও শোকগাথা — উজ্জ্বলতা-বর্জিত ম্লান ঋতুর নির্মোহ, বিষাদহীন রূপ।",
+  "_poet_strand": "দারিদ্র্য ও দৈন্য — সামাজিক অভাব নয়, বসন্ত-পরবর্তী অনাড়ম্বর স্বল্পতার সৌন্দর্য।",
+  "_life_cycle_cue": "ধৈর্য — পাথরে লাইখেনের ধীর বিস্তার।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the act of 'letting go' (of the petal/fruit) not as passive decay but as an active redirection of vital energy into the soil matrix.",
-    "story_option": "Hypothetical: The scent released by rotting leaves is described not as decay, but as a dense, complex note—a specific odor map of the monsoon's slow retreat.",
-    "subject_rotation": "The cycle viewed through the lens of absence: what is *not* growing, but resting in potential.",
-    "sensory_detail": "The subtle, sweet-sour musk emanating from ground where multiple layers of fallen fruit/leaf mingle.",
-    "research_question": "What is the precise structural integrity and durability of seeds from species like Maror when exposed to variable moisture levels?",
-    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+    "variety_note": "এই অধ্যায়টিprevious chapters-এর দৃশ্যগত বহিরঙ্গন থেকে সরে এসে সম্পূর্ণ অভ্যন্তরীণ জৈব প্রক্রিয়ার গভীরে প্রবেশ করে; এটি 'দেখা'র পরিবর্তে 'হওয়া' এবং 'রূপান্তর'-এর উপর মনোনিবেশ করে, যা পূর্ববর্তী ঋতুভিত্তিক বর্ণনাগুলোর চেয়ে আলাদা।"
   }
 }

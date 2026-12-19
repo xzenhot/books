@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ছায়া-আলোর অস্পষ্ট সীমা",
-  "segment_summary": "সন্ধ্যায় আলো আর ছায়া প্রাঙ্গণে মিশে যায়; তাদের সীমানা অনিশ্চিত, কোথায় আলো শেষ আর ছায়া শুরু তা বোঝা যায় না। পাথরের উপর দুই রঙ একে অপরের ভেতর ঢুকে পড়ে, আর দৃশ্য একটি নরম, ধোঁয়াটে রূপ নেয়। পথিক দেখে, এই অস্পষ্টতা ভয়ের নয়, বরং সৌন্দর্যের—দিন আর রাতের মাঝখানে একটি অচিহ্নিত মুহূর্ত, যা কোনো পরিষ্কার রেখায় বাঁধা যায় না। সে বুঝে যায়, জীবনের অনেক সীমানা এমনই অস্পষ্ট; আলো-অন্ধকার, আগমন-প্রস্থান, শব্দ-নীরবতা—সবই মিশে থাকে। এই ছায়া-আলোর সীমাহীনতায় পথিক শান্তি পায়, কারণ এখানে কিছুই চূড়ান্ত নয়, কিছুই তীক্ষ্ণ নয়। সন্ধ্যার এই ম্লান আলো তাকে শেখায়, অনিশ্চয়তাও কখনো কখনো একটি আশ্রয়। এই অস্পষ্ট সীমায় পথিক পায়, অনিশ্চয়তাও এক আশ্রয়।",
+  "segment_summary": "জলকুণ্ড ও শালডালের ওপর গোধূলির ধূসর সীমারেখা মিশে যায়; দূর ডাল থেকে শোনা পাখির ডাকের সঠিক উৎস চোখে ধরা পড়ে না। পথিক কোনো পরিষ্কার রেখা টানার চেষ্টা করে না।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "জল ও গাছের ছায়ায় গোধূলির সীমারেখা",
-  "life_cycle_variation": "সন্দেহ — শোনা পাখির ডাকের উৎস অদৃশ্য থাকা।",
+  "_subject_focus": "জল ও গাছের ছায়ায় গোধূলির সীমারেখা ও অদৃশ্য ডাক",
+  "_poetry_strand": "বিমূর্ততা ও আড়াল — রেখার অস্পষ্টতাকে জোর করে স্পষ্ট না করার সংযম।",
+  "_poet_strand": "ছায়া ও মৌনতা — অদৃশ্য উৎসের প্রতি কৌতূহল চেপে রেখে ছায়ার ভেতর চুপ থাকা।",
+  "_life_cycle_cue": "সন্দেহ — শোনা পাখির ডাকের উৎস অদৃশ্য থাকা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the boundary between visible light and unseen vibrational energy (sound) as equal partners in establishing evening's presence.",
-    "story_option": "The traveler remains so still near a particular patch of moss that the slow descent of an insect—unseen by others—becomes his sole point of focus in the deepening shadow.",
-    "subject_rotation": "Shifting focus from 'birds' to the subtle patterns created by air movement against the ruins during twilight—a kinetic study of entropy.",
-    "sensory_detail": "The specific mineral scent released by wet slate or shaded rock when temperature drops rapidly in the evening air.",
-    "research_question": "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?",
-    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+    "variety_note": "পূর্বের চিত্রকল্পগুলিতে ফুল ও উদ্ভিদের প্রস্ফুটনের ওপর জোর দেওয়া হয়েছিল; এই অধ্যায়ে মনোযোগ সম্পূর্ণরূপে সরিয়ে আনা হয়েছে 'আলোর বিলুপ্তি' এবং 'শ্রবণ দ্বারা স্থানকে সংজ্ঞায়িত করা'—এই দুটি মৌলিক অনুভূতির দিকে।"
   }
 }

@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "না-জমা জলের গান",
+  "segment_summary": "ঝরনার জল শীতে থামে না, জমেও যায় না; ঠান্ডার মধ্যেও সে বয়ে চলে, তার গান অবিরাম। শীতের নীরবতায় সেই জলধ্বনি আরও স্পষ্ট, প্রায় একা, তবু জীবন্ত। পথিক দেখে, এই অঞ্চলের জল বরফ হয় না, বরং সারা বছর গতিশীল থাকে; শীত তাকে ধীর করে না, থামায়ও না। সে বুঝে যায়, কিছু জিনিস ঋতুর কঠোরতাকেও ছাড়িয়ে যায়; ঝরনার জল শীতেও প্রবাহিত, আর তাতেই প্রাঙ্গণ প্রাণবন্ত থাকে। এই না-জমা জলের গান পথিককে ভরসা দেয়, আর সে শেখে, প্রতিকূলতাতেও গতি রাখা যায়, যদি ভেতরের স্রোত অটল থাকে। শীতের বনে এই জলই চলনের একমাত্র স্পষ্ট প্রমাণ। এই গানে পথিক শেখে, প্রতিকূলতাতেও গতি রাখা যায়, আর এই অটল স্রোতই প্রাঙ্গণকে শীতেও প্রাণবন্ত রাখে।",
+  "name": "3",
+  "word_target": 180,
+  "subject_focus": "শুকনো ঘাস ও পাতার নিচে ঢাকা প্রাঙ্গণ",
+  "life_cycle_variation": "অহংকার — ভেঙে পড়া উঁচু প্রাচীরের অবশিষ্ট ভার, কোনো বিজয়গাথা নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the waterfall not just as sound, but as a kinetic demonstration of entropy reversal: chaotic motion achieving perfect, repeatable periodicity.",
+    "story_option": "Setting: The boundary where dry earth meets perpetually damp ground near a mossy boulder. Desire: To witness the point of transition between dormancy and possibility. Obstacle: The ingrained human need to categorize (dry/wet) that resists philosophical reading. Turn: The traveler simply observes the gradient changing by microns, suspending judgment on its nature.",
+    "subject_rotation": "Contrasting the perceived stillness of winter with the violent potential energy stored in the unthawed underground springs feeding the waterfall.",
+    "sensory_detail": "The specific visual texture of frost crystals forming not as white powder but as delicate, silvered etchings on shadowed rock crevices.",
+    "research_question": "What is the typical spectral analysis of light diffused through extreme winter fog or heavy cloud cover over high altitudes in Uttarakhand?",
+    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+  }
+}

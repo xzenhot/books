@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "লাগানো গাছ, বনের সময়",
-  "segment_summary": "বটলব্রাশ মানুষের হাতে বাগানে লাগানো হলেও পথিক গাছটিকে বনকালেরই অংশ হিসেবে দেখে; রোপণের ইতিহাস তার চোখে গাছের সৌন্দর্য কমায় না। সে ভাবে, প্রতিটি গাছ, লাগানো হোক বা নিজে থেকে গজানো, একই আলো, একই বৃষ্টি আর একই মাটিকে ভাগ করে নেয়। মানুষের হাতের ছোঁয়া বনকে বদলায়, তবু বনের সময় তার নিজের নিয়মে চলে—ফুল ফোটে, পাতা ঝরে, বীজ ছড়ায়। পথিক এই লাগানো গাছকে দোষারোপ করে না, আবার তাকে বনের আসল অধিবাসীও দাবি করে না; সে কেবল তার উপস্থিতিকে মেনে নেয়। বনপ্রান্তে এই বটলব্রাশ একটি সেতু হয়ে দাঁড়ায়—মানুষের হাত আর বনের ছন্দের মাঝখানে, যেখানে দুটি সময় নীরবে মিলে যায়। এই লাগানো গাছে পথিক দেখে, সময় সবকিছুকে বনেরই ছন্দে টানে।",
+  "segment_summary": "মানুষের হাতে লাগানো বটলব্রাশ-জাকারান্ডা আর আদিম বনের ছাউনির মাঝখানে ঠান্ডা পাথর পড়ে আছে। পথিক দেশি-বিদেশি গাছের ভেদাভেদে কোনোটিকে তুচ্ছ বা মহৎ করে না।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "ছাউনি থেকে খোলা স্থানের উদ্ভিদস্তর",
-  "life_cycle_variation": "বিশ্রাম — ছাউনির ছায়ায় ঠান্ডা পাথরের স্থির পৃষ্ঠ।",
+  "_subject_focus": "বনজ ছাউনি ও খোলা রোপিত গাছের মধ্যবর্তী প্রান্তিক সীমানা",
+  "_poetry_strand": "উত্তর-উপনিবেশবাদ ও উত্তরাধুনিকতা — রোপিত ও আদিম উদ্ভিদের সহাবস্থানে স্তরবদ্ধ স্থানিক পাঠ।",
+  "_poet_strand": "স্বীকৃতি ও অনাদর — কোনো প্রজাতিকে অতি-স্বীকৃতি বা অনাদর না করার নিরপেক্ষ মনন।",
+  "_life_cycle_cue": "বিশ্রাম — ছাউনির ছায়ায় ঠান্ডা পাথরের স্থির পৃষ্ঠ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Interpreting the scent (Jaccaranda/Orchid) not as drawing insects, but as a subtle pressure wave shifting the ambient silence.",
-    "story_option": "The traveler focuses on the minute details of a single leaf from an epiphytic plant, seeing its structure as miniature geology.",
-    "subject_rotation": "The contrast between the fragile, transient organic structure and the enduring mineral base of the distant ruins.",
-    "sensory_detail": "The cooling sensation felt when standing directly beneath the dense shadow cast by the Jaccaranda.",
-    "research_question": "How do epiphytic roots adjust their structural integrity when anchored to decaying wood versus healthy bark?",
-    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী অধ্যায়গুলির তুলনায় অপেক্ষাকৃতভাবে কম 'গতিশীল ঘটনা' (যেমন ফুল ঝরা বা আলো ম্লান হওয়া) এবং অধিকতর স্থির, দূর-দূরান্তের চিত্রকল্পকে কেন্দ্র করে গড়ে উঠবে, যেখানে উচ্চতা ও রঙের বিস্তৃতির মাধ্যমে দর্শন উপস্থাপিত হবে।"
   }
 }

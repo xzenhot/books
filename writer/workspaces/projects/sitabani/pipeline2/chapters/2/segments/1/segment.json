@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 2,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "পলাশের প্রথম আগুন",
+  "segment_summary": "বসন্তের শুরুতেই পলাশ শাখায় শাখায় কমলা আগুন জ্বেলে ওঠে; পথিক নাম না জেনেই সেই রঙের তাপ অনুভব করে। ঝাঁকে ঝাঁকে ফুল ডালের ডগায় দপ করে ফুটে, যেন অরণ্য নিজেই একটি নিঃশব্দ প্রদীপ জ্বালিয়ে রেখেছে। এই আগুন কোনো পোড়ায় না, কোনো ধোঁয়া ওঠে না—তা কেবল রঙের আকারে বাতাসে ছড়িয়ে থাকে। পথিক দেখে, ফুলের উপস্থিতি কোনো সমারোহ বা উৎসবের অপেক্ষা করে না; পলাশ ফোটে নিজের ঋতু মেনে, দর্শকের চোখ বা ক্যামেরার অপেক্ষা না করে। বসন্তের এই প্রথম শিখা বনের গভীরে এক মৌন সংকেত হয়ে জ্বলে, আর পথিক তাতে চোখ রাখে, কিন্তু ছুঁয়ে প্রমাণ করতে চায় না। এই প্রথম আগুনে পথিকের চোখ জ্বলে ওঠে, তবু সে হাত বাড়ায় না।",
+  "name": "1",
+  "word_target": 180,
+  "subject_focus": "শুকনো ঢালে পলাশের কমলা প্রস্ফুটন",
+  "life_cycle_variation": "আকাঙ্ক্ষা — শুকনো ঢালের মাটির ফাটলের দিকে এগোনো আলোর রেখা।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating the scent of semel flowers not as attraction, but as a chemical signature that subtly alters the immediate air pressure around the ruins.",
+    "story_option": "The traveler, instead of merely looking at the petals falling onto the moss near the shrine steps, pauses to listen exclusively to how each individual petal lands—a sound different from the water's rush.",
+    "subject_rotation": "A rotational focus on how 'dampness' acts as an agent: it arrests the color temporarily (semel) or intensifies it (palaash), rather than just being a setting element.",
+    "sensory_detail": "The slick, almost oily feel of morning dew on an untouched semel bloom surface.",
+    "research_question": "What is the observed rate at which pollen from *Amaltas* releases when exposed to ambient humidity versus dry air?",
+    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+  }
+}

@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "ছায়াহীন আঙিনা",
-  "segment_summary": "দুপুরে প্রাঙ্গণে মানুষের ছায়া নেই; পথিক ছাড়া এখানে কোনো দর্শকও নেই, তাই মাটি ফাঁকা, আলোই একমাত্র চিহ্ন। এই ছায়াহীনতা কোনো শূন্যতা নয়, বরং দুপুরের নিজস্ব স্বরূপ—সবকিছু উন্মুক্ত, সবকিছু আলোয় স্নাত। পথিক দেখে, তার নিজের ছায়া এই আলোয় ছোট হয়ে পায়ের কাছে জড়ো হয়েছে, যেন দুপুর তাকে মাটিতে গেঁথে দিয়েছে। ঝরনার শব্দ এই ফাঁকা আঙিনায় প্রতিধ্বনিত হয়, আর সেই প্রতিধ্বনি নীরবতাকে আরও গভীর করে। পথিক বুঝে যায়, কিছু মুহূর্তে একাকীত্ব খুব পূর্ণ হয়—যখন আলো সবকিছু ঢেকে দেয়, আর কোনো ছায়া চোখকে আড়াল করে না। এই ছায়াহীন আঙিনায় সে স্থির দাঁড়িয়ে থাকে, আর দুপুর তার চারপাশে নিঃশব্দে বয়ে যায়। এই ছায়াহীনতায় পথিকের একাকীত্বও পূর্ণ হয়ে ওঠে।",
+  "segment_summary": "দুপুরে ফাঁপা ভাঙা কক্ষের ভেতর ঝরনার প্রতিধ্বনি ক্ষীণ হয়ে আসে; মাটিতে কোনো দর্শকের ছায়া পড়ে না। নিজের পায়ের তলায় ছোট হয়ে যাওয়া ছায়া দেখে পথিক স্থির দাঁড়ায়।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "ভাঙা দেওয়ালে ছায়ার সরে-যাওয়া সীমানা",
-  "life_cycle_variation": "হাহাকার — ফাঁপা কক্ষের মধ্যে ক্ষীণ হয়ে আসা ঝরনার প্রতিধ্বনি।",
+  "_subject_focus": "ভাঙা দেওয়ালে ছায়ার সীমা ও ফাঁপা কক্ষের প্রতিধ্বনি",
+  "_poetry_strand": "অস্তিত্বসংকট ও মেদহীনতা — মানুষের অপ্রয়োজনীয়তা উপলব্ধি করেও সংকটহীন নির্মল স্থিতি।",
+  "_poet_strand": "গৌরব ও অখ্যাতি — কোনো গৌরব বা খ্যাতির আকাঙ্ক্ষা ছাড়া ফাঁকা আঙিনায় থাকা।",
+  "_life_cycle_cue": "হাহাকার — ফাঁপা কক্ষের মধ্যে ক্ষীণ হয়ে আসা ঝরনার প্রতিধ্বনি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "A cyclical observation loop: how the shadow's disappearance at noon leads directly into the anticipation of its return later in the afternoon (a very slow temporal shift).",
-    "story_option": "Hypothetical: The sound of the waterfall changes pitch minutely when the sun hits a specific angle on the surrounding rock face, altering the perceived 'depth' of the silence.",
-    "subject_rotation": "The pure geometry of stillness: how the rigid forms of weathered rock interact with the fluid movement of light.",
-    "sensory_detail": "The granular texture of fine silt deposited by the slow movement of the waterfall against a stationary rock.",
-    "research_question": "What is the precise visual effect of high-contrast, near-vertical sunlight on porous metamorphic or sedimentary stone surfaces common in Himalayan foothills?",
-    "variety_note": "This chapter contrasts with its neighbours by isolating time to its absolute peak—midday—focusing less on cyclical change and more on static, harsh observation of pure presence against a backdrop of intense stillness."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতু ও রংভিত্তিক বর্ণনা থেকে সরে এসে এই অংশটি সম্পূর্ণভাবে 'তাপমাত্রা', 'আলোর স্থিরতা' এবং মানুষের উপস্থিতি অনুপস্থিত থাকার কারণে সৃষ্ট গভীর স্থিতিশীলতার উপর জোর দেয়।"
   }
 }

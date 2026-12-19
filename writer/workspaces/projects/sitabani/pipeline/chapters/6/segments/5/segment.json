@@ -4,20 +4,17 @@
   "chapter_index": 6,
   "segment_index": 5,
   "total_segments": 8,
-  "segment_title": "তাপ ও নিস্তব্ধতার ভাই",
-  "segment_summary": "দুপুরের তাপ আর নিস্তব্ধতা যেন দুই ভাই—একসঙ্গে আসে, একসঙ্গে থাকে, কেউ কাউকে ছেড়ে যায় না। তাপ বাতাসকে ভারী করে, নিস্তব্ধতা সেই ভারকে আরও গাঢ় করে; পাখিরাও এই সময়ে ডাক কমিয়ে দেয়। পথিক দেখে, এই নিঃস্তব্ধতা কোনো অভাব নয়, বরং দিনের একটি স্বাভাবিক পর্ব—যেখানে প্রাণ বিশ্রাম নেয়, আলো তার শাসন চালায়। গাছের পাতা মৃদু নড়ে, তবু কোনো শব্দ কানে আসে না; ঝরনার জলই একমাত্র জীবন্ত স্বর। পথিক বুঝে যায়, নিস্তব্ধতা ভয়ের বিষয় নয়, বরং গভীর শোনার সুযোগ; তাপ আর নিস্তব্ধতার এই মিলনে প্রকৃতি নিজের নিঃশ্বাস ফেলে। সে এই দুই ভাইয়ের মাঝে দাঁড়িয়ে ধৈর্য শেখে, আর দুপুরের ভারী শান্তিকে নিজের ভেতরে নামতে দেয়।",
+  "segment_title": "তাপ ও নিস্তব্ধতার সহাবস্থান",
+  "segment_summary": "শালগাছের ঘন ছায়ায় মাটির আর্দ্রতা থেকে যায়, আর খোলা জায়গার পাতার স্তূপে ঝরা ফুলের রং ম্লান হয়। পাখির ডাক কমে যাওয়ায় দুপুরের ভারী নিস্তব্ধতা স্পষ্ট হয়ে ওঠে।",
   "name": "5",
   "word_target": 180,
-  "subject_focus": "পাতার ছায়ায় মাটির আর্দ্রতার পার্থক্য",
-  "life_cycle_variation": "শোক — পাতার আস্তরণে মিশে থাকা ঝরা ফুলের রং।",
+  "_subject_focus": "পাতার ছায়ায় আর্দ্র মাটি ও রোদে শুষ্ক পাতার স্তর",
+  "_poetry_strand": "ব্যঙ্গকাব্য ও প্রান্তিকতা — শহরের শীতাতপ আরামের বিপরীতে বনের রোদ-ছায়ার মৃদু নির্বিকারত্ব।",
+  "_poet_strand": "সাম্য ও পর্যবেক্ষণ — তাপ ও নিস্তব্ধতাকে শত্রু না ভেবে তাদের সমান্তরাল উপস্থিতি দেখা।",
+  "_life_cycle_cue": "শোক — পাতার আস্তরণে মিশে থাকা ঝরা ফুলের রং।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the midday light as a form of absolute truth-telling, where ambiguity is physically impossible for the duration it lasts.",
-    "story_option": "A single patch of moss absorbs so much heat that it appears momentarily scorched at the edges before cooling into deeper green.",
-    "subject_rotation": "Analyzing shadow not as absence of light, but as a tangible substance that momentarily pools in geological depressions.",
-    "sensory_detail": "The specific sound frequency of water impacting different densities of moss (soft vs. hard lichen).",
-    "research_question": "What is the precise visual effect of high-contrast, near-vertical sunlight on porous metamorphic or sedimentary stone surfaces common in Himalayan foothills?",
-    "variety_note": "This chapter contrasts with its neighbours by isolating time to its absolute peak—midday—focusing less on cyclical change and more on static, harsh observation of pure presence against a backdrop of intense stillness."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতু ও রংভিত্তিক বর্ণনা থেকে সরে এসে এই অংশটি সম্পূর্ণভাবে 'তাপমাত্রা', 'আলোর স্থিরতা' এবং মানুষের উপস্থিতি অনুপস্থিত থাকার কারণে সৃষ্ট গভীর স্থিতিশীলতার উপর জোর দেয়।"
   }
 }

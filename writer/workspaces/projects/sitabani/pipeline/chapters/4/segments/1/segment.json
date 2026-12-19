@@ -5,19 +5,16 @@
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "ভান্ডা অর্কিডের উচ্চতা",
-  "segment_summary": "উঁচু বনগাছের ডালে ভান্ডা অর্কিড বসে থাকে; মাটির স্পর্শ ছাড়াই সে বাতাস, আলো আর বৃষ্টির জলেই বেঁচে থাকে। তার দাগযুক্ত পাপড়ি চোখের উচ্চতায় এক অদ্ভুত সৌন্দর্য মেলে, আর সুগন্ধ সেই উচ্চতা থেকে নিচে নামে। পথিক মাথা তুলে দেখে, এই এপিফাইটিক ফুল কোনো মাটির দাবি করে না—সে গাছকে আশ্রয় করে, কিন্তু গাছকে কেড়ে নেয় না। এই সহাবস্থান পথিককে ভাবায়: কিছু জীবন অন্যের উপর ভর করে বাঁচে, তবু তা লুণ্ঠন নয়, বরং এক নিঃশব্দ ভরসা। অর্কিডের শিকড় বাতাসে ঝোলে, তার পাতা রোদে জ্বলে, আর পথিক বুঝতে পারে, উচ্চতার সৌন্দর্যও এক রকমের নিঃসঙ্গতা—যা শুধু দূর থেকে দেখা যায়। এই উচ্চতার নিঃসঙ্গতা পথিককে দেখায়, মাটি ছাড়াও জীবন সম্ভব।",
+  "segment_summary": "উঁচু অরণ্যবৃক্ষের শাখায় মাটিহীন ভান্ডা অর্কিড ঝোলে; নিচে গুল্মের ফাঁকে ফাঁকে অনাবৃত মাটি। নাগালের বাইরে থাকায় পথিকের চোখ কেবল ওপরের দিকে ওঠে।",
   "name": "1",
   "word_target": 180,
-  "subject_focus": "উঁচু ডালে ভান্ডা অর্কিডের পরাশ্রয়ী অবস্থান",
-  "life_cycle_variation": "অভাব — গুল্মের ফাঁকে ফাঁকে থাকা অনাবৃত মাটি।",
+  "_subject_focus": "উঁচু ডালে ভান্ডা অর্কিডের পরাশ্রয়ী অবস্থান ও ফাঁকা মাটি",
+  "_poetry_strand": "বিমূর্ততা ও আভাঁগার্দ — মাটি-ছাড়া ঝুলন্ত শিকড়ের অপ্রচলিত স্থানিক বিন্যাস।",
+  "_poet_strand": "বিচ্ছিন্নতা ও প্রজ্ঞা — নাগালের বাইরের উচ্চতায় থাকা সৌন্দর্যকে দূর থেকে মেনে নেওয়া।",
+  "_life_cycle_cue": "অভাব — গুল্মের ফাঁকে ফাঁকে থাকা অনাবৃত মাটি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The hand remaining completely still; the traveler’s grip on nothingness as a form of absolute possession.",
-    "story_option": "The traveler sits motionless under the Jaccaranda canopy for an extended period, letting the shadow pattern completely wash over his vision, forcing perception inward.",
-    "subject_rotation": "Treating height not just as spatial distance, but as temporal separation—the higher flowers existing outside human chronological reckoning.",
-    "sensory_detail": "The high-pitched, almost inaudible hum created by the microscopic pressure differences around large orchid blooms.",
-    "research_question": "What are the specific characteristics of reflected light off different pigment structures (e.g., wax vs. chlorophyll) in highly humid, shaded forest environments?",
-    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী অধ্যায়গুলির তুলনায় অপেক্ষাকৃতভাবে কম 'গতিশীল ঘটনা' (যেমন ফুল ঝরা বা আলো ম্লান হওয়া) এবং অধিকতর স্থির, দূর-দূরান্তের চিত্রকল্পকে কেন্দ্র করে গড়ে উঠবে, যেখানে উচ্চতা ও রঙের বিস্তৃতির মাধ্যমে দর্শন উপস্থাপিত হবে।"
   }
 }

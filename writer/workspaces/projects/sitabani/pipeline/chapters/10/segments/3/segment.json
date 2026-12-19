@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "পাকানো ফলের ঘূর্ণি",
-  "segment_summary": "মারোর ফলির পাকানো বীজফল নিজের আকৃতি ব্যাখ্যা না করেই ঘুরে থাকে; তার প্রতিটি প্যাঁচ একটি নীরব ঘূর্ণি, যা বীজকে ভেতরে ধরে রাখে। এই পেঁচানো রূপ কোনো অলংকরণ নয়, বরং প্রকৃতির নির্ভুল নকশা—যাতে বীজ সুরক্ষিত থাকে, আর ছড়িয়ে পড়ার সময়ও ঠিক থাকে। পথিক দেখে, ফল ঝুলে থাকে, বাতাসে দোলে, তার ঘূর্ণি আলোয় ছায়া আঁকে। সে বুঝে যায়, প্রকৃতির অনেক রূপ কাজের জন্য গড়া; সৌন্দর্য সেখানে গৌণ, প্রয়োজনই প্রধান। এই পাকানো ফলের ঘূর্ণি পথিককে শেখায়, জটিলতা প্রায়ই সরলতারই আরেক নাম—যা বাইরে থেকে আঁকাবাঁকা, ভেতরে থেকে সুনির্দিষ্ট। সে ফলটি ছুঁয়ে দেখে না, শুধু তার ঘূর্ণির নকশা চোখে ধরে। এই ঘূর্ণিতে পথিক পড়ে, জটিলতা প্রায়ই সরলতারই আরেক নাম।",
+  "segment_summary": "মারোর ফলির শুকনো পাকানো বীজফল বাতাসে দোলে, আর কিছু বীজ পাথর ও শিকড়ের ফাঁকে আটকে যায়। আঁকাবাঁকা এই মোচড় কোনো কারুকার্য নয়, বীজ রক্ষার নির্দিষ্ট নকশা।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "পাথর ও শিকড়ের ফাঁকে আটকে থাকা বীজ",
-  "life_cycle_variation": "স্থবিরতা — ঝড়ের আগে থমকে থাকা পাতার ও বাতাসের মুহূর্ত।",
+  "_subject_focus": "পাথর-শিকড়ের ফাঁকে আটকে থাকা বীজ ও ফলির মোচড়ানো নকশা",
+  "_poetry_strand": "প্রকরণ ও আঙ্গিক — পাকানো ফলের সর্পিল গঠন থেকেই কাব্যের সংক্ষিপ্ত কাঠামো।",
+  "_poet_strand": "অন্তর্দৃষ্টি ও অক্ষর — ফলের প্যাঁচের ভেতর প্রাকৃতিক অক্ষর-নকশা পড়ার অন্তর্দৃষ্টি।",
+  "_life_cycle_cue": "স্থবিরতা — ঝড়ের আগে থমকে থাকা পাতার ও বাতাসের মুহূর্ত।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the act of 'letting go' (of the petal/fruit) not as passive decay but as an active redirection of vital energy into the soil matrix.",
-    "story_option": "Hypothetical: The scent released by rotting leaves is described not as decay, but as a dense, complex note—a specific odor map of the monsoon's slow retreat.",
-    "subject_rotation": "The cycle viewed through the lens of absence: what is *not* growing, but resting in potential.",
-    "sensory_detail": "The subtle, sweet-sour musk emanating from ground where multiple layers of fallen fruit/leaf mingle.",
-    "research_question": "Are there specific microscopic or chemical markers in the local soil that signify rapid decomposition vs. slow integration?",
-    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+    "variety_note": "এই অধ্যায়টিprevious chapters-এর দৃশ্যগত বহিরঙ্গন থেকে সরে এসে সম্পূর্ণ অভ্যন্তরীণ জৈব প্রক্রিয়ার গভীরে প্রবেশ করে; এটি 'দেখা'র পরিবর্তে 'হওয়া' এবং 'রূপান্তর'-এর উপর মনোনিবেশ করে, যা পূর্ববর্তী ঋতুভিত্তিক বর্ণনাগুলোর চেয়ে আলাদা।"
   }
 }

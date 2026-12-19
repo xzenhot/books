@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ক্ষয়ের জন্মদান",
-  "segment_summary": "ক্ষয় নতুন রূপের জন্ম দেয়; যা ভাঙে, যা ঝরে, যা মাটিতে মেশে—সবই নতুন কিছুর খাদ্য বা ভিত্তি হয়। পথিক দেখে, মন্দিরের ভাঙা পাথর শ্যাওলাকে আশ্রয় দেয়, ঝরা পাতা মাটিকে পুষ্ট করে, আর শুকনো ডাল পাখির আশ্রয় হয়। সে বুঝে যায়, কিছুই শেষ হয় না; ক্ষয় কেবল রূপের বদল, আর সেই বদলেই নতুন প্রাণ জাগে। এই ক্ষয়ের জন্মদান পথিকের চোখে ধ্বংসের নয়, বরং সৃষ্টিরই অন্য নাম; যা মরে বলে মনে হয়, তা-ই নতুন জীবনের বীজ। সে শেখে, অসমাপ্তি রেখে যাওয়াও প্রকৃতির এক পূর্ণতা, আর ক্ষয়কে শোক দিয়ে নয়, বোঝার চোখে দেখতে হয়। এই জন্মদানে পথিক দেখে, ক্ষয় সৃষ্টিরই অন্য নাম, আর এই চক্রে কিছুই চিরতরে শেষ হয় না।",
+  "segment_summary": "ভগ্ন গর্ভকক্ষে অন্ধকার জমে থাকে, শ্যাওলা খোদাই ঢাকে, পাপড়ি মাটিতে পচে। পথিক বোঝে, কিছু ক্ষত ও সৃষ্টিকে অসমাপ্ত রেখে যাওয়াই প্রকৃতির নিজস্ব ভারসাম্য, আর ফুল না তোলাই তার সম্মান।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "ফুল না তোলা ও দৃশ্যকে সংগ্রহ না করা",
-  "life_cycle_variation": "বন্দিত্ব — ভগ্ন গর্ভকক্ষের মধ্যে আটকে থাকা অন্ধকারের রেখা।",
+  "_subject_focus": "ক্ষয়, অন্ধকার গর্ভকক্ষ ও অসমাপ্ত ক্ষত প্রকৃতির নিয়মে छोড়ে দেওয়া",
+  "_poetry_strand": "নন্দনতত্ত্ব ও অবক্ষয়বাদ — অসম্পূর্ণতা ও ক্ষয়কে জৈব সৌন্দর্যের অংশ হিসেবে গ্রহণ।",
+  "_poet_strand": "রিক্ততা ও অনাসক্তি (উদাসীনতা-উত্তীর্ণ) — কোনো স্মারক বা ফুল সংগ্রহ না করার পূর্ণ অনাসক্তি।",
+  "_life_cycle_cue": "বন্দিত্ব — ভগ্ন গর্ভকক্ষের মধ্যে আটকে থাকা অন্ধকারের রেখা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing the entire chapter on the sonic texture of return—how the soundscape shifts from the loud rush to near-silence, then back again.",
-    "story_option": "Setting: The mouth of the ravine where water first emerges from stone. Desire: To understand if this emergence is an escape or a fulfillment. Obstacle: The sheer force of momentum. Turn: The traveler simply watches the stream disperse without intervention.",
-    "subject_rotation": "Shifting from 'return' to 'repetition': emphasizing the pattern recognition in nature over the concept of rebirth.",
-    "sensory_detail": "The faint, persistent ozone tang left in the air after constant spray meeting dry minerals.",
-    "research_question": "Are there textual analogs within Bengali nature poetry that describe existential return without utilizing overtly spiritual vocabulary?",
-    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+    "variety_note": "This final chapter intentionally pivots from sensory cataloging (preceding chapters) toward philosophical resignation, using the established 'flow/decay' metaphor to frame the departure itself. The concluding question is a direct challenge to the reader's perception of closure."
   }
 }

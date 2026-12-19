@@ -5,19 +5,16 @@
   "segment_index": 6,
   "total_segments": 8,
   "segment_title": "মন্দিরের ধীর ক্ষয়",
-  "segment_summary": "মন্দির শীতে স্থির থাকে; তার ক্ষয় থামে না, বরং ধীর হয়, আর সেই ধীর ক্ষয় পাথরের উপর সময়ের নীরব লেখা হয়ে থাকে। শীতের বাতাস, আর্দ্রতা আর ঠান্ডা পাথরের ভাঙনকে আরও একটু এগিয়ে দেয়, তবু তা চোখে পড়ে না। পথিক দেখে, এই ক্ষয় কোনো ধ্বংস নয়, বরং একটি চিরন্তন প্রক্রিয়া, যা মন্দিরকে মাটির দিকে ফিরিয়ে নিয়ে যায়। সে বুঝে যায়, সবকিছু ক্ষয়ের নিয়মে চলে, আর সেই নিয়মই প্রকৃতির ভারসাম্য; যা গড়া হয়েছে, তা একদিন মাটিতে মিশবে। এই ধীর ক্ষয় পথিকের চোখে শোকের নয়, বরং একটি শান্ত সত্য, আর সে শেখে, অসমাপ্তি রেখে যাওয়াই কখনো কখনো প্রকৃতির প্রতি শ্রদ্ধা। এই ক্ষয়ে পথিক শেখে, অসমাপ্তি রেখে যাওয়াই প্রকৃতির প্রতি শ্রদ্ধা।",
+  "segment_summary": "রামায়ণের রচয়িতা—পৃথিবীর প্রথম কবি বাল্মীকির—আশ্রমভূমি বলে এ অঞ্চল স্মরণীয় হলেও এই কল্পিত ভগ্ন মন্দির তার প্রমাণিত ধ্বংসাবশেষ নয়। শীতের বাতাসে পাথরের ধীর ক্ষয় চলতেই থাকে।",
   "name": "6",
   "word_target": 180,
-  "subject_focus": "বাল্মীকির আশ্রমভূমি নিয়ে জনশ্রুতি, প্রমাণিত ইতিহাস নয়",
-  "life_cycle_variation": "অতৃপ্তি — উদ্ধার করতে চাওয়া অথচ অসমাপ্ত রাখা ভাঙা অংশ।",
+  "_subject_focus": "বাল্মীকির আশ্রম-জনশ্রুতি বনাম কল্পিত ভগ্ন মন্দিরের ধীর ক্ষয়",
+  "_poetry_strand": "মহাকাব্য ও শেকড়সন্ধান — প্রথম কবির স্মৃতির পাশে দাঁড়িয়েও মহাকাব্যিক ভান না করা।",
+  "_poet_strand": "উত্তরকাল ও ঐতিহ্য — আদিকবির স্মৃতির উত্তরকালে দাঁড়িয়ে আধুনিক পথিকের নির্মোহ বিনয়।",
+  "_life_cycle_cue": "অতৃপ্তি — উদ্ধার করতে চাওয়া অথচ অসমাপ্ত রাখা ভাঙা অংশ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Treating the waterfall not just as sound, but as a kinetic demonstration of entropy reversal: chaotic motion achieving perfect, repeatable periodicity.",
-    "story_option": "Setting: The boundary where dry earth meets perpetually damp ground near a mossy boulder. Desire: To witness the point of transition between dormancy and possibility. Obstacle: The ingrained human need to categorize (dry/wet) that resists philosophical reading. Turn: The traveler simply observes the gradient changing by microns, suspending judgment on its nature.",
-    "subject_rotation": "Contrasting the perceived stillness of winter with the violent potential energy stored in the unthawed underground springs feeding the waterfall.",
-    "sensory_detail": "The specific visual texture of frost crystals forming not as white powder but as delicate, silvered etchings on shadowed rock crevices.",
-    "research_question": "How does prolonged exposure to sub-freezing dampness affect the microbial composition and visible growth patterns of specific lichen species found on ancient masonry?",
-    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+    "variety_note": "এই অধ্যায়টি আগের অধ্যায়গুলোর মতো দৃশ্যমান ঋতু পরিবর্তনকে তুলে না এনে, শীতলতার মাধ্যমে সময়ের গতি ও মানবিক ধারণার উপর আরোপিত সীমাবদ্ধতাগুলো প্রতিষ্ঠা করছে। শব্দগত দিক থেকে এটি 'স্থিরতা'র অনুভূতির উপর মনোনিবেশ করে।"
   }
 }

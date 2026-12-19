@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 2,
+  "total_segments": 8,
+  "segment_title": "শ্যাওলার নিচে ঠান্ডা পাথর",
+  "segment_summary": "পাথর শ্যাওলার নিচে ঠান্ডা থাকে; শীতের বাতাসে তার গা আরও শীতল, আর ভাঙা রূপ আরও স্থির হয়ে ওঠে। শ্যাওলা সেই ঠান্ডায় আর্দ্র থাকে, পাথরকে একটি নরম সবুজ আবরণে ঢেকে রাখে। পথিক দেখে, এই ঠান্ডা কোনো মৃত্যু নয়, বরং বিশ্রামের লক্ষণ—পাথরও শীতে তার গতি কমায়, তাপ ছেড়ে দেয়। সে বুঝে যায়, প্রকৃতির সবকিছু ঋতুর সঙ্গে বদলায়; যা গ্রীষ্মে গরম, তা শীতে ঠান্ডা, আর এই চক্রই তাদের জীবনের ছন্দ। এই শ্যাওলার নিচে ঠান্ডা পাথর পথিককে একটি স্থির শান্তি দেয়, আর সে বুঝে যায়, কঠোরতার নিচেও কোমলতা থাকে—শ্যাওলার মতো, যা পাথরকে আগলে রাখে। এই ঠান্ডায় পথিক দেখে, কঠোরতার নিচেও কোমলতা থাকে, আর পাথরও এই কোমলতার আশ্রয় হয়ে ওঠে।",
+  "name": "2",
+  "word_target": 180,
+  "subject_focus": "পাথরের গায়ে ধীর লাইখেন-বিস্তার",
+  "life_cycle_variation": "আত্মসম্মান — পথের নাগালের বাইরে অক্ষত থাকা একটি ফুল।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Examining the 'thinness' of the light in deep cold—how it doesn't illuminate details but instead abstracts them into pure tonal fields of grey and muted green.",
+    "story_option": "Setting: A patch of lichen growing exclusively on the north-facing wall fragment of the temple structure. Desire: To trace the ancient patterns of its growth without interfering. Obstacle: The encroaching wind carrying ultra-fine grit that threatens to abrade the life pattern. Turn: The traveler finds the lichen’s patterned structure mimics an infinitely complex, yet utterly unreadable, script.",
+    "subject_rotation": "Reframing the temple decay not as *loss* towards earth, but as an active process of integration where architecture becomes geology.",
+    "sensory_detail": "The gritty sensation of micro-dust being lifted by the minimal movement of a cold current across bare, exposed stone surfaces.",
+    "research_question": "How does prolonged exposure to sub-freezing dampness affect the microbial composition and visible growth patterns of specific lichen species found on ancient masonry?",
+    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+  }
+}

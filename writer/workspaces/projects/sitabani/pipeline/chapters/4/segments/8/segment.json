@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "চোখ খোলা রেখে প্রস্থান",
-  "segment_summary": "পথিক মন্দির, ঝরনা আর ফুলের দৃশ্য রেখে যায়; ছবি তোলে না, ফুল ছেঁড়ে না, কোনো স্মারক সঙ্গে নেয় না। নীরব দর্শন তার সঙ্গে থাকে না; বরং সে দর্শনের সঙ্গে নীরব হয়ে যায়—চোখ খোলা রেখে, মন স্থির করে। সে বুঝে যায়, যেখানে তার কাছ থেকে কিছুই চাওয়া হয়নি, সেখানে পূর্ণ মনোযোগে থাকার পরিবর্তনটুকুই তার একমাত্র প্রাপ্তি। এই প্রস্থান কোনো বিদায় নয়, বরং একটি বৃত্তের সমাপ্তি, যা আবারও শুরুর দিকে ফিরে তাকায়। অরণ্য তার অপেক্ষায় থামে না; ঝরনা বয়ে যায়, ফুল ফোটে, পাখি আশ্রয় নেয়। পথিক চলে যায়, কিন্তু তার খোলা চোখের দৃষ্টি সেই দৃশ্যের সঙ্গে মিশে থাকে—অধিকারহীন, চিহ্নহীন, তবু গভীরভাবে উপস্থিত।",
+  "segment_summary": "উঁচু ডালের অর্কিড বা রোপিত প্রান্তরের ফুলের কাছে না গিয়ে পথিক কেবল পাতার ফাঁকে আলো, বাতাস ও ঝরনার ক্ষুদ্র গতি দেখে। কোনো ফুল না ছিঁড়ে সে দৃষ্টি গুটিয়ে নেয়।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "উঁচু ফুলের কাছে না-পৌঁছনো পথিকের দৃষ্টি",
-  "life_cycle_variation": "ব্যস্ততা — পাতার ফাঁকে একসঙ্গে চলা আলো, বাতাস ও ঝরনার ক্ষুদ্র গতি।",
+  "_subject_focus": "উঁচু ফুলের দিকে দূরদৃষ্টি ও আলো-বাতাসের ক্ষুদ্র চলন",
+  "_poetry_strand": "নিরীক্ষাবাদ ও শ্লেষ — কোনো সমাপ্তির মহাবাক্য ছাড়াই দৃশ্য-নিরীক্ষার অনাড়ম্বর বিদায়।",
+  "_poet_strand": "স্বাধীনতা ও সত্য — ফুল ও দর্শক উভয়ের নিজস্ব স্বাধীনতার সত্য মেনে নেওয়া।",
+  "_life_cycle_cue": "ব্যস্ততা — পাতার ফাঁকে একসঙ্গে চলা আলো, বাতাস ও ঝরনার ক্ষুদ্র গতি।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing intensely on one single stem: observing how its internal moisture refracts light differently than air-exposed stems.",
-    "story_option": "A sudden, almost imperceptible movement in the highest branches (a bird or small animal) that forces a shift of gaze without breaking the contemplative state.",
-    "subject_rotation": "Revisiting the act of 'seeing' through a lens of complete non-judgment; seeing the colors without assigning emotional value (joy/sadness).",
-    "sensory_detail": "The distinct, fine grain texture of dried, dusty particulate matter caught on a waxy leaf surface.",
-    "research_question": "How do epiphytic roots adjust their structural integrity when anchored to decaying wood versus healthy bark?",
-    "variety_note": "This chapter shifts the focus from the ruins and low-lying spring blooms to the aerial, vertical plane of the forest canopy, concentrating on height and detached observation."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী অধ্যায়গুলির তুলনায় অপেক্ষাকৃতভাবে কম 'গতিশীল ঘটনা' (যেমন ফুল ঝরা বা আলো ম্লান হওয়া) এবং অধিকতর স্থির, দূর-দূরান্তের চিত্রকল্পকে কেন্দ্র করে গড়ে উঠবে, যেখানে উচ্চতা ও রঙের বিস্তৃতির মাধ্যমে দর্শন উপস্থাপিত হবে।"
   }
 }

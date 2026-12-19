@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 5,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "রাত-পেরোনো পাথরের উষ্ণতা",
+  "segment_summary": "রাতের পর প্রথম আলো পুরোনো পাথরের গায়ে নামে; পাথর সারা রাতের ঠান্ডা ধরে রেখেছে, তবু আলোর ছোঁয়ায় তার গায়ে মৃদু উষ্ণতা জাগে। ঝরনা রাতভর থামেনি, তার জলধ্বনি অন্ধকারেও বয়ে গেছে, এখন ভোরের নীরবতায় তা আরও স্পষ্ট। পথিক দেখে, পাথর এই আলোকে ধরে রাখে না, আবার ফিরিয়েও দেয় না—সে শুধু আলোকে তার গায়ে পড়তে দেয়। শ্যাওলা ভেজা পাথরের উপর আলো প্রথমে নরম, তারপর ক্রমশ স্পষ্ট হয়। এই উষ্ণতা কোনো ঘোষণা নয়, বরং রাতের পর দিনের একটি নীরব প্রত্যাবর্তন। পথিক পাথরের পাশে দাঁড়িয়ে সেই বদল দেখে, আর বুঝে যায়, প্রতিদিনের শুরু কোনো ঘটনা নয়—একটি ধীর, অনিবার্য আলো। এই উষ্ণতায় পথিক জানে, রাতের পর দিন অনিবার্যভাবে ফেরে।",
+  "name": "1",
+  "word_target": 180,
+  "subject_focus": "স্যাঁতসেঁতে মাটি ও খনিজ-জলের গন্ধ",
+  "life_cycle_variation": "নীরবতা — উঁচু ডালে চোখের আড়ালে থাকা ভান্ডা অর্কিড।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing on the thermal variance: detailing how the specific temperature difference between the dark stone and the morning mist affects the perception of light transmission.",
+    "story_option": "The traveler lingers by one specific patch of moss, tracing the pattern where light and shadow intersect over several minutes, seeking a moment of perfect stasis before moving.",
+    "subject_rotation": "Treating 'light' not as illumination, but as a form of slow, physical erosion against the dark mass of the ruin.",
+    "sensory_detail": "The precise weight and coolness of a drop of condensation resting on rough-hewn stone, before it merges into the moss.",
+    "research_question": "What specific types of lichen or moss thrive in the saturated, transitional microclimate found near perpetually damp ruins?",
+    "variety_note": "Unlike neighboring chapters which focus on specific floral elements or sharp contrasts, this chapter emphasizes temporal physics—the slow, undeniable passage from night to day through light and moisture dynamics."
+  }
+}

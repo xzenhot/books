@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 10,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "ঝরার অন্য রূপ",
+  "segment_summary": "ঝরা সমাপ্তি নয়, পরিণতির অন্য রূপ; ফুল ঝরে বীজে যায়, পাতা ঝরে মাটিতে ফেরে, আর সেই ঝরাই নতুন জন্মের পথ খুলে দেয়। পথিক দেখে, যা পড়ে যায়, তা হারিয়ে যায় না; মাটিতে মিশে সে আবার শিকড়ে, কাণ্ডে, নতুন ফুলে ফিরে আসে। সে বুঝে যায়, প্রকৃতিতে কিছুই নষ্ট হয় না, শুধু রূপ বদলায়; ঝরাকে তাই শোক দিয়ে নয়, বরং বোঝার চোখে দেখতে হয়। এই ঝরার অন্য রূপ পথিকের ভেতর একটি সান্ত্বনা জাগায়, আর সে শেখে, ক্ষয়ও সৃষ্টিরই অংশ। শরতের বনে এই ঝরা কোনো বিষাদ নয়, বরং একটি শান্ত প্রতিশ্রুতি—যা শেষ হয়, তা আবার নতুন হয়ে ফিরবে। এই অন্য রূপে পথিক দেখে, ক্ষয়ও সৃষ্টিরই অংশ।",
+  "name": "5",
+  "word_target": 180,
+  "subject_focus": "পাখিবাহিত বীজের সম্ভাব্য দূরযাত্রা",
+  "life_cycle_variation": "ক্ষমা — বৃষ্টির জল পাথরের গায়ে জমা ধুলো ধুয়ে নেয়; নৈতিক উপদেশ নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treating each seed as a miniature, silent historical archive of its parent plant's entire cycle.",
+    "story_option": "The traveler focuses intently on one single seed encased in dry mud, tracing its contours with their gaze until it seems to shift internally.",
+    "subject_rotation": "A meditation on time as a material process—the physical transformation from rigid flower to flexible seed.",
+    "sensory_detail": "The dry, papery rustle created by a cascade of fine, dead leaf debris shifting under minimal air movement.",
+    "research_question": "Are there specific microscopic or chemical markers in the local soil that signify rapid decomposition vs. slow integration?",
+    "variety_note": "Unlike the initial segments which focused on presence (bloom/growth), this chapter grounds the narrative in absence, decay, and potentiality—the quieter work of return to soil."
+  }
+}

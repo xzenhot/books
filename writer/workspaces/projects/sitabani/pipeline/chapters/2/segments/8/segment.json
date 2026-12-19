@@ -5,19 +5,16 @@
   "segment_index": 8,
   "total_segments": 8,
   "segment_title": "ঝরে যাওয়া শিখা",
-  "segment_summary": "বসন্ত শেষ হলে ফুল ঝরে; পলাশ, সেমল আর অমলতাসের পাপড়ি মাটিতে নেমে তাদের রঙ ফিরিয়ে দেয়। কেউ এই ঝরাকে প্রমাণ করতে আসে না, কোনো দর্শক তার নিচে দাঁড়িয়ে হিসাব রাখে না। ফুলের নশ্বরতা মৃত্যুর প্রতিবাদ নয়, বরং নবরূপের বিস্তার—ঝরে যাওয়া ফুল মাটিতে মিশে পরের কুঁড়ির খাদ্য হয়। পথিক দেখে, প্রতিটি শিখা জ্বলার পর নিভে যায়, তবু তার রঙের স্মৃতি বনে থেকে যায়। এই চক্রে কোনো শোক নেই, কারণ ফুল ফোটার প্রতিশ্রুতি আবারও অরণ্যের ভেতর ঘুমিয়ে থাকে। পথিক নাম না লিখে, ছবি না তুলে, শুধু চোখ মেলে এই ঝরে যাওয়া দেখে—আর বুঝে যায়, ফুরিয়ে যাওয়াও কখনো কখনো একটি নতুন শুরুরই অন্য নাম।",
+  "segment_summary": "বসন্ত গরম ও শুষ্কতায় গড়ালে পাপড়ি ঝরে মাটিতে ফেরে; শূন্য ডালের নিচে প্রাণীর আনাগোনাও শান্ত হয়। এই নিঃশেষ হওয়ায় কোনো শোক নেই, কেবল মাটিতে শুকনো রঙের স্তব্ধ জমা।",
   "name": "8",
   "word_target": 180,
-  "subject_focus": "গরম ও শুষ্কতার মধ্যে ফুলের ঋতু",
-  "life_cycle_variation": "সহানুভূতি — ফুল ও তার কাছে আসা প্রাণীর সহাবস্থান, কোনো মানবসদৃশ সংলাপ নয়।",
+  "_subject_focus": "গ্রীষ্মের শুষ্কতায় ঝরা পাপড়ি ও শূন্য হয়ে আসা ডাল",
+  "_poetry_strand": "অবক্ষয়বাদ ও অক্ষরবৃত্ত — ঝরে যাওয়াকে অবক্ষয়ের বিলাপ না বানিয়ে অক্ষরবৃত্তের গম্ভীর সমতায় স্থাপন।",
+  "_poet_strand": "রিক্ততা ও মনন — রঙের শূন্যতায় কবির অন্তর্গত রিক্ততা ও শান্ত মনন।",
+  "_life_cycle_cue": "সহানুভূতি — ফুল ও তার কাছে আসা প্রাণীর সহাবস্থান, কোনো মানবসদৃশ সংলাপ নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the colors (orange/red/gold) not against each other, but as specific frequencies interacting with the damp stone to produce an audible 'hum' felt more than heard.",
-    "story_option": "A very brief imagined flash where the colors seem momentarily saturated beyond nature’s capacity (hyper-reality), before snapping back to subdued reality due to the passage of a slow shadow across the scene.",
-    "subject_rotation": "Treating the interaction between the flowers and their predators (birds/monkeys) not as food consumption, but as a reciprocal exchange of 'life-energy' necessary for perpetuation.",
-    "sensory_detail": "The specific, abrasive grit texture of decomposed petals mixed into wet loam.",
-    "research_question": "Are there specific micro-climates within the ruined temple area that disproportionately affect bloom duration for tropical species like Jackaranda (even if not present in this chapter, it's a background context reference)?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }

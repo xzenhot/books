@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 9,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "বৃষ্টির নবায়ন-মন্ত্র",
+  "segment_summary": "বৃষ্টি পাথরে নামে; শ্যাওলা খোদাই ঢেকে দেয়, মাটি জল শুষে নেয়, আর অরণ্য যেন একটি নিঃশব্দ মন্ত্রে নিজেকে নতুন করে গড়ে। প্রতিটি ফোঁটা একটি অক্ষর, আর সেই অক্ষরে মাটি, পাতা, শিকড়—সবই নতুন জীবন পায়। পথিক দেখে, বৃষ্টি কোনো ধ্বংস নয়, বরং নবায়নের ভাষা; যা শুকিয়ে গিয়েছিল, তা আবার ভিজে সবুজ হয়ে ওঠে। সে বুঝে যায়, প্রকৃতির পুনর্জন্ম প্রায়ই বৃষ্টির হাত ধরে আসে; ঝড়ের ভয় দেখানো রূপের ভেতরেই লুকিয়ে থাকে প্রাণের প্রতিশ্রুতি। এই নবায়ন-মন্ত্র পথিকের ভেতর একটি আশা জাগায়, আর সে দেখে, যা হারায় তা-ও ফিরে আসতে পারে, যদি বৃষ্টির মতো ধৈর্য থাকে। এই মন্ত্রে পথিক দেখে, যা হারায় তা-ও ফিরে আসতে পারে।",
+  "name": "7",
+  "word_target": 180,
+  "subject_focus": "আশ্রয় নেওয়া ও ধ্বংসাবশেষ বদলানোর দ্বিধা",
+  "life_cycle_variation": "বাস্তবতা — বৃষ্টির ফোঁটায় ভিজে ওঠা দেওয়ালের নির্দিষ্ট পৃষ্ঠ।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focus on the stone's internal vibration: describing how the impact of water creates a perceptible, low-frequency hum within the rock itself.",
+    "story_option": "Hypothetical: The traveler notices one specific leaf—perhaps from the পলাশ or কাঞ্চন—that retains its color unnaturally after being drenched, suggesting an unexpected resilience.",
+    "subject_rotation": "Shifting focus entirely from storm to aftermath: emphasizing only the slow drip and residual dampness days after the event.",
+    "sensory_detail": "The metallic scent rising from warmed minerals slicked by sudden spray.",
+    "research_question": "What is the typical spectral shift in light filtering through thick, storm-laden monsoon clouds versus general cloud cover?",
+    "variety_note": "This chapter moves away from the fixed, blooming abundance seen previously, focusing instead on energetic transition: chaos leading inevitably into structured continuation, a departure from static observation."
+  }
+}

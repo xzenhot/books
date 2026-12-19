@@ -5,19 +5,16 @@
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "ঘন নীরবতার চাদর",
-  "segment_summary": "শীতের নীরবতা প্রাঙ্গণে ঘনিয়ে থাকে; যেন একটি অদৃশ্য চাদর সবকিছু ঢেকে দিয়েছে, আর কোনো শব্দ তাড়াহুড়ো করে না। পাখির ডাক কম, পাতার মর্মরও ধীর; ঝরনার জলই একমাত্র স্পষ্ট স্বর, যা এই নীরবতাকে ভেদ করে। পথিক দেখে, শীতের এই নিস্তব্ধতা গভীর, তবু শূন্য নয়—তা পূর্ণ, স্থির, আর সম্পূর্ণ আত্মস্থ। সে বুঝে যায়, কিছু ঋতু শব্দ কমায়, আর সেই নীরবতাই মনকে থামিয়ে দেয়। এই ঘন নীরবতার চাদরে পথিক নিজের শ্বাসও শুনতে পায়, আর সে শেখে, নিস্তব্ধতা ভয়ের নয়, বরং গভীর শোনার সময়। শীতের এই নীরবতা তাকে মনে করিয়ে দেয়, কিছু সত্য কেবল চুপ থাকলে ধরা পড়ে। এই চাদরে পথিক শেখে, কিছু সত্য কেবল চুপ থাকলে ধরা পড়ে।",
+  "segment_summary": "শীতের শুকনো পাতা-ঢাকা মাটি আর হিমেল পাথর ছুঁয়ে প্রাঙ্গণে ঘন স্তব্ধতা নামে। লোকস্মৃতি এই ভূমির কথা বললেও পথিক প্রত্নতাত্ত্বিক প্রমাণ ও কল্পনার সীমা গুলিয়ে ফেলে না।",
   "name": "1",
   "word_target": 180,
-  "subject_focus": "শীতের শুকনো মাটি ও ঠান্ডা পাথরের স্পর্শ",
-  "life_cycle_variation": "সততা — লোকবিশ্বাসের পাশে প্রত্নতাত্ত্বিক সীমা স্পষ্ট রাখা।",
+  "_subject_focus": "শীতের শুকনো মাটি, ঠান্ডা পাথর ও প্রাঙ্গণের স্তব্ধতা",
+  "_poetry_strand": "সংহতি ও কথ্যরীতি — শীতল নীরবতা ও লোকবিশ্বাসের সীমাকে মৃদু সংহতিতে ধরা।",
+  "_poet_strand": "মৌনতা ও অন্তর্মুখিতা — শীতের স্তব্ধতায় কথা কমিয়ে প্রমাণের সীমায় চুপ থাকা।",
+  "_life_cycle_cue": "সততা — লোকবিশ্বাসের পাশে প্রত্নতাত্ত্বিক সীমা স্পষ্ট রাখা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The stone surfaces not as passive observers but as repositories of trapped winter temperature differentials, where the moss acts as a thermal insulator against the ancient structure's core.",
-    "story_option": "Setting: The precise point where runoff water pools in an unnoticed indentation on the ruined plinth. Desire: To discern if this pooling is stagnation or temporary stasis. Obstacle: The inherent coldness of the stone drawing all ambient heat away. Turn: The traveler realizes the pool reflects only the texture of the underside of a cloud, not the sky itself.",
-    "subject_rotation": "Shifting focus entirely from 'silence' as absence of noise, to silence as a high-density state of sustained auditory perception (hearing only the water’s foundational hum).",
-    "sensory_detail": "The sharp, almost metallic tang on the tongue from breathing the intensely cold, damp air near the stream bank.",
-    "research_question": "What is the typical spectral analysis of light diffused through extreme winter fog or heavy cloud cover over high altitudes in Uttarakhand?",
-    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+    "variety_note": "এই অধ্যায়টি আগের অধ্যায়গুলোর মতো দৃশ্যমান ঋতু পরিবর্তনকে তুলে না এনে, শীতলতার মাধ্যমে সময়ের গতি ও মানবিক ধারণার উপর আরোপিত সীমাবদ্ধতাগুলো প্রতিষ্ঠা করছে। শব্দগত দিক থেকে এটি 'স্থিরতা'র অনুভূতির উপর মনোনিবেশ করে।"
   }
 }

@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "পদচিহ্নহীন মাটি",
-  "segment_summary": "পথিকের পদচিহ্ন স্যাঁতসেঁতে মাটিতে পড়ে না; শীতের আর্দ্র মাটি নরম, তবু সে কোনো চিহ্ন রেখে যায় না, কারণ তার উপস্থিতি নিঃশব্দ। এই চিহ্নহীনতা কোনো অনুপস্থিতি নয়, বরং এক সম্মান—দৃশ্যকে তার নিজের মতো রেখে যাওয়া। পথিক দেখে, তার পায়ের নিচে মাটি, তার উপর শ্যাওলা, আর কোনো ছাপ সেই দৃশ্যকে বদলায় না। সে বুঝে যায়, কিছু মুহূর্তে চিহ্ন না রাখাই সবচেয়ে বড় রেখে যাওয়া; কারণ প্রকৃতির সৌন্দর্য মানুষের ছাপে ক্ষতিগ্রস্ত হয় না। এই পদচিহ্নহীন মাটি পথিককে শেখায়, উপস্থিত থাকা আর দখল করা আলাদা; সে এখানে আসে, তবু কিছু দাবি করে না। শীতের এই নিঃশব্দ মাটি তার এক গভীর শিক্ষা। এই মাটিতে পথিক বুঝে যায়, উপস্থিত থাকা আর দখল করা আলাদা।",
+  "segment_summary": "শীতে শুকনো ও ধূসর-আর্দ্র প্রাঙ্গণে পথিকের পায়ের দাগ পড়ে না; বিশাল দেয়ালের পাদদেশে ক্ষুদ্র শ্যাওলার স্তর অক্ষত থাকে। উপস্থিত থাকা মানেই যে ছাপ ফেলা নয়, তা এখানে স্পষ্ট।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "শীতে অবিরত থাকা ঝরনার জল",
-  "life_cycle_variation": "বিনয় — বিশাল দেওয়ালের পাদদেশে ক্ষুদ্র শ্যাওলার স্তর।",
+  "_subject_focus": "শীতের প্রাঙ্গণে পদচিহ্নহীন মাটি ও দেয়ালের পাদদেশের শ্যাওলা",
+  "_poetry_strand": "মেদহীনতা ও অক্ষরবৃত্ত — মাটিতে পদচিহ্ন না রেখে অক্ষরবৃত্তের ধীর, ভারী পদক্ষেপে চলা।",
+  "_poet_strand": "উপেক্ষা ও বিনয় — মানুষের প্রদর্শন-ইচ্ছাকে উপেক্ষা করে শ্যাওলার সমান বিনয়।",
+  "_life_cycle_cue": "বিনয় — বিশাল দেওয়ালের পাদদেশে ক্ষুদ্র শ্যাওলার স্তর।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "The stone surfaces not as passive observers but as repositories of trapped winter temperature differentials, where the moss acts as a thermal insulator against the ancient structure's core.",
-    "story_option": "Setting: The precise point where runoff water pools in an unnoticed indentation on the ruined plinth. Desire: To discern if this pooling is stagnation or temporary stasis. Obstacle: The inherent coldness of the stone drawing all ambient heat away. Turn: The traveler realizes the pool reflects only the texture of the underside of a cloud, not the sky itself.",
-    "subject_rotation": "Shifting focus entirely from 'silence' as absence of noise, to silence as a high-density state of sustained auditory perception (hearing only the water’s foundational hum).",
-    "sensory_detail": "The sharp, almost metallic tang on the tongue from breathing the intensely cold, damp air near the stream bank.",
-    "research_question": "How does prolonged exposure to sub-freezing dampness affect the microbial composition and visible growth patterns of specific lichen species found on ancient masonry?",
-    "variety_note": "Unlike the earlier chapters which emphasized seasonal vibrancy and flow, this piece locks down time into stasis, using elemental quietude (cold stone, lack of sound) to deepen philosophical perception rather than illustrating natural energy output."
+    "variety_note": "এই অধ্যায়টি আগের অধ্যায়গুলোর মতো দৃশ্যমান ঋতু পরিবর্তনকে তুলে না এনে, শীতলতার মাধ্যমে সময়ের গতি ও মানবিক ধারণার উপর আরোপিত সীমাবদ্ধতাগুলো প্রতিষ্ঠা করছে। শব্দগত দিক থেকে এটি 'স্থিরতা'র অনুভূতির উপর মনোনিবেশ করে।"
   }
 }

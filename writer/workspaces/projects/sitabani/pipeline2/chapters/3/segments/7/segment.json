@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 3,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "কাঁটা ও গন্ধের সেতু",
+  "segment_summary": "ফুলের সুগন্ধ আর কাঁটার কঠোরতা করৌন্দার একই ডালে সহাবস্থান করে; পথিক একটিকে মুছে অন্যটিকে গ্রহণ করে না। সে দেখে, গন্ধ কাঁটার আড়ালে সুরক্ষিত, আর কাঁটা গন্ধের সৌন্দর্যকে বাঁচিয়ে রাখে। এই দুই বিপরীত শক্তি মিলে একটি সেতু তৈরি করে, যেখানে কোমলতা ও কঠোরতা পরস্পরের পরিপূরক। পথিক বুঝতে পারে, জীবনের অনেক সত্য এমনই—সুগন্ধের গভীরে সুরক্ষা, সুরক্ষার ভেতরে কোমলতা। সে শালবনের নিচে দাঁড়িয়ে এই বৈপরীত্যকে কোনো রায় দেয় না, শুধু লক্ষ করে কীভাবে দুটি শক্তি একসঙ্গে বেঁচে থাকে। এই সহাবস্থানই বনপ্রান্তের শিক্ষা: কোনো কিছুকে বাদ দিয়ে সম্পূর্ণতা আসে না, বরং ভিন্নতাকে পাশাপাশি রেখেই একটি দৃশ্য পূর্ণ হয়। এই সেতু পেরিয়ে পথিক শেখে, বিপরীতকে পাশে রেখেই পূর্ণতা আসে।",
+  "name": "7",
+  "word_target": 180,
+  "subject_focus": "ফলির বক্রতা ও বীজের সম্ভাবনা",
+  "life_cycle_variation": "দায়িত্ব — ফলের ভারে নুয়ে থাকা ডাল; দায়িত্বকে গাছের সচেতন সিদ্ধান্ত বলো না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Treat the contrasting textures (spiny vs. velvet petals) not as visual opposition, but as tactile dissonance that shapes the perceived 'music' of the forest.",
+    "story_option": "A momentary shift where the path seems momentarily obscured by a thick plume of pollen from Amaltas drifting into the periphery, forcing the traveler to reorient based on scent alone.",
+    "subject_rotation": "Reframing the 'thorns' not as defense mechanisms, but as highly specialized conductors channeling environmental energy into reproductive structures.",
+    "sensory_detail": "The sharp, almost resinous scent released when one brushes against dry Korounda thorns.",
+    "research_question": "What is the typical interaction frequency between different aromatic species (like those found near flowers) in a high humidity environment like Sitatbani?",
+    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+  }
+}

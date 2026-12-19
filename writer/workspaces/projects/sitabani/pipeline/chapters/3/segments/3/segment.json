@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "মারোর ফলির গোপন রং",
-  "segment_summary": "মাটির নিচের কুশপাতার আড়ালে মারোর ফলির ইট-লাল বা কমলা ফুল লুকিয়ে থাকে; বনপ্রান্তের এই ফুল ছোট, তবু তার রং গভীর। পথিক দেখে, কিছু সৌন্দর্য প্রকাশের জন্য ডাকে না—তা নিজের ছোট আকারে, গোপন স্থানে ফুটে থাকে। ফুলের কিছু অংশ ছোট-আকারের গোপনতার মতো আঁকা, যেন প্রকৃতি তাকে মাটি ও ছায়ার কাছে রেখে দিয়েছে। এই লুকিয়ে-ফোটা ফুল কোনো দর্শকের স্বীকৃতি চায় না; তার রং মাটির নৈকট্যেই পূর্ণ। পথিক নিচু হয়ে দেখে, কিন্তু ফুলকে তুলে আনে না; সে বুঝে যায়, কিছু জিনিস তখনই সুন্দর যখন তা নিজের জায়গায় থাকে। মারোর ফলির এই নিভৃত প্রস্ফুটন বনের গভীরে একটি চুপচাপ অথচ উজ্জ্বল উপস্থিতি। গোপন রঙের এই ফুল পথিককে শেখায়, সব সৌন্দর্য প্রকাশ চায় না।",
+  "segment_summary": "বড় গাছের ছাউনির নিচে ছায়াময় ঝোপে মারোর ফলির ছোট ইট-লাল ও কমলা ফুল নীরবে ফোটে। মাটির কাছাকাছি এই ঝোপের পাতার খসখসে গড়নে কোনো জাঁকজমক নেই।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "মারোর ফলির ফুল থেকে পাকানো ফলের গঠন",
-  "life_cycle_variation": "আন্তরিকতা — কাঞ্চন পাপড়ির শিরা ও রঙের নির্দিষ্টতা।",
+  "_subject_focus": "ছাউনির নিচে মারোর ফলির ইট-লাল ছোট ফুল ও রোমশ পাতা",
+  "_poetry_strand": "আঞ্চলিকতা ও হাইকু — আঞ্চলিক উদ্ভিদ-পরিচয় ও হাইকুর মতো ক্ষুদ্র পরিসরে অবিচল মনোযোগ।",
+  "_poet_strand": "অন্তর্দৃষ্টি ও মেধা — আড়ালের ক্ষুদ্র বস্তু চিনে নেওয়ার সূক্ষ্ম অন্তর্দৃষ্টি।",
+  "_life_cycle_cue": "আন্তরিকতা — কাঞ্চন পাপড়ির শিরা ও রঙের নির্দিষ্টতা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Position the traveler's internal hesitation about documentation (i.e., not photographing) as an active, necessary ritual to honor the flora's self-contained cycle.",
-    "story_option": "The traveler focuses entirely on the color saturation of a single, decaying petal against the dark backdrop of the stone structure, allowing texture and entropy to dominate over form.",
-    "subject_rotation": "Examining how the cyclical relationship between bloom and decay is mirrored in a non-botanical element, like the slow weathering pattern on a piece of discarded temple pottery.",
-    "sensory_detail": "The subtle granular shift in footing as one walks over ground composed of decayed Maror Fali husks.",
-    "research_question": "What is the typical interaction frequency between different aromatic species (like those found near flowers) in a high humidity environment like Sitatbani?",
-    "variety_note": "This chapter moves from broad botanical description to intense scrutiny of textural and aromatic paradoxes, differentiating itself from Chapter 1’s focus on vastness and water dynamics."
+    "variety_note": "এই অধ্যায়টি পূর্ববর্তী chapters গুলোর বস্তুনিষ্ঠ বর্ণনা থেকে সরে এসে, কাঁটা ও সুগন্ধের মধ্য দিয়ে জৈব উপাদানগুলির সহাবস্থানের দার্শনিক স্থিতিস্থাপকতা তুলে ধরবে, কোনো নির্দিষ্ট রঙের তীব্রতাকে চূড়ান্ত করতে না চাইবে।"
   }
 }

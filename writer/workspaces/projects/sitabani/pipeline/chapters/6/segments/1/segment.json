@@ -5,19 +5,16 @@
   "segment_index": 1,
   "total_segments": 8,
   "segment_title": "পূর্ণ আলোর শাসন",
-  "segment_summary": "দুপুরের পূর্ণ আলো পাথরে, পাতায়, মাটিতে ছড়িয়ে পড়ে; ছায়া ছোট হয়ে গাছের তলায় সেঁধিয়ে থাকে। এই আলো কোনো কোমল ভোর নয়—তা দৃপ্ত, প্রায় কঠোর, যেন দিনের সর্বোচ্চ মুহূর্ত। পথিক দেখে, পূর্ণ আলোতে সবকিছু স্পষ্ট, কোনো আড়াল কম; পাথরের প্রতিটি খাঁজ, পাতার প্রতিটি শিরা ধরা পড়ে। ঝরনার জল এই আলোয় রুপালি হয়ে চকচক করে, আর প্রাঙ্গণের নিস্তব্ধতা আরও গভীর শোনায়। পথিক বুঝে যায়, দুপুরের আলো নিজের শাসনে সবকিছুকে উন্মুক্ত করে দেয়; এখানে লুকানোর জায়গা কম, তবু ভয়ও নেই। এই পূর্ণ আলোতে দাঁড়িয়ে সে দেখে, সৌন্দর্য আড়ালে নয়, উন্মুক্ততাতেই বাঁচে—শুধু চোখকে সত্য দেখার সাহস থাকতে হয়। এই শাসনে পথিক শেখে, উন্মুক্ততাই দুপুরের আসল সৌন্দর্য।",
+  "segment_summary": "দুপুরের খাড়া রোদে উন্মুক্ত বেদির পাথর ও কাঁকুরে মাটি ঝলসে ওঠে, ছায়াগুলো গাছের গোড়ায় গুটিয়ে যায়। কাঁটা ও সুগন্ধি ফুলের ডালে রোদ সমান তীব্রতায় পড়ে।",
   "name": "1",
   "word_target": 180,
-  "subject_focus": "রোদে উষ্ণ হওয়া উন্মুক্ত পাথরের পৃষ্ঠ",
-  "life_cycle_variation": "যন্ত্রণা — কাঁটার ধার ও সুগন্ধি ফুলের একই ডালে পাশাপাশি থাকা।",
+  "_subject_focus": "রোদে তপ্ত উন্মুক্ত পাথরের পৃষ্ঠ ও সংকুচিত ছায়া",
+  "_poetry_strand": "বাস্তববাদ ও অপভ্রংশ — কোনো অলংকৃত অস্পষ্টতা ছাড়াই মধ্যাহ্নের তীব্র, নির্মেদ বাস্তব।",
+  "_poet_strand": "সত্য ও দর্শন — আড়ালহীন পূর্ণ আলোয় দৃশ্যকে সরাসরি স্বীকার করার দার্শনিক ধৈর্য।",
+  "_life_cycle_cue": "যন্ত্রণা — কাঁটার ধার ও সুগন্ধি ফুলের একই ডালে পাশাপাশি থাকা।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing the interiority entirely on vestibular sensation—the feeling of stillness in relation to movement (water/leaves) without naming emotion.",
-    "story_option": "The traveler notices a specific, iridescent insect clinging to wet stone during peak heat; it seems entirely oblivious to human presence.",
-    "subject_rotation": "Treating the temperature gradient (hot stone/cool moss) as an analogy for coexistence between memory and immediate experience.",
-    "sensory_detail": "The dry, hot scent emanating from sun-baked mineral dust clinging to the stone surfaces.",
-    "research_question": "What is the precise visual effect of high-contrast, near-vertical sunlight on porous metamorphic or sedimentary stone surfaces common in Himalayan foothills?",
-    "variety_note": "This chapter contrasts with its neighbours by isolating time to its absolute peak—midday—focusing less on cyclical change and more on static, harsh observation of pure presence against a backdrop of intense stillness."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতু ও রংভিত্তিক বর্ণনা থেকে সরে এসে এই অংশটি সম্পূর্ণভাবে 'তাপমাত্রা', 'আলোর স্থিরতা' এবং মানুষের উপস্থিতি অনুপস্থিত থাকার কারণে সৃষ্ট গভীর স্থিতিশীলতার উপর জোর দেয়।"
   }
 }

@@ -5,19 +5,16 @@
   "segment_index": 5,
   "total_segments": 8,
   "segment_title": "ছবি ছাড়া প্রস্থান",
-  "segment_summary": "পথিক ছবি বা ফ্ল্যাশ না নিয়ে নীরবে ফেরে; সে দৃশ্যের কোনো প্রমাণ সঙ্গে নেয় না, কারণ যা দেখা হয়েছে, তা তার ভেতরেই থেকে গেছে। এই প্রস্থান কোনো হারানো নয়, বরং একটি পূর্ণ বিদায়—যেখানে কিছুই দখল করা হয়নি, তাই কিছুই ফেলে যাওয়ার দায়ও নেই। পথিক দেখে, তার পিছনে মন্দির, ঝরনা, ফুল—সব নিজের জায়গায় থেকে যায়, তার প্রয়োজনের বাইরে। সে বুঝে যায়, স্মৃতির প্রকৃত রূপ ছবিতে নয়, অভিজ্ঞতায়; যা মন ধরে রাখে, তা-ই সবচেয়ে টেকসই। এই ছবি ছাড়া প্রস্থান পথিককে শেখায়, বিদায়ও এক ধরনের সম্মান—যা রেখে যাওয়া যায়, তা দৃশ্যকেই রেখে যাওয়া। এই প্রস্থানে পথিক জানে, মন যা ধরে রাখে, তা-ই সবচেয়ে টেকসই।",
+  "segment_summary": "প্রাচীরের ফাটলে গজানো ছোট গাছটি কোনো পুনরুদ্ধারের প্রতীক নয়; তবু সেটি রেখে দিয়েই পথিক ফেরে। ক্যামেরার ফ্ল্যাশ, নোটবুক বা পায়ের নতুন চিহ্ন ছাড়াই সে প্রাঙ্গণ ত্যাগ করে।",
   "name": "5",
   "word_target": 180,
-  "subject_focus": "ছবি বা পদচিহ্ন না রেখে প্রাঙ্গণ ত্যাগ",
-  "life_cycle_variation": "সান্ত্বনা — প্রাচীরের ফাটলে থাকা ছোট গাছ, পুনরুদ্ধারের প্রতীক নয়।",
+  "_subject_focus": "ছবি, ফ্ল্যাশ বা পদচিহ্ন ছাড়া ভগ্ন প্রাঙ্গণ ত্যাগ",
+  "_poetry_strand": "মেদহীনতা ও নিরীক্ষাবাদ — কোনো নাটকীয় বিদায়বাক্য ছাড়াই দৃশ্য থেকে সরে যাওয়ার পরিচ্ছন্নতা।",
+  "_poet_strand": "চিহ্ন ও প্রত্যাখ্যান — নিজের আগমনের বানানো প্রমাণ রেখে যাওয়ার তাগিদ প্রত্যাখ্যান।",
+  "_life_cycle_cue": "সান্ত্বনা — প্রাচীরের ফাটলে থাকা ছোট গাছ, পুনরুদ্ধারের প্রতীক নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the traveler's movement as an ontological shift: not merely walking away, but ceasing to exist relative to the scene.",
-    "story_option": "Setting: A pocket of deep shadow beneath a crumbling archway, untouched by sunlight for ages. Desire: To witness stasis itself—a place where time seems to fail entirely. Obstacle: The temptation to define 'failure' or 'cessation.' Turn: The traveler acknowledges that definition is an intrusion.",
-    "subject_rotation": "Treating the cycle not as life/death, but as energy/entropy transfer across a boundary (stone/water).",
-    "sensory_detail": "A cool, damp slickness felt where groundwater weeps from fractured bedrock.",
-    "research_question": "What specific visual characteristics define a pattern as 'cyclical' versus purely 'random' in natural weathering processes?",
-    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+    "variety_note": "This final chapter intentionally pivots from sensory cataloging (preceding chapters) toward philosophical resignation, using the established 'flow/decay' metaphor to frame the departure itself. The concluding question is a direct challenge to the reader's perception of closure."
   }
 }

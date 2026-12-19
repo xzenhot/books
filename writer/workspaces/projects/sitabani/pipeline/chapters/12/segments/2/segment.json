@@ -5,19 +5,16 @@
   "segment_index": 2,
   "total_segments": 8,
   "segment_title": "শিকড়ের গভীর ফেরা",
-  "segment_summary": "শিকড় মাটির গভীরে ফেরে; উপরে গাছ, পাতা, ফুল—সব আলোর দিকে ওঠে, আর শিকড় নিচে অন্ধকারের দিকে নামে। এই দুই দিকের গতি একই জীবনের; যা উপরে প্রকাশ পায়, তা নিচের গভীরতায় শক্তি জমায়। পথিক দেখে, শ্যাওলা খোদাই ঢেকে দেয়, আর শিকড় পাথরের ফাঁকে ঢুকে মাটিকে আঁকড়ে ধরে; প্রকৃতির এই ফেরা নিঃশব্দে ঘটে। সে বুঝে যায়, জীবনের গভীরতা লুকিয়ে থাকে অদৃশ্য শিকড়ে, যা মাটিতে ফিরে ফিরে শক্তি খোঁজে। এই শিকড়ের গভীর ফেরা পথিককে শেখায়, ওঠার জন্য নামতে হয়; উপরের সৌন্দর্য নিচের অন্ধকারের উপর দাঁড়িয়ে থাকে। এই ফেরায় পথিক দেখে, ওঠার জন্য নামতে হয়, আর উপরের সৌন্দর্যও এই গভীর ফেরার উপরেই দাঁড়িয়ে থাকে।",
+  "segment_summary": "সংরক্ষণ ও জাদুঘর গড়ার বাসনায় যে সূক্ষ্ম আধিপত্য ও অধিকারবোধ লুকিয়ে থাকে, শিকড় ও পাথরের ফাঁকে তাকিয়ে পথিক তা চেনে। মন্দির বদলানো নাকি অসমাপ্ত রাখার দ্বিধা সে ত্যাগ করে।",
   "name": "2",
   "word_target": 180,
-  "subject_focus": "সংরক্ষণের ইচ্ছায় লুকোনো অধিকারবোধ",
-  "life_cycle_variation": "দ্বিধা — ভগ্ন মন্দির বদলানো নাকি অসমাপ্ত থাকতে দেওয়ার মাঝের ফাঁক।",
+  "_subject_focus": "সংরক্ষণের বাসনায় লুকোনো অধিকারবোধ ও অসমাপ্ত রাখার উপলব্ধি",
+  "_poetry_strand": "উত্তর-উপনিবেশবাদ ও সমালোচনা-চেতনা (প্রতিক্রিয়াশীলতা বর্জন) — প্রদর্শন ও দখলের মানসিকতা থেকে সরে আসা।",
+  "_poet_strand": "সমালোচনা ও প্রতিবাদ — অন্য কারও বিরুদ্ধে নয়, নিজের অধিকারবোধের বিরুদ্ধেই নীরব প্রতিবাদ।",
+  "_life_cycle_cue": "দ্বিধা — ভগ্ন মন্দির বদলানো নাকি অসমাপ্ত থাকতে দেওয়ার মাঝের ফাঁক।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Framing the traveler's movement as an ontological shift: not merely walking away, but ceasing to exist relative to the scene.",
-    "story_option": "Setting: A pocket of deep shadow beneath a crumbling archway, untouched by sunlight for ages. Desire: To witness stasis itself—a place where time seems to fail entirely. Obstacle: The temptation to define 'failure' or 'cessation.' Turn: The traveler acknowledges that definition is an intrusion.",
-    "subject_rotation": "Treating the cycle not as life/death, but as energy/entropy transfer across a boundary (stone/water).",
-    "sensory_detail": "The faint, persistent ozone tang left in the air after constant spray meeting dry minerals.",
-    "research_question": "Are there textual analogs within Bengali nature poetry that describe existential return without utilizing overtly spiritual vocabulary?",
-    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+    "variety_note": "This final chapter intentionally pivots from sensory cataloging (preceding chapters) toward philosophical resignation, using the established 'flow/decay' metaphor to frame the departure itself. The concluding question is a direct challenge to the reader's perception of closure."
   }
 }

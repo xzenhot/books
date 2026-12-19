@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 2,
+  "total_segments": 8,
+  "segment_title": "ভাঙা দেওয়ালের আশ্রয়",
+  "segment_summary": "ভাঙা দেওয়ালের ওপারে পাখিরা আশ্রয় নেয়; কোনো শব্দ ছাড়াই তারা ফাটলে, খাঁজে নিজেদের জায়গা করে নেয়। এই ভাঙা দেওয়াল মানুষের চোখে ধ্বংস, পাখির কাছে আশ্রয়—একই পাথর দুই রকম অর্থ ধারণ করে। পথিক দেখে, পাখিরা আসে, ডানা গুটিয়ে নেয়, আর সন্ধ্যার নীরবতায় মিশে যায়; তারা এই প্রাচীরকে বাড়ি বানিয়েছে। সে বুঝে যায়, যা ভাঙা তা-ও কাউকে আশ্রয় দিতে পারে; ধ্বংসাবশেষও প্রাণের আবাস হয়ে উঠতে পারে। পাখিদের নিঃশব্দ উপস্থিতি দেওয়ালকে জীবন্ত করে, আর পথিকের চোখে এই দৃশ্য একটি গভীর সান্ত্বনা হয়ে থাকে। সে পাখিদের বিরক্ত করে না, ছবিও তোলে না; শুধু দূর থেকে দেখে, কীভাবে ভাঙনের ভেতরেও আশ্রয় আর প্রাণ বেঁচে থাকে।",
+  "name": "2",
+  "word_target": 180,
+  "subject_focus": "ভাঙা দেওয়ালের ওপারে পাখির আশ্রয় নেওয়া",
+  "life_cycle_variation": "একাকিত্ব — একা পথিকের নীচে বিস্তৃত পাখিহীন ডাল; পাখির অনুপস্থিতি নিশ্চিত করে নয়।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing on the specific texture of shadow—not just darkness, but the palpable 'weight' or viscosity of encroaching gloom across stone surfaces.",
+    "story_option": "A small, specific bird call echoes from beyond the ruined wall; the traveler does not track its origin but lets the sound dissolve into the continuous rush of the waterfall before it fades entirely.",
+    "subject_rotation": "Analyzing the *quality* of silence: contrasting the deep, heavy sound absorption near the ruin with the sharper acoustics near the rushing water.",
+    "sensory_detail": "The fine, dry texture of loose soil caught beneath lichen growth on the shadowed stonework.",
+    "research_question": "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?",
+    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+  }
+}

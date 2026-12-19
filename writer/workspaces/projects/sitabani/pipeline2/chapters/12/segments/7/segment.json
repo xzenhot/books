@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 12,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "অরণ্যের নিজস্ব ছন্দ",
+  "segment_summary": "অরণ্য দর্শকের অপেক্ষায় থামে না; সে নিজের ছন্দে চলে—ফুল ফোটে, পাতা ঝরে, জল বয়, পাখি আসে-যায়। পথিক দেখে, এই ছন্দ কোনো দর্শকের প্রশংসা বা ক্যামেরার অপেক্ষা করে না; তা প্রকৃতির নিজস্ব, আর তাতেই তা চিরন্তন। সে বুঝে যায়, মানুষের উপস্থিতি অরণ্যের জন্য অপরিহার্য নয়; বরং মানুষই অরণ্যের ছন্দে নিজেকে মেলাতে পারে। এই অরণ্যের নিজস্ব ছন্দ পথিককে শেখায়, জীবনের গভীরতম তাল প্রায়ই আমাদের বাইরে; তাকে নিয়ন্ত্রণ করা যায় না, কেবল শোনা যায়। সে এই ছন্দের সঙ্গে কিছুক্ষণ চলে, আর বুঝে যায়, সৌন্দর্য তার জন্য তৈরি হয়নি, তবু চোখ খোলা রাখলে সে তার পাশে নীরব হতে পারে। এই ছন্দে পথিক শেখে, জীবনের গভীরতম তাল প্রায়ই আমাদের বাইরে।",
+  "name": "7",
+  "word_target": 180,
+  "subject_focus": "পথিকের চলে যাওয়ার পরও অরণ্যের নিজস্ব চলন",
+  "life_cycle_variation": "উত্তরণ — ভাঙা দোরগোড়া পেরিয়ে পথিকের অরণ্যপথে ফেরা।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Focusing the entire chapter on the sonic texture of return—how the soundscape shifts from the loud rush to near-silence, then back again.",
+    "story_option": "Setting: The mouth of the ravine where water first emerges from stone. Desire: To understand if this emergence is an escape or a fulfillment. Obstacle: The sheer force of momentum. Turn: The traveler simply watches the stream disperse without intervention.",
+    "subject_rotation": "Shifting from 'return' to 'repetition': emphasizing the pattern recognition in nature over the concept of rebirth.",
+    "sensory_detail": "A cool, damp slickness felt where groundwater weeps from fractured bedrock.",
+    "research_question": "What specific visual characteristics define a pattern as 'cyclical' versus purely 'random' in natural weathering processes?",
+    "variety_note": "This chapter finalizes the journey by turning inward toward acceptance; where earlier segments observed specific blooms, this one focuses on universal mechanisms: flow, structure, and repetition."
+  }
+}

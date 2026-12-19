@@ -1,0 +1,23 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 6,
+  "total_segments": 8,
+  "segment_title": "অন্ধকারেও খোলা চোখ",
+  "segment_summary": "অন্ধকার নামলেও পথিকের চোখ খোলা থাকে; সে আলো শেষ হয়ে গেলেও দেখা বন্ধ করে না। সন্ধ্যার শেষ আভা মিলিয়ে গেলে দৃশ্য ছায়ায় ঢেকে যায়, তবু পথিক তাকিয়ে থাকে—পাথরের রূপরেখা, জলের ঝিকিমিকি, পাখির স্থিরতা সবই তার চোখে থেকে যায়। সে বুঝে যায়, দেখা আলোর উপর নির্ভর করে না; মন খোলা থাকলে অন্ধকারেও অনেক কিছু ধরা পড়ে। এই খোলা চোখ কোনো জেদ নয়, বরং এক বিশ্বাস—যা কিছু দেখা বাকি, তা-ও দেখার যোগ্য। পথিক অন্ধকারে দাঁড়িয়ে ভয় পায় না, বরং সেই ম্লান দৃশ্যের ভেতর একটি নতুন গভীরতা খুঁজে পায়। তার চোখ খোলা থাকা মানে দৃশ্যের প্রতি এক নীরব প্রতিশ্রুতি, যা আলো-অন্ধকারের সীমানা মানে না।",
+  "name": "6",
+  "word_target": 180,
+  "subject_focus": "অন্ধকার নামার সঙ্গে ঝরনার দৃশ্য হারানো",
+  "life_cycle_variation": "অনুতাপ — ফুলের দিকে বাড়তে থাকা হাত থেমে যাওয়া; কোনো ফুল তোলা দেখিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "angle": "Framing the birds not just as occupants, but as transient echoes caught between day and night cycles.",
+    "story_option": "The traveler watches as a single beam of residual light catches an unusual fungal growth near the damp stone, momentarily illuminating complex mycelial structures that defy easy categorization.",
+    "subject_rotation": "Exploring the transition as a moment where time slows down so intensely it feels cyclical rather than linear.",
+    "sensory_detail": "The subtle metallic taste perceived from mist settling near the waterfall's spray.",
+    "research_question": "What are the localized acoustic properties (reverb/damping) within a structure composed primarily of saturated, porous stone surrounded by dense foliage?",
+    "variety_note": "This chapter contrasts with its neighbours by moving entirely away from floral observation; instead, it grounds itself in ephemeral light phenomena and sonic dynamics during the transition into night, emphasizing non-visual perception."
+  }
+}

@@ -5,19 +5,16 @@
   "segment_index": 4,
   "total_segments": 8,
   "segment_title": "ভাঙা দেওয়ালে আলোর সিঁড়ি",
-  "segment_summary": "ফার্ন-ঢাকা ভাঙা দেওয়ালে আলো ধাপে ধাপে ঢোকে; যেন আলো নিজেই একটি সিঁড়ি বেয়ে নামছে বা উঠছে। দেওয়াল উন্মুক্ত, তার ফাটল দিয়ে বাতাস ও রোদ ঢুকে পড়ে, তবু সে নীরব থাকে। পথিক দেখে, এই ভাঙা দেওয়াল কোনো বাধা নয়—তা আলোর জন্য একটি পথ, যা প্রতিদিন খুলে যায়। ফার্নের পাতায় আলো পড়ে, তাদের ছায়া পাথরে নাচে, আর সেই নাচে দেওয়ালের প্রাচীন ভাঙনও জীবন্ত লাগে। পথিক বুঝে যায়, ভগ্নতা প্রায়ই আলোর প্রবেশদ্বার হয়; অক্ষত দেয়াল আলো আটকায়, ভাঙা দেয়াল আলোকে ঢুকতে দেয়। এই আলোর সিঁড়ি কোনো গন্তব্যের দিকে যায় না, তবু পথিককে দেখায়, কীভাবে ভাঙনের ভেতর দিয়েই দিন ফিরে আসে। এই সিঁড়িতে পথিক বুঝে যায়, ভাঙনের ভেতর দিয়েই আলো প্রবেশ করে।",
+  "segment_summary": "ফার্ন-ঢাকা ভাঙা দেওয়ালের ফাটল গলে ভোরের প্রথম তির্যক রোদ ভেতরে ঢোকে। নিচে একই পাথুরে খাঁজে ফেরা জলস্রোতে আলোর প্রতিফলন প্রতি মুহূর্তে আলাদা দেখায়।",
   "name": "4",
   "word_target": 180,
-  "subject_focus": "ঝরনার জলে ভোরের আলো ভেঙে পড়া",
-  "life_cycle_variation": "একঘেয়েমি — একই জলখাঁজে ফেরা স্রোত, প্রতিবারের আলাদা প্রতিফলনসহ।",
+  "_subject_focus": "দেওয়ালের ফাটলে প্রথম তির্যক রোদ ও জলের প্রতিফলন",
+  "_poetry_strand": "যুগসন্ধি ও বিবর্তন — ছাদহীন দেওয়ালের ভেতর দিয়ে অন্ধকার থেকে আলোয় উত্তরণ।",
+  "_poet_strand": "উদ্ভাস ও অন্ধকার — অন্ধকার ফাটল বেয়ে নামা রোদের সূক্ষ্ম উদ্ভাস-দর্শন।",
+  "_life_cycle_cue": "একঘেয়েমি — একই জলখাঁজে ফেরা স্রোত, প্রতিবারের আলাদা প্রতিফলনসহ।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing on the thermal variance: detailing how the specific temperature difference between the dark stone and the morning mist affects the perception of light transmission.",
-    "story_option": "The traveler lingers by one specific patch of moss, tracing the pattern where light and shadow intersect over several minutes, seeking a moment of perfect stasis before moving.",
-    "subject_rotation": "Treating 'light' not as illumination, but as a form of slow, physical erosion against the dark mass of the ruin.",
-    "sensory_detail": "The precise weight and coolness of a drop of condensation resting on rough-hewn stone, before it merges into the moss.",
-    "research_question": "What specific types of lichen or moss thrive in the saturated, transitional microclimate found near perpetually damp ruins?",
-    "variety_note": "Unlike neighboring chapters which focus on specific floral elements or sharp contrasts, this chapter emphasizes temporal physics—the slow, undeniable passage from night to day through light and moisture dynamics."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির ঋতুগত রঙের তীব্রতার পরিবর্তে এই অধ্যায়টি আলোক-অনুভূতি এবং টেক্সচারাল পরিবর্তনের সূক্ষ্মতাকে কেন্দ্র করে স্থিরতা রক্ষা করার দিকে মনোযোগ দেয়।"
   }
 }

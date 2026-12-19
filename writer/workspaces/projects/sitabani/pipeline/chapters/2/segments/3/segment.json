@@ -5,19 +5,16 @@
   "segment_index": 3,
   "total_segments": 8,
   "segment_title": "সেমলের লাল পেয়ালা",
-  "segment_summary": "সেমলের ডালে লাল পেয়ালার মতো ফুল খুলে যায়; প্রতিটি ফুল উল্টে রাখা এক গভীর পাত্র, যার ভেতর মধুর গন্ধ বাতাসে ভাসে। পাখি আর হনুমান সেই রঙে আকৃষ্ট হয়ে ডালে ডালে আসে; বসন্তের খাদ্যচক্র এই ফুলের চারপাশে অঘোষিতভাবে ঘুরতে থাকে। পথিক দেখে, ফুল নিছক দৃশ্য নয়—তা প্রাণের এক মিলনস্থল, যেখানে রঙ, গন্ধ ও ক্ষুধা একসঙ্গে মেলে। সে এই পেয়ালা থেকে কিছু তুলে আনে না, মালাও গাঁথে না; কেবল দেখে কীভাবে লাল পাপড়ির গভীরে আলো ঢুকে তাকে আরও উজ্জ্বল করে। সেমলের এই প্রস্ফুটন কোনো প্রদর্শনী নয়, বরং বনের নিজস্ব ভাষা, যা কাউকে কিছু বলার দায় নেয় না। এই পেয়ালার গভীরে পথিক দেখে, রং কেবল চোখের নয়, প্রাণেরও খাদ্য।",
+  "segment_summary": "কাঁটাযুক্ত ধূসর ডালে সেমলের মোটা, উল্টানো পেয়ালার মতো লাল ফুল খুলে যায়। রোদ ঢুকে পাপড়ির ভেতরের গভীরতা ও শক্ত পুংকেশর স্পষ্ট করে, অথচ ফুল কোনো দর্শকের প্রদর্শনী নয়।",
   "name": "3",
   "word_target": 180,
-  "subject_focus": "সেমলের লাল পেয়ালা ও কাঁটাময় ডাল",
-  "life_cycle_variation": "মোহ — সেমলের লাল পেয়ালায় আটকে থাকা আলো, বিভ্রমের দাবি নয়।",
+  "_subject_focus": "কাঁটাময় সেমলের ডাল, লাল পেয়ালার পাপড়ি ও স্থূল পুংকেশর",
+  "_poetry_strand": "প্রতীকবাদ ও প্রকরণ — ফুলের নিজস্ব জ্যামিতিক গড়ন থেকেই রূপের ইঙ্গিত, আরোপিত প্রতীক নয়।",
+  "_poet_strand": "আবেশ ও রূপক — লাল পাপড়ির আলোক-ধারণ দেখে মগ্ন হলেও তাকে অতিব্যাখ্যা না করা।",
+  "_life_cycle_cue": "মোহ — সেমলের লাল পেয়ালায় আটকে থাকা আলো, বিভ্রমের দাবি নয়।",
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "angle": "Focusing intensely on one single stem: observing how the internal structure of the flower resists gravity even when its pigment is purely visual.",
-    "story_option": "The traveler becomes obsessed with a single speck of pollen caught in a patch of damp earth, viewing it as both utterly insignificant and infinitely complex.",
-    "subject_rotation": "A shift from cataloging colors to mapping how light travels *through* the layers of overlapping petal structure.",
-    "sensory_detail": "The faint, slightly metallic aftertaste in the air following the passage of a heavily perfumed flower.",
-    "research_question": "How does the spectral reflection of orange pigments differ when viewed through saturated moisture versus clear air?",
-    "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
+    "variety_note": "পূর্ববর্তী অধ্যায় যেখানে ভাঙা স্থাপত্যের tĩnhকে দেখেছেন, এখানে গতিশীল জৈব পদার্থের (ফুল ও প্রাণী) মধ্যেকার রঙ-ভিত্তিক মিথস্ক্রিয়া নিয়ে ফোকাস করা হয়েছে এবং সময় পরিমাপের পরিবর্তে রঙের বিস্তারকে মূল বিষয়বস্তু बनाया गया।"
   }
 }
