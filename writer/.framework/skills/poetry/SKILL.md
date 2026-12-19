@@ -15,6 +15,16 @@ write agent per `.framework/rules/audit-metadata.md`.
 
 Use this skill for a poetry pipeline to write (or rewrite) one chapter's core content so it becomes deeper, more finished, and more human — always in the resolved transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`).
 
+## Execution Route
+
+The write agent invokes this skill only for an `online` write. In that route,
+perform the required reads and writes directly; never invoke Python, the
+repository CLI, or a helper script. For an `offline` write, the write agent
+resolves and runs `python tools/book.py write ...` after confirmation; this
+skill is not invoked because the CLI owns the complete offline write. The
+offline Python writer must enforce the same project-gist guardrail and stop if
+the gist is missing or empty.
+
 **A poetry chapter is an anthology of independent poems, not one long poem.** Each
 segment is its **own complete poem** with its own title, subject, and closing —
 never a stanza or continuation of the previous segment, and never the same poem
@@ -47,22 +57,36 @@ For a **multi-segment** chapter, the same flatten rule applies to each segment p
 
 This skill works on **one chapter at a time** in an existing pipeline, driven by the chapter's metadata:
 
-- Chapter guidance (authoritative, carries every prior filter's result): `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the authoritative chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). This is the sole per-chapter input; `chapter.md` is not read as a source.
+- Chapter guidance: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — structured chapter focus and metadata. It is not the story authority; use only details consistent with the project gist. `chapter.md` is not read as a source.
 - Human override instructions (always present; seeded at scaffold): `workspaces/pipeline/<bookname>/filters/override/filter.md`
 - Output: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`
+
+## Project Gist Guardrail (mandatory for every write)
+
+For online writes, read `workspaces/projects/<bookname>/pipeline/gist.md`
+**before** the chapter or segment models; stop and report if it is missing or
+empty. For offline writes, the Python writer loads and injects this same gist
+as its highest-priority story instruction and must likewise stop if it is
+missing or empty. The gist is the canonical boundary for premise, setting,
+figures, events, conflict, and resolution. Chapter/segment summaries and
+enrichment can select a focus or craft approach only within that boundary; they
+cannot replace it or introduce a different story. Apply only model details
+compatible with the gist. If the requested segment cannot be written without
+contradicting the gist, stop and report the conflict instead of improvising a
+new plot or changing the model.
 
 ## What to Read
 
 Before writing, read these files in order:
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model (the only per-chapter input; never `chapter.md`). Resolve `chapter_title` (the poem's title), `word_target`, `segment_count`, and the ordered `segments[]` plan from here. For a multi-segment chapter, each segment's own input is `workspaces/pipeline/<bookname>/chapters/<n>/segments/<m>/segment.json` — its `segment_title`, `segment_summary`, `word_target`, and `segment_enrichment`.
-2. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if you need broader context.
-3. Resolve the **effective master override** for this chapter: use `workspaces/pipeline/<bookname>/chapters/<n>/override.md` only if it contains at least 20 whitespace-separated words; otherwise use `workspaces/pipeline/<bookname>/override.md`. This is mandatory on every write and takes precedence over every default in this skill, including the flatten/continuous-prose rule.
-4. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
-5. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
-6. `workspaces/pipeline/<bookname>/gist.md` — the **gist guardrail**: the author's declared essence (one-line high concept + expansion). Anchor the poem's consciousness to it; never drift away from it, and never quote it as your own lines.
-7. `workspaces/pipeline/<bookname>/storyline.md` — the **thematic grounding**: the book's declared themes, imagery, and world. Keep the poem's subject and imagery traceable to it; invent nothing beyond it.
-8. `workspaces/pipeline/<bookname>/bookseed.md` — the **book lexicon**: the author's staged vocabulary and phrases plus the `<!-- bookseed:derived -->` block that enrich derives from every chapter. Reuse these words, images, and refrains when they fit the poem; prefer them over inventing fresh synonyms. Their presence never excuses drifting from `gist.md`/`storyline.md`, and never copy a phrase mechanically where the poem's own voice breaks it.
+1. `workspaces/projects/<bookname>/pipeline/gist.md` — the canonical story guardrail. Read it first, before interpreting chapter or segment instructions.
+2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model; use only details consistent with the gist. Resolve `chapter_title` (the poem's title), `word_target`, `segment_count`, and ordered `segments[]`. For a multi-segment chapter, each segment's `segment_title`, `segment_summary`, `word_target`, and `segment_enrichment` comes from `segments/<m>/segment.json`; these narrow the focus but never overrule the gist.
+3. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if broader context is needed.
+4. Resolve the **effective master override** for this chapter: use `workspaces/pipeline/<bookname>/chapters/<n>/override.md` only if it contains at least 20 whitespace-separated words; otherwise use `workspaces/pipeline/<bookname>/override.md`. This is mandatory on every write and governs craft, not story content.
+5. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file. Read its `## Instructions` section for every rewrite; apply it as craft direction only.
+6. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template. If its folder contains `signature.md`, read that as the interpretive authority for voice and tone.
+7. `workspaces/projects/<bookname>/pipeline/storyline.md` — thematic grounding, subordinate to the gist for story premise and events.
+8. `workspaces/pipeline/<bookname>/bookseed.md` — supplemental vocabulary only; it cannot override the gist or add story facts.
 
 ## Segment Composition (multi-segment chapters)
 
@@ -77,11 +101,13 @@ split:
    `research_question`, `structural_variant`, `variety_note`).
 3. Compose segment `m` as a **complete, standalone poem** from **that segment's
    own** plan and profile: its `segment_title` (the poem's title), its
-   `segment_summary` (the poem's subject), its image (from `sensory_detail`), its
-   turn (from `subject_rotation`), its structure (from `structural_variant`), and
-   the chapter's shared `variety_note`. Ground it in `gist.md`/`storyline.md` and
-   the resolved style/override. Each poem stands alone — it must not read as a
-   fragment, a stanza, or a continuation of another segment.
+   `segment_summary` (a compatible focus, not a replacement story), its image
+   (from `sensory_detail`), its turn (from `subject_rotation`), its structure
+   (from `structural_variant`), and the chapter's shared `variety_note`. The
+   project gist is the story authority; storyline adds compatible thematic
+   grounding. Apply the resolved style/override to voice and craft only. Each
+   poem stands alone — it must not read as a fragment, a stanza, or a
+   continuation of another segment.
 4. `word_target` is **per poem** — write segment `m` to its own `word_target`,
    never the chapter's total divided by `segment_count`.
 5. Write the segment poem to `chapters/<n>/segments/<m>/writer/segment.md`,
@@ -165,7 +191,7 @@ not the writer).
 3. **Verse qualities.** Use compression, image, anaphora, rhythm, and line-break as instruments. Let metaphors carry abstraction rather than explaining it.
 4. **Honor the signature.** Write in the chapter's assigned signature voice — its movement, motifs, and diction should carry the theme.
 5. **Thread the theme.** Weave the chapter's assigned theme and its essence into the prose's images and turning points. Keep that theme traceable to `storyline.md` — never invent subject matter, figures, places, or imagery beyond what the storyline and gist declare.
-6. **Stay inside the gist guardrail.** Your consciousness must never drift away from `gist.md`'s declared essence. Treat the gist as an anchor that bounds the poem's premise and tone; never quote it verbatim and never contradict it.
+6. **Stay inside the gist guardrail.** The pipeline gist is the highest authority for premise, setting, figures, events, conflict, and resolution. Chapter/segment summaries and enrichment notes are subordinate: use only their compatible focus and craft suggestions. Never let them redirect the poem into a different story or contradict the gist. If no compatible reading is possible, stop and report the conflict. Never quote the gist verbatim.
 7. **Length.** Aim near the chapter's resolved `word_target` (see *The Word Target*); any count within its 80–120% band is acceptable. Do not pad or trim to hit the exact number. When no `word_target` is declared, target 500–800 words.
 
 ## The Style Layer (`<style>`, default `pijush`)
@@ -176,8 +202,8 @@ the written content:
 
 1. **Resolution.** Resolve `<style>` to `.framework/editor/poetry/styles/<style>/style.md`, using `pijush` when the invocation omits `<style>`. If the folder or `style.md` does not exist, stop and report, listing the available folders under `.framework/editor/poetry/styles/` — never silently write without the resolved style.
 2. **Authority.** If the style folder contains `signature.md`, read it and treat it as the interpretive authority for resolving ambiguity or tension within `style.md` (voice, identity, and tonal decisions).
-3. **Application.** Apply the style to the rewritten prose. The style governs voice, imagery, and register — it never changes the chapter's metadata-driven content requirements (topic, theme, figures, word target) and never re-introduces section headings.
-4. **Layer order.** Chapter metadata determines content; the selected style is the authority for voice, tone, diction, and rhythm. The master `override.md` adds specific craft constraints within that style rather than replacing it. The separate pipeline command file `filters/override/filter.md` applies its own instructions without erasing the selected style's voice.
+3. **Application.** Apply the style to the rewritten prose. It governs voice, imagery, and register; it does not override the gist or add story content.
+4. **Layer order.** The project gist governs story content; chapter/segment metadata narrows focus only within it, and storyline provides compatible thematic grounding. The selected style governs voice, tone, diction, and rhythm. The master `override.md` and `filters/override/filter.md` add craft constraints only; neither may replace the gist's story.
 
 ## The Master Override (`override.md`)
 

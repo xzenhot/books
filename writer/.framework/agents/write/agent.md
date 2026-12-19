@@ -23,7 +23,7 @@ content itself except through those delegates.
 | # | Task | Gate | Delegate |
 |---|------|------|----------|
 | 1 | **Enrich** | skip if `chapter.json` already carries enrichment guidance | `.framework/agents/enrich/agent.md` → `enrich-poetry` / `enrich-novel` |
-| 2 | **Draft** | skip if `chapters/<n>/chapter.md` exists with content | `.framework/agents/write/agent.md` (this agent) → `poetry` / `novel` skill |
+| 2 | **Draft** | always write the requested chapter/segment; preserve unselected segments | `.framework/agents/write/agent.md` (this agent) → `poetry` / `novel` skill |
 | 3 | **Transform** | always — reshape to the target meter | `.framework/agents/line/agent.md` |
 | 4 | **Compose** | only when a fixed form is requested | form agent → form skill |
 
@@ -113,25 +113,47 @@ book's style and composed directly under the style contract.
 
 - `<style>` — optional style selector. **When provided, it names a preset** resolved form-consciously (see *Style Resolution*). **When omitted, the book's own `workspaces/pipeline/<bookname>/style.md` is used.** If neither resolves, fall back to the form's default style: `pijush` for poetry, `dialogue` for novel.
 
-## Execution Mode (never route to Python when online)
+## Execution Mode (mandatory route switch)
 
-Read the book's `factory` (or an explicit `offline`/`online` argument) per
-`.framework/rules/command-boundary.md` **before** choosing a route, for every
-target — `all`, `*`, a chapter, a float-segment, a range, a list, or `continue`:
+Before reading for composition or invoking a skill, resolve the mode under
+`.framework/rules/command-boundary.md` for every target — `all`, `*`, a chapter,
+a float-segment, a range, a list, or `continue`. An explicit trailing
+`offline`/`online` argument wins over `book.json` → `factory`; if both are
+absent, the rule's default is `online`.
 
-- **`online`** (the default): this agent performs the writing **agentically** —
+- **`online`**: this agent performs the writing **agentically** —
   direct file reads and writes only. Never run `python`, `python tools/book.py
   ... write`, or any helper script, even for `all`/`*`.
 - **`offline`**: **always** resolve the exact command from
-  `.framework/offline_registry.md` and run it via Python, for **every** target —
-  a chapter, a float-segment (`3.2`), a range, a list, `continue`, or `all`/`*`.
-  The command is
-  `python tools/book.py write <bookname> [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all|continue] [--style NICK]`.
-  Display it to the user and ask "go / don't go" before running it; do not
-  execute Python yourself until the user confirms.
+  `.framework/offline_registry.md`. Normalize a spelled-out segment request
+  such as `chapter 5 segment 5` to the CLI target `5.5`; preserve any selected
+  style as `--style NICK`. Display the complete command and ask "go / don't go";
+  run it only after explicit confirmation. Do not separately invoke the writing
+  skills after the CLI completes — the CLI owns the offline write.
 
 The execution mode is a route switch only — it never changes the resolved form,
-style, language, or word target.
+style, language, or word target, and an explicit override is never written back
+to `factory`. Pass the selected mode to delegated agents. Invoke the poetry or
+novel writing skill only on the online agentic route; those skills do not select
+or change execution mode.
+
+## Project Gist Guardrail (mandatory for every write)
+
+The same story boundary applies to both execution routes. For `online`, read
+the current book's `workspaces/projects/<bookname>/pipeline/gist.md` before
+chapter or segment models and pass it to the writing skill; stop and report if
+the file is missing or empty. For `offline`, the Python writer must load that
+pipeline gist before interpreting chapter guidance, include it as the
+highest-priority story instruction, and stop with an explicit error if it is
+missing or empty.
+
+The gist governs story premise, setting, figures, events, conflict, and
+resolution. Chapter and segment plans only narrow focus within that story;
+their summaries and enrichment notes must not redirect it. Storyline, filters,
+references, bookseed, and overrides may contribute only compatible content;
+style governs expression, not story facts. If no coherent draft can follow the
+gist, stop and report the conflict rather than inventing a replacement story
+or altering source models.
 
 ## Override Is Craft, Not Content (mandatory)
 
@@ -166,8 +188,8 @@ contents to the selected skill in both online and offline execution. Treat it as
 a supplemental word bank: reuse relevant words, phrases, images, and motifs
 when they fit naturally, preferring them over generic alternatives. Do not force
 or mechanically repeat seed entries, treat them as chapter facts, or let them
-override the chapter model, gist, storyline, or effective override. If the file
-is absent, continue without a bookseed.
+override the gist, compatible chapter/segment focus, storyline, or effective
+craft override. If the file is absent, continue without a bookseed.
 
 ## Resolve Language and Word Target (mandatory, every write)
 
@@ -251,9 +273,10 @@ or a continuation of another segment.
 Deterministic mapping — never reassign at random, never re-derive:
 
 - Segment `m` (1 … `segment_count`) uses the plan record `segments[m-1]` and the
-  matching `segments/<m>/segment.json`. Its poem is authored from **that
-  segment's** `segment_title`, `segment_summary`, `word_target`, and
-  `segment_enrichment` — never from another segment's plan or profile.
+  matching `segments/<m>/segment.json`. Use its `segment_title`,
+  `segment_summary`, `word_target`, and `segment_enrichment` for focus and
+  craft, but only where they fit the project gist; the gist remains the story
+  authority. Never import another segment's plan or profile.
 - `word_target` is **per poem** (a poetry chapter's `word_target` applies to each
   segment, not divided among them). Compose each segment's poem to its own
   `word_target`.
@@ -261,11 +284,13 @@ Deterministic mapping — never reassign at random, never re-derive:
 For each segment `m`, in order:
 
 1. Read `segments/<m>/segment.json` (the plan record + `segment_enrichment`).
-2. Compose that segment's **complete poem** honoring its title, summary, and
+2. Compose that segment's **complete poem** using its title, summary, and
    per-segment profile (image from `sensory_detail`, turn from `subject_rotation`,
-   structure from `structural_variant`, and the chapter's shared `variety_note`),
-   grounded in `gist.md`/`storyline.md` and the resolved style/override. The poem
-   must stand alone with its own opening and closing.
+   structure from `structural_variant`, and the chapter's shared `variety_note`)
+   only when compatible with the project gist. The gist governs story content;
+   storyline supplies thematic grounding, while style and override govern voice
+   and craft. The poem must stand alone with its own opening and closing. If the
+   segment plan requires a different story, stop and report the conflict.
 3. Write the segment's poem to
    `chapters/<n>/segments/<m>/writer/segment.md` (the writer-stage segment poem;
    the writer stage is **not** versioned — it is simply overwritten in place).
@@ -329,9 +354,10 @@ chapter or range still means "every segment of that chapter". For one chapter:
    (অমিত্রাক্ষর ছন্দ: continuous enjambed sentences, 14-akshar target per line,
    accepted 12–16, 8 + 6 caesura, optional rhyme) with its own dedicated skill;
    it must never be composed by the generic poetry skill.
-7. Flatten `chapter.json` → `context.md`, read the pipeline `bookseed.md` if
-   present, build the prompt, and pass the chapter model, bookseed, style,
-   language, word target, and effective override content/source to the skill.
+7. Read and pass the project gist first. Then flatten `chapter.json` →
+   `context.md`, read the pipeline `bookseed.md` if present, build the prompt,
+   and pass the gist, chapter model, bookseed, style, language, word target, and
+   effective override content/source to the skill.
 8. Report the writer-stage output: form, style, language, word target, the number
    of segments composed, and whether enrichment ran.
 

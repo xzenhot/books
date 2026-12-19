@@ -109,5 +109,10 @@
     ],
     "variety_note": "This chapter contrasts sharply with its bright, dynamic predecessors by forcing a reliance on subtle acoustic perception (water sound) against deep structural stillness (stone/ruin)."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "cef00290094817b7d135bd5c98e6fa6da6bca8b2fc782c8147f919cf85c6abcf",
+    "written_at": "2026-12-19T14:46:04.701465+00:00",
+    "origin": "write"
+  }
 }

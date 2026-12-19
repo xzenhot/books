@@ -108,5 +108,10 @@
     ],
     "variety_note": "While previous chapters detailed dynamic emergence (flow, storm), this chapter focuses inward on entropic cycles: descent, internalization, and quiet potential, grounding the narrative in substrate rather than sky/water dynamics."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "894ab169f84e18d9b45259826c2f9c25e102716fb3b4476b3eabbd76f7801fa5",
+    "written_at": "2026-12-19T14:49:45.669566+00:00",
+    "origin": "write"
+  }
 }

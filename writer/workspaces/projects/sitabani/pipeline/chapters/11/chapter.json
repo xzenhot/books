@@ -109,5 +109,10 @@
     ],
     "variety_note": "This chapter grounds itself in elemental stasis—cold, stillness, non-action—a sharp contrast to the floral dynamism explored in earlier segments. It focuses inward on perception rather than outward on blooming colors."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "84536d82a0a8e426bec37604752e9788595cd76b9a8099a762921d637800f1dc",
+    "written_at": "2026-12-19T14:52:14.478401+00:00",
+    "origin": "write"
+  }
 }

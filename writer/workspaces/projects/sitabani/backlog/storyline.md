@@ -1,7 +1,7 @@
 # sitabani: এর কাহিনি
 
 - **Book name:** sitabani
-- **Storyline path:** workspaces/backlog/sitabani/storyline.md
+- **Storyline path:** workspaces/projects/sitabani/backlog/storyline.md
 - **Created:** 2026-12-09T08:34:45+00:00
 - **Updated:** 2026-12-09T08:34:45+00:00
 - **Updated by:** book.py

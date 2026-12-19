@@ -56,9 +56,9 @@ For every `/book [args...]` request, follow this procedure:
 /book humanize <bookname> *|all|<n>
 /book eval <bookname> all|*|<n>|<range>|continue
 /book status <bookname>                                        # complete read-only status snapshot
-/book write <bookname> <n>|all|continue [<style>]        # four tasks: enrich -> draft -> transform -> compose
-/book chapter <bookname> <n>|all|continue [<style>]      # alias of write (four-task sequence)
-/book story <bookname> <n>|all|continue [<style>]         # alias of write (four-task sequence)
+/book write <bookname> <target> [<style>] [offline|online] # mode from token or factory; see pipeline.md
+/book chapter <bookname> <target> [<style>] [offline|online] # alias of write
+/book story <bookname> <target> [<style>] [offline|online]  # alias of write
 /book style <bookname> [<style>]
 /book translate <bookname> <n>|all|continue <language>
 /book publish <bookname> [<language>]
@@ -99,6 +99,17 @@ invocation:
 When the token is omitted, the mode resolves from the book plan's `factory`
 field; when neither is present, `layout` defaults to `online`. This token must
 never be treated as a chapter count, form, gist, or prose.
+
+Pipeline commands with an execution-mode route, including `write`, also accept
+an explicit `offline` or `online` token. Pass that token unchanged to the
+owning workflow; it is a routing instruction, not a target, style, or book
+setting. For `/book write`, `online` means the write agent and its skills do
+the work directly without Python; `offline` means resolve and run the Python
+CLI only after the user confirms. Both routes must treat the project
+`pipeline/gist.md` as the highest story authority; the offline writer must load
+it and both routes must refuse to draft when it is missing or empty. If omitted,
+resolve the pipeline's `factory` as specified in
+`.framework/rules/command-boundary.md`.
 
 ## Command Reference
 

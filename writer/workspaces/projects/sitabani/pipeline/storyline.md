@@ -1,7 +1,7 @@
 # sitabani — সীতাবনী: অরণ্যের নীরবতা
 
 - **Book name:** sitabani
-- **Storyline path:** workspaces/backlog/sitabani/storyline.md
+- **Storyline path:** workspaces/projects/sitabani/backlog/storyline.md
 - **Created:** 2026-12-07T10:25:41Z
 - **updated_by:** scaffold
 - **updated_date:** 2026-12-07T13:22:51Z

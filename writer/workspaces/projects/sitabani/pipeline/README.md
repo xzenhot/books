@@ -3,7 +3,7 @@
 - **updated_by:** scaffold
 - **updated_date:** 2026-12-10T05:17:14Z
 
-This folder is the live **poetry pipeline** for `sitabani`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/backlog/sitabani/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
+This folder is the live **poetry pipeline** for `sitabani`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/projects/sitabani/backlog/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
 
 ## Book facts
 

@@ -24,7 +24,7 @@ python tools/book.py <verb> <bookname> [options...]
 | `layout` | Regenerate book.json from storyline.md (does not touch gist/storyline) | `python tools/book.py layout <bookname> [novel\|poetry]` |
 | `scaffold` | Build pipeline folder structure, stage the style signature and bookseed vocabulary, write the pipeline `README.md` map, and copy them into the pipeline | `python tools/book.py scaffold <bookname> [count] [novel\|poetry]` |
 | `enrich` | Run enrich engine on selected chapters | `python tools/book.py enrich <bookname> [all\|1\|1-5\|3.2\|3.2-3.5\|list]` |
-| `write` | Run chapter writer on selected chapters | `python tools/book.py write <bookname> [all\|1\|1-5\|3.2\|3.2-3.5\|chapter 3 segment 2-5\|list\|continue]` |
+| `write` | Run chapter writer on selected chapters; enforce the pipeline gist as story authority and stop if it is missing or empty | `python tools/book.py write <bookname> [all\|1\|1-5\|3.2\|3.2-3.5\|chapter 3 segment 2-5\|list\|continue]` |
 | `publish` | Promote latest-stage segments (latest/, else editor/) to workspaces/published/ (with pipeline `latest/` mirrors) | `python tools/book.py publish <bookname>` |
 | `print` | Build `profile/{preface,author,index}.md` in the latest published version (requires a published book) | `python tools/book.py print <bookname>` |
 | `preview` | Same as publish but skips quality gate/review (publish --draft) | `python tools/book.py preview <bookname>` |

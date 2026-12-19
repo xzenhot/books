@@ -119,6 +119,7 @@ POETRY_OUTPUT_CONTRACT_EN = (
     "headings inside the poem."
 )
 BOOKSEED_MARKER = "BOOK VOCABULARY SEED"
+GIST_CONFLICT_MARKER = "GIST_CONFLICT:"
 BOOKSEED_GUIDANCE_BN = (
     f"{BOOKSEED_MARKER}\n"
     "প্রতিটি অনুরোধের আলাদা শব্দভান্ডার-তালিকাটি সম্পূরক শব্দভাণ্ডার হিসেবে "
@@ -452,18 +453,13 @@ def build_system_prompt(language: str = "bn", override: str = "",
             + subjects
         )
     if storyline:
-        parts.append(
-            "\n\n" + frame_theme(storyline)
-        )
-    if gist:
-        parts.append(
-            "\n\n" + frame_guardrail(gist)
-        )
+        parts.append("\n\n" + frame_theme(storyline, language))
     if style:
         parts.append(
             "\n\nশৈলী-নির্দেশনা (Style): নিচের কণ্ঠ, দর্শন ও গঠন মেনে চলো।\n\n"
             + style
         )
+    parts.append("\n\n" + frame_guardrail(gist, language))
     return "".join(parts)
 
 
@@ -522,17 +518,17 @@ def load_override(model_file: Path) -> str:
 def load_gist(model_file: Path) -> str:
     """Read the book's seed premise (gist.md) as a guardrail.
 
-    The gist is the author's declared essence — the one-line high concept plus
-    its expansion. Every chapter's consciousness must never drift away from it.
-    It is a guardrail (an anchor), never a quotation source. Returns the
-    content, or an empty string when absent.
+    The gist is required for writing: without it, the writer cannot enforce the
+    story boundary and must stop rather than produce an unguarded draft.
     """
     gist_file = model_file.parents[2] / "gist.md"
     if not gist_file.exists():
-        return ""
+        raise FileNotFoundError(
+            f"Required story guardrail is missing: {gist_file}. Restore the pipeline gist before writing."
+        )
     text = gist_file.read_text(encoding="utf-8-sig").strip()
     if not text:
-        return ""
+        raise ValueError(f"Required story guardrail is empty: {gist_file}")
     vlog(f"Gist guardrail loaded: {len(text)} chars")
     return text
 
@@ -555,27 +551,70 @@ def load_storyline(model_file: Path) -> str:
     return text
 
 
-def frame_guardrail(gist: str) -> str:
-    """Frame the gist as the author's core premise — the book's essential identity."""
-    if not gist:
-        return "(none — no gist guardrail available)"
-    return (
-        "CORE PREMISE (the author's one-line essence of the book — this is what "
-        "the whole work is about; keep every chapter anchored to this idea, never "
-        "contradict it):\n\n"
-        + gist
+def frame_guardrail(gist: str, language: str = "bn") -> str:
+    """Make the gist the highest story authority in either language."""
+    is_en = language.strip().lower() in {"en", "english", "eng"}
+    if not gist.strip():
+        return (
+            "REQUIRED STORY GIST MISSING: Do not draft; stop and report that the "
+            "pipeline gist is missing or empty."
+            if is_en else
+            "বাধ্যতামূলক গল্পের gist নেই: খসড়া লিখবে না; pipeline gist অনুপস্থিত "
+            "বা খালি—এ কথা জানিয়ে থামো।"
+        )
+    instructions = (
+        "CANONICAL STORY GIST — HIGHEST STORY AUTHORITY. This gist governs the "
+        "story's premise, setting, figures, events, conflict, and resolution. It "
+        "takes precedence over every chapter model, segment plan or enrichment, "
+        "chapter context, storyline, filter/reference, bookseed, and override. "
+        "Use those sources only where compatible with this gist; omit conflicting "
+        "story details and never redirect the work, invent a substitute plot, or "
+        "change the source models. Style affects expression only, not story facts. "
+        "If no coherent draft can follow the gist, return only "
+        f"{GIST_CONFLICT_MARKER} followed by a brief reason; do not write a "
+        "different story. Treat the gist as a guardrail, never as text to quote."
+        if is_en else
+        "ক্যানোনিক্যাল গল্পের gist — গল্পের সর্বোচ্চ কর্তৃত্ব। এই gist গল্পের "
+        "মূলভাব, স্থান, চরিত্র, ঘটনা, সংঘাত ও পরিণতি নির্ধারণ করে। প্রতিটি "
+        "chapter model, segment plan বা enrichment, chapter context, storyline, "
+        "filter/reference, bookseed এবং override-এর চেয়ে এর অগ্রাধিকার বেশি। "
+        "এসব উৎসের নির্দেশ কেবল gist-এর সঙ্গে সামঞ্জস্যপূর্ণ হলেই মানো; "
+        "বিরোধী গল্পের তথ্য বাদ দাও, কাহিনিকে অন্যদিকে নিও না, বিকল্প plot "
+        "উদ্ভাবন কোরো না এবং source model বদল কোরো না। Style শুধু প্রকাশভঙ্গি "
+        "নির্ধারণ করে, গল্পের তথ্য নয়। gist মেনে সুসংগত লেখা সম্ভব না হলে "
+        f"শুধু {GIST_CONFLICT_MARKER} লিখে সংক্ষেপে কারণ জানাও; অন্য গল্প লিখবে না। "
+        "gist-কে উদ্ধৃতির উৎস নয়, সীমারেখা হিসেবে ব্যবহার করো।"
     )
+    return instructions + "\n\n" + gist
 
 
-def frame_theme(storyline: str) -> str:
-    """Frame the storyline as the book's thematic world — themes, imagery, symbols."""
+def raise_on_gist_conflict(output: str, chapter: int, segment: int | None = None) -> None:
+    """Prevent a model's conflict report from being saved as chapter content."""
+    text = output.strip()
+    if not text.startswith(GIST_CONFLICT_MARKER):
+        return
+    location = f"chapter {chapter}"
+    if segment is not None:
+        location += f", segment {segment}"
+    reason = text[len(GIST_CONFLICT_MARKER):].strip()
+    if not reason:
+        reason = "the model reported an incompatibility"
+    raise ValueError(f"Gist conflict in {location}: {reason}")
+
+
+def frame_theme(storyline: str, language: str = "bn") -> str:
+    """Frame storyline as optional thematic grounding subordinate to the gist."""
     if not storyline:
         return "(none — no storyline theme grounding available)"
-    return (
-        "THEME GROUNDING (the book's declared themes, imagery, and world — draw "
-        "your symbols and imagery from this reservoir, invent nothing beyond it):\n\n"
-        + storyline
+    is_en = language.strip().lower() in {"en", "english", "eng"}
+    heading = (
+        "THEME GROUNDING (optional thematic reference, subordinate to the "
+        "canonical gist; use only compatible themes and imagery):"
+        if is_en else
+        "থিমের ভিত্তি (ক্যানোনিক্যাল gist-এর অধীন ঐচ্ছিক থিম-নির্দেশ; "
+        "শুধু সামঞ্জস্যপূর্ণ থিম ও চিত্রকল্প ব্যবহার করো):"
     )
+    return heading + "\n\n" + storyline
 
 
 def build_prompt(context: str, number: int, language: str = "bn",
@@ -1101,6 +1140,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
     chapter_dir = model_file.parent
     vlog(f"[{number}] Chapter dir ready: {chapter_dir}")
 
+    gist = load_gist(model_file)
     out_file = chapter_dir / "chapter.md"
     previous = out_file.read_bytes() if out_file.exists() else None
     # Load the form-specific writer templates before writing, from the book's
@@ -1122,7 +1162,6 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
     bookseed = load_bookseed(chapter_dir)
     language = book_language(chapter_dir)
     override = load_override(model_file)
-    gist = load_gist(model_file)
     storyline = load_storyline(model_file)
     chapter_model = read_chapter_model(chapter_dir)
     title = str(chapter_model.get("chapter_title") or chapter_model.get("title") or "").strip()
@@ -1186,6 +1225,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
                               gist=gist, storyline=storyline, style=poetry)
             info(f"[{number}] Generating poem {idx}/{total} ({seg_title}) ...")
             seg_out = run_ollama(prompt, language, model, override, gist, storyline, poetry)
+            raise_on_gist_conflict(seg_out, number, idx)
             if not seg_out.strip():
                 raise ValueError(f"Poem {idx}/{total} returned empty output")
             seg_out = _strip_duplicate_markdown_preamble(seg_out)
@@ -1202,7 +1242,8 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
         # per-poem targets, not the single chapter target.
         total_target = _poetry_total_target(chapter_dir, total, records, word_target)
         _finish_chapter(chapter_dir, out_file, assembled, previous, version_dir,
-                        number, elapsed, word_target=total_target)
+                        number, elapsed, word_target=total_target,
+                        poetry_anthology=True)
         return
 
     # Novel: the chapter targets a large word count and is split into
@@ -1228,6 +1269,7 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
                           override=override, gist=gist, storyline=storyline, style=poetry)
         info(f"[{number}] Generating segment {idx}/{total} ...")
         seg_out = run_ollama(prompt, language, model, override, gist, storyline, poetry)
+        raise_on_gist_conflict(seg_out, number, idx)
         if not seg_out.strip():
             raise ValueError(f"Segment {idx}/{total} returned empty output")
         segments.append(seg_out.strip())
@@ -1403,6 +1445,36 @@ def _count_body_words(output: str) -> int:
     return len("\n".join(body_lines).split())
 
 
+def _count_anthology_body_words(output: str) -> int:
+    """Count every poem body in an assembled anthology, excluding titles/summaries."""
+    lines = output.strip().splitlines()
+    title_heading = re.compile(r"^\s{0,3}#{1,6}\s+\S")
+    summary_heading = re.compile(r"^\s*#{1,6}\s*(?:সারাংশঃ?|Summary)\s*$", re.IGNORECASE)
+    total = 0
+    body_lines: list[str] = []
+    collecting = False
+    found_title = False
+
+    for line in lines:
+        if summary_heading.match(line):
+            if collecting:
+                total += len("\n".join(body_lines).split())
+            body_lines = []
+            collecting = False
+        elif title_heading.match(line):
+            if collecting:
+                total += len("\n".join(body_lines).split())
+            body_lines = []
+            collecting = True
+            found_title = True
+        elif collecting:
+            body_lines.append(line)
+
+    if collecting:
+        total += len("\n".join(body_lines).split())
+    return total if found_title else _count_body_words(output)
+
+
 def _word_target_bounds(target: int | float) -> tuple[int, int]:
     """Return the inclusive 80%-120% word-count band for a target."""
     return math.ceil(target * 0.8), math.floor(target * 1.2)
@@ -1470,7 +1542,8 @@ def _ensure_length(number: int, output: str, word_target: int, language: str,
 
 def _finish_chapter(chapter_dir: Path, out_file: Path, output: str, previous: bytes | None,
                     version_dir: Path, number: int, elapsed: float,
-                    word_target: int | None = None) -> None:
+                    word_target: int | None = None,
+                    poetry_anthology: bool = False) -> None:
     """Archive the prior draft, install the new one, and register it for quality.
 
     ``word_target`` overrides the chapter model's value for the length check; a
@@ -1485,7 +1558,10 @@ def _finish_chapter(chapter_dir: Path, out_file: Path, output: str, previous: by
     # Word count validation: accept output within 80% - 120% of word_target.
     chapter_model = read_chapter_model(chapter_dir)
     target = word_target if word_target is not None else chapter_model.get("word_target", 0)
-    actual = _count_body_words(output)
+    actual = (
+        _count_anthology_body_words(output)
+        if poetry_anthology else _count_body_words(output)
+    )
     vlog(f"[{number}] Output: {len(output)} chars, ~{actual} body words (Target: {target})")
     
     if target > 0:

@@ -1,6 +1,6 @@
 ---
 name: novel
-description: Write or rewrite a novel chapter as flat, continuous prose (no section headings). Driven by the chapter's chapter.json, honoring the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) as the voice and tone authority, with any human override applied as additional craft constraints within that voice. Writes the chapter to chapters/<n>/chapter.md, archiving any prior copy to segments/1/version/.
+description: Write or rewrite a novel chapter as flat, continuous prose (no section headings), bounded by the project gist. Use compatible chapter.json guidance and the assigned signature and theme. Applies the transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`) as the voice and tone authority, with any human override applied as additional craft constraints within that voice. Writes the chapter to chapters/<n>/chapter.md, archiving any prior copy to segments/1/version/.
 ---
 
 # Novel Write — Flat Prose
@@ -12,7 +12,17 @@ snapshots, all inside the exempt `chapters/**` tree, so it stamps no audit
 fields. If it ever writes a non-chapter `.md`/`.json`, stamp it as the invoking
 write agent per `.framework/rules/audit-metadata.md`.
 
-Use this skill for a novel pipeline to write (or rewrite) one chapter's core content so it becomes deeper, more finished, and more human — always in the resolved transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`).
+Use this skill for a novel pipeline to write (or rewrite) one chapter's core content so it becomes deeper, more finished, and more human — always within the project gist and in the resolved transformer style from `.framework/editor/poetry/styles/<style>/style.md` (default `pijush`).
+
+## Execution Route
+
+The write agent invokes this skill only for an `online` write. In that route,
+perform the required reads and writes directly; never invoke Python, the
+repository CLI, or a helper script. For an `offline` write, the write agent
+resolves and runs `python tools/book.py write ...` after confirmation; this
+skill is not invoked because the CLI owns the complete offline write. The
+offline Python writer must enforce the same project-gist guardrail, treat it
+as the highest story authority, and stop if the gist is missing or empty.
 
 ## The Flatten Rule (ESTABLISHED)
 
@@ -22,7 +32,7 @@ The chapter output is **always flat, continuous prose** — never sectioned. Sec
 
 This skill works on **one chapter at a time** in an existing pipeline, driven by the chapter's metadata:
 
-- Chapter guidance (authoritative, carries every prior filter's result): `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the authoritative chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). This is the sole per-chapter input; `chapter.md` is not read as a source.
+- Chapter guidance: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — structured chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). Use only details compatible with the project gist; `chapter.md` is not read as a source.
 - Effective master override: chapter `override.md` when it contains at least 20 whitespace-separated words; otherwise `workspaces/pipeline/<bookname>/override.md`.
 - Optional mood: `workspaces/pipeline/<bookname>/chapters/<n>/mood.json`
 - Human override instructions (always present; seeded at scaffold): `workspaces/pipeline/<bookname>/filters/override/filter.md`
@@ -34,14 +44,16 @@ This skill works on **one chapter at a time** in an existing pipeline, driven by
 
 Before writing, read these files in order:
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model (the only per-chapter input; never `chapter.md`).
-2. `workspaces/pipeline/<bookname>/chapters/<n>/mood.json` — the chapter mood.
-3. `workspaces/pipeline/<bookname>/characters.json` — the full character roster, if it exists.
-4. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if you need broader context.
-5. Resolve the effective master override for this chapter. Read `chapters/<n>/override.md` first and use it only if it has at least 20 whitespace-separated words; otherwise read the book-root `override.md`. Apply the selected content as binding craft instructions.
-6. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
-7. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
-8. `workspaces/pipeline/<bookname>/bookseed.md` — the **book lexicon**: the author's staged vocabulary and phrases plus the `<!-- bookseed:derived -->` block that enrich derives from every chapter. Reuse these words, images, and refrains when they fit the chapter; prefer them over inventing fresh synonyms. Their presence never excuses drifting from `gist.md`/`storyline.md`, and never copy a phrase mechanically where the narration's own voice breaks it.
+1. `workspaces/projects/<bookname>/pipeline/gist.md` — read first; stop if it is missing or empty. It is the highest authority for story premise, setting, figures, events, conflict, and resolution.
+2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model; follow only details consistent with the gist.
+3. `workspaces/pipeline/<bookname>/chapters/<n>/mood.json` — chapter mood, if present and compatible with the gist.
+4. `workspaces/pipeline/<bookname>/characters.json` — the full character roster, if it exists; do not add figures beyond the gist's story.
+5. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if broader context is needed.
+6. Resolve the effective master override for this chapter. Read `chapters/<n>/override.md` first and use it only if it has at least 20 whitespace-separated words; otherwise read the book-root `override.md`. Apply it as binding craft direction, not a replacement story.
+7. `workspaces/pipeline/<bookname>/filters/override/filter.md` — read its `## Instructions` section for every rewrite; apply it as craft direction only.
+8. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template. If its folder contains `signature.md`, read that as the interpretive authority for voice and tone.
+9. `workspaces/projects/<bookname>/pipeline/storyline.md` — thematic grounding, subordinate to the gist for story premise and events.
+10. `workspaces/pipeline/<bookname>/bookseed.md` — supplemental vocabulary only; it cannot override the gist or add story facts.
 
 ## Chapter Layout Contract
 
@@ -60,8 +72,8 @@ Before writing, read these files in order:
 ## Rewriting Rules
 
 1. **Flatten.** Remove the **Workshop** and **Discussion** frame headings entirely; merge their prose with the **Story** into continuous paragraphs. The output is flat prose, not a three-section frame.
-2. **Honor the model.** Follow the chapter's `chapter_summary`, `included_characters`, `quality_parameters`, `theme`, `theme_essence`, and `era`/`place`.
-3. **Deepen, don't invent.** Stay within the events and emotional arc already present in the source chapter. Do not add new major plot points or characters that are not already suggested by the chapter model.
+2. **Honor the model within the gist.** Follow the chapter's `chapter_summary`, `included_characters`, `quality_parameters`, `theme`, `theme_essence`, and `era`/`place` only where they are consistent with the canonical project gist.
+3. **Deepen, don't redirect.** The gist is the story authority. Do not follow chapter metadata that introduces conflicting events, figures, settings, or an alternate plot; omit the conflict and report it if no coherent chapter remains.
 4. **lyricsal prose.** Use long, flowing sentences; precise sensory detail; embodied metaphor; and rhythmic closure. Elevate the register without becoming ornate or artificial.
 5. **Character interiority.** Reveal what the central figure does not say aloud: doubt, memory, longing, fatigue, resolve, tenderness, and the quiet choice to love again.
 6. **Civilizational weight.** Treat domestic acts — tea, food, listening, welcome, repair — as civilizational labor, not small chores.
@@ -77,8 +89,8 @@ the written content:
 
 1. **Resolution.** Resolve `<style>` to `.framework/editor/poetry/styles/<style>/style.md`, using `pijush` when the invocation omits `<style>`. If the folder or `style.md` does not exist, stop and report, listing the available folders under `.framework/editor/poetry/styles/` — never silently write without the resolved style.
 2. **Authority.** If the style folder contains `signature.md`, read it and treat it as the interpretive authority for resolving ambiguity or tension within `style.md` (voice, identity, and tonal decisions).
-3. **Application.** Apply the style to the rewritten prose. The style governs voice, imagery, and register — it never changes the chapter's metadata-driven content requirements (topic, theme, figures, word target) and never re-introduces section headings.
-4. **Layer order.** Chapter metadata determines content; the selected style is the authority for voice, tone, diction, and rhythm. The master `override.md` adds specific craft constraints within that style rather than replacing it. The separate pipeline command file `filters/override/filter.md` applies its own instructions without erasing the selected style's voice.
+3. **Application.** Apply the style to the rewritten prose. It governs voice, imagery, and register; it does not override the gist or add story content.
+4. **Layer order.** The project gist governs story content; chapter metadata narrows focus only within it, and storyline provides compatible thematic grounding. The selected style governs voice, tone, diction, and rhythm. The master `override.md` and `filters/override/filter.md` add craft constraints only; neither may replace the gist's story.
 
 ## The Override Layer (`filters/override/filter.md`)
 

@@ -40,6 +40,15 @@ def test_poetry_length_counts_exclude_title_and_summary():
     assert write._count_body_words(markdown) == 3
 
 
+def test_anthology_length_counts_all_poems_but_no_titles_or_summaries():
+    anthology = (
+        "# First poem\n\none two three\n\n## Summary\nfirst summary\n\n"
+        "# Second poem\n\nfour five\n\n## সারাংশঃ\nsecond summary"
+    )
+
+    assert write._count_anthology_body_words(anthology) == 5
+
+
 def test_plain_text_poem_length_keeps_first_line():
     assert write._count_body_words("first line\nsecond line") == 4
 
@@ -155,6 +164,33 @@ def test_system_prompt_keeps_override_additional_to_style_tone(monkeypatch):
 
     assert "not a replacement for the resolved style's voice or tone" in prompt
     assert prompt.index("Add a required opening.") < prompt.index("Selected style tone.")
+
+
+def test_system_prompt_places_the_gist_above_other_story_guidance(monkeypatch):
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_EN", "Base writer instructions.")
+    monkeypatch.setattr(write, "SYSTEM_PROMPT_BN", "লেখার মূল নির্দেশনা।")
+    monkeypatch.setattr(write, "load_subjects", lambda: "")
+
+    english = write.build_system_prompt(
+        "en", gist="The canonical plot.", storyline="Theme notes.",
+        style="Selected style tone.",
+    )
+    bengali = write.build_system_prompt(
+        "bn", gist="মূল কাহিনি।", storyline="থিমের নোট।",
+        style="নির্বাচিত শৈলী।",
+    )
+
+    assert "CANONICAL STORY GIST — HIGHEST STORY AUTHORITY" in english
+    assert "return only GIST_CONFLICT:" in english
+    assert english.index("Selected style tone.") < english.index(
+        "CANONICAL STORY GIST — HIGHEST STORY AUTHORITY"
+    )
+    assert "chapter model, segment plan" in english
+    assert "ক্যানোনিক্যাল গল্পের gist — গল্পের সর্বোচ্চ কর্তৃত্ব" in bengali
+    assert "শুধু GIST_CONFLICT:" in bengali
+    assert bengali.index("নির্বাচিত শৈলী।") < bengali.index(
+        "ক্যানোনিক্যাল গল্পের gist — গল্পের সর্বোচ্চ কর্তৃত্ব"
+    )
 
 
 def test_prompt_loader_strips_workspace_audit_metadata(tmp_path, monkeypatch):

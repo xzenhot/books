@@ -107,5 +107,10 @@
     ],
     "variety_note": "Where previous chapters focused on the visual taxonomy of growth, this chapter centers entirely on the dynamic interplay between diminishing visibility and persistent sound/structure."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "87e2f7ca1d561f93891fd3f5626685e68cf9466a8c03fe5f5484a5100e4d5687",
+    "written_at": "2026-12-19T14:44:24.091680+00:00",
+    "origin": "write"
+  }
 }

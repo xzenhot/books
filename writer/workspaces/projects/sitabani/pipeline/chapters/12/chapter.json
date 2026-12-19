@@ -107,5 +107,10 @@
     ],
     "variety_note": "This chapter shifts focus from purely external natural processes (water flow) to incorporate the burden of internal realization (the weight of acceptance), grounding metaphysical concepts in physical sensation and necessary surrender."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "22cec9112f883b8bca6fc261dc0b7f3c6bab135dfd7a751c5a40c3d33e8eee6f",
+    "written_at": "2026-12-19T14:54:32.882400+00:00",
+    "origin": "write"
+  }
 }

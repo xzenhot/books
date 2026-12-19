@@ -107,5 +107,10 @@
     ],
     "variety_note": "This chapter is structurally distinct from its neighbors by focusing entirely on atmospheric pressure and transitional weather events (clouds/rain), rather than static states like midday heat or nighttime darkness, demanding dynamic verbs for all observations."
   },
-  "state": "enriched"
+  "state": "written",
+  "draft": {
+    "sha256": "8d602066a8cf7884497190975e534ec994ba87e7595f0ba0f95a4c894a2125fe",
+    "written_at": "2026-12-19T14:47:56.684112+00:00",
+    "origin": "write"
+  }
 }

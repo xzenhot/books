@@ -77,7 +77,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 |---------|--------------|
 | `scaffold` | Creates or repairs `workspaces/pipeline/<bookname>/` through the scaffold agent, gated by the existence of `book.json`. Never creates or modifies `storyline.md`. |
 | `<agentname>` | Runs any registered agent against selected chapters in an existing pipeline. Does not promote output to `workspaces/published/`. |
-| `write` | Runs the four-task composition sequence (enrich -> draft -> transform -> compose) and writes the finished chapter to `chapters/<n>/chapter.md`, updating `progress.json`. It does not promote to `workspaces/published/` — that is `publish`. Routes through the **write agent** (`.framework/agents/write/agent.md`), which resolves the form and dispatches to the poetry or novel skill. Ensures the writer-stage segment exists, archiving any prior copy first. Language resolves from `book.json` when not supplied. |
+| `write` | Runs the four-task composition sequence (enrich -> draft -> transform -> compose) and writes the finished chapter to `chapters/<n>/chapter.md`, updating `progress.json`. It does not promote to `workspaces/published/` — that is `publish`. Routes through the **write agent** (`.framework/agents/write/agent.md`), which resolves the form and dispatches to the poetry or novel skill online, or the confirmed Python CLI offline. Both routes enforce `workspaces/projects/<bookname>/pipeline/gist.md` as the highest story authority and stop if it is missing or empty. Ensures the writer-stage segment exists, archiving any prior copy first. Language resolves from `book.json` when not supplied. |
 | `chapter` / `story` | Aliases of `write` — write finished chapters through the **write agent** (`.framework/agents/write/agent.md`), routing to the poetry or novel skill by form. |
 | `publish [<language>]` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/published/<bookname>/version<k>/`, copy the pipeline `book.json`, and assemble `version<k>/book.md`. After updating pipeline `progress.json`, it copies that progress snapshot into the version. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. With `<language>`, copies the translator segment instead (reserved). Writes to `workspaces/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
 | `preview [<language>]` | Assembles the same output structure as `publish` but promotes the available editor-stage segments (or legacy chapter-root drafts) into a versioned `workspaces/published/<bookname>/version<k>/` folder and assembles `version<k>/book.md`. It **skips the quality gate** and may publish incomplete editor-stage chapters. Useful for inspecting current reviewed-stage content without waiting for quality to pass. |
@@ -138,6 +138,12 @@ command has an `offline` execution route, the agent resolves the command from
 Offline-capable commands (resolve from `.framework/offline_registry.md`): `scaffold`,
 `publish`, `enrich`, `write`, and `cleanup` — in `offline` mode every scope of these commands
 resolves to Python CLI and runs after user confirmation.
+
+For every command that supports both routes, pass an explicit trailing
+`offline`/`online` token through to its owning agent. The token overrides the
+book's `factory` for this invocation only; it is not a target or style and must
+not be persisted. If omitted, the agent resolves `factory` under
+`.framework/rules/command-boundary.md`.
 
 ## Poetry Lifecycle Contract
 
@@ -755,8 +761,10 @@ version is one greater than the highest existing numeric folder (`1` when none).
 Existing versions are immutable snapshots.
 ## The Write Command
 
-For `/book write <bookname> <n>|range|all|continue [<style>]` (aliases: `chapter`,
-`story`):
+For `/book write <bookname> <target> [<style>] [offline|online]` (aliases:
+`chapter`, `story`). `<target>` may be a chapter, chapter range, list, `all`,
+`continue`, or a float-segment target such as `5.5`; the spelled-out
+`chapter 5 segment 5` form is normalized to `5.5`.
 
 Responsibility: turn the chapter model and filter outputs into a finished,
 reader-facing chapter, and update progress.
@@ -765,19 +773,25 @@ Execution route (mode-dependent). Read the book's `factory` (or an explicit
 `offline`/`online` argument) per `.framework/rules/command-boundary.md` before
 choosing a route:
 
-- **`online`** (the default): execute **agentically via the write agent** for
-  **every** target — including `all` and `*`. Never route to Python, never run
-  `python tools/book.py ... write`.
+- **`online`**: execute **agentically via the write agent** for **every** target
+  — including `all`, `*`, and a float-segment. The write agent dispatches to the
+  form skill. Never route to Python or run `python tools/book.py ... write`.
 - **`offline`**: **always** resolve the exact command from
   `.framework/offline_registry.md` and run it via Python — for **every** target,
-  not just `all`/`*`. The command is
-  `python tools/book.py write <bookname> [<n>|range|all|continue] [--style NICK]`.
-  Display it and ask the user to confirm before running it; do not execute
-  Python yourself until the user confirms.
+  not just `all`/`*`. For example, `chapter 5 segment 5` resolves to
+  `python tools/book.py write <bookname> 5.5` (plus `--style NICK` when a style
+  was supplied). Display the complete command and ask the user to confirm
+  before running it; do not execute Python until the user confirms.
+
+The explicit mode token takes precedence over `book.json` → `factory` and
+applies only to this invocation. With no explicit token, use `factory`; if the
+field is absent, use the rule's `online` default. Never silently turn an
+`online` request into a Python CLI invocation.
 
 1. Stop if the pipeline does not exist; use `scaffold` first.
-2. Run the **four-task sequence** below. Each task is gated: it runs only when its
-   precondition is not already satisfied.
+2. Run the **four-task sequence** below for the requested target. Enrich is
+   gated on existing enrichment; draft always writes the selected chapter or
+   segment, even when a prior draft exists. Preserve unselected segments.
 3. Update `progress.json` after each completed chapter. Do not run filter agents
    here.
 
@@ -786,10 +800,22 @@ choosing a route:
 `write` owns the whole composition path. There is no separate `transform` or
 `compose` command — both are stages **inside** `write`.
 
+#### Story Authority (mandatory for online writing)
+
+Before drafting, read
+`workspaces/projects/<bookname>/pipeline/gist.md`. It is the canonical guardrail
+for the book's premise, setting, figures, events, conflict, and resolution.
+Chapter and segment plans may narrow the focus or suggest compatible images;
+they must not redirect the poem into a different story. If a chapter summary,
+segment summary, enrichment note, storyline, or override conflicts with the
+gist, keep only the compatible parts and follow the gist. If the requested
+segment cannot be written without contradicting the gist, stop and report the
+conflict rather than inventing a substitute story or editing the source models.
+
 | # | Task | Gate | Owning agent / skill |
 |---|------|------|----------------------|
 | 1 | **Enrich** | only if the chapter is not yet enriched | `.framework/agents/enrich/agent.md` → `enrich-poetry` |
-| 2 | **Draft** | only if `chapter.md` is absent or empty | `.framework/agents/write/agent.md` → `poetry` / `novel` |
+| 2 | **Draft** | always write the requested chapter/segment; preserve unselected segments | `.framework/agents/write/agent.md` → `poetry` / `novel` |
 | 3 | **Transform** | always — reshape the draft to the target meter | `.framework/agents/line/agent.md` |
 | 4 | **Compose** | only for a requested fixed form | the form agent → its form skill |
 
