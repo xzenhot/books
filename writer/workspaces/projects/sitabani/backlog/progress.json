@@ -8,11 +8,11 @@
   "book_name": "sitabani",
   "form": "poetry",
   "updated_by": "layout",
-  "updated_date": "2026-12-07T13:22:51Z",
+  "updated_date": "2026-12-19T20:43:23+00:00",
   "chapters": [
     {
       "chapter_number": 1,
-      "topic": "ভাঙা মন্দির ও ঝর্ণা",
+      "topic": "ভাঙা মন্দির ও প্রথম দৃষ্টি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/1/chapter.md",
@@ -20,7 +20,7 @@
     },
     {
       "chapter_number": 2,
-      "topic": "বাসন্তের তিন শিখা",
+      "topic": "ফুলের রঙ ও ঋতুর আগুন",
       "category": "",
       "status": "pending",
       "file_path": "chapters/2/chapter.md",
@@ -28,7 +28,7 @@
     },
     {
       "chapter_number": 3,
-      "topic": "কাঁটা ও সুগন্ধির বন",
+      "topic": "ঝরনার জল ও শিলার লিপি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/3/chapter.md",
@@ -36,7 +36,7 @@
     },
     {
       "chapter_number": 4,
-      "topic": "উঁচু ডাল ও খোলা চোখ",
+      "topic": "কাঞ্চনের রঙ ও পাথরের শ্বাস",
       "category": "",
       "status": "pending",
       "file_path": "chapters/4/chapter.md",
@@ -44,7 +44,7 @@
     },
     {
       "chapter_number": 5,
-      "topic": "ভোরের আলো",
+      "topic": "কাঁটা, সুগন্ধ ও শিলার মুখ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/5/chapter.md",
@@ -52,7 +52,7 @@
     },
     {
       "chapter_number": 6,
-      "topic": "দুপুরের নিঃস্তব্ধতা",
+      "topic": "ফুল থেকে বীজ, ঝরা থেকে নবায়ন",
       "category": "",
       "status": "pending",
       "file_path": "chapters/6/chapter.md",
@@ -60,7 +60,7 @@
     },
     {
       "chapter_number": 7,
-      "topic": "সন্ধ্যার পাখি",
+      "topic": "সন্ধ্যার পাখি ও স্মৃতির ছায়া",
       "category": "",
       "status": "pending",
       "file_path": "chapters/7/chapter.md",
@@ -68,7 +68,7 @@
     },
     {
       "chapter_number": 8,
-      "topic": "রাতের ঝরনা",
+      "topic": "নদীতীরের ঝাউ ও নীরব প্রবাহ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/8/chapter.md",
@@ -76,7 +76,7 @@
     },
     {
       "chapter_number": 9,
-      "topic": "কালবৈশাখীর মেঘ",
+      "topic": "উঁচু ডালের বেগুনি মেঘ",
       "category": "",
       "status": "pending",
       "file_path": "chapters/9/chapter.md",
@@ -84,7 +84,7 @@
     },
     {
       "chapter_number": 10,
-      "topic": "ঝরা ফুল ও বীজ",
+      "topic": "বাঁশঝাড় ও মধুর অতিথি",
       "category": "",
       "status": "pending",
       "file_path": "chapters/10/chapter.md",
@@ -92,7 +92,7 @@
     },
     {
       "chapter_number": 11,
-      "topic": "শীতের নীরবতা",
+      "topic": "শীতের নীরবতা ও ক্ষয়ের ধৈর্য",
       "category": "",
       "status": "pending",
       "file_path": "chapters/11/chapter.md",
@@ -100,7 +100,7 @@
     },
     {
       "chapter_number": 12,
-      "topic": "ফিরে আসা",
+      "topic": "ফিরে আসা আলো ও অরণ্যের চক্র",
       "category": "",
       "status": "pending",
       "file_path": "chapters/12/chapter.md",

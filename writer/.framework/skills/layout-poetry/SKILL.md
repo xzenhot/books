@@ -131,7 +131,14 @@ Each entry in `book.json`'s `chapters[]` array becomes one poetry chapter. Its
 `segment_count` controls the number of segment records and folders; new poetry
 plans default this field to 8, while a legacy plan without it remains one.
 
-If the user supplies topics, preserve their text exactly except for trimming surrounding whitespace. If no topic list is supplied, derive a concise ordered topic list from the gist or book name and the requested chapter count.
+If the user supplies topics, preserve their text exactly except for trimming surrounding whitespace.
+
+**If `workspaces/projects/<bookname>/backlog/materials/` exists (legacy alias: `workspaces/backlog/<bookname>/materials/`), stitch every chapter and segment subject from that folder instead of inventing one.** Read its files first:
+
+- `references.md` — the author's reference pools. Use `## কবিতার ধারা` for each chapter/segment's `poetry_strand`, `## কবির ধারা` for `poet_strand`, `## ৯. বিষয়ের আবর্তন` to rotate the dominant subject, `## ৮. চিত্র ও স্মৃতির নোঙর` for concrete forest objects, `## ১১. জীবনচক্রের নীরব বলবাহক` + `### জীবনচক্রের শব্দভাণ্ডার (Life Cycle Words)` for one life-cycle word/image per segment, `## ১২. সন্তজীবনের নীরব বলবাহক` for contemplative-life bearers, and `## ১৩. Pijush স্বাক্ষর-রূপক` for signature metaphors.
+- `research.md`, `trees.json`, `birds.json`, `anmals.json`, `history.json` — factual grounding (region, species, historical sites) for seasonally/scientifically accurate imagery and `further_references`.
+
+Rotate the dominant subject from the `## ৯. বিষয়ের আবর্তন` table so adjacent chapters/segments do not repeat the same subject or the same opening/ending shape. Do not copy a raw pool entry verbatim into `chapter_title`/`segment_title` when it would leak an instruction; translate it into a grounded subject line. If the folder is absent or empty, derive a concise ordered topic list from the gist or book name and the requested chapter count.
 
 The default `chapter_count` is 5 unless the user specifies another count.
 
