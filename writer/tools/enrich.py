@@ -335,12 +335,18 @@ def build_poetry_segment_model(chapter, segment, segment_index, total):
     }
 
 
-def _segment_enrichment(creative, index):
+def _segment_enrichment(creative, index, total=None):
     """Build a per-segment enrichment profile from the chapter's creative block.
 
     Each segment gets one entry cycled from **every** creative field (not just a
     single angle), plus the chapter's shared ``variety_note``, so every segment
     carries a complete fused creative direction of its own.
+
+    Cycling is only meaningful when the pool can distinguish the segments. When
+    ``total`` is given and a field holds fewer entries than there are segments,
+    that field is **omitted** rather than repeated: a 2-item pool over 8 segments
+    would otherwise instruct four segments to open identically. The author's
+    override (segment rotation) governs shape in that case.
 
     *index* is 1-based. ``creative`` may be None or a non-dict; missing fields are
     skipped, and a field with no usable entries is omitted.
@@ -356,8 +362,13 @@ def _segment_enrichment(creative, index):
         ("structural_variants", "structural_variant"),
     ):
         values = [v for v in creative.get(field, []) if isinstance(v, str) and v.strip()]
-        if values:
-            enrichment[key] = values[(index - 1) % len(values)]
+        if not values:
+            continue
+        if total is not None and len(values) < total:
+            # Too few distinct entries to differentiate every segment; repeating
+            # one would make the segments converge instead of vary.
+            continue
+        enrichment[key] = values[(index - 1) % len(values)]
     variety_note = flatten_entry(creative.get("variety_note"))
     if variety_note:
         enrichment["variety_note"] = variety_note
@@ -424,7 +435,7 @@ def ensure_segments(chapter_dir, chapter, form, selected_segments=None):
             segment_dir.mkdir(parents=True, exist_ok=True)
             segment_model_path = segment_dir / "segment.json"
             generated = build_poetry_segment_model(chapter, segment_plan, i, total)
-            segment_enrichment = _segment_enrichment(creative, i)
+            segment_enrichment = _segment_enrichment(creative, i, total)
             if segment_enrichment:
                 generated["segment_enrichment"] = segment_enrichment
             if segment_model_path.exists():

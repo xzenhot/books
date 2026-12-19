@@ -41,6 +41,9 @@ def flatten_json_to_markdown(data: object, title: str = "Chapter model context")
     - Scalar values become a plain line under their heading.
     - A list of strings/numbers becomes a bullet list.
     - A list of objects becomes one "Item N" sub-section per entry.
+    - Keys starting with ``_`` are planning metadata: they steer the writer but
+      are never rendered, because anything in this document is copied verbatim
+      into the prompt and the model tends to reproduce it.
 
     ``title`` sets the H1 heading; callers rendering non-chapter JSON may pass
     their own title.
@@ -52,6 +55,8 @@ def flatten_json_to_markdown(data: object, title: str = "Chapter model context")
             if not value:
                 return
             for key, child in value.items():
+                if key.startswith("_"):
+                    continue
                 if isinstance(child, (dict, list)) and child:
                     lines.append(f"{'#' * depth} {key}")
                     lines.append("")

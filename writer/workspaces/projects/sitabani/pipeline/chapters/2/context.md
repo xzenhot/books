@@ -311,7 +311,7 @@ chapter
 
 ## state
 
-scaffolded
+written
 
 ## creative_enrichment
 
@@ -358,3 +358,17 @@ scaffolded
 ### variety_note
 
 Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts.
+
+## draft
+
+### sha256
+
+b32d06cdae7532135d38fedba68c5ad3acbd1e2bfdb3861461d6cde42ad34c6b
+
+### written_at
+
+2026-12-19T19:25:31.655837+00:00
+
+### origin
+
+write

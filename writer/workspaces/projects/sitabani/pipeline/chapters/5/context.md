@@ -362,11 +362,11 @@ Unlike neighboring chapters which focus on specific floral elements or sharp con
 
 ### sha256
 
-337319c3ac0386798dd1ff2509233f2fd09faf2faa0cbc52b617f256af3ee4a6
+e711dd84e494019dc1a4ce4fbdef7da3240374bd0b3534bf90bac720fdeead27
 
 ### written_at
 
-2026-12-19T19:01:10.149278+00:00
+2026-12-19T19:20:24.413481+00:00
 
 ### origin
 

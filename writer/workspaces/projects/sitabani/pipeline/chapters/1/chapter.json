@@ -118,10 +118,6 @@
       "What is the precise color gradient of lichen growth (pale green to ochre) on granite vs. schist in monsoon-damp environments?",
       "How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?"
     ],
-    "structural_variants": [
-      "A very short opening composed only of imperative verbs describing geological processes (e.g., 'Erode. Soak. Hold.')",
-      "Ending with a question addressed not to nature, but to the *act* of perception itself."
-    ],
     "unused_angles": [
       "The philosophical burden of naming the specific flora/fauna that might occasionally pass through without being noticed by the traveler.",
       "A focus on how the shadows lengthen and shift across the temple's broken architecture throughout a single, brief period."
@@ -129,8 +125,8 @@
     "variety_note": "This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night)."
   },
   "draft": {
-    "sha256": "8fbcdfdf6bee5aea4a9059dba85be5df37de89e54f1bda9b3d2ebb9c524614ac",
-    "written_at": "2026-12-19T17:45:31.145043+00:00",
+    "sha256": "5cb10a0f22987b2320521ff733b30988b461878fe3162e8a90447f63813d82b5",
+    "written_at": "2026-12-19T19:54:22.241897+00:00",
     "origin": "write"
   }
 }

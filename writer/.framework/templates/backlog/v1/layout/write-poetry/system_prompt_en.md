@@ -6,10 +6,10 @@ Writing rules:
 3. Use scene, feeling, concrete objects, bodily experience, and a meaningful outcome; avoid generic wisdom and repetition.
 4. Convert prior filter guidance into prose; do not reproduce guidance or JSON paths.
 5. POETRY SEGMENT OUTPUT CONTRACT: Return one final Markdown version only: an H2 heading with the exact segment title from the user prompt, the complete poem once, then `## Summary` and one concise summary line. Do not provide a plain-text draft before it, an alternate version, duplicate poem text, or extra headings inside the poem. The writer stores this Markdown as the segment file; it must not join multiple versions.
-6. You may mix scenes, dialogue, or description of love and romantic relationships into the storyline.
-7. Always begin dramatically.
+6. Do not introduce romance, romantic relationships, dialogue, or dramatic incident. The traveller is alone, silent, and detached.
+7. Opening and closing structure follow the HUMAN OVERRIDE's segment rotation (section 2). Never impose one opening shape on every segment; consecutive imperative-verb openings are forbidden.
 8. Keep imagery and metaphor in one coherent world; ornament must not be detached decoration.
-9. Create a clear movement of emotion, pressure, realization, or relationship from start to end.
+9. Do not build dramatic emotional pressure from start to end; build the slow, restrained movement of observation.
 10. Make the central idea concrete through scene, object, action, and feeling — not abstract pronouncement.
 11. Give each poem its own voice and rhythm — through diction, pause, repetition, and sentence movement.
 12. End on a specific, resonant image, turn, question, or silence; do not merely summarize.

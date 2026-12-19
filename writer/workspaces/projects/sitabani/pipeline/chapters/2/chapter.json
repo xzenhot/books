@@ -119,10 +119,6 @@
       "Are there specific micro-climates within the ruined temple area that disproportionately affect bloom duration for tropical species like Jackaranda (even if not present in this chapter, it's a background context reference)?",
       "How does the spectral reflection of orange pigments differ when viewed through saturated moisture versus clear air?"
     ],
-    "structural_variants": [
-      "A cyclical structure where each segment begins with an auditory impression and ends with a chromatic one.",
-      "Structuring based on proximity: near waterfall (Amaltas/Water), mid-ground (Palaash intensity), background (Semel's deeper saturation)."
-    ],
     "unused_angles": [
       "The philosophical weight of the 'unseen bloom'—the potential of a flower yet to open that is perfectly balanced by one already decaying.",
       "A sustained focus on the contrast between the chemical brilliance of flowering and the slow, mineral permanence of the stone foundation beneath it."
@@ -130,8 +126,8 @@
     "variety_note": "Unlike the initial segments focused on stillness (Chapter 1), this chapter focuses entirely on kinetic energy: color movement, scent dispersion, and life cycles in active bloom. It uses a visual 'thread' metaphor across its eight parts."
   },
   "draft": {
-    "sha256": "eea09f7eebfd75a6496fcdef4dc9f45154a827a82176ba2682e22848cb1c0441",
-    "written_at": "2026-12-19T17:53:57.512736+00:00",
+    "sha256": "7033237621604dbcf570323b03b48851c9378e3d2f057c2455f2ccd4065d4949",
+    "written_at": "2026-12-19T19:35:24.608231+00:00",
     "origin": "write"
   }
 }

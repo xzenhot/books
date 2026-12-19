@@ -311,7 +311,7 @@ chapter
 
 ## state
 
-scaffolded
+written
 
 ## creative_enrichment
 
@@ -344,11 +344,6 @@ scaffolded
 - What is the precise color gradient of lichen growth (pale green to ochre) on granite vs. schist in monsoon-damp environments?
 - How does persistent, low-volume water erosion pattern differ from high-impact spray erosion at a small cascade?
 
-### structural_variants
-
-- A very short opening composed only of imperative verbs describing geological processes (e.g., 'Erode. Soak. Hold.')
-- Ending with a question addressed not to nature, but to the *act* of perception itself.
-
 ### unused_angles
 
 - The philosophical burden of naming the specific flora/fauna that might occasionally pass through without being noticed by the traveler.
@@ -357,3 +352,17 @@ scaffolded
 ### variety_note
 
 This chapter avoids narrative trajectory entirely; it is dedicated to establishing a state of pure observational pause, differing from later chapters that will introduce elemental changes (like rain or night).
+
+## draft
+
+### sha256
+
+d99733a1614638ebacbf2354457635db9e02f486280302f92f8596b92cc5be37
+
+### written_at
+
+2026-12-19T19:48:33.283621+00:00
+
+### origin
+
+write
