@@ -2571,7 +2571,7 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
     return target, style
 
 
-def publish_workflow(bookname: str, language: str | None = None, draft: bool = False) -> None:
+def publish_workflow(bookname: str, language: str | None = None, draft: bool = False, stage: str = "latest") -> None:
     """Promote reviewed editor-stage segments to workspaces/published/.
 
     Legacy chapters without a segment plan publish their chapter-root draft.
@@ -2579,7 +2579,8 @@ def publish_workflow(bookname: str, language: str | None = None, draft: bool = F
     folder as well. The *language* parameter is reserved for future
     translator-stage support. When *draft* is True, publication bypasses the
     quality-pass validation and promotes the available editor-stage or legacy
-    chapter drafts.
+    chapter drafts. The *stage* selects the pipeline stage to publish from
+    (``writer``, ``editor`` or ``latest``).
     """
     if language:
         raise ValueError(
@@ -2587,7 +2588,7 @@ def publish_workflow(bookname: str, language: str | None = None, draft: bool = F
             "Omit the language argument to publish editor-stage drafts."
         )
     publisher = _load_module("writer_publish_engine", "publish.py")
-    publisher.publish(bookname, draft=draft)
+    publisher.publish(bookname, draft=draft, stage=stage)
 
 
 def review_workflow(bookname: str, target: str, language: str | None = None) -> None:
@@ -2720,6 +2721,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Publish from current chapter-root drafts, bypassing quality-pass validation.",
     )
     parser.add_argument(
+        "--stage",
+        choices=("writer", "editor", "latest"),
+        default="latest",
+        help="Pipeline stage to publish from: writer, editor, or latest.",
+    )
+    parser.add_argument(
         "--enrich",
         action="store_true",
         help="For cleanup, also remove enrichment state and segment creative profiles.",
@@ -2804,7 +2811,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
              if v and v not in {"all", "*"}),
             None,
         )
-        publish_workflow(bookname, language, draft=args.draft)
+        publish_workflow(bookname, language, draft=args.draft, stage=args.stage)
         return
 
     if verb == "preview":

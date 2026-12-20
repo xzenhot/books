@@ -1,0 +1,51 @@
+{
+  "published_at": "2026-12-20T10:02:27.489661+00:00",
+  "chapters": [
+    {
+      "name": "2",
+      "sha256": "26aefed999a35db30cce78c8f5dac464f29a9d849c10ead857b4d6c17caacf2c"
+    },
+    {
+      "name": "3",
+      "sha256": "bbe5bd2e10ffc18bdf41028b79f8e34e7d8736f1a6a818b947ec44c9155e2428"
+    },
+    {
+      "name": "4",
+      "sha256": "c3926fb93dd3f158358eb1f07d6c30e7b827a3ccebcd3ce93d6bd0ec8248d36a"
+    },
+    {
+      "name": "5",
+      "sha256": "bfcf9998329ec67cbaa58cf4dc334274669cc05fd472a924fd9c8c9a238cee1d"
+    },
+    {
+      "name": "6",
+      "sha256": "584fe766dfa4866610626fbce28e0528b76d1330abaa329e76ee7705a4c42125"
+    },
+    {
+      "name": "7",
+      "sha256": "73c2f8612aa6b806964cacd4a501b646a58e97a09d5b636e0bb8f1a69d289fc3"
+    },
+    {
+      "name": "8",
+      "sha256": "46fecf27d5763b453c49cbf19d39c9a310e8ad6294c92e67a9edfcea0c022cd9"
+    },
+    {
+      "name": "9",
+      "sha256": "f18da891c2a13da4b153ba895dc4686f8de85413097d7d0e5ee447665aa03716"
+    },
+    {
+      "name": "10",
+      "sha256": "37948df210480afcf58510fa6b34bf67a62e10dec5750c6930973028f3933875"
+    },
+    {
+      "name": "11",
+      "sha256": "236a5416717fa3b7ea3b1036d8253259bc2a4ad2e051a8699f3e315cbdbb1a1d"
+    },
+    {
+      "name": "12",
+      "sha256": "ad93966986a969f96bff8cb952f1dfdcf3f0037d9c318de58ca98d363f49d943"
+    }
+  ],
+  "updated_by": "publish",
+  "updated_date": "2026-12-20T10:02:27Z"
+}

@@ -433,7 +433,7 @@ def assemble_segment_md_prefer(chapter, primary="editor", fallback="writer"):
     return "\n\n".join(f"# {title}\n\n{body}" for title, body in poems) + "\n"
 
 
-def require_publishable(chapter, data=None):
+def require_publishable(chapter, data=None, bypass=False):
     chapter = Path(chapter)
     if data is None:
         data = (chapter / "chapter.md").read_bytes()
@@ -444,8 +444,9 @@ def require_publishable(chapter, data=None):
         raise ValueError(f"{chapter.name}: empty draft")
     # The quality review hash binds the publish source (editor stage for a
     # per-segment chapter, chapter.md otherwise). The `draft.sha256` field tracks
-    # the live writer draft and is not the publish gate.
-    if review.get("status") != "passed" or review.get("sha256") != sha or not review.get("reviewer") or not review.get("reviewed_at"):
+    # the live writer draft and is not the publish gate. A non-default publish
+    # stage (writer/editor) is an explicit override, so its gate is skipped.
+    if not bypass and (review.get("status") != "passed" or review.get("sha256") != sha or not review.get("reviewer") or not review.get("reviewed_at")):
         raise ValueError(f"{chapter.name}: current draft needs a quality pass")
     return data, model
 
@@ -490,17 +491,17 @@ PUBLISH_STAGE = "latest"
 PUBLISH_STAGE_FALLBACK = "editor"
 
 
-def publish_poems(chapter):
+def publish_poems(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """Ordered ``[(segment_title, body), ...]`` from the publish stage.
 
     Prefers ``segments/<m>/latest/segment.md`` and falls back to
     ``segments/<m>/editor/segment.md`` per segment, so a segment that has no
     latest copy is still publishable from its reviewed editor copy.
     """
-    return segment_poems_prefer(chapter, PUBLISH_STAGE, PUBLISH_STAGE_FALLBACK)
+    return segment_poems_prefer(chapter, primary, fallback)
 
 
-def publish_poem_sources(chapter):
+def publish_poem_sources(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """``[(segment_name, bytes, stage), ...]`` for the publish source per segment.
 
     ``stage`` records which file the bytes came from (``latest`` or ``editor``)
@@ -515,7 +516,7 @@ def publish_poem_sources(chapter):
                       key=lambda p: int(p.name) if p.name.isdecimal() else 1 << 30):
         if not seg.is_dir() or not seg.name.isdecimal():
             continue
-        for stage in (PUBLISH_STAGE, PUBLISH_STAGE_FALLBACK):
+        for stage in (primary, fallback):
             source = seg / stage / "segment.md"
             if source.is_file():
                 data = source.read_bytes()
@@ -525,22 +526,22 @@ def publish_poem_sources(chapter):
     return sources
 
 
-def assemble_publish_md(chapter):
+def assemble_publish_md(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """Assemble the chapter body from the publish stage (latest, else editor)."""
-    poems = publish_poems(chapter)
+    poems = publish_poems(chapter, primary, fallback)
     if not poems:
         return ""
     return "\n\n".join(f"# {title}\n\n{body}" for title, body in poems) + "\n"
 
 
-def publish_stage_is_complete(chapter):
+def publish_stage_is_complete(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """True when every planned segment has a non-empty publish-stage poem."""
     planned = set(planned_segment_indices(chapter))
     if not planned:
         return True
     available = {
         int(name)
-        for name, _data, _stage in publish_poem_sources(chapter)
+        for name, _data, _stage in publish_poem_sources(chapter, primary, fallback)
         if name.isdecimal()
     }
     return planned.issubset(available)

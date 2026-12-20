@@ -1,0 +1,180 @@
+{
+  "chapter_index": 4,
+  "name": "4",
+  "word_target": 180,
+  "segment_count": 8,
+  "chapter_title": "কাঞ্চনের রঙ ও পাথরের শ্বাস",
+  "chapter_summary": "কাঞ্চনের সাদা, গোলাপি ও বেগুনি ফুল একই ডালে ফোটে—রঙের এই ভিন্নতা ঋতুর সূক্ষ্ম পরিবর্তন। হল্দুর ছায়ায় পাথরের গা শ্যাওলায় ঢাকে, ভাঙা দেওয়ালের ফাঁকে ছোট পেঁচা বসে থাকে, আর ধিকালার ঘাসভূমি থেকে আসা বাতাসে ঘাসের গন্ধ মেশে। পথিক রূপকে ধরে রাখতে চায় না, তাকে যেতে দেয়।",
+  "_subject_focus": "কাঞ্চনের রঙ ও পাথরের আর্দ্রতায় সৌন্দর্যের সূক্ষ্মতা",
+  "_poetry_strand": "মাত্রাবৃত্ত — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা।",
+  "_poet_strand": "তাল — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান।",
+  "further_references": [],
+  "segments": [
+    {
+      "segment_index": 1,
+      "name": "1",
+      "word_target": 180,
+      "segment_title": "কাঞ্চনের তিন রং",
+      "segment_summary": "কাঞ্চনের সাদা, গোলাপি ও বেগুনি ফুল একই ডালে ফোটে; রঙের এই ভিন্নতা ঋতুর সূক্ষ্ম পরিবর্তন।",
+      "_subject_focus": "কাঞ্চনের সাদা-গোলাপি-বেগুনি রঙের ভিন্নতা",
+      "_poetry_strand": "স্বরবৃত্ত — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
+      "_poet_strand": "লয় — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
+      "_life_cycle_cue": "স্নেহ — একই ডালে কাঞ্চনের তিন রঙের ফুল; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+      "further_references": []
+    },
+    {
+      "segment_index": 2,
+      "name": "2",
+      "word_target": 180,
+      "segment_title": "হল্দুর ছায়ায়",
+      "segment_summary": "হল্দুর বড় পাতার ছায়ায় পাথরের গায়ে সবুজ শ্যাওলা জমে; ছায়া আর আর্দ্রতা একসঙ্গে বাড়ে।",
+      "_subject_focus": "হল্দুর পাতার ছায়ায় পাথরের শ্যাওলা",
+      "_poetry_strand": "সনেট — স্মৃতিকে অধিকার না করে দেখা",
+      "_poet_strand": "ঝংকার — শব্দ নয়, বিরতিতে নিজেকে টের পাওয়া",
+      "_life_cycle_cue": "অনুরাগ — হল্দুর ছায়ায় ঢাকা পাথরের গা; এই ছবিটি দিয়ে পুরো কবিতার দিক ঠিক করো না।",
+      "further_references": []
+    },
+    {
+      "segment_index": 3,
+      "name": "3",
+      "word_target": 180,
+      "segment_title": "ছোট পেঁচার চোখ",
+      "segment_summary": "ছোট পেঁচা ভাঙা দেওয়ালের ফাঁকে বসে থাকে; তার গোল চোখ অন্ধকারে জ্বলে ওঠে।",
+      "_subject_focus": "ভাঙা দেওয়ালের ফাঁকে ছোট পেঁচার চোখ",
+      "_poetry_strand": "হাইকু — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+      "_poet_strand": "মূর্ছনা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+      "_life_cycle_cue": "আন্তরিকতা — দেওয়ালের ফাঁকে ছোট পেঁচার জ্বলজ্বলে চোখ; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+      "further_references": []
+    },
+    {
+      "segment_index": 4,
+      "name": "4",
+      "word_target": 180,
+      "segment_title": "পাথরের শ্বাস",
+      "segment_summary": "ঠান্ডা পাথরের গায়ে রাতের আর্দ্রতা জমে; ভোরের আলোয় সেই আর্দ্রতা বাষ্প হয়ে ওঠে—পাথর যেন শ্বাস নেয়।",
+      "_subject_focus": "ঠান্ডা পাথরে রাতের আর্দ্রতা ও ভোরের বাষ্প",
+      "_poetry_strand": "সংহতি — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
+      "_poet_strand": "উপমা — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
+      "_life_cycle_cue": "সততা — ভোরের আলোয় পাথরের গা থেকে উঠতে থাকা বাষ্প; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+      "further_references": []
+    },
+    {
+      "segment_index": 5,
+      "name": "5",
+      "word_target": 180,
+      "segment_title": "ধিকালার ঘাসভূমি",
+      "segment_summary": "ধিকালার ঘাসভূমি দূর থেকে নীলচে সবুজ দেখায়; সেখান থেকে ফিরে আসা বাতাসে ঘাসের গন্ধ থাকে।",
+      "_subject_focus": "ধিকালার ঘাসভূমি ও বাতাসে ঘাসের গন্ধ",
+      "_poetry_strand": "মেদহীনতা — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
+      "_poet_strand": "রূপক — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
+      "_life_cycle_cue": "তৃপ্তি — দূরের ঘাসভূমি থেকে আসা বাতাস; বস্তুকে মানুষের অনুভূতি দিও না।",
+      "further_references": []
+    },
+    {
+      "segment_index": 6,
+      "name": "6",
+      "word_target": 180,
+      "segment_title": "রঙের মিছিল",
+      "segment_summary": "কাঞ্চনের রং একই ডালে বদলায়; পথিক সেই বদল দেখে, কিন্তু ফুলের নাম করে না।",
+      "_subject_focus": "কাঞ্চনের রঙের পরিবর্তন ও নাম না-করা দৃষ্টি",
+      "_poetry_strand": "বিমূর্ততা — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
+      "_poet_strand": "প্রতীক — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
+      "_life_cycle_cue": "পরিপূর্ণতা — নাম না-জানা কাঞ্চনের রঙের বদল; জোর করে না মানালে এই ছবি বাদ দাও।",
+      "further_references": []
+    },
+    {
+      "segment_index": 7,
+      "name": "7",
+      "word_target": 180,
+      "segment_title": "ছায়ার নিচে শ্বাস",
+      "segment_summary": "ছায়ার নিচে পথিকের নিঃশ্বাস ধীর হয়; দেহ ও পাথর একই ঠান্ডায় স্থির হয়ে ওঠে।",
+      "_subject_focus": "ছায়ায় পথিকের ধীর নিঃশ্বাস ও পাথরের ঠান্ডা",
+      "_poetry_strand": "পরোক্ষতা — নীরবতা ও বিরতিকে অর্থের বাহন করা",
+      "_poet_strand": "ব্যঞ্জনা — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
+      "_life_cycle_cue": "মমতা — ছায়ায় ধীর হয়ে আসা পথিকের নিঃশ্বাস; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+      "further_references": []
+    },
+    {
+      "segment_index": 8,
+      "name": "8",
+      "word_target": 180,
+      "segment_title": "রূপের সীমা",
+      "segment_summary": "সৌন্দর্যকে ধরে রাখার চেষ্টা করলে তা ভেঙে যায়; পথিক তাই রূপকে যেতে দেয়।",
+      "_subject_focus": "সৌন্দর্য ধরে রাখার চেষ্টা ও তাকে যেতে দেওয়া",
+      "_poetry_strand": "গীতিময়তা — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
+      "_poet_strand": "চিত্রকল্প — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
+      "_life_cycle_cue": "শান্তি — চোখের সামনে থেকে সরে যাওয়া রূপ; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+      "further_references": []
+    }
+  ],
+  "characters": [
+    {
+      "name": "কুশ",
+      "role": "সীতা-পুত্র, রাজকুমার",
+      "epithet": "অশ্বমেধের ঘোড়া আটকানো বালক",
+      "link": "কুশের শৈশব সীতাবনীর বনপথে কেটেছে বলে লোকবিশ্বাস",
+      "chapter_index": 4
+    }
+  ],
+  "level": "chapter",
+  "state": "completed",
+  "creative_enrichment": {
+    "angles": [
+      "The internal monologue shifts from pure observation to a momentary, silent confrontation with the concept of 'completion' (the volta/turn).",
+      "Focus on how minute acoustic elements—such as the specific rustle caused by humidity shifting between lichen and stone—become the chapter's relentless sonic anchor.",
+      "Framing the colors not as seasonal change, but as geological pressure released through pigmentation, tying the ephemeral to the inert structure of the ruins."
+    ],
+    "story_options": [
+      "Setting: Near a large patch of damp granite within the temple ruins. Desire: To trace the pattern of moss decay with a finger. Obstacle: The texture is too porous and cold for lingering contact. Turn: The hand withdraws, realizing the friction itself is fleeting.",
+      "Setting: Under the dense canopy where Haldu leaves create deep shadow pools. Desire: To perceive the precise chemical shift causing the white to turn pink. Obstacle: The light diffusion makes accurate discernment impossible. Turn: Accepting that 'color' here is merely a spectrum collapsing under shadow.",
+      "Setting: A narrow gap in the crumbling wall, where the owl perches amidst dry earth and damp stone. Desire: To fix the precise moment the owl’s eyes catch the low sun angle. Obstacle: The briefness of this light penetration prevents capture. Turn: The sound of the wind passing through the broken masonry becomes louder than any visual datum."
+    ],
+    "subject_rotations": [
+      "Treating the lichen/moss growth not as decay, but as a form of slow, deliberate bio-architectural inscription on the stone.",
+      "Focusing intensely on how humidity and temperature gradient (the 'breath' of the stone) dictate visibility across all colors present.",
+      "Examining the difference between the ephemeral beauty of the flower (color) and the enduring materiality of the ruined architecture (stone/shade)."
+    ],
+    "sensory_details": [
+      "The specific, almost dusty-metallic scent released by wet stone in low light (Smell).",
+      "The faint, high-pitched vibration felt through the soles of the feet when humidity changes rapidly against cold granite (Tactile/Sound fusion).",
+      "The visual effect of color diffusion—how saturated colors appear muted or bruised under a heavy leaf canopy (Sight)."
+    ],
+    "research_questions": [
+      "What specific local flora might be responsible for generating the characteristic white, pink, and violet pigments on a similar hardy specimen in Himalayan foothills?",
+      "How does prolonged exposure to high humidity affect the surface reflectivity of lichen colonies growing on sedimentary stone types found in Uttarakhand?"
+    ],
+    "structural_variants": [
+      "A strictly linear progression, dedicating one short stanza or line break entirely to each color (White/Pink/Violet) before linking them through a shared environmental factor.",
+      "Starting with the owl's perception—the single point of active sight in an environment otherwise defined by passive reception (stone breathing).",
+      "A cyclical structure where Segment 8 leads back into a slightly altered version of Segment 1, emphasizing acceptance over observation."
+    ],
+    "unused_angles": [
+      "Exploring the interaction between the fine dust carried by the 'dhikal' grass and the micro-pores of the moss.",
+      "A contemplation on how human recognition of 'color variety' imposes an order that nature inherently resists in this specific setting.",
+      "Using the small owl as a proxy for ancient, patient sentience within the ruins."
+    ],
+    "variety_note": "This chapter moves away from cyclical renewal (as seen in Chapter 6) by focusing on static processes—how light, moisture, and fixed growth patterns interact with inert stone surfaces to create momentary chromatic experiences. It leans into textural intimacy more than broad ecological sweep."
+  },
+  "draft": {
+    "sha256": "971d563d95a2f53fc66b188f2205883e01c8f09a1feef42f49fa596318fb5212",
+    "written_at": "2026-12-19T21:12:48.731560+00:00",
+    "origin": "review"
+  },
+  "quality_review": {
+    "status": "passed",
+    "sha256": "c3926fb93dd3f158358eb1f07d6c30e7b827a3ccebcd3ce93d6bd0ec8248d36a",
+    "reviewer": "quality-agent",
+    "reviewed_at": "2026-12-20T06:20:13+00:00",
+    "notes": [
+      "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
+      "Philosophical depth: present",
+      "Metaphorical richness: present",
+      "Human accessibility: present",
+      "Civilizational relevance: present",
+      "Literary quality: present",
+      "Ethical framework: present"
+    ]
+  },
+  "updated_by": "publish",
+  "updated_date": "2026-12-20T10:08:21Z"
+}

@@ -29,7 +29,7 @@ PUBLISH_STAGE = "latest"
 PUBLISH_STAGE_FALLBACK = "editor"
 
 
-def publish_body(chapter):
+def publish_body(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """Return the chapter's body assembled from its publish-stage poems.
 
     The publish stage is ``segments/<m>/latest/segment.md`` (the most recent
@@ -37,7 +37,7 @@ def publish_body(chapter):
     segment has no latest copy. Returns ``None`` when no poems exist
     (legacy/novel chapters fall back to `chapter.md`).
     """
-    body = assemble_publish_md(chapter)
+    body = assemble_publish_md(chapter, primary, fallback)
     return body if body else None
 
 
@@ -62,7 +62,7 @@ def stamp_published_source(stage, bookname, version):
     write_json(path, profile)
 
 
-def collect_draft(chapter):
+def collect_draft(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """Read a chapter's draft bytes and model for publication.
 
     For a per-segment chapter the publish stage (``latest/``, else ``editor/``)
@@ -72,7 +72,7 @@ def collect_draft(chapter):
     requirement.
     """
     if planned_segment_count(chapter) > 0:
-        data = publish_body(chapter)
+        data = publish_body(chapter, primary, fallback)
         if not data:
             raise ValueError(f"{chapter.name}: missing latest-stage poems")
         data = data.encode("utf-8")
@@ -83,18 +83,30 @@ def collect_draft(chapter):
     return data, read_chapter_model(chapter)
 
 
-def collect_publish_segments(chapter):
+def collect_publish_segments(chapter, primary=PUBLISH_STAGE, fallback=PUBLISH_STAGE_FALLBACK):
     """Return non-empty publish-stage segment files as ``[(name, bytes, stage), ...]``.
 
     Prefers ``latest/segment.md``; falls back to ``editor/segment.md`` per
     segment. ``stage`` records which file supplied the bytes.
     """
-    return publish_poem_sources(chapter)
+    return publish_poem_sources(chapter, primary, fallback)
 
 
-def publish(bookname, draft=False):
+def _publish_stages(stage):
+    """Resolve a requested stage to its (primary, fallback) publish stages."""
+    stage = (stage or PUBLISH_STAGE).lower()
+    if stage == "writer":
+        return "writer", "writer"
+    if stage == "editor":
+        return "editor", "editor"
+    return "latest", "editor"
+
+
+def publish(bookname, draft=False, stage="latest"):
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
+    primary, fallback = _publish_stages(stage)
+    bypass_quality = (stage or PUBLISH_STAGE).lower() != PUBLISH_STAGE
     pipeline = pipeline_dir(Path(ROOT), bookname)
     model = read_book_plan(pipeline)
     selected = []
@@ -106,7 +118,7 @@ def publish(bookname, draft=False):
         try:
             chapter = pipeline / "chapters" / name
             if draft:
-                data, metadata = collect_draft(chapter)
+                data, metadata = collect_draft(chapter, primary, fallback)
             else:
                 planned = planned_segment_count(chapter)
                 if planned > 0:
@@ -114,16 +126,16 @@ def publish(bookname, draft=False):
                     # (latest/, else editor/), and require every planned segment
                     # to have a poem whose assembly matches the recorded quality
                     # review hash.
-                    if not publish_stage_is_complete(chapter):
+                    if not publish_stage_is_complete(chapter, primary, fallback):
                         raise ValueError(
                             f"publish stage incomplete "
-                            f"({len(publish_poems(chapter))}/{planned} segments)"
+                            f"({len(publish_poems(chapter, primary, fallback))}/{planned} segments)"
                         )
-                    publish_md = publish_body(chapter)
-                    data, metadata = require_publishable(chapter, data=publish_md.encode("utf-8"))
+                    publish_md = publish_body(chapter, primary, fallback)
+                    data, metadata = require_publishable(chapter, data=publish_md.encode("utf-8"), bypass=bypass_quality)
                 else:
                     # Legacy/novel: validate the chapter-root draft.
-                    data, metadata = require_publishable(chapter)
+                    data, metadata = require_publishable(chapter, bypass=bypass_quality)
             title = metadata.get("chapter_title")
             if not isinstance(title, str) or not title.strip():
                 raise ValueError("missing chapter title")
@@ -141,7 +153,7 @@ def publish(bookname, draft=False):
                 "data": data,
                 "metadata": metadata,
                 "per_segment": per_segment,
-                "segments": collect_publish_segments(chapter) if per_segment else [],
+                "segments": collect_publish_segments(chapter, primary, fallback) if per_segment else [],
             })
         except (OSError, ValueError, KeyError) as error:
             warnings.append(f"{name}: {error}")
@@ -216,9 +228,9 @@ def publish(bookname, draft=False):
         for item in selected:
             name = item["name"]
             chapter = pipeline / "chapters" / name
-            live, current_model = collect_draft(chapter)
+            live, current_model = collect_draft(chapter, primary, fallback)
             current_segments = (
-                collect_publish_segments(chapter) if item["per_segment"] else []
+                collect_publish_segments(chapter, primary, fallback) if item["per_segment"] else []
             )
             if (
                 live != item["data"]
