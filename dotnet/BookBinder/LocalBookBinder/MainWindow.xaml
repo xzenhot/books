@@ -276,6 +276,7 @@
                             <TreeView.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
+                                    <MenuItem x:Name="AuthorBookMenuItem" Header="Author Book" Click="AuthorBook_Click" Visibility="Collapsed" />
                                     <Separator x:Name="BookCommandSeparator" Visibility="Collapsed" />
                                     <MenuItem x:Name="EnrichBookMenuItem" Header="Enrich Book"
                                               Click="EnrichBook_Click" Visibility="Collapsed" />

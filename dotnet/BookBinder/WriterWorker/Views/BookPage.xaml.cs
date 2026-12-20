@@ -140,7 +140,7 @@ namespace WriterWorker.Views
                 Title = FirstNonEmpty(HeaderTitle, _displayName),
                 Glyph = BookGlyphs.Book,
                 Key = $"bookview:{FolderPath}",
-                Content = new PipelineBookViewPage(FolderPath),
+                Content = new BookPipelinePage(FolderPath),
             });
         }
 

@@ -200,7 +200,7 @@ public static class PageSetupHarness
                 : "published profile: MISSING");
             report.AppendLine($"published profile source resolved: {BookProfile.ContentFolderOf(version.FolderPath) ?? "MISSING"}");
 
-            var page = new BookViewPage(publishedBook, version.FolderPath);
+            var page = new BookPublishedPage(publishedBook, version.FolderPath);
             report.AppendLine(
                 $"published page: {page.AssembledText.Length} chars, header=\"{page.HeaderTitle}\", "
                 + $"stats=\"{page.HeaderStats}\", status=\"{page.StatusText}\"");
@@ -934,7 +934,7 @@ public static class PageSetupHarness
 
     private static void ReportDesignPage(StringBuilder report, string outputDirectory, string workspace)
     {
-        var page = new BookViewPage(workspace);
+        var page = new BookPipelinePage(workspace);
         var window = new Window
         {
             Title = "Book design page",

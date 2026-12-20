@@ -39,6 +39,14 @@ namespace WriterWorker.Controller
             return parser.Parse(resolved);
         }
 
+        /// <summary>
+        /// Folder of the newest published edition of a published book, book folder or version folder.
+        /// Null when the folder holds no published edition. The "Bind Book" verb always binds the
+        /// newest edition, never a specific older version folder.
+        /// </summary>
+        public static string? LatestPublished(string? folder)
+            => PublishedLibrary.FindBook(folder)?.Latest?.FolderPath;
+
         /// <summary>Reads the book in the folder, returning null and the reason when it cannot be read.</summary>
         public static Book? TryParse(string? folder, out string? error)
         {

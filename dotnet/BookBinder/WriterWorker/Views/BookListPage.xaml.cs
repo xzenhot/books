@@ -23,7 +23,7 @@ namespace WriterWorker.Views
     /// Lists the books of a pipeline root (defaults to the pipeline folder of the current
     /// workspace) and opens the selected book in a <see cref="BookPage"/> tab, lists the books that
     /// are still only a plan in the backlog root, and lists the published editions of a published
-    /// root and opens them in a <see cref="BookViewPage"/> tab.
+    /// root and opens them in a <see cref="BookPipelinePage"/> tab.
     /// </summary>
     public partial class BookListPage : UserControl, INotifyPropertyChanged, IBookPage
     {
@@ -289,7 +289,7 @@ namespace WriterWorker.Views
                 Title = book.DisplayName,
                 Glyph = BookGlyphs.Book,
                 Key = $"backlog:{book.FolderPath}",
-                Content = new BookPage(book.FolderPath, _host),
+                Content = new BookBacklogPage(book.FolderPath),
             });
         }
 
@@ -364,7 +364,7 @@ namespace WriterWorker.Views
                 Title = edition.DisplayName,
                 Glyph = BookGlyphs.Book,
                 Key = $"published:{edition.FolderPath}",
-                Content = new PublishedBookViewPage(book, edition.FolderPath),
+                Content = new BookPublishedPage(book, edition.FolderPath),
             });
         }
 

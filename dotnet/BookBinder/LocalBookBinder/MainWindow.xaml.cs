@@ -269,10 +269,10 @@ public partial class MainWindow : Window, IBookPageHost
                     OpenBookPage(BookGlyphs.Book, key, new BookPage(folder, this));
                     break;
                 case "bookview":
-                    OpenBookPage(BookGlyphs.Book, key, new PipelineBookViewPage(folder));
+                    OpenBookPage(BookGlyphs.Book, key, new BookPipelinePage(folder));
                     break;
                 case "published":
-                    OpenBookPage(BookGlyphs.Book, key, new PublishedBookViewPage(folder));
+                    OpenBookPage(BookGlyphs.Book, key, new BookPublishedPage(folder));
                     break;
             }
         }
@@ -498,13 +498,19 @@ public partial class MainWindow : Window, IBookPageHost
             return;
         }
 
-        BindBookMenuItem.Header = $"Bind Book \"{_contextNode.Name}\"";
-
         // The verbs follow the tree the folder lives in: a pipeline book is enriched, written and
-        // published, while a backlog plan is laid out and then scaffolded into the pipeline.
+        // published, while a backlog plan is laid out and then scaffolded into the pipeline. "Bind
+        // Book" reads a finished edition, so it is offered only over a published book.
         var source = BookWorkspaces.Detect(_contextNode.FullPath);
         var pipeline = source == BookSource.Pipeline;
         var backlog = source == BookSource.Backlog;
+        var published = BookParsers.For(_contextNode.FullPath)?.Source == BookSource.Published;
+
+        BindBookMenuItem.Header = $"Bind Book \"{_contextNode.Name}\"";
+        ShowMenuItem(BindBookMenuItem, published);
+
+        AuthorBookMenuItem.Header = $"Author Book \"{_contextNode.Name}\"";
+        ShowMenuItem(AuthorBookMenuItem, pipeline);
 
         ShowMenuItem(EnrichBookMenuItem, pipeline);
         ShowMenuItem(WriteBookMenuItem, pipeline);
@@ -628,13 +634,42 @@ public partial class MainWindow : Window, IBookPageHost
 
         if (parser.Source == BookSource.Published)
         {
-            _viewModel.StatusMessage = $"Binding published book {node.Name}";
-            OpenBookPage(BookGlyphs.Book, $"published:{bookFolder}", new PublishedBookViewPage(bookFolder), node.Name);
+            // "Bind Book" always opens the newest edition, even when a specific version folder was
+            // selected; the published list is where an older version is opened deliberately.
+            var latest = BookParsers.LatestPublished(node.FullPath);
+            if (string.IsNullOrWhiteSpace(latest))
+            {
+                _viewModel.StatusMessage = BookParsers.Describe(node.FullPath);
+                return;
+            }
+
+            _viewModel.StatusMessage = $"Binding published book {node.Name} (latest edition)";
+            OpenBookPage(BookGlyphs.Book, $"published:{latest}", new BookPublishedPage(latest), node.Name);
             return;
         }
 
         _viewModel.StatusMessage = $"Binding book {node.Name}";
         OpenBookPage(BookGlyphs.Book, $"book:{bookFolder}", new BookPage(bookFolder, this), node.Name);
+    }
+
+    /// <summary>
+    /// Opens the working copy of the pipeline book in the authoring view. The verb is offered only
+    /// over a pipeline folder, where the book is written, edited and saved.
+    /// </summary>
+    private void AuthorBook_Click(object sender, RoutedEventArgs e)
+    {
+        if (_contextNode is not { IsDirectory: true } node)
+            return;
+
+        var bookFolder = BookParsers.For(node.FullPath)?.Resolve(node.FullPath);
+        if (string.IsNullOrWhiteSpace(bookFolder))
+        {
+            _viewModel.StatusMessage = BookParsers.Describe(node.FullPath);
+            return;
+        }
+
+        _viewModel.StatusMessage = $"Authoring book {node.Name}";
+        OpenBookPage(BookGlyphs.Book, $"bookview:{bookFolder}", new BookPipelinePage(bookFolder), node.Name);
     }
 
     private void Window_DragOver(object sender, DragEventArgs e)

@@ -26,26 +26,29 @@ namespace WriterWorker.Views
     /// content-source dropdown (latest, editor, translator or writer — see <see cref="ContentSource"/>),
     /// falling back to the chapter text when no segment has content. The page reads the workspace
     /// through <see cref="BookParsers"/> and then works only with <see cref="Book"/>, so the
-    /// reader, the status bar and the PDF export all see the same model. The reader is filled
+    /// reader and the status bar see the same model. The reader is filled
     /// section by section - one <see cref="Section"/> per segment, tagged with the
     /// <see cref="SectionTag"/> that identifies the segment - and is shown in a RichTextBox with a
     /// Word-style formatting toolbar; the section holding the caret is tinted and its tag is shown
-    /// in the status bar, and the result can be exported to an <c>.rtf</c> or <c>.pdf</c> file.
+    /// in the status bar, and the result can be exported to an <c>.rtf</c> file.
     /// <para>
-    /// The page serves both editions of a book: <see cref="PipelineBookViewPage"/> shows the working
-    /// copy, which can be edited and whose sections can be saved, refreshed, rephrased, translated
-    /// and rewritten, while <see cref="PublishedBookViewPage"/> shows a finished edition read-only.
-    /// The header badge and the status bar name the edition the text came from.
+    /// This page is the working copy: the book can be edited and its sections saved, refreshed,
+    /// rephrased, translated and rewritten. A finished edition is read-only in
+    /// <see cref="BookPublishedPage"/>, and a plan that has not been written yet is summarised in
+    /// <see cref="BookBacklogPage"/>.
     /// </para>
     /// <para>
     /// Binding the book writes <c>{bookname}.rtf</c> into the folder the text was read from - the
-    /// pipeline folder of a working copy, the version folder of a published edition - and the Save
-    /// button writes it again whenever the reader has been changed.
+    /// pipeline folder of the working copy - and the Save button writes it again whenever the reader
+    /// has been changed.
     /// </para>
     /// </summary>
-    public partial class BookViewPage : UserControl, IBookPage, INotifyPropertyChanged
+    public partial class BookPipelinePage : UserControl, IBookPage, INotifyPropertyChanged
     {
         private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+
+        /// <summary>Stages the publish button can promote: writer, editor or latest.</summary>
+        private static readonly string[] PublishSourceOptions = [ContentSource.Writer, ContentSource.Editor, ContentSource.Latest];
 
         private Func<Book>? _loadBook;
         private string _folderPath = string.Empty;
@@ -56,17 +59,18 @@ namespace WriterWorker.Views
         private string _editStatus = string.Empty;
         private bool _documentLoaded;
         private bool _edited;
-        private bool _exporting;
         private Section? _focusedSection;
         private Brush? _sectionFocusBrush;
         private bool _highlighting;
         private Section? _contextSection;
 
-        public BookViewPage()
+        public BookPipelinePage()
         {
             InitializeComponent();
             ContentSourceBox.ItemsSource = ContentSource.Options;
             ContentSourceBox.SelectedItem = ContentSource.Selected;
+            PublishSourceBox.ItemsSource = PublishSourceOptions;
+            PublishSourceBox.SelectedItem = ContentSource.Latest;
             BookTheme.Ensure(this);
             _statsTimer.Tick += (_, _) =>
             {
@@ -75,7 +79,7 @@ namespace WriterWorker.Views
             };
         }
 
-        public BookViewPage(string bookFolder)
+        public BookPipelinePage(string bookFolder)
             : this()
         {
             // A profile that travelled with the book - the copy inside a published edition, or one
@@ -92,7 +96,7 @@ namespace WriterWorker.Views
         /// Shows a book that was already parsed, for example a published edition read through
         /// <see cref="BookParsers"/>. The page works only with <see cref="Book"/>.
         /// </summary>
-        public BookViewPage(Book book, string bookFolder)
+        public BookPipelinePage(Book book, string bookFolder)
             : this()
         {
             ArgumentNullException.ThrowIfNull(book);
@@ -999,99 +1003,29 @@ namespace WriterWorker.Views
             }
         }
 
-        private async void ExportPdf_Click(object sender, RoutedEventArgs e)
+        /// <summary>Publishes the book from the stage chosen in the publish-source dropdown.</summary>
+        private async void Publish_Click(object sender, RoutedEventArgs e)
         {
-            if (_exporting)
+            var source = PublishSourceBox.SelectedItem as string ?? ContentSource.Latest;
+            var stage = ContentSource.FolderName(source);
+
+            if (Window.GetWindow(this) is not IBookPageHost host)
             {
+                StatusText = "Publish needs the writer command line of the book browser.";
                 return;
             }
 
-            var requested = PdfExportOptions.Current.Clone();
-            requested.Title = HeaderTitle;
-            requested.Author = CreatedBy == BookMeta.Unknown ? null : CreatedBy;
+            StatusText = $"Publishing {HeaderTitle} from the {stage} stage…";
+            var exitCode = await host.RunWriterCommandAsync(
+                FolderPath,
+                "publish",
+                $"--stage {stage}",
+                "Publish Book",
+                "Publishing");
 
-            if (!PdfPageSetupDialog.TryAsk(
-                    Window.GetWindow(this),
-                    requested,
-                    out var options,
-                    bookFolder: FolderPath))
-            {
-                return;
-            }
-
-            var dialog = new SaveFileDialog
-            {
-                Title = "Export assembled book to PDF",
-                Filter = PdfExport.PdfFileFilter,
-                DefaultExt = ".pdf",
-                AddExtension = true,
-                OverwritePrompt = true,
-                FileName = Sanitize(HeaderTitle) + ".pdf",
-            };
-
-            if (dialog.ShowDialog(Window.GetWindow(this)) != true)
-            {
-                return;
-            }
-
-            var path = dialog.FileName;
-
-            // An edited reader holds text the segments do not have, so it is exported as it is.
-            var fromSegments = options.Layout == PdfLayout.ChapterPages && _book is not null && !_edited;
-
-            _exporting = true;
-            ShowProgress($"Generating {Path.GetFileName(path)}...");
-            StatusText = $"Generating {Path.GetFileName(path)}...";
-            Mouse.OverrideCursor = Cursors.Wait;
-
-            try
-            {
-                ClearSectionHighlight();
-
-                if (fromSegments)
-                {
-                    // The segment text is plain data, so the layout and rendering run off this thread.
-                    var book = _book!;
-                    var settings = options.Clone();
-                    await Task.Run(() => PdfExport.Save(book, path, settings));
-                }
-                else
-                {
-                    // The reader's FlowDocument belongs to this thread, so it is rendered here.
-                    // Yielding lets the progress bar paint before the rendering starts.
-                    await Dispatcher.Yield(DispatcherPriority.Render);
-                    PdfExport.Save(BookReader.Document, path, options);
-                }
-
-                StatusText = $"Exported {path}";
-                MessageBox.Show(
-                    Window.GetWindow(this),
-                    $"The PDF was generated.\n\n{path}",
-                    "Export assembled book to PDF",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-            }
-            catch (Exception exception) when (exception is IOException
-                or UnauthorizedAccessException
-                or ArgumentException
-                or NotSupportedException
-                or InvalidOperationException)
-            {
-                StatusText = "PDF export failed";
-                MessageBox.Show(
-                    Window.GetWindow(this),
-                    $"The book could not be exported to PDF.\n\n{exception.Message}",
-                    "Export assembled book to PDF",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-            }
-            finally
-            {
-                RestoreSectionHighlight();
-                Mouse.OverrideCursor = null;
-                HideProgress();
-                _exporting = false;
-            }
+            StatusText = exitCode == 0
+                ? $"Published {HeaderTitle} from the {stage} stage."
+                : $"Publishing {HeaderTitle} failed (exit code {exitCode}).";
         }
 
         /// <summary>
