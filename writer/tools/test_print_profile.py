@@ -18,6 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import print_profile  # noqa: E402
 
 
+def _printer_profile(bookname: str = "demo") -> Path:
+    return print_profile.PRINTER_ROOT / bookname / "printer"
+
+
 def _make_version(root: Path, bookname: str, version: str,
                   chapters: list[tuple[str, str, list[str]]]) -> Path:
     version_dir = root / bookname / version
@@ -63,7 +67,7 @@ def test_writes_the_full_print_page_set(sandbox, monkeypatch):
         "pages/index/index.md", "pages/content/content.md",
         "pages/appendix/appendix.md", "pages/backcover/back.jpg",
     ]
-    root = version / "profile"
+    root = _printer_profile()
     assert [p.relative_to(root).as_posix() for p in written] == expected
 
 
@@ -103,14 +107,14 @@ def test_cover_art_is_image_only_and_has_no_text(sandbox, monkeypatch):
     from PIL import Image
     import numpy as np
 
-    front = Image.open(version / "profile" / "pages" / "cover" / "front.jpg")
+    front = Image.open(_printer_profile() / "pages" / "cover" / "front.jpg")
     assert front.format == "JPEG"
     # The front is a composed scene: real tonal range proves a rendered image.
     front_tone = np.asarray(front.convert("L"), dtype=float)
     assert front_tone.std() > 8, "front cover art is flat"
     assert front_tone.max() - front_tone.min() > 40, "front cover lacks tonal range"
 
-    back = Image.open(version / "profile" / "pages" / "backcover" / "back.jpg")
+    back = Image.open(_printer_profile() / "pages" / "backcover" / "back.jpg")
     assert back.format == "JPEG"
     # The back is a flat wash by contract: it must not be an empty black frame,
     # but it must carry no scene structure.
@@ -119,7 +123,7 @@ def test_cover_art_is_image_only_and_has_no_text(sandbox, monkeypatch):
     assert back_tone.std() < 20, "back cover is not an even wash"
 
     # The publisher title page remains the only lettered cover, and it is separate.
-    title_rtf = (version / "profile" / "pages" / "publisher" / "title.rtf").read_text(encoding="utf-8")
+    title_rtf = (_printer_profile() / "pages" / "publisher" / "title.rtf").read_text(encoding="utf-8")
     assert title_rtf.startswith("{\\rtf1")
     assert "\\u" in title_rtf
 
@@ -130,9 +134,9 @@ def test_cover_art_is_deterministic_per_book(sandbox, monkeypatch):
     monkeypatch.setattr(print_profile, "_art_size", lambda profile: (240, 360))
 
     print_profile.build("demo")
-    first = (version / "profile" / "pages" / "cover" / "front.jpg").read_bytes()
+    first = (_printer_profile() / "pages" / "cover" / "front.jpg").read_bytes()
     print_profile.build("demo")
-    second = (version / "profile" / "pages" / "cover" / "front.jpg").read_bytes()
+    second = (_printer_profile() / "pages" / "cover" / "front.jpg").read_bytes()
 
     assert first == second
 
@@ -143,7 +147,7 @@ def test_markdown_pages_are_stamped_and_rtf_pages_are_not(sandbox):
 
     print_profile.build("demo")
 
-    root = version / "profile"
+    root = _printer_profile()
     for name in ("pages/blurb/preface.md", "pages/author/author.md",
                  "pages/index/index.md", "pages/content/content.md",
                  "pages/appendix/appendix.md"):
@@ -163,7 +167,7 @@ def test_rtf_pages_escape_bengali_and_balance_braces(sandbox):
 
     print_profile.build("demo")
 
-    for path in (version / "profile").glob("*.rtf"):
+    for path in (_printer_profile() / "pages").glob("**/*.rtf"):
         text = path.read_text(encoding="utf-8")
         assert text.count("{") == text.count("}"), path.name
         # Bengali must never appear raw in an RTF stream.
@@ -181,8 +185,8 @@ def test_pages_follow_the_declared_language(sandbox):
 
     print_profile.build("demo")
 
-    index = ((version / "profile" / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
-    appendix = ((version / "profile" / "pages" / "appendix" / "appendix.md")).read_text(encoding="utf-8")
+    index = ((_printer_profile() / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
+    appendix = ((_printer_profile() / "pages" / "appendix" / "appendix.md")).read_text(encoding="utf-8")
     assert index.startswith("# Contents")
     assert appendix.startswith("# Appendix")
 
@@ -195,7 +199,30 @@ def test_uses_latest_version_not_first(sandbox):
     resolved, _ = print_profile.build("demo")
 
     assert resolved == newest
-    assert "New" in (newest / "profile" / "pages" / "index" / "index.md").read_text(encoding="utf-8")
+    assert "New" in (_printer_profile() / "pages" / "index" / "index.md").read_text(encoding="utf-8")
+
+
+def test_named_version_overrides_the_latest(sandbox):
+    published, _ = sandbox
+    older = _make_version(published, "demo", "version1", [("1", "Old", ["a"])])
+    _make_version(published, "demo", "version2", [("1", "New", ["a"])])
+
+    for selector in (1, "1", "version1"):
+        resolved, _ = print_profile.build("demo", selector)
+        assert resolved == older
+        index = (_printer_profile() / "pages" / "index" / "index.md").read_text(encoding="utf-8")
+        assert "Old" in index
+        assert "New" not in index
+
+
+def test_unknown_version_is_rejected(sandbox):
+    published, _ = sandbox
+    _make_version(published, "demo", "version1", [("1", "One", ["a"])])
+
+    with pytest.raises(ValueError, match="not found"):
+        print_profile.build("demo", 9)
+    with pytest.raises(ValueError, match="Invalid print version"):
+        print_profile.build("demo", "latest")
 
 
 def test_unpublished_book_is_rejected(sandbox):
@@ -216,11 +243,11 @@ def test_index_numbers_chapters_and_preface_lists_poems(sandbox):
 
     print_profile.build("demo")
 
-    index = ((version / "profile" / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
+    index = ((_printer_profile() / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
     assert "1. **One**" in index and "2. **Two**" in index
     assert "2 কবিতা" in index
 
-    preface = ((version / "profile" / "pages" / "blurb" / "preface.md")).read_text(encoding="utf-8")
+    preface = ((_printer_profile() / "pages" / "blurb" / "preface.md")).read_text(encoding="utf-8")
     for poem in ("first", "second", "third"):
         assert poem in preface
 
@@ -248,7 +275,7 @@ def test_index_uses_published_version_progress_snapshot(sandbox):
 
     print_profile.build("demo")
 
-    index = (version / "profile" / "pages" / "index" / "index.md").read_text(
+    index = (_printer_profile() / "pages" / "index" / "index.md").read_text(
         encoding="utf-8",
     )
     assert "1. **Two**" in index
@@ -279,7 +306,7 @@ def test_author_from_profile_is_used(sandbox):
 
     print_profile.build("demo")
 
-    author_page = (version / "profile" / "pages" / "author" / "author.md").read_text(encoding="utf-8")
+    author_page = (_printer_profile() / "pages" / "author" / "author.md").read_text(encoding="utf-8")
     assert "Jane Doe" in author_page
     assert "A poet." in author_page
 
@@ -295,7 +322,7 @@ def test_template_byline_outranks_a_folder_slug(sandbox):
 
     print_profile.build("demo")
 
-    author_page = (version / "profile" / "pages" / "author" / "author.md").read_text(encoding="utf-8")
+    author_page = (_printer_profile() / "pages" / "author" / "author.md").read_text(encoding="utf-8")
     assert "jane_doe" not in author_page
     # The template ships a real byline, which must be used instead of the slug.
     assert print_profile._template_profile()["book"]["author"] in author_page
@@ -307,7 +334,7 @@ def test_cover_art_replaces_an_existing_image(sandbox, monkeypatch):
     version = _make_version(published, "demo", "version1", [("1", "One", ["a"])])
     monkeypatch.setattr(print_profile, "_art_size", lambda profile: (240, 360))
 
-    front = version / "profile" / "pages" / "cover" / "front.jpg"
+    front = _printer_profile() / "pages" / "cover" / "front.jpg"
     front.parent.mkdir(parents=True)
     front.write_bytes(b"stock-photo-placeholder")
 
@@ -331,7 +358,7 @@ def test_print_always_writes_a_cover_brief(sandbox, monkeypatch):
 
     print_profile.build("demo")
 
-    brief_path = version / "profile" / "pages" / "cover" / "cover-brief.json"
+    brief_path = _printer_profile() / "pages" / "cover" / "cover-brief.json"
     assert brief_path.is_file(), "print did not write cover-brief.json"
     brief = json.loads(brief_path.read_text(encoding="utf-8"))
     assert brief["thesis"], "the brief carries no thesis"
@@ -346,7 +373,7 @@ def test_brief_is_rewritten_even_when_one_already_exists(sandbox, monkeypatch):
     (pipeline / "demo").mkdir(parents=True)
     (pipeline / "demo" / "storyline.md").write_text("ঝরনা।", encoding="utf-8")
 
-    brief_path = version / "profile" / "pages" / "cover" / "cover-brief.json"
+    brief_path = _printer_profile() / "pages" / "cover" / "cover-brief.json"
     brief_path.parent.mkdir(parents=True)
     brief_path.write_text(
         json.dumps({"thesis": "STALE WORDING", "front": {"sky": "#a5302e"}}),
@@ -368,5 +395,5 @@ def test_pages_are_normalized_to_decomposed_bengali(sandbox, monkeypatch):
 
     print_profile.build("demo")
 
-    text = ((version / "profile" / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
+    text = ((_printer_profile() / "pages" / "index" / "index.md")).read_text(encoding="utf-8")
     assert not any(ch in text for ch in "\u09dc\u09dd\u09df")

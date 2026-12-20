@@ -67,7 +67,7 @@ public partial class PageDesignerWindow : Window
     }
 
     /// <summary>Folder the page paths of the profile of the book are recorded against.</summary>
-    private string ProfileBase => BookProfile.ProfileFolderOf(_bookFolder);
+    private string ProfileBase => BookProfile.PageBaseOf(_bookFolder);
 
     /// <summary>RTF file the page is read from and written to.</summary>
     public string FilePath { get; }

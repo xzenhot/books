@@ -4,17 +4,13 @@
   "chapter_index": 12,
   "segment_index": 4,
   "total_segments": 8,
-  "segment_title": "চক্র পূর্ণ হয়",
-  "segment_summary": "কুঁড়ি ফুল হয়, ফুল ফলে পরিণত হয়, ফল মাটিতে পড়ে; অরণ্যের চক্র কখনো থামে না।",
+  "segment_title": "নীরবতার সঙ্গে প্রস্থান",
+  "segment_summary": "কোনো কোলাহল বা তাড়া ছাড়াই পথিক সেই প্রান্তরে থেকে সরে যায়, যেখানে তার আগমনের কোনো ছাপ পড়ে না।",
   "name": "4",
-  "word_target": 180,
-  "_subject_focus": "কুঁড়ি-ফুল-ফল-বীজের অবিরাম চক্র",
-  "_poetry_strand": "লোকগাথা — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
-  "_poet_strand": "উদ্ভাস — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
-  "_life_cycle_cue": "উত্তরণ — মাটিতে পড়ে অঙ্কুরিত হওয়া ফল; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী সবগুলি পর্ব থেকে আলাদা কারণ এটি কোনো নতুন উপাদান যোগ না করে সম্পূর্ণভাবে পূর্ববর্তী অভিজ্ঞতার বিয়োজন (dissolution) ও চেতনার ধীর গতির 'উপলব্ধি'-এর উপর জোর দেয়, যেখানে গতি কেবল প্রবাহের প্রতীক হিসেবে থাকে।"
   }
 }

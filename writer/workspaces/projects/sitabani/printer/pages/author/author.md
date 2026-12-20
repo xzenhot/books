@@ -1,7 +1,7 @@
 # লেখক পরিচিতি
 
 - **updated_by:** print
-- **updated_date:** 2026-12-12T07:34:46Z
+- **updated_date:** 2026-12-20T17:00:29Z
 
 Pijush Biswas এই বইয়ের লেখক।
 

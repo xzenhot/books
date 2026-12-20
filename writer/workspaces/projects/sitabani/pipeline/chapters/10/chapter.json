@@ -1,168 +1,127 @@
 {
   "chapter_index": 10,
   "name": "10",
-  "word_target": 180,
+  "word_target": 650,
   "segment_count": 8,
-  "chapter_title": "বাঁশঝাড় ও মধুর অতিথি",
-  "chapter_summary": "বটলব্রাশের নলাকার লাল মুকুল ব্রাশের মতো দাঁড়িয়ে থাকে, মেল বাঁশের ঘন ঝাড় ছায়ার দেয়াল তৈরি করে, আর কাঠঠোকরার ঠোক শুকনো কাণ্ডে দাগ কাটে। ফুলের মধু পাখি-পতঙ্গকে ডাকে, তারা নিজের ক্ষুধার জন্য আসে। বাঁশ বছরে একবার ফুল ফোটায়—দীর্ঘ চক্রের শেষে ঝাড় শুকিয়ে যায়, আর রিজার্ভের ভেতরে বটলব্রাশের রং সবচেয়ে গাঢ় হয়।",
-  "_subject_focus": "বাঁশঝাড়, বটলব্রাশ ও অতিথির মৌসুম",
-  "_poetry_strand": "বাস্তববাদ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়।",
-  "_poet_strand": "সৌন্দর্য — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া।",
-  "further_references": [],
+  "chapter_title": "কালবৈশাখীর তামাটে মেঘ",
+  "chapter_summary": "এই অধ্যায়টি প্রকৃতির চরম, অপ্রতিরোধ্য শক্তির মুখোমুখি হওয়ার মুহূর্তকে চিত্রিত করে, যখন কালবৈশাখীর তামাটে মেঘ দিগন্তকে গ্রাস করে। পথিকের নাগরিক অহংকার এবং 'নৈসর্গিকতা'র ধারণার ওপর এই প্রাকৃতিক বলের আঘাত আসে। সে বুঝতে পারে যে, মানুষের আরোপিত কাঠামো বা সৌন্দর্যবোধ প্রকৃতির অনন্ত, স্থিতাবস্থা ও চরম শক্তির সামনে কত তুচ্ছ। এই চরম মুহূর্তটি তাকে তার নিজস্ব সীমাবদ্ধতা এবং প্রকৃতির আদিম নিয়মের প্রতি আত্মসমর্পণের দিকে চালিত করে।",
+  "further_references": [
+    "references.md",
+    "flowers.json"
+  ],
   "segments": [
     {
       "segment_index": 1,
       "name": "1",
-      "word_target": 180,
-      "segment_title": "বটলব্রাশের লাল মুকুল",
-      "segment_summary": "বটলব্রাশের নলাকার লাল মুকুল ব্রাশের মতো দাঁড়িয়ে থাকে; তার রং গাঢ়, তার গঠন কঠিন।",
-      "_subject_focus": "বটলব্রাশের নলাকার লাল মুকুলের গঠন",
-      "_poetry_strand": "পরাবাস্তববাদ — নীরবতা ও বিরতিকে অর্থের বাহন করা",
-      "_poet_strand": "মানবতা — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
-      "_life_cycle_cue": "আকাঙ্ক্ষা — ডালের আগায় দাঁড়ানো বটলব্রাশের লাল ব্রাশ; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+      "word_target": 80,
+      "segment_title": "দিগন্তের তামাটে আবেশ",
+      "segment_summary": "আকাশে কালবৈশাখীর মেঘ জমতে শুরু করেছে, যা দিগন্তকে এক তীব্র, তামাটে আভা দিয়ে গ্রাস করছে।",
       "further_references": []
     },
     {
       "segment_index": 2,
       "name": "2",
-      "word_target": 180,
-      "segment_title": "বাঁশঝাড়ের ছায়া",
-      "segment_summary": "মেল বাঁশের ঘন ঝাড় অরণ্যের গভীরে ছায়ার দেয়াল তৈরি করে; হাতিরা সেই ছায়ায় আশ্রয় নেয়।",
-      "_subject_focus": "মেল বাঁশের ঘন ঝাড় ও ছায়ার দেয়াল",
-      "_poetry_strand": "প্রতীকবাদ — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
-      "_poet_strand": "সাম্য — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
-      "_life_cycle_cue": "তৃষ্ণা — বাঁশের সরু পাতায় ছাওয়া গাঢ় ছায়া; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+      "word_target": 90,
+      "segment_title": "নৈসর্গিকতার চ্যালেঞ্জ",
+      "segment_summary": "পথিকের সমস্ত সংগৃহীত 'নৈসর্গিকতা'র ধারণা, যা সে এতদিন ধরে সংগ্রহ করছিল, তা এই আসন্ন প্রাকৃতিক শক্তির সামনে চ্যালেঞ্জের মুখে পড়ে।",
       "further_references": []
     },
     {
       "segment_index": 3,
       "name": "3",
-      "word_target": 180,
-      "segment_title": "কাঠঠোকরার ঠোক",
-      "segment_summary": "কাঠঠোকরা শুকনো কাণ্ডে ঠোঁট বসিয়ে খাদ্য খোঁজে; তার ঠোকের শব্দ বনের নীরবতায় দাগ কাটে।",
-      "_subject_focus": "কাঠঠোকরার ঠোক ও শুকনো কাণ্ডে তার খোঁজ",
-      "_poetry_strand": "ইশতেহার — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
-      "_poet_strand": "স্বাধীনতা — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
-      "_life_cycle_cue": "মোহ — শুকনো গাছের কাণ্ডে কাঠঠোকরার ঠোক; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+      "word_target": 100,
+      "segment_title": "প্রকৃতির চরম স্থিতাবস্থা",
+      "segment_summary": "অরণ্য তার নিজস্ব, ইচ্ছাহীন প্রবাহে স্থির, যেখানে কোনো মানবীয় হস্তক্ষেপ বা আকাঙ্ক্ষা কার্যকর হতে পারে না।",
       "further_references": []
     },
     {
       "segment_index": 4,
       "name": "4",
-      "word_target": 180,
-      "segment_title": "বাঁশের ফুল",
-      "segment_summary": "বাঁশ বছরে একবার ফুল ফোটায়; ফুলের পর বাঁশঝাড় শুকিয়ে যায়—একটি দীর্ঘ চক্রের শেষ।",
-      "_subject_focus": "বাঁশের দীর্ঘ চক্রে ফুল ও ঝাড়ের শুকিয়ে যাওয়া",
-      "_poetry_strand": "আভাঁগার্দ — স্মৃতিকে অধিকার না করে দেখা",
-      "_poet_strand": "বিদ্রোহ — শব্দ নয়, বিরতিতে নিজেকে টের পাওয়া",
-      "_life_cycle_cue": "টান — ফুল ফোটানো বাঁশঝাড়ের ফিকে হয়ে আসা রং; এই ছবিটি দিয়ে পুরো কবিতার দিক ঠিক করো না।",
+      "word_target": 85,
+      "segment_title": "অসম্পূর্ণতার মুখোমুখি",
+      "segment_summary": "সে উপলব্ধি করে যে, কিছু ক্ষত ও সৃষ্টিকে অসমাপ্ত রেখে যাওয়াই প্রকৃতির চরম পবিত্রতা, যা তার ধারণার বাইরে।",
       "further_references": []
     },
     {
       "segment_index": 5,
       "name": "5",
-      "word_target": 180,
-      "segment_title": "মধুর অতিথি",
-      "segment_summary": "ফুলের মধু পাখি ও পতঙ্গকে ডাকে; তারা ফুলের জন্য নয়, নিজের ক্ষুধার জন্য আসে।",
-      "_subject_focus": "ফুলের মধুতে পাখি-পতঙ্গের স্বার্থ ও ক্ষুধা",
-      "_poetry_strand": "অস্তিত্ববাদ — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
-      "_poet_strand": "বিপ্লব — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
-      "_life_cycle_cue": "বাঁধন — ফুলের মধুতে মুখ ডুবিয়ে থাকা পতঙ্গ; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+      "word_target": 95,
+      "segment_title": "অনিবার্যতার ভাষা",
+      "segment_summary": "ঝরনার অবিরাম শব্দ এবং বাতাসের তীব্রতা প্রকৃতির সেই অনিবার্য ভাষা বহন করে, যা কোনো শব্দে বাঁধা যায় না।",
       "further_references": []
     },
     {
       "segment_index": 6,
       "name": "6",
-      "word_target": 180,
-      "segment_title": "শুকনো কাণ্ডের সৌন্দর্য",
-      "segment_summary": "শুকনো কাণ্ডেও সৌন্দর্য থাকে—তার ফাটলে জন্ম নেওয়া ছোট ফার্ন ও শ্যাওলা।",
-      "_subject_focus": "শুকনো কাণ্ডের ফাটলে ফার্ন-শ্যাওলার সৌন্দর্য",
-      "_poetry_strand": "প্রগতিবাদ — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
-      "_poet_strand": "আদর্শ — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
-      "_life_cycle_cue": "স্বার্থ — শুকনো কাণ্ডের ফাটলে জন্ম নেওয়া ফার্ন; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+      "word_target": 105,
+      "segment_title": "অহংকারের বিলুপ্তি",
+      "segment_summary": "নাগরিক অহংকার, যা সে এতদিন ধরে বহন করছিল, তা এই বিশাল, আদিম শক্তির সামনে ধীরে ধীরে বিলীন হতে শুরু করে।",
       "further_references": []
     },
     {
       "segment_index": 7,
       "name": "7",
-      "word_target": 180,
-      "segment_title": "সংরক্ষিত বনের রং",
-      "segment_summary": "সংরক্ষণ রিজার্ভের ভেতরে বটলব্রাশের রং সবচেয়ে গাঢ়; সেখানে মানুষের হাত কম পৌঁছায়।",
-      "_subject_focus": "সংরক্ষিত বনে বটলব্রাশের গাঢ় রং",
-      "_poetry_strand": "মার্ক্সবাদ — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
-      "_poet_strand": "দর্শন — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
-      "_life_cycle_cue": "সঞ্চয় — রিজার্ভের ভেতরে ফোটা গাঢ় লাল বটলব্রাশ; বস্তুকে মানুষের অনুভূতি দিও না।",
+      "word_target": 110,
+      "segment_title": "প্রবাহের সঙ্গে একাত্মতা",
+      "segment_summary": "সে নিজের অস্তিত্বকে প্রকৃতির এই অনন্ত, অবিরাম প্রবাহের সঙ্গে একীভূত হতে শুরু করে, কোনো প্রতিরোধ ছাড়াই।",
       "further_references": []
     },
     {
       "segment_index": 8,
       "name": "8",
-      "word_target": 180,
-      "segment_title": "অতিথির বিদায়",
-      "segment_summary": "ফুলের মধু ফুরালে অতিথিরা চলে যায়; ফুল ডালেই থাকে, অপেক্ষা করে না।",
-      "_subject_focus": "মধু ফুরানোর পর অতিথির চলে যাওয়া ও ফুলের না-অপেক্ষা",
-      "_poetry_strand": "নারীবাদ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
-      "_poet_strand": "সংবেদনশীলতা — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
-      "_life_cycle_cue": "অপচয় — মধু ফুরিয়ে যাওয়া ফুলের নিঃশব্দ ডাল; জোর করে না মানালে এই ছবি বাদ দাও।",
+      "word_target": 100,
+      "segment_title": "নীরব প্রস্থানের প্রস্তুতি",
+      "segment_summary": "এই চরম উপলব্ধির পর, সে কোনো সিদ্ধান্ত না নিয়ে, কেবল নীরবতার সঙ্গে সেই প্রান্তরে প্রস্থান করার প্রস্তুতি নেয়।",
       "further_references": []
-    }
-  ],
-  "characters": [
-    {
-      "name": "গরুড়",
-      "role": "বিষ্ণুর বাহন",
-      "epithet": "পক্ষিরাজ",
-      "link": "রামায়ণ-ঐতিহ্যে পক্ষিরাজ গরুড়ের স্মৃতি এই অরণ্যের পাখিদের সঙ্গে মেশে",
-      "chapter_index": 10
     }
   ],
   "level": "chapter",
   "state": "completed",
   "creative_enrichment": {
     "angles": [
-      "Framing the bird/insect interaction not as an ecological necessity, but as a momentary, shared ritual with the stillness of the forest.",
-      "Treating the sound signature of the woodpecker's strike (Item 3) as a recurring, almost metronomic counterpoint to the plant life's slow cycle.",
-      "Developing the central conflict around the *immutability* of the pattern: the vibrant color (Btlbrush) persists even when the transient visitors depart."
+      "পরবর্তী দৃশ্যে মেঘ সরে যাওয়ার পর আকাশ এবং ভূমির মধ্যে সৃষ্ট রঙের স্তরগুলির পরিবর্তনকে সূক্ষ্মভাবে দেখানো, যেখানে তামাটে আভা থেকে জলীয় বা নীলচে শান্ততার রূপান্তর ঘটে।",
+      "ঝরনার শব্দ যেন মেঘের ঘর্ষণের সাথে মিশে গিয়ে একটি নতুন ধরণের 'ধীর গতির কম্পন' তৈরি করে, যা পথিকের শারীরিক উপলব্ধিতে স্থান পায়, কোনো শ্রবণযোগ্য ধ্বনি নয়।",
+      "প্রকৃতির চরম শক্তিকে একজন পুরনো মন্দিরের কাঠামোর ওপর প্রতিফলিত হওয়া শ্যাওলার ধরণ হিসেবে দেখানো—যেখানে শক্তি ক্ষয়কারী হলেও তা একইসাথে কাঠামোকে আঁকড়ে ধরে রাখে।"
     ],
     "story_options": [
-      "Scene Seed: Following one specific pollinator drawn to a Bটলব্রাশ bloom, tracing its journey from deep shadow (Item 2) out into a patch of unfiltered sunlight before it is intercepted by another visitor.",
-      "Scene Seed: Focusing tightly on the texture contrast—the hard, waxy surface of the Bটলব্রাশ bud versus the delicate velvet sheen of moss growing in its shadowed niche.",
-      "Scene Seed: A moment where the sound from Item 3 (woodpecker) momentarily stops, creating a vacuum of silence that forces an intense hyper-awareness of one single insect's wingbeat."
+      "মধ্যাহ্নর সময়, যখন মেঘ সবচেয়ে ঘন, পথিক হঠাৎ একটি নির্দিষ্ট ফুল (যেমন করৌন্দা) এর দিকে তাকায়; তার চোখ স্থির থাকে এবং সে অনুভব করে যেন ফুলের কাঁটাগুলোর বিন্যাসটি কালবৈশাখীর চাপের কোনো ম্যাপ তৈরি করছে।",
+      "বৃষ্টি আসার ঠিক আগের মুহূর্তে, বাতাস এমনভাবে আসে যে এটি মন্দির প্রাঙ্গণের ভাঙা পাথরের উপর জমে থাকা সূক্ষ্ম ধুলিকণাগুলোকে ভাসিয়ে তোলে—যা ক্ষণিকের জন্য একটি 'ধূসর মেঘের নদী' সৃষ্টি করে এবং পথিকের মনোযোগ সম্পূর্ণ কেড়ে নেয়।",
+      "পথিক স্থির থাকে যখন প্রথম বিদ্যুতের ঝলকানি দেখা যায়, কিন্তু সে আলোটির কোনো নাটকীয়তা খোঁজে না; বরং সেই ঝলকের কারণে মুহূর্তের জন্য সমস্ত উদ্ভিদ ও পাথরের রঙ তীব্রতম রূপে 'স্থির' হয়ে ওঠে, একটি নিখুঁত চিত্রকল্প তৈরি করে যা বাতাসের আঘাতে দ্রুত দ্রবীভূত হয়।"
     ],
     "subject_rotations": [
-      "Rotated focus onto the concept of 'waiting by design': the bamboo does not wait for pollinators; it is perpetually ready in its cycle.",
-      "Reinterpreting the color: viewing Bটলব্রাশ red less as passion and more as a chemical warning or beacon operating outside human perception.",
-      "Examining the internal architecture of the bamboo grove—how density creates self-contained, microclimatic zones distinct from the open canopy."
+      "কালবৈশাখীর শক্তিকে ব্যক্তিগত ভীতি বা ধ্বংস হিসেবে না দেখে, এটিকে মহাজাগতিক সময়ের অনিবার্য পরিবর্তন (Cosmic Flux) হিসাবে উপস্থাপন করা।",
+      "পথিকের মানসিক আত্মসমর্পণটিকে 'ত্যাগ' নয়, বরং প্রকৃতির অপার কাঠামোর প্রতি একটি নিছক 'স্বীকৃতি' হিসেবে দেখানো—যেন সে কোনো সিদ্ধান্ত গ্রহণ করছে না, কেবল তথ্য গ্রহণ করছে।",
+      "তামাটে মেঘকে শুধুমাত্র আবহাওয়ার লক্ষণ হিসেবে না দেখে, এটিকে ক্ষয়িষ্ণু সভ্যতার শেষ আভায় পরিণত হওয়া অতীতের জীর্ণ প্রাচীরের রঙের সঙ্গে তুলনা করে আনা।"
     ],
     "sensory_details": [
-      "The slightly tacky residue left on the wood after an insect feeds on nectar.",
-      "The abrasive, dry friction sound made by brittle bamboo nodes rubbing together in a slight breeze.",
-      "The deep, resonant dampness clinging to the underside of bark where ferns establish themselves."
+      "বাতাসের চাপ যখন হঠাৎ বৃদ্ধি পায়, তখন শাল গাছের শুকনো পাতার ওপর জমে থাকা মিহি ধুলো সামান্য কেঁপে ওঠে এবং এক ধরণের 'আর্দ্র ধাতব' গন্ধ ছড়িয়ে দেয়।",
+      "ঝরনার জলপ্রবাহের শব্দ যেন নিমেষে ভারী বাতাসের চাপে একটি নিম্ন-কম্পাঙ্কের গুঞ্জন বা Drone sound-এ পরিণত হয়, যা কানের ভেতরে নয়, বরং পাঁজর ভেদ করে অনুভূত হয়।",
+      "মেঘে আচ্ছাদিত দিনে ভেজা পাথরের শ্যাওলার ওপর দিয়ে বয়ে যাওয়া শীতল বাতাস যেন এক ধরণের 'ধাতব-সবুজ' বর্ণের ছাপ ফেলে দেয়।"
     ],
     "research_questions": [
-      "What specific local micro-fauna are noted for being attracted exclusively by Bটলব্রাশ nectar versus other forest blooms?",
-      "How does the density gradient within a Mel bamboo thicket affect localized ground humidity and temperature stability?"
+      "কালবৈশাখী আগমনের পূর্বে স্থানীয় অরণ্য অঞ্চলে বাতাসের চাপ এবং শব্দের কম্পাঙ্কের কোনো পরিমাপযোগ্য পরিবর্তন ঘটে কি?",
+      "এই অঞ্চলের নির্দিষ্ট বুনো উদ্ভিদের (যেমন পলাশ) কান্ড বা পাতার রং, চরম আবহাওয়ার পরিবর্তনের সময় কীভাবে পরিবর্তিত হয় বা স্থিতিশীল থাকে?"
     ],
     "structural_variants": [
-      "A purely associative structure where each segment title is connected not by chronological flow, but by a shared sensory input (e.g., all segments touching on 'texture').",
-      "Using the cycle of bamboo drying/renewal as a central refrain that interrupts several thematic observations."
+      "প্রথম তিন সেগমেন্ট을 একটি দ্রুতগতির 'বিল্ডিং টেনশন' হিসাবে স্থাপন করা এবং শেষ পাঁচটি সেগমেন্টকে সম্পূর্ণ ধীর গতিতে (almost static imagery) এগিয়ে নিয়ে যাওয়া।",
+      "বৃত্তাকার গঠন বজায় রাখা, যেখানে শেষ বাক্যটি প্রথম সেগমেন্টের তামাটে আভা থেকে শুরু হলেও কোনো সরাসরি সমার্থক শব্দ ব্যবহার করে না, বরং এর 'বিপরীত অবস্থা' বর্ণনা করে।"
     ],
     "unused_angles": [
-      "An exploration of how the color intensity of Bটলব্রাশ might change if subjected to specific levels of high-altitude UV radiation, which is not yet explored in relation to this flower.",
-      "A subtle counterpoint questioning whether 'hunger' (Item 5) is truly instinctual or involves some learned behavioral pattern inherited from ancient forest lineages."
+      "এই চরম প্রাকৃতিক পরিস্থিতিতে প্রাচীন মন্দিরের কাঠামো কীভাবে স্বতঃস্ফূর্তভাবে নিজেদের উপাদানগুলি (পাথর ও শ্যাওলা) দ্বারা পুনরায় শক্তিশালী করার চেষ্টা করছে তার একটি সূক্ষ্ম পর্যবেক্ষণ।",
+      "পথিকের শরীরের ভেতরের তাপমাত্রা বা সংবেদনশীলতার পরিবর্তন—যেখানে বাইরের তামাটে তাপ এবং ঠান্ডা আবহাওয়ার এই মিশ্রণ তাকে শারীরিকভাবে প্রভাবিত করে।"
     ],
-    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+    "variety_note": "এই অধ্যায় পূর্ববর্তীchapters-এর স্থিতিশীলতা থেকে সরে এসে, 'প্রবাহের চরম মুহূর্ত'কে কেন্দ্র করে একটি বিশাল প্রাকৃতিক শক্তির অনুপ্রবেশ ফুটিয়ে তোলে। যেখানে আগের অধ্যায়গুলো অভ্যন্তরীণ বা ক্ষুদ্র প্রকৃতির দিকে ফোকাস করেছিল, এখানে মনোযোগ দিগন্ত ও মহাজাগতিক বলের উপর কেন্দ্রীভূত।"
   },
   "draft": {
-    "sha256": "cbcb5778ce1e8177bb910e5b75bf90677d28b95372b85e80d1bccddb95fc97b7",
-    "written_at": "2026-12-19T21:25:36.460878+00:00",
+    "sha256": "a4b1f11057a53e5fecc01e0715010d0ceb6d3c893d3eb4462551963151b39927",
+    "written_at": "2026-12-20T12:49:18.462299+00:00",
     "origin": "review"
   },
   "quality_review": {
     "status": "passed",
-    "sha256": "37948df210480afcf58510fa6b34bf67a62e10dec5750c6930973028f3933875",
+    "sha256": "8b0cb1af4bba23df6d077564dde1fb419b216c8c9613c1a2f5abe6d70a237c5b",
     "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-20T06:20:13+00:00",
+    "reviewed_at": "2026-12-20T12:57:17+00:00",
     "notes": [
       "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
       "Philosophical depth: present",

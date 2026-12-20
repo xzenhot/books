@@ -4,17 +4,13 @@
   "chapter_index": 6,
   "segment_index": 5,
   "total_segments": 8,
-  "segment_title": "গিরিজা দেবীর পথ",
-  "segment_summary": "গিরিজা দেবী মন্দিরের পথে ভক্তেরা যায়; এই পথের শব্দ দূরের মন্দিরে পৌঁছায় না, কেবল বাতাসে মেশে।",
+  "segment_title": "অপেক্ষার সমাপ্তি",
+  "segment_summary": "পরিত্যক্ত মন্দিরের কাছে সে বুঝতে পারে, পৃথিবী তার দিকে তাকানোর অপেক্ষায় সৌন্দর্য থেমে থাকে না; তা কেবল বয়ে চলে, আর কিছুক্ষণের জন্য দর্শকও তার পাশে নীরব হয়ে চলতে শেখে।",
   "name": "5",
-  "word_target": 180,
-  "_subject_focus": "গিরিজা দেবী মন্দিরের পথ ও দূরের শব্দ",
-  "_poetry_strand": "চর্যাপদ — নীরবতা ও বিরতিকে অর্থের বাহন করা",
-  "_poet_strand": "জ্যোৎস্না — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
-  "_life_cycle_cue": "সঞ্চয় — মন্দিরের পথে ভেসে আসা দূরের শব্দ; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "word_target": 95,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter contrasts with earlier sensory descriptions by focusing intensely on processes of decay and transformation—the mechanics of transition rather than static beauty or immediate action."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী ঝড়ো আবেগ বা স্পষ্ট দ্বৈরথ এড়িয়ে, এক ধরণের শান্ত আত্মসমর্পণের দিকে মনোনিবেশ করে; এখানে মূল জোর দেওয়া হয়েছে 'কী নেই' তার উপর—মানবীয় হস্তক্ষেপের অনুপস্থিতির পবিত্রতার ওপর।"
   }
 }

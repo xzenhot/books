@@ -4,17 +4,13 @@
   "chapter_index": 9,
   "segment_index": 5,
   "total_segments": 8,
-  "segment_title": "সময়ের রং",
-  "segment_summary": "জাকারান্ডার রং দিনে বদলায়; সকালের নীল দুপুরে বেগুনি হয়ে ওঠে—সময় রঙে ধরা পড়ে।",
-  "name": "5",
-  "word_target": 180,
-  "_subject_focus": "জাকারান্ডার রঙের দিনভর পরিবর্তন ও সময়",
-  "_poetry_strand": "বাগ্‌ভঙ্গি — স্মৃতিকে অধিকার না করে দেখা",
-  "_poet_strand": "স্পর্ধা — শব্দ নয়, বিরতিতে নিজেকে টের পাওয়া",
-  "_life_cycle_cue": "স্বপ্ন — দুপুরের আলোয় গাঢ় হওয়া জাকারান্ডার বেগুনি; এই ছবিটি দিয়ে পুরো কবিতার দিক ঠিক করো না।",
+  "segment_title": "অধিকারহীন সহাবস্থান",
+  "segment_summary": "সে বুঝতে পারে যে এই বনের প্রতিটি উপাদান—ফুল, পাথর, প্রাণী—কোনো দর্শকের অনুমোদনের ওপর নির্ভরশীল নয়, তারা কেবল নিজেদের অস্তিত্বের জন্য বিদ্যমান।",
+  "name": "9.5",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলি দ্বৈরথ ও একক মুহূর্তের চিত্রায়ণে সীমাবদ্ধ ছিল; এই অধ্যায়ে মনোযোগ সরে গিয়ে স্থানের সামগ্রিক 'গতিশীল প্রক্রিয়া' এবং অবিরাম প্রবাহকে গ্রহণ করা হয়েছে, যেখানে মানবীয় হস্তক্ষেপ অপ্রাসঙ্গিক হয়ে পড়ে।"
   }
 }

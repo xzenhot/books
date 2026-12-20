@@ -634,17 +634,11 @@ public partial class MainWindow : Window, IBookPageHost
 
         if (parser.Source == BookSource.Published)
         {
-            // "Bind Book" always opens the newest edition, even when a specific version folder was
-            // selected; the published list is where an older version is opened deliberately.
-            var latest = BookParsers.LatestPublished(node.FullPath);
-            if (string.IsNullOrWhiteSpace(latest))
-            {
-                _viewModel.StatusMessage = BookParsers.Describe(node.FullPath);
-                return;
-            }
-
-            _viewModel.StatusMessage = $"Binding published book {node.Name} (latest edition)";
-            OpenBookPage(BookGlyphs.Book, $"published:{latest}", new BookPublishedPage(latest), node.Name);
+            // "Bind Book" opens the edition the user selected: a version folder opens that version,
+            // while a book folder opens its newest edition. bookFolder is the folder parser.Resolve
+            // picked, which is the version folder itself when one was right-clicked.
+            _viewModel.StatusMessage = $"Binding published book {node.Name}";
+            OpenBookPage(BookGlyphs.Book, $"published:{bookFolder}", new BookPublishedPage(bookFolder), node.Name);
             return;
         }
 

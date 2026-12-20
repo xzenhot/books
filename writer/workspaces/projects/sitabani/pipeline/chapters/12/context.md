@@ -10,7 +10,7 @@
 
 ## word_target
 
-180
+750
 
 ## segment_count
 
@@ -18,11 +18,11 @@
 
 ## chapter_title
 
-ফিরে আসা আলো ও অরণ্যের চক্র
+প্রবাহের নীরব প্রস্থান
 
 ## chapter_summary
 
-শাল গাছে বসন্তে নতুন লালচে পাতা ওঠে, সেগুনের ঘন ছায়ায় রয়্যাল বেঙ্গল টাইগার অদৃশ্য থাকে, আর রাত কাটলে আলো আবার মন্দিরের ফাটলে ফিরে আসে। কুঁড়ি ফুল হয়, ফুল ফলে পরিণত হয়, ফল মাটিতে পড়ে অঙ্কুরিত হয়—অরণ্যের চক্র কখনো থামে না। পথিক কোনো ছাপ রেখে যায় না; তার না-রেখে যাওয়াই এখানে তার উপস্থিতি।
+পথিক কোনো চূড়ান্ত সিদ্ধান্ত গ্রহণ না করে, প্রকৃতির অনন্ত নিয়মের কাছে আত্মসমর্পন করে। সে তার নাগরিক অহংকার এবং 'উদ্ধার' করার বাসনা ত্যাগ করে, উপলব্ধি করে যে কিছু ক্ষত ও সৃষ্টিকে অসমাপ্ত রেখে যাওয়াই প্রকৃতির চরম পবিত্রতা। এই প্রস্থান কোনো সমাপ্তি নয়, বরং প্রকৃতির অবিরাম প্রবাহের সঙ্গে নিজেকে একীভূত করার এক নীরব স্বীকৃতি। প্রশ্নটি থাকে—মানবীয় হস্তক্ষেপের অনুপস্থিতিতেই কি কোনো কিছুর পূর্ণতা সম্ভব?
 
 ## further_references
 
@@ -41,15 +41,15 @@
 
 #### word_target
 
-180
+100
 
 #### segment_title
 
-শালের নতুন পাতা
+অসিদ্ধান্তের প্রান্তরে
 
 #### segment_summary
 
-শাল গাছে বসন্তে নতুন লালচে পাতা ওঠে; পুরোনো পাতা ঝরে মাটিতে আস্তরণ তৈরি করে।
+পথিক আর কোনো চিহ্ন, কোনো প্রমাণ, কোনো 'নথি' রেখে যায় না; তার সমস্ত সচেতনতা কেবল স্থির হয়ে থাকা দৃশ্যটির প্রতি নিবদ্ধ থাকে।
 
 #### further_references
 
@@ -66,15 +66,15 @@
 
 #### word_target
 
-180
+120
 
 #### segment_title
 
-সেগুনের ছায়ায় বাঘ
+অসম্পূর্ণতার পবিত্রতা
 
 #### segment_summary
 
-রয়্যাল বেঙ্গল টাইগার সেগুনের ঘন ছায়ায় লুকিয়ে থাকে; তার ডোরাকাটা চামড়া ছায়ার রেখায় মিশে যায়।
+সে বুঝতে পারে যে, এই ভগ্ন মন্দির বা ক্ষয়িষ্ণু কঙ্কালকে পুনরুজ্জীবিত করার নাগরিক বাসনা অর্থহীন; অপূর্ণতাই এখানে পরম সত্য।
 
 #### further_references
 
@@ -91,15 +91,15 @@
 
 #### word_target
 
-180
+110
 
 #### segment_title
 
-আলো ফিরে আসে
+প্রকৃতির অনন্ত ছন্দ
 
 #### segment_summary
 
-রাত কাটলে আলো আবার মন্দিরের ফাটলে ফিরে আসে; অরণ্য প্রতিদিন নতুন করে জাগে।
+অরণ্য তার নিজস্ব, সময়ের হিসাবহীন ছন্দে চলে; ঝরনা, শ্যাওলা, এবং বীজ অঙ্কুরোদগমের মাধ্যমে এই প্রবাহ অবিরাম।
 
 #### further_references
 
@@ -116,15 +116,15 @@
 
 #### word_target
 
-180
+100
 
 #### segment_title
 
-চক্র পূর্ণ হয়
+নীরবতার সঙ্গে প্রস্থান
 
 #### segment_summary
 
-কুঁড়ি ফুল হয়, ফুল ফলে পরিণত হয়, ফল মাটিতে পড়ে; অরণ্যের চক্র কখনো থামে না।
+কোনো কোলাহল বা তাড়া ছাড়াই পথিক সেই প্রান্তরে থেকে সরে যায়, যেখানে তার আগমনের কোনো ছাপ পড়ে না।
 
 #### further_references
 
@@ -141,15 +141,15 @@
 
 #### word_target
 
-180
+110
 
 #### segment_title
 
-অরণ্যের নিজস্ব ছন্দ
+পর্যবেক্ষক থেকে উপলব্ধিকারী
 
 #### segment_summary
 
-অরণ্য মানুষের অপেক্ষা করে না; তার নিজস্ব ছন্দে চলে, আর পথিক সেই ছন্দের সাক্ষী।
+তার ভূমিকা 'নথিভুক্তকারী' থেকে পরিবর্তিত হয়ে এক গভীর 'উপলব্ধিকারী' রূপে স্থির হয়, যেখানে দেখাটাই চূড়ান্ত ক্রিয়া।
 
 #### further_references
 
@@ -166,15 +166,15 @@
 
 #### word_target
 
-180
+100
 
 #### segment_title
 
-ভাঙা মন্দিরের স্মৃতি
+অস্তিত্বের সঙ্গে সহাবস্থান
 
 #### segment_summary
 
-ভাঙা মন্দির দাঁড়িয়ে থাকে স্মৃতি হয়ে; তার ফাটলে গজানো গাছই তার উত্তরাধিকার।
+সে প্রকৃতির এই নীরব, অপূর্ণ প্রবাহের অংশ হয়ে ওঠে, যেখানে মানবীয় আকাঙ্ক্ষা বিলীন হয়ে যায়।
 
 #### further_references
 
@@ -191,15 +191,15 @@
 
 #### word_target
 
-180
+100
 
 #### segment_title
 
-না-রেখে যাওয়া ছাপ
+অমীমাংসিত জিজ্ঞাসা
 
 #### segment_summary
 
-পথিক প্রাঙ্গণে কোনো ছাপ রেখে যায় না; তার না-রেখে যাওয়াই এখানে তার উপস্থিতি।
+এই অভিজ্ঞতা পাঠককে প্রশ্ন করে—আমরা কি কেবল ধ্বংসের সাক্ষী হয়ে চলে যাব, নাকি আমরাও এই নীরব প্রবাহের অংশ হব?
 
 #### further_references
 
@@ -216,42 +216,18 @@
 
 #### word_target
 
-180
+100
 
 #### segment_title
 
-ফিরে আসা
+অরণ্যের চিরন্তন নবজাগরণ
 
 #### segment_summary
 
-নতুন দিনে আলো আবার ফিরে আসে, ঝরনা আবার বয়ে চলে; অরণ্যের নবজাগরণ কোনো প্রতীক্ষা করে না।
+মন্দিরের ধ্বংসের মাঝেও, বুনো ফুল ও জলধারার মাধ্যমে প্রকৃতির নবজাগরণ নিরন্তর চলতে থাকে।
 
 #### further_references
 
-
-## characters
-
-### Item 1
-
-#### name
-
-ধরিত্রী মাতা
-
-#### role
-
-পৃথিবীর দেবী
-
-#### epithet
-
-অন্নপূর্ণা
-
-#### link
-
-সীতা শেষজীবনে ধরিত্রীর আশ্রয় নেন বলে লোকবিশ্বাস
-
-#### chapter_index
-
-12
 
 ## level
 
@@ -259,50 +235,90 @@ chapter
 
 ## state
 
-scaffolded
+completed
 
 ## creative_enrichment
 
 ### angles
 
-- Treating the dying leaf (Item 1) not as decay, but as a temporary solar collector whose energy is immediately repurposed by new shoots.
-- Framing the tiger's invisibility in Segun shadow (Item 2) as an act of perfect camouflage that mirrors the traveler’s desire to be unobserved yet present.
-- Interpreting the light returning through the temple cracks (Item 3) not just as dawn, but as a specific photochemical reaction within the moss/lichen found on the stone.
+- অস্তিত্বের ভার হিসেবে নিঃশব্দতা: মন্দিরের শূন্যতাকে কেবল অনুপস্থিতি নয়, বরং এক ভারী, গভীর অস্তিত্বগত উপাদানেরূপে চিত্রিত করা।
+- জল ও সময়ের আন্তঃক্রিয়া: ঝরনার জলকে শুধু তরল প্রবাহ নয়, প্রাচীন স্মৃতির বহনকারী একটি প্রতীকী 'স্মৃতি-প্রবাহ' হিসেবে উপস্থাপন করা।
+- অক্ষয়তার সূক্ষ্মতা: পলাশ বা অর্কিডের উজ্জ্বলতাকে মহাকাব্যিক উষ্ণতা না দিয়ে, বরং প্রকৃতির অপ্রতিরোধ্য কিন্তু শীতল স্থিরতার অংশ হিসেবে দেখানো।
 
 ### story_options
 
-- A hypothetical moment where the traveler focuses solely on how the moisture clinging to the fallen leaf particles interacts with the returning sunlight—a chemical event.
-- An invented scene focusing on the infinitesimal gap between two roots growing over the ruined temple foundation, witnessing the transition from root-binding darkness to light exposure.
-- Observing a small, persistent beetle traversing the layer of dead Shal leaves (Item 1), providing a tangible narrative counterpoint to the abstract concept of 'cycle'.
+- পথিকের হাতের তালুতে লেগে থাকা ভেজা শ্যাওলা – এই স্পর্শের মাধ্যমে সে লব-কুশের সময়ের ধীরতাকে অনুভব করে এবং তার সমস্ত তাড়াহুড়ো ছিন্ন হয়।
+- চূড়ান্ত প্রস্থানে, পথিক হঠাৎ একটি নির্দিষ্ট বুনো ফুল (যেমন ভান্ডা অর্কিড) এর পাপড়ির সূক্ষ্ম গঠনকে এত গভীরভাবে পর্যবেক্ষণ করে যে, সেই ক্ষুদ্রতা তাকে মহাজাগতিক স্কেলে নিজের স্থান নির্ধারণ করতে বাধ্য করে।
+- প্রস্থানের ঠিক আগে, সে ভাঙা মন্দিরের পাথরের উপর জমে থাকা লাইকেন বা শ্যাওলার কোনো একটি নির্দিষ্ট প্যাটার্ন দেখে—যা জীবনের ক্ষয় ও পুনর্নির্মাণের এক নীরব জ্যামিতিক সূত্র বহন করে।
 
 ### subject_rotations
 
-- Shifting focus entirely away from *life* and focusing only on the persistence of *entropy* within this perfect, self-consuming loop.
-- Treating the returning light (Item 3) as a measurable physical force—not metaphoric salvation, but necessary energy input for biological continuation.
-- Analyzing 'no trace' (Item 7) not as abstinence, but as the ultimate form of integrated presence—becoming part of the substrate itself.
+- আত্মসমর্পণের দার্শনিক দিক: আত্মসমর্পনকে 'হার' হিসেবে না দেখিয়ে, বরং মহাজাগতিক স্থিতির সঙ্গে নিজের সংগতি খুঁজে নেওয়ার একটি সক্রিয় (active) ক্রিয়া হিসেবে চিত্রিত করা।
+- স্থানিক বিলীনতা: মন্দিরের কাঠামো নয়, বরং পথিকের নিজস্ব চৈতন্য কীভাবে এই স্থানে দ্রবীভূত হচ্ছে—অর্থাৎ স্থলভাগ ছেড়ে চেতনার দিকে প্রত্যাবর্তন।
+- বিস্ময় বনাম জ্ঞান: পাঠকের কাছে কোনো চূড়ান্ত 'সত্য' উপস্থাপন না করে, কেবল এক গভীর, ভাষা-বহির্ভূত 'আশ্চর্যবোধের' (wonder) স্তর নির্মাণ করা।
 
 ### sensory_details
 
-- The specific sound profile of a droplet hitting wet, newly sprouted seedling leaves after a night of heavy dew.
-- The faint, earthy metallic scent released by damp soil beneath the decomposing Shal leaf layer in morning light.
-- The sensation of diffused heat radiating from a sun-dappled patch of moss growing on ancient stone.
+- ঠান্ডা পাথরের গায়ে জমে থাকা প্রাচীন শ্যাওলার মসৃণ অথচ ভঙ্গুর অনুভূতি।
+- বৃষ্টির পর ভেজা মাটির গভীর, ধাতব-সবুজ আদ্র গন্ধের অনুরণন যা নিঃশ্বাসের সাথে মিশে যায়।
 
 ### research_questions
 
-- What are the documented spectral characteristics of new red/orange emerging leaves on *Shorea robusta* during early spring?
-- How is light dispersal affected when shining through highly complex, uneven layers of detritus (e.g., fallen Segun litter)?
+- অরণ্যের পরিবেশে ব্যবহৃত নির্দিষ্ট বুনো ফুলের (যেমন মারোর ফলি) পাপড়ির গঠনগত সূক্ষ্মতা কি কোনোভাবে 'স্থায়িত্ব' বা 'ক্ষণস্থায়ীতার' ধারণাকে প্রতীকীভাবে তুলে ধরতে পারে?
+- কীভাবে বাংলার রবীন্দ্র-পরবর্তী কাব্যধারায় 'নীরব প্রস্থান'-এর ধারণাটি শারীরিক অনুপস্থিতি থেকে বিশুদ্ধ আত্মিক বিমোচন পর্যন্ত প্রসারিত হয়েছে?
 
 ### structural_variants
 
-- A purely associative structure where each segment title reflects a single physical law governing the transition between night and day.
-- An inverted spiral structure: starting wide on the cycles, tightening onto one specific point (the temple fissure), then expanding outward into the universal flow of time.
+- প্রস্থানের বর্ণনাকে সম্পূর্ণ স্থির চিত্রকল্পে (Static Imagery) বেঁধে ফেলা, যেখানে শব্দের সংখ্যা কমে গিয়ে বিরতি ও শূন্যতা প্রাধান্য পাবে।
+- শেষ স্তবকটিকে এমন একটি বৃত্তাকার গঠন দিতে হবে যেন এটি প্রথম সেগমেন্টের 'স্থির দৃশ্য' থেকে শুরু হলেও শেষ হয় প্রকৃতির কোনো 'গতিশীল প্রক্রিয়ার' বর্ণনা দিয়ে।
 
 ### unused_angles
 
-- The subtle vibrational quality felt when the river water overtakes an ancient stone threshold in the ruined shrine.
-- How the absence of human intervention allows non-canonical, obscure flora to thrive completely unimpeded by disturbance.
-- A detailed examination of how nocturnal fauna (like small bats or rodents) physically interact with the temple's understructure during the dark.
+- পথিকের শরীরের অভ্যন্তরে সৃষ্ট সূক্ষ্ম তাপমাত্রার তারতম্য—বাইরের ঠান্ডা ও ভেজা পরিবেশ এবং অভ্যন্তরীণ মানসিক শান্তির মধ্যেকার দ্বান্দ্বিক তাপমাত্রা পরিমাপ।
+- ধ্বংসাবশেষকে অতীতের 'প্রতীকী ভাষা' হিসেবে গ্রহণ করা, যেখানে ভাঙা স্তম্ভের প্রতিটি ফাটল এক অব্যক্ত বাক্য বহন করে।
 
 ### variety_note
 
-Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness.
+এই অধ্যায় পূর্ববর্তী সবগুলি পর্ব থেকে আলাদা কারণ এটি কোনো নতুন উপাদান যোগ না করে সম্পূর্ণভাবে পূর্ববর্তী অভিজ্ঞতার বিয়োজন (dissolution) ও চেতনার ধীর গতির 'উপলব্ধি'-এর উপর জোর দেয়, যেখানে গতি কেবল প্রবাহের প্রতীক হিসেবে থাকে।
+
+## draft
+
+### sha256
+
+9d0d374e390487304c20c8f938e4e4357fce95ea75d5b3910c09f16657a3e438
+
+### written_at
+
+2026-12-20T12:14:53.659652+00:00
+
+### origin
+
+review
+
+## quality_review
+
+### status
+
+passed
+
+### sha256
+
+bc989c6d2cc50c90c067093de9596a6d42c465c747f02af9c7b15f3ab2f1280f
+
+### reviewer
+
+quality-agent
+
+### reviewed_at
+
+2026-12-20T12:23:23+00:00
+
+### notes
+
+- Default quality audit passed — poem is written, enriched, and meets quality parameters.
+- Philosophical depth: present
+- Metaphorical richness: present
+- Human accessibility: present
+- Civilizational relevance: present
+- Literary quality: present
+- Ethical framework: present

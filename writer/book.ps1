@@ -182,7 +182,7 @@ Pipeline (owned by pipeline.md):
   style <bookname> [<style>]
   translate <bookname> <n>|all|continue <language>
   publish <bookname> [<language>]
-  print <bookname>                                    build profile pages for the latest published version
+  print <bookname> [<version>] [--version <version>]  build the printer setup for the selected or latest published version
   form <bookname> <novel|poetry>
   config <bookname> book|chapter <attr>=<value> ...
   poet|poetry|poem <bookname>

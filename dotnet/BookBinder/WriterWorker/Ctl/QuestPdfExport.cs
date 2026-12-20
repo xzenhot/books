@@ -413,11 +413,11 @@ public static class QuestPdfExport
     }
 
     /// <summary>
-    /// Folder a page path of a profile is recorded against: the folder the profile sits in, so
-    /// <c>pages/cover/front.jpg</c> names a file of the profile and not of the workspace.
+    /// Folder a page path of a profile is recorded against: the folder the pages folder sits in, so
+    /// <c>pages/cover/front.jpg</c> names a file of the pages folder and not of the profile.
     /// </summary>
     private static string? ProfileBase(string? bookFolder) =>
-        string.IsNullOrWhiteSpace(bookFolder) ? null : BookProfile.ProfileFolderOf(bookFolder);
+        string.IsNullOrWhiteSpace(bookFolder) ? null : BookProfile.PageBaseOf(bookFolder);
 
     /// <summary>
     /// The page folders of <paramref name="bookFolder"/> in print order. The folders the book does

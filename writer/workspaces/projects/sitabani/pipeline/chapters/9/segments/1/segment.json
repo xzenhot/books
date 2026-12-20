@@ -4,17 +4,13 @@
   "chapter_index": 9,
   "segment_index": 1,
   "total_segments": 8,
-  "segment_title": "জাকারান্ডার মেঘ",
-  "segment_summary": "জাকারান্ডার বেগুনি-নীল গুচ্ছ দূর থেকে মেঘের মতো দেখায়; ফুল ঝরে পড়ে মাটিকে রঙিন করে।",
-  "name": "1",
-  "word_target": 180,
-  "_subject_focus": "জাকারান্ডার বেগুনি-নীল মেঘ ও ঝরা ফুলের মাটি",
-  "_poetry_strand": "শ্লেষ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
-  "_poet_strand": "নিন্দা — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
-  "_life_cycle_cue": "পরিবর্তন — মাথার ওপর জমে থাকা জাকারান্ডার বেগুনি মেঘ; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "segment_title": "পদচিহ্ন ও নীরবতার ভাষা",
+  "segment_summary": "অরণ্যের গভীরে, যেখানে শাল ও সেগুন গাছের ছায়া ঘন, সেখানে Asiatic Elephant-এর বিশাল পদচিহ্ন মাটির বুকে গভীর ছাপ ফেলে, যা কোনো লিখিত ইতিহাসের চেয়েও প্রাচীন সত্য বহন করে।",
+  "name": "9.1",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলি দ্বৈরথ ও একক মুহূর্তের চিত্রায়ণে সীমাবদ্ধ ছিল; এই অধ্যায়ে মনোযোগ সরে গিয়ে স্থানের সামগ্রিক 'গতিশীল প্রক্রিয়া' এবং অবিরাম প্রবাহকে গ্রহণ করা হয়েছে, যেখানে মানবীয় হস্তক্ষেপ অপ্রাসঙ্গিক হয়ে পড়ে।"
   }
 }

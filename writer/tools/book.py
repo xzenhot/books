@@ -2731,6 +2731,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="For cleanup, also remove enrichment state and segment creative profiles.",
     )
+    parser.add_argument(
+        "--version",
+        metavar="N",
+        help="Published version to print, such as 8 or version8.",
+    )
     return parser
 
 
@@ -2820,10 +2825,10 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
         return
 
     if verb == "print":
-        # Build the print profile of the latest published version. Requires a
-        # published book; never re-publishes and never edits published prose.
+        # Build the print profile of a named published version or the latest.
         profile = _load_module("writer_print_profile", "print_profile.py")
-        version, written = profile.build(bookname)
+        selected = args.version or args.objective
+        version, written = profile.build(bookname, selected)
         print(f"Print profile for {bookname} ({version.name}):")
         for path in written:
             print(f"  - {path.relative_to(profile.PUBLISHED_ROOT).as_posix()}")

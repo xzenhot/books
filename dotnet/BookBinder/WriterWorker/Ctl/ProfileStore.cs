@@ -19,9 +19,10 @@ namespace WriterWorker.Ctl;
 /// kind. A master can be edited like a book folder: what is changed there is what the next book starts
 /// from.
 /// <para>
-/// A book keeps its own profile inside its source, at <c>profile/publish/default</c>, once it has been
-/// set up - customized for it, so the source stays portable - and a change to a master never reaches
-/// back into a book that was already set up.
+/// A book keeps its own profile in the printer workspace of its project, at
+/// <c>printer/profile.json</c> with its pages in <c>printer/pages</c>, once it has been set up -
+/// customized for it - and a change to a master never reaches back into a book that was already set
+/// up.
 /// </para>
 /// </summary>
 internal static class ProfileStore
@@ -39,19 +40,35 @@ internal static class ProfileStore
     ];
 
     /// <summary>Folder of the templates the masters are seeded from, inside the writer repository.</summary>
-    private static readonly string[] TemplateFolders = ["writer", ".framework", "templates", FolderName, BookProfile.PublishFolderName];
+    private static readonly string[] TemplateFolders = ["writer", ".framework", "templates", "printer"];
+
+    /// <summary>Folder the masters were kept in before the printer template became the canonical one.</summary>
+    private static readonly string[] LegacyTemplateFolders = ["writer", ".framework", "templates", FolderName, BookProfile.PublishFolderName];
 
     /// <summary>
-    /// The folder the master profiles are kept in,
-    /// <c>writer/.framework/templates/profile/publish</c> of the writer repository.
+    /// The folder the master profiles are kept in, <c>writer/.framework/templates/printer</c> of the
+    /// writer repository - the framework's canonical print profile, which is also the default profile.
     /// </summary>
     public static string Folder => RootOf(null) ?? Path.GetFullPath(Path.Combine([.. TemplateFolders]));
 
     /// <summary>Folder of the profile a book is cloned from when no other one is asked for.</summary>
     public static string DefaultFolder => PathOf(DefaultName);
 
-    /// <summary>Folder of the profile named <paramref name="name"/>; the default profile when it names none.</summary>
-    public static string PathOf(string? name) => Path.Combine(Folder, NameOf(name));
+    /// <summary>
+    /// Folder of the profile named <paramref name="name"/>; the default profile when it names none.
+    /// The framework's printer template is the default profile itself, so a named profile is a folder
+    /// beside it.
+    /// </summary>
+    public static string PathOf(string? name)
+    {
+        var profile = NameOf(name);
+        var root = Folder;
+
+        return string.Equals(profile, DefaultName, StringComparison.OrdinalIgnoreCase)
+            && File.Exists(Path.Combine(root, BookProfile.FileName))
+                ? root
+                : Path.Combine(root, profile);
+    }
 
     /// <summary>Path of the <c>profile.json</c> of the profile named <paramref name="name"/>.</summary>
     public static string ProfilePathOf(string? name) => Path.Combine(PathOf(name), BookProfile.FileName);
@@ -59,19 +76,31 @@ internal static class ProfileStore
     /// <summary>Path of the <c>pages</c> folder of the profile named <paramref name="name"/>.</summary>
     public static string PagesFolderOf(string? name) => Path.Combine(PathOf(name), BookPages.FolderName);
 
-    /// <summary>The profiles that exist, in alphabetical order.</summary>
+    /// <summary>The profiles that exist, in alphabetical order: the printer template as the default one, then every named profile beside it.</summary>
     public static IReadOnlyList<string> Names()
     {
         try
         {
-            return Directory.Exists(Folder)
-                ? Directory.EnumerateDirectories(Folder)
-                    .Select(Path.GetFileName)
-                    .Where(name => !string.IsNullOrWhiteSpace(name))
-                    .Select(name => name!)
-                    .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
-                    .ToList()
-                : [];
+            if (!Directory.Exists(Folder))
+            {
+                return [];
+            }
+
+            var names = new List<string>();
+
+            if (File.Exists(Path.Combine(Folder, BookProfile.FileName)))
+            {
+                names.Add(DefaultName);
+            }
+
+            names.AddRange(Directory.EnumerateDirectories(Folder)
+                .Where(folder => File.Exists(Path.Combine(folder, BookProfile.FileName)))
+                .Select(Path.GetFileName)
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Select(name => name!)
+                .Where(name => !string.Equals(name, DefaultName, StringComparison.OrdinalIgnoreCase)));
+
+            return names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToList();
         }
         catch (Exception exception) when (exception is IOException
             or UnauthorizedAccessException
@@ -371,7 +400,7 @@ internal static class ProfileStore
     /// </summary>
     private static (string? Front, string? Back) Covers(string bookFolder)
     {
-        var baseFolder = BookProfile.ProfileFolderOf(bookFolder);
+        var baseFolder = BookProfile.PageBaseOf(bookFolder);
         var folder = Path.Combine(BookProfile.PagesFolderIn(bookFolder), BookPages.NameOfRole(PageGroupRole.Cover));
 
         try
@@ -413,6 +442,13 @@ internal static class ProfileStore
             if (File.Exists(Path.Combine(folder, BookProfile.FileName)))
             {
                 return folder;
+            }
+
+            // The framework's printer template is the default profile itself, not a folder named default.
+            if (string.Equals(name, DefaultName, StringComparison.OrdinalIgnoreCase)
+                && File.Exists(Path.Combine(root, BookProfile.FileName)))
+            {
+                return root;
             }
 
             var fallback = Path.Combine(root, DefaultName);
@@ -459,6 +495,14 @@ internal static class ProfileStore
                 if (Directory.Exists(candidate))
                 {
                     yield return candidate;
+                }
+
+                // A repository that still keeps its masters in the older folder keeps working.
+                var legacy = Path.Combine([folder.FullName, .. LegacyTemplateFolders]);
+
+                if (Directory.Exists(legacy))
+                {
+                    yield return legacy;
                 }
             }
         }

@@ -4,17 +4,13 @@
   "chapter_index": 12,
   "segment_index": 1,
   "total_segments": 8,
-  "segment_title": "শালের নতুন পাতা",
-  "segment_summary": "শাল গাছে বসন্তে নতুন লালচে পাতা ওঠে; পুরোনো পাতা ঝরে মাটিতে আস্তরণ তৈরি করে।",
+  "segment_title": "অসিদ্ধান্তের প্রান্তরে",
+  "segment_summary": "পথিক আর কোনো চিহ্ন, কোনো প্রমাণ, কোনো 'নথি' রেখে যায় না; তার সমস্ত সচেতনতা কেবল স্থির হয়ে থাকা দৃশ্যটির প্রতি নিবদ্ধ থাকে।",
   "name": "1",
-  "word_target": 180,
-  "_subject_focus": "শালের নতুন লালচে পাতা ও পুরোনো পাতার আস্তরণ",
-  "_poetry_strand": "গীতিকবিতা — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
-  "_poet_strand": "সাধনা — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
-  "_life_cycle_cue": "পরিবর্তন — শাল ডালে ফোটা নতুন লালচে কুঁড়ি; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী সবগুলি পর্ব থেকে আলাদা কারণ এটি কোনো নতুন উপাদান যোগ না করে সম্পূর্ণভাবে পূর্ববর্তী অভিজ্ঞতার বিয়োজন (dissolution) ও চেতনার ধীর গতির 'উপলব্ধি'-এর উপর জোর দেয়, যেখানে গতি কেবল প্রবাহের প্রতীক হিসেবে থাকে।"
   }
 }

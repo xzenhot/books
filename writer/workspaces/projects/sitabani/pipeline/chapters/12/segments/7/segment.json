@@ -4,17 +4,13 @@
   "chapter_index": 12,
   "segment_index": 7,
   "total_segments": 8,
-  "segment_title": "না-রেখে যাওয়া ছাপ",
-  "segment_summary": "পথিক প্রাঙ্গণে কোনো ছাপ রেখে যায় না; তার না-রেখে যাওয়াই এখানে তার উপস্থিতি।",
+  "segment_title": "অমীমাংসিত জিজ্ঞাসা",
+  "segment_summary": "এই অভিজ্ঞতা পাঠককে প্রশ্ন করে—আমরা কি কেবল ধ্বংসের সাক্ষী হয়ে চলে যাব, নাকি আমরাও এই নীরব প্রবাহের অংশ হব?",
   "name": "7",
-  "word_target": 180,
-  "_subject_focus": "পথিকের ছাপ না রেখে যাওয়া ও তার উপস্থিতি",
-  "_poetry_strand": "নৈসর্গিকতা — নীরবতা ও বিরতিকে অর্থের বাহন করা",
-  "_poet_strand": "বিস্ময় — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
-  "_life_cycle_cue": "স্বস্তি — মাটিতে না পড়া পথিকের পদচিহ্ন; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী সবগুলি পর্ব থেকে আলাদা কারণ এটি কোনো নতুন উপাদান যোগ না করে সম্পূর্ণভাবে পূর্ববর্তী অভিজ্ঞতার বিয়োজন (dissolution) ও চেতনার ধীর গতির 'উপলব্ধি'-এর উপর জোর দেয়, যেখানে গতি কেবল প্রবাহের প্রতীক হিসেবে থাকে।"
   }
 }

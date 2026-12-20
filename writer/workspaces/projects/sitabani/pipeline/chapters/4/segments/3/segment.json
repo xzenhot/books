@@ -4,17 +4,13 @@
   "chapter_index": 4,
   "segment_index": 3,
   "total_segments": 8,
-  "segment_title": "ছোট পেঁচার চোখ",
-  "segment_summary": "ছোট পেঁচা ভাঙা দেওয়ালের ফাঁকে বসে থাকে; তার গোল চোখ অন্ধকারে জ্বলে ওঠে।",
+  "segment_title": "মাদারের ঘন লাল-কমলা দীপ্তি",
+  "segment_summary": "মাদার বা ভারতীয় প্রবালগাছের ঘন লাল-কমলা থোকাগুলো গভীর রঙের তীব্রতা নিয়ে উপস্থিত থাকে, যা কোনো আনুষ্ঠানিকতার জন্য অপেক্ষা করে না।",
   "name": "3",
-  "word_target": 180,
-  "_subject_focus": "ভাঙা দেওয়ালের ফাঁকে ছোট পেঁচার চোখ",
-  "_poetry_strand": "হাইকু — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
-  "_poet_strand": "মূর্ছনা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
-  "_life_cycle_cue": "আন্তরিকতা — দেওয়ালের ফাঁকে ছোট পেঁচার জ্বলজ্বলে চোখ; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from cyclical renewal (as seen in Chapter 6) by focusing on static processes—how light, moisture, and fixed growth patterns interact with inert stone surfaces to create momentary chromatic experiences. It leans into textural intimacy more than broad ecological sweep."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলোতে স্থানের আগমন ও সংঘাত দেখানো হয়েছে; এই অংশটি সম্পূর্ণরূপে বুনো প্রকৃতির নিজস্ব ভাষাকে উদযাপন করে এবং পর্যবেক্ষকের ভূমিকাটিকে 'অসহায় শ্রোতা'তে পরিণত করে, যেখানে ফুলগুলো প্রধান বক্তা।"
   }
 }

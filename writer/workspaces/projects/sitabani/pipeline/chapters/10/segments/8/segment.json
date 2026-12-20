@@ -4,17 +4,13 @@
   "chapter_index": 10,
   "segment_index": 8,
   "total_segments": 8,
-  "segment_title": "অতিথির বিদায়",
-  "segment_summary": "ফুলের মধু ফুরালে অতিথিরা চলে যায়; ফুল ডালেই থাকে, অপেক্ষা করে না।",
+  "segment_title": "নীরব প্রস্থানের প্রস্তুতি",
+  "segment_summary": "এই চরম উপলব্ধির পর, সে কোনো সিদ্ধান্ত না নিয়ে, কেবল নীরবতার সঙ্গে সেই প্রান্তরে প্রস্থান করার প্রস্তুতি নেয়।",
   "name": "8",
-  "word_target": 180,
-  "_subject_focus": "মধু ফুরানোর পর অতিথির চলে যাওয়া ও ফুলের না-অপেক্ষা",
-  "_poetry_strand": "নারীবাদ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
-  "_poet_strand": "সংবেদনশীলতা — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
-  "_life_cycle_cue": "অপচয় — মধু ফুরিয়ে যাওয়া ফুলের নিঃশব্দ ডাল; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+    "variety_note": "এই অধ্যায় পূর্ববর্তীchapters-এর স্থিতিশীলতা থেকে সরে এসে, 'প্রবাহের চরম মুহূর্ত'কে কেন্দ্র করে একটি বিশাল প্রাকৃতিক শক্তির অনুপ্রবেশ ফুটিয়ে তোলে। যেখানে আগের অধ্যায়গুলো অভ্যন্তরীণ বা ক্ষুদ্র প্রকৃতির দিকে ফোকাস করেছিল, এখানে মনোযোগ দিগন্ত ও মহাজাগতিক বলের উপর কেন্দ্রীভূত।"
   }
 }

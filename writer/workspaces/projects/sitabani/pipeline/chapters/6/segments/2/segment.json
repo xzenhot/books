@@ -4,17 +4,13 @@
   "chapter_index": 6,
   "segment_index": 2,
   "total_segments": 8,
-  "segment_title": "পিপলের ছায়া",
-  "segment_summary": "পিপলের চওড়া ছায়ায় পাখি ও পথিক দুই-ই আশ্রয় নেয়; গাছটি বছরের পর বছর ফল দেয়।",
+  "segment_title": "মানবচিহ্নের অনুপস্থিতি",
+  "segment_summary": "কোনো মানবীয় চিহ্ন দৃশ্যটিকে ব্যাহত করে না; এখানে কোনো দৌড়ঝাঁপ বা প্রত্যাশার ছাপ নেই, কেবল প্রকৃতির নিজস্ব, অবিরাম প্রবাহ বিদ্যমান।",
   "name": "2",
-  "word_target": 180,
-  "_subject_focus": "পিপলের চওড়া ছায়া ও তার ফল-দান",
-  "_poetry_strand": "নবজাগরণ — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
-  "_poet_strand": "জাগরণ — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
-  "_life_cycle_cue": "অনিত্যতা — পিপলের ছায়ায় আশ্রয় নেওয়া পাখি; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+  "word_target": 90,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter contrasts with earlier sensory descriptions by focusing intensely on processes of decay and transformation—the mechanics of transition rather than static beauty or immediate action."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী ঝড়ো আবেগ বা স্পষ্ট দ্বৈরথ এড়িয়ে, এক ধরণের শান্ত আত্মসমর্পণের দিকে মনোনিবেশ করে; এখানে মূল জোর দেওয়া হয়েছে 'কী নেই' তার উপর—মানবীয় হস্তক্ষেপের অনুপস্থিতির পবিত্রতার ওপর।"
   }
 }

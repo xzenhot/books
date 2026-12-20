@@ -15,18 +15,20 @@ namespace WriterWorker.Configuration;
 
 /// <summary>
 /// Reads and writes the print profile of a book - the publisher side of it: its details, the paper,
-/// font, footer and covers it prints with, and the page folders it prints in order. The profile is
-/// kept in the source of the book, at <c>profile/publish/default/profile.json</c>, with the pages it
-/// points at beside it in <c>profile/publish/default/pages</c>, so the source of a book stays
-/// portable and the print setup never shares a file with what the pipeline writes. The author's
-/// chapters never come from the profile; they are read from the folders of the workspace.
+/// font, footer and covers it prints with, and the page folders it prints in order. The print setup
+/// is kept in the printer workspace of the book's project,
+/// <c>workspaces/projects/{book}/printer</c>: the profile at <c>printer/profile.json</c> and the pages
+/// it points at in <c>printer/pages</c>. That folder is the single source of truth for how a book
+/// prints, whichever stage of the book - pipeline, published edition or the project - the caller came
+/// from, and the print setup never shares a file with what the pipeline writes. The author's chapters
+/// never come from the profile; they are read from the folders of the workspace.
 /// <para>
 /// The profile is the only record of the print setup. A book that still keeps its setup in the
 /// <c>display</c>, <c>overriden</c>, <c>pages</c> or <c>profile</c> sections of a <c>config.json</c>
 /// is moved onto a profile the first time it is read, and those sections are removed from
 /// <c>config.json</c> so the pipeline state and the print setup stop sharing one file. A
-/// <c>profile.json</c> or a <c>pages</c> folder left at the root of the source by an older version is
-/// moved into the profile folder the same way.
+/// <c>profile.json</c>, a <c>profile</c> folder or a <c>pages</c> folder left beside the content of
+/// the book by an older version is moved into the printer workspace the same way.
 /// </para>
 /// </summary>
 internal static class BookProfile
@@ -90,9 +92,9 @@ internal static class BookProfile
 
     /// <summary>
     /// Folder whose <c>profile.json</c> describes the book in <paramref name="bookFolder"/>: the
-    /// printer workspace of its project, the folder itself, or the newest version folder of a
-    /// published book, because a published edition keeps every file of the book - its profile
-    /// included - inside its version folders.
+    /// printer workspace of its project, <c>workspaces/projects/{book}/printer</c>, which is the one
+    /// place a book prints from whichever stage folder the caller came from. A book outside the
+    /// project layout keeps its setup in the folder its content is read from.
     /// </summary>
     public static string FolderOf(string bookFolder)
     {
@@ -102,11 +104,9 @@ internal static class BookProfile
 
         try
         {
-            // The print setup of a project is kept in its printer workspace, whichever stage folder
-            // the caller came from.
-            if (PrintWorkspaceOf(folder) is { } printer)
+            if (BookProjects.ProjectFolderOf(folder) is { } project)
             {
-                return Path.GetFullPath(printer);
+                return Path.GetFullPath(Path.Combine(project, BookProjects.Printer));
             }
 
             return BookParsers.For(folder)?.Resolve(folder) is { Length: > 0 } resolved
@@ -122,17 +122,6 @@ internal static class BookProfile
         }
     }
 
-    /// <summary>
-    /// The printer workspace of the project <paramref name="folder"/> belongs to, when it keeps a
-    /// print setup - a <c>publish</c> or a <c>pages</c> folder. Null for an older workspace tree.
-    /// </summary>
-    private static string? PrintWorkspaceOf(string folder) =>
-        BookProjects.PrinterFolderOf(folder) is { } printer
-        && (Directory.Exists(Path.Combine(printer, PublishFolderName))
-            || Directory.Exists(Path.Combine(printer, BookPages.FolderName)))
-            ? printer
-            : null;
-
     /// <summary>Path of the profile of the book in <paramref name="bookFolder"/>.</summary>
     public static string PathIn(string bookFolder) => Path.Combine(ProfileFolderOf(bookFolder), FileName);
 
@@ -141,10 +130,10 @@ internal static class BookProfile
     {
         var folder = FolderOf(bookFolder);
 
-        // The printer workspace of a project keeps its profiles directly in publish/, the way the
-        // print step writes them; the source of an older book keeps them in profile/publish.
+        // The printer workspace of a project holds the canonical profile.json directly, the way the
+        // print step writes it; a book outside the project layout keeps it in profile/publish.
         return BookProjects.IsStageFolder(folder, BookProjects.Printer)
-            ? Path.Combine(folder, PublishFolderName)
+            ? folder
             : Path.Combine(folder, FolderName, PublishFolderName);
     }
 
@@ -153,13 +142,19 @@ internal static class BookProfile
         Path.Combine(ProfilesFolderIn(bookFolder), string.IsNullOrWhiteSpace(name) ? DefaultName : name.Trim());
 
     /// <summary>
-    /// Folder of the profile the book in <paramref name="bookFolder"/> prints with:
-    /// <c>profile/publish/default</c> of its source, or the profile it keeps instead when the book
-    /// has no <c>default</c> one.
+    /// Folder of the profile the book in <paramref name="bookFolder"/> prints with: the printer
+    /// workspace of its project, which keeps <c>profile.json</c> directly, or the <c>default</c>
+    /// profile of the book folder - or the profile it keeps instead when it has no <c>default</c> one.
     /// </summary>
     public static string ProfileFolderOf(string bookFolder)
     {
         var root = ProfilesFolderIn(bookFolder);
+
+        if (BookProjects.IsStageFolder(root, BookProjects.Printer))
+        {
+            return root;
+        }
+
         var standard = Path.Combine(root, DefaultName);
 
         if (File.Exists(Path.Combine(standard, FileName)))
@@ -192,40 +187,33 @@ internal static class BookProfile
     }
 
     /// <summary>
-    /// Folder the pages of <paramref name="bookFolder"/> are kept in: the <c>pages</c> folder of the
-    /// profile it prints with, or the one the print step of a project writes beside <c>publish</c> in
-    /// the printer workspace - a profile that came with those pages records none of its own.
+    /// Folder the pages of <paramref name="bookFolder"/> are kept in: <c>pages</c> of the printer
+    /// workspace of its project, where every design and cover of the book prints from, or the
+    /// <c>pages</c> folder of the profile for a book outside the project layout.
     /// </summary>
     public static string PagesFolderIn(string bookFolder)
     {
-        var profile = ProfileFolderOf(bookFolder);
-        var own = Path.Combine(profile, BookPages.FolderName);
+        var folder = FolderOf(bookFolder);
 
-        if (Directory.Exists(own))
-        {
-            return own;
-        }
-
-        if (BookProjects.PrinterFolderOf(bookFolder) is { } printer)
-        {
-            var shared = Path.Combine(printer, BookPages.FolderName);
-
-            if (Directory.Exists(shared)
-                && LoadFile(Path.Combine(profile, FileName))?.Book?.Pages is not { Count: > 0 })
-            {
-                return shared;
-            }
-        }
-
-        return own;
+        return BookProjects.IsStageFolder(folder, BookProjects.Printer)
+            ? Path.Combine(folder, BookPages.FolderName)
+            : Path.Combine(ProfileFolderOf(bookFolder), BookPages.FolderName);
     }
 
     /// <summary>
-    /// Moves the print files an older version kept beside the content of the book into the profile
-    /// folder of its source: a <c>profile.json</c> and a <c>pages</c> folder at the root of the book
-    /// become <c>profile/publish/default/profile.json</c> and <c>profile/publish/default/pages</c>, so
-    /// the print setup of a book lives in one place instead of being mixed with what the author
-    /// wrote. Returns whether anything moved.
+    /// Folder a page path of a profile is recorded against: the folder the pages folder sits in, so
+    /// <c>pages/cover/front.jpg</c> names a file of the pages folder. For a book whose pages live
+    /// inside its profile folder this is the profile folder itself.
+    /// </summary>
+    public static string PageBaseOf(string bookFolder) =>
+        Path.GetDirectoryName(PagesFolderIn(bookFolder)) ?? ProfileFolderOf(bookFolder);
+
+    /// <summary>
+    /// Moves the print files a book kept beside its content before the printer workspace became the
+    /// one place it prints from into <c>{project}/printer</c>: a <c>profile</c> folder or a
+    /// <c>profile.json</c> becomes <c>printer/profile.json</c> and a <c>pages</c> folder becomes
+    /// <c>printer/pages</c>. A file the printer workspace already holds wins, so nothing that was set
+    /// up there is overwritten. Returns whether anything moved.
     /// </summary>
     public static bool MigrateLegacyLayout(string bookFolder)
     {
@@ -234,13 +222,13 @@ internal static class BookProfile
             return false;
         }
 
-        string source;
-        string target;
+        string asked;
+        string printer;
 
         try
         {
-            source = FolderOf(Path.GetFullPath(bookFolder));
-            target = ProfileFolderOf(source);
+            asked = Path.GetFullPath(bookFolder);
+            printer = FolderOf(asked);
         }
         catch (Exception exception) when (exception is ArgumentException
             or NotSupportedException
@@ -249,32 +237,193 @@ internal static class BookProfile
             return false;
         }
 
-        if (string.Equals(source, target, StringComparison.OrdinalIgnoreCase))
+        // A book outside the project layout keeps its setup in the folder its content is read from,
+        // so there is nowhere to move it to.
+        if (!BookProjects.IsStageFolder(printer, BookProjects.Printer))
+        {
+            return false;
+        }
+
+        var moved = MovePrinterPublishFolder(printer);
+
+        foreach (var content in ContentFoldersOf(asked))
+        {
+            if (IsInside(printer, content))
+            {
+                continue;
+            }
+
+            moved |= MoveLegacyProfile(content, printer);
+        }
+
+        return moved;
+    }
+
+    /// <summary>
+    /// Moves the profile an earlier build kept in <c>printer/publish/{name}</c> up to
+    /// <c>printer/profile.json</c>, and its pages into <c>printer/pages</c>. The canonical
+    /// <c>profile.json</c> the print step writes wins when both exist. Returns whether anything moved.
+    /// </summary>
+    private static bool MovePrinterPublishFolder(string printer)
+    {
+        var publish = Path.Combine(printer, PublishFolderName);
+
+        if (!Directory.Exists(publish))
         {
             return false;
         }
 
         var moved = false;
+        var canonical = Path.Combine(printer, FileName);
 
-        foreach (var legacy in (string[])[Path.Combine(source, FileName), Path.Combine(source, FileName + BackupSuffix)])
+        foreach (var profile in SafeDirectories(publish)
+            .OrderBy(folder => string.Equals(Path.GetFileName(folder), DefaultName, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .ThenBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase))
         {
-            if (!File.Exists(legacy))
+            moved |= MovePages(Path.Combine(profile, BookPages.FolderName), Path.Combine(printer, BookPages.FolderName));
+
+            if (File.Exists(canonical))
+            {
+                continue;
+            }
+
+            moved |= MoveProfileFiles(profile, printer);
+        }
+
+        if (moved)
+        {
+            PruneEmpty(publish);
+        }
+
+        return moved;
+    }
+
+    /// <summary>Deletes the empty folders below <paramref name="folder"/>, and the folder itself when nothing is left.</summary>
+    private static void PruneEmpty(string folder)
+    {
+        try
+        {
+            if (!Directory.Exists(folder))
+            {
+                return;
+            }
+
+            foreach (var child in Directory.GetDirectories(folder, "*", SearchOption.AllDirectories)
+                .OrderByDescending(path => path.Length))
+            {
+                if (!Directory.EnumerateFileSystemEntries(child).Any())
+                {
+                    Directory.Delete(child);
+                }
+            }
+
+            if (!Directory.EnumerateFileSystemEntries(folder).Any())
+            {
+                Directory.Delete(folder);
+            }
+        }
+        catch (Exception exception) when (exception is IOException
+            or UnauthorizedAccessException
+            or NotSupportedException)
+        {
+        }
+    }
+
+    /// <summary>
+    /// Moves the profile and the pages a content folder still holds into <paramref name="printer"/>:
+    /// <c>profile/publish/{name}/profile.json</c> becomes <c>printer/profile.json</c>, and every
+    /// <c>pages</c> folder becomes <c>printer/pages</c>. Returns whether anything moved.
+    /// </summary>
+    private static bool MoveLegacyProfile(string content, string printer)
+    {
+        var pages = Path.Combine(printer, BookPages.FolderName);
+        var moved = false;
+
+        foreach (var profile in ProfileFoldersOf(content))
+        {
+            moved |= MovePages(Path.Combine(profile, BookPages.FolderName), pages);
+            moved |= MoveProfileFiles(profile, printer);
+        }
+
+        // A profile.json and a pages folder kept at the root of the content folder.
+        moved |= MoveProfileFiles(content, printer);
+        moved |= MovePages(Path.Combine(content, BookPages.FolderName), pages);
+
+        return moved;
+    }
+
+    /// <summary>
+    /// The folders a content folder kept a profile in: <c>profile/publish/{name}</c> and the profile
+    /// folders of <c>profile</c> that held their pages themselves.
+    /// </summary>
+    private static IEnumerable<string> ProfileFoldersOf(string content)
+    {
+        var root = Path.Combine(content, FolderName);
+
+        IEnumerable<string> names;
+        try
+        {
+            names = Directory.Exists(root) ? Directory.GetDirectories(root) : [];
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+
+        var folders = new List<string>();
+        foreach (var name in names)
+        {
+            if (string.Equals(Path.GetFileName(name), PublishFolderName, StringComparison.OrdinalIgnoreCase))
+            {
+                folders.AddRange(SafeDirectories(name));
+            }
+            else
+            {
+                folders.Add(name);
+            }
+        }
+
+        return folders;
+    }
+
+    private static IEnumerable<string> SafeDirectories(string folder)
+    {
+        try
+        {
+            return Directory.GetDirectories(folder);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+    /// <summary>Moves the profile file of a folder into <paramref name="target"/>, keeping a file that is already there.</summary>
+    private static bool MoveProfileFiles(string source, string target)
+    {
+        var moved = false;
+
+        foreach (var name in (string[])[FileName, FileName + BackupSuffix])
+        {
+            var file = Path.Combine(source, name);
+
+            if (!File.Exists(file))
             {
                 continue;
             }
 
             try
             {
-                var destination = Path.Combine(target, Path.GetFileName(legacy));
+                var destination = Path.Combine(target, name);
+                Directory.CreateDirectory(target);
 
-                if (!File.Exists(destination))
+                if (File.Exists(destination))
                 {
-                    Directory.CreateDirectory(target);
-                    File.Move(legacy, destination);
+                    File.Delete(file);
                 }
                 else
                 {
-                    File.Delete(legacy);
+                    File.Move(file, destination);
                 }
 
                 moved = true;
@@ -286,13 +435,53 @@ internal static class BookProfile
             }
         }
 
-        return (BookProjects.IsStageFolder(source, BookProjects.Printer)
-            ? false
-            : MovePages(Path.Combine(source, BookPages.FolderName), Path.Combine(target, BookPages.FolderName)))
-            || moved;
+        return moved;
     }
 
-    /// <summary>Moves the files of a <c>pages</c> folder kept at the root of the book into the profile, leaving a file that is already there.</summary>
+    /// <summary>
+    /// The folders the content of the book in <paramref name="folder"/> may be kept in: the folder
+    /// itself, the pipeline stage folder of its project and every published version of it.
+    /// </summary>
+    private static IEnumerable<string> ContentFoldersOf(string folder)
+    {
+        yield return folder;
+
+        if (BookProjects.PipelineFolderOf(folder) is { } pipeline
+            && !string.Equals(pipeline, folder, StringComparison.OrdinalIgnoreCase))
+        {
+            yield return pipeline;
+        }
+
+        if (BookProjects.PublishedFolderOf(folder) is { } published)
+        {
+            foreach (var version in SafeDirectories(published)
+                .OrderByDescending(Path.GetFileName, StringComparer.OrdinalIgnoreCase))
+            {
+                if (!string.Equals(version, folder, StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return version;
+                }
+            }
+        }
+    }
+
+    /// <summary>Whether <paramref name="folder"/> is <paramref name="parent"/> or inside it.</summary>
+    private static bool IsInside(string parent, string folder)
+    {
+        try
+        {
+            return string.Equals(Path.GetFullPath(parent), Path.GetFullPath(folder), StringComparison.OrdinalIgnoreCase)
+                || Path.GetFullPath(folder).StartsWith(
+                    Path.GetFullPath(parent).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar,
+                    StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception exception) when (exception is ArgumentException or NotSupportedException or IOException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Moves the files of a <c>pages</c> folder into <paramref name="target"/>, leaving a file that is already there.</summary>
     private static bool MovePages(string source, string target)
     {
         if (!Directory.Exists(source))
@@ -356,9 +545,10 @@ internal static class BookProfile
             return null;
         }
 
-        var folder = FolderOf(Path.GetFullPath(bookFolder));
+        var asked = Path.GetFullPath(bookFolder);
+        var folder = FolderOf(asked);
 
-        MigrateLegacyLayout(folder);
+        MigrateLegacyLayout(asked);
 
         var path = PathIn(folder);
 
@@ -367,7 +557,7 @@ internal static class BookProfile
             return LoadFile(path);
         }
 
-        return Migrate(folder);
+        return Migrate(folder, asked);
     }
 
     /// <summary>Reads a profile file; null when it is missing or cannot be parsed.</summary>
@@ -400,9 +590,10 @@ internal static class BookProfile
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(bookFolder);
 
-        var folder = FolderOf(Path.GetFullPath(bookFolder));
+        var asked = Path.GetFullPath(bookFolder);
+        var folder = FolderOf(asked);
 
-        MigrateLegacyLayout(folder);
+        MigrateLegacyLayout(asked);
 
         var path = PathIn(folder);
 
@@ -704,9 +895,9 @@ internal static class BookProfile
     {
         var resolved = options.Clone();
 
-        resolved.FrontCoverImagePath = Absolute(bookFolder, options.FrontCoverImagePath);
-        resolved.BackCoverImagePath = Absolute(bookFolder, options.BackCoverImagePath);
-        resolved.BackgroundImagePath = Absolute(bookFolder, options.BackgroundImagePath);
+        resolved.FrontCoverImagePath = Absolute(bookFolder, options.FrontCoverImagePath, PageBaseOf);
+        resolved.BackCoverImagePath = Absolute(bookFolder, options.BackCoverImagePath, PageBaseOf);
+        resolved.BackgroundImagePath = Absolute(bookFolder, options.BackgroundImagePath, PageBaseOf);
 
         return resolved;
     }
@@ -723,7 +914,7 @@ internal static class BookProfile
         }
 
         var resolved = book.Clone();
-        resolved.PublisherLogoPath = Absolute(bookFolder, book.PublisherLogoPath);
+        resolved.PublisherLogoPath = Absolute(bookFolder, book.PublisherLogoPath, ProfileFolderOf);
 
         return resolved;
     }
@@ -736,9 +927,9 @@ internal static class BookProfile
     {
         var relative = options.Clone();
 
-        relative.FrontCoverImagePath = Inside(bookFolder, options.FrontCoverImagePath);
-        relative.BackCoverImagePath = Inside(bookFolder, options.BackCoverImagePath);
-        relative.BackgroundImagePath = Inside(bookFolder, options.BackgroundImagePath);
+        relative.FrontCoverImagePath = Inside(bookFolder, options.FrontCoverImagePath, PageBaseOf);
+        relative.BackCoverImagePath = Inside(bookFolder, options.BackCoverImagePath, PageBaseOf);
+        relative.BackgroundImagePath = Inside(bookFolder, options.BackgroundImagePath, PageBaseOf);
 
         return relative;
     }
@@ -756,7 +947,7 @@ internal static class BookProfile
         }
 
         var relative = book.Clone();
-        relative.PublisherLogoPath = Inside(bookFolder, book.PublisherLogoPath);
+        relative.PublisherLogoPath = Inside(bookFolder, book.PublisherLogoPath, ProfileFolderOf);
 
         return relative;
     }
@@ -835,7 +1026,7 @@ internal static class BookProfile
         }
     }
 
-    private static string? Absolute(string? bookFolder, string? path)
+    private static string? Absolute(string? bookFolder, string? path, Func<string, string> baseOf)
     {
         var trimmed = Text(path);
 
@@ -846,10 +1037,10 @@ internal static class BookProfile
 
         return bookFolder is null
             ? trimmed
-            : BookPages.Resolve(ProfileFolderOf(Path.GetFullPath(bookFolder)), trimmed) ?? trimmed;
+            : BookPages.Resolve(baseOf(Path.GetFullPath(bookFolder)), trimmed) ?? trimmed;
     }
 
-    private static string? Inside(string? bookFolder, string? path)
+    private static string? Inside(string? bookFolder, string? path, Func<string, string> baseOf)
     {
         var trimmed = Text(path);
 
@@ -860,7 +1051,7 @@ internal static class BookProfile
 
         try
         {
-            var folder = ProfileFolderOf(Path.GetFullPath(bookFolder));
+            var folder = baseOf(Path.GetFullPath(bookFolder));
             var relative = Path.GetRelativePath(folder, Path.GetFullPath(trimmed));
 
             return relative.StartsWith("..", StringComparison.Ordinal)
@@ -962,50 +1153,55 @@ internal static class BookProfile
             || File.Exists(Path.Combine(folder, "book.md")));
 
     /// <summary>
-    /// Moves a book that still keeps its print setup in the <c>config.json</c> of
-    /// <paramref name="folder"/> onto a <c>profile.json</c>: the setup, the publishing details, the
-    /// page folders and the name of the profile become a profile, and those sections are removed
-    /// from <c>config.json</c> so the file keeps only what the pipeline writes. Null when the
-    /// configuration carries no print data, in which case no profile is written.
+    /// Moves a book that still keeps its print setup in the <c>config.json</c> of its content onto a
+    /// <c>profile.json</c> in the printer workspace of its project: the setup, the publishing
+    /// details, the page folders and the name of the profile become a profile, and those sections
+    /// are removed from <c>config.json</c> so the file keeps only what the pipeline writes. Null when
+    /// no content folder carries print data, in which case no profile is written.
     /// </summary>
-    private static BookProfileModel? Migrate(string folder)
+    private static BookProfileModel? Migrate(string folder, string asked)
     {
-        if (WriterConfiguration.Load(folder) is not { } config)
+        foreach (var content in ContentFoldersOf(asked))
         {
-            return null;
-        }
-
-        if (config.Layout is null && config.Book is null && config.Pages is null && config.Profile is null)
-        {
-            return null;
-        }
-
-        var profile = Normalize(new BookProfileModel
-        {
-            Name = config.Profile,
-            Book = new BookProfileBookModel
+            if (WriterConfiguration.Load(content) is not { } config)
             {
-                Options = config.Layout?.Options,
-                Pages = config.Pages
+                continue;
             }
-        })!;
 
-        profile.Book!.CopyFrom(config.Book);
+            if (config.Layout is null && config.Book is null && config.Pages is null && config.Profile is null)
+            {
+                continue;
+            }
 
-        try
-        {
-            Save(folder, profile);
-        }
-        catch (Exception exception) when (exception is IOException
-            or UnauthorizedAccessException
-            or NotSupportedException
-            or ArgumentException)
-        {
+            var profile = Normalize(new BookProfileModel
+            {
+                Name = config.Profile,
+                Book = new BookProfileBookModel
+                {
+                    Options = config.Layout?.Options,
+                    Pages = config.Pages
+                }
+            })!;
+
+            profile.Book!.CopyFrom(config.Book);
+
+            try
+            {
+                Save(folder, profile);
+            }
+            catch (Exception exception) when (exception is IOException
+                or UnauthorizedAccessException
+                or NotSupportedException
+                or ArgumentException)
+            {
+                return profile;
+            }
+
+            WriterConfiguration.RemovePrintSections(content);
+
             return profile;
         }
 
-        WriterConfiguration.RemovePrintSections(folder);
-
-        return profile;
+        return null;
     }
 }

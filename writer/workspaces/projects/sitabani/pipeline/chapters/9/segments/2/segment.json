@@ -4,17 +4,13 @@
   "chapter_index": 9,
   "segment_index": 2,
   "total_segments": 8,
-  "segment_title": "চির পাইনের চূড়া",
-  "segment_summary": "পাহাড়ের ওপরের সীমানায় চির পাইনের একমাত্র শঙ্কু-গাছ দাঁড়িয়ে থাকে; তার নিচে অন্য বনের রং।",
-  "name": "2",
-  "word_target": 180,
-  "_subject_focus": "পাহাড়ের সীমানায় একমাত্র শঙ্কু-গাছ চির পাইন",
-  "_poetry_strand": "বক্রোক্তি — নীরবতা ও বিরতিকে অর্থের বাহন করা",
-  "_poet_strand": "বিদ্রূপ — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
-  "_life_cycle_cue": "স্থবিরতা — পাহাড়ের চূড়ায় দাঁড়ানো চির পাইনের শঙ্কু; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "segment_title": "প্রকৃতির সতর্ক প্রহরী",
+  "segment_summary": "Northern Plains Gray Langur-এর সতর্ক ডাক বাতাসের মধ্য দিয়ে ভেসে আসে, যা কোনো ট্র্যাজেডি নয়, বরং বনের নিজস্ব, অবিরাম সতর্কতার একটি অংশ মাত্র।",
+  "name": "9.2",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলি দ্বৈরথ ও একক মুহূর্তের চিত্রায়ণে সীমাবদ্ধ ছিল; এই অধ্যায়ে মনোযোগ সরে গিয়ে স্থানের সামগ্রিক 'গতিশীল প্রক্রিয়া' এবং অবিরাম প্রবাহকে গ্রহণ করা হয়েছে, যেখানে মানবীয় হস্তক্ষেপ অপ্রাসঙ্গিক হয়ে পড়ে।"
   }
 }

@@ -4,17 +4,13 @@
   "chapter_index": 10,
   "segment_index": 6,
   "total_segments": 8,
-  "segment_title": "শুকনো কাণ্ডের সৌন্দর্য",
-  "segment_summary": "শুকনো কাণ্ডেও সৌন্দর্য থাকে—তার ফাটলে জন্ম নেওয়া ছোট ফার্ন ও শ্যাওলা।",
+  "segment_title": "অহংকারের বিলুপ্তি",
+  "segment_summary": "নাগরিক অহংকার, যা সে এতদিন ধরে বহন করছিল, তা এই বিশাল, আদিম শক্তির সামনে ধীরে ধীরে বিলীন হতে শুরু করে।",
   "name": "6",
-  "word_target": 180,
-  "_subject_focus": "শুকনো কাণ্ডের ফাটলে ফার্ন-শ্যাওলার সৌন্দর্য",
-  "_poetry_strand": "প্রগতিবাদ — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
-  "_poet_strand": "আদর্শ — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
-  "_life_cycle_cue": "স্বার্থ — শুকনো কাণ্ডের ফাটলে জন্ম নেওয়া ফার্ন; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+  "word_target": 105,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+    "variety_note": "এই অধ্যায় পূর্ববর্তীchapters-এর স্থিতিশীলতা থেকে সরে এসে, 'প্রবাহের চরম মুহূর্ত'কে কেন্দ্র করে একটি বিশাল প্রাকৃতিক শক্তির অনুপ্রবেশ ফুটিয়ে তোলে। যেখানে আগের অধ্যায়গুলো অভ্যন্তরীণ বা ক্ষুদ্র প্রকৃতির দিকে ফোকাস করেছিল, এখানে মনোযোগ দিগন্ত ও মহাজাগতিক বলের উপর কেন্দ্রীভূত।"
   }
 }

@@ -1,7 +1,7 @@
 # Pipeline — sitabani
 
 - **updated_by:** scaffold
-- **updated_date:** 2026-12-19T20:52:15Z
+- **updated_date:** 2026-12-20T10:32:21Z
 
 This folder is the live **poetry pipeline** for `sitabani`. It is a self-contained snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, `translate`, `publish`) reads and writes here and never falls back to `workspaces/backlog/sitabani/`. If a file listed below is missing, the fix is a re-scaffold — not reading the backlog.
 
@@ -12,9 +12,9 @@ This folder is the live **poetry pipeline** for `sitabani`. It is a self-contain
 | Book | `sitabani` |
 | Form | `poetry` |
 | Poems scaffolded | 12 |
-| Word target per poem | 180 |
-| Style | `pijush` |
-| Execution mode (`factory`) | `online` |
+| Word target per poem | 500 |
+| Style | _not declared_ |
+| Execution mode (`factory`) | _unset — treated as `online`_ |
 
 ## Root files
 

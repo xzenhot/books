@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+using WriterWorker.Controller;
 using WriterWorker.Ctl;
 using WriterWorker.Models;
 using WriterWorker.Parser.PipelineParser.Models;
@@ -141,9 +142,9 @@ public sealed class BookLayout
     public static string BookProfilePath(string bookFolder) => BookProfile.PathIn(bookFolder);
 
     /// <summary>
-    /// Folder that holds the files of the book in <paramref name="bookFolder"/>: the folder itself, or
-    /// the newest version folder of a published book, whose designs, pages and profile all live
-    /// inside the version.
+    /// Folder that holds the print files of the book in <paramref name="bookFolder"/>: the printer
+    /// workspace of its project, <c>workspaces/projects/{book}/printer</c>, where the profile and the
+    /// pages of every stage of the book live.
     /// </summary>
     public static string BookFileFolder(string bookFolder) => BookProfile.FolderOf(bookFolder);
 
@@ -170,9 +171,9 @@ public sealed class BookLayout
     /// <summary>
     /// Merges the layout into the <c>profile.json</c> of <paramref name="bookFolder"/>: everything
     /// the profile keeps - the publishing details and the page folders - is written back unchanged
-    /// and only the page setup is replaced, so one file describes how the book prints. A published
-    /// book folder has no file of its own, so the newest version folder is written to instead. A
-    /// profile that cannot be parsed is kept as <c>profile.json.bak</c> before a new one is written.
+    /// and only the page setup is replaced, so one file describes how the book prints. The profile
+    /// of a book of the project layout is kept in the printer workspace of its project. A profile
+    /// that cannot be parsed is kept as <c>profile.json.bak</c> before a new one is written.
     /// </summary>
     public void SaveToBook(string bookFolder) => SaveToBook(bookFolder, null);
 
@@ -200,7 +201,8 @@ public sealed class BookLayout
 
     /// <summary>
     /// Name of the book in <paramref name="bookFolder"/>: the title its profile prints it under, then
-    /// <c>book_name</c> from its <c>config.json</c>, then its <c>title</c>, then the folder name.
+    /// <c>book_name</c> from the <c>config.json</c> of its content, then its <c>title</c>, then the name
+    /// of the book the folder belongs to - the project when the folder is a printer workspace.
     /// </summary>
     public static string BookName(string bookFolder)
     {
@@ -213,7 +215,10 @@ public sealed class BookLayout
             return displayed.Trim();
         }
 
-        var config = WriterConfiguration.Load(folder);
+        // A printer workspace keeps no plan of its own, so the book's config.json is read from the
+        // stage folder that holds its content.
+        var config = WriterConfiguration.Load(folder)
+            ?? WriterConfiguration.Load(BookProjects.PipelineFolderOf(folder));
 
         foreach (var name in new[] { config?.BookName, config?.Title })
         {
@@ -223,7 +228,11 @@ public sealed class BookLayout
             }
         }
 
-        return Path.GetFileName(folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        var book = BookProjects.BookNameOf(folder);
+
+        return string.IsNullOrWhiteSpace(book)
+            ? Path.GetFileName(folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))
+            : book;
     }
 
     /// <summary>Fills in what a hand-edited or older layout may leave out.</summary>

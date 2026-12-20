@@ -4,17 +4,13 @@
   "chapter_index": 4,
   "segment_index": 7,
   "total_segments": 8,
-  "segment_title": "ছায়ার নিচে শ্বাস",
-  "segment_summary": "ছায়ার নিচে পথিকের নিঃশ্বাস ধীর হয়; দেহ ও পাথর একই ঠান্ডায় স্থির হয়ে ওঠে।",
+  "segment_title": "দৃষ্টির বিন্যাস ও বিচারকের অনুপস্থিতি",
+  "segment_summary": "পথিকের দৃষ্টি যখন এই অনামী ফুলগুলোর ওপর স্থির হয়, তখন সে বুঝতে পারে যে, সৌন্দর্যকে বিচার করার জন্য কোনো বাহ্যিক 'বিচারক' বা 'সংরক্ষক' প্রয়োজন নেই।",
   "name": "7",
-  "word_target": 180,
-  "_subject_focus": "ছায়ায় পথিকের ধীর নিঃশ্বাস ও পাথরের ঠান্ডা",
-  "_poetry_strand": "পরোক্ষতা — নীরবতা ও বিরতিকে অর্থের বাহন করা",
-  "_poet_strand": "ব্যঞ্জনা — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
-  "_life_cycle_cue": "মমতা — ছায়ায় ধীর হয়ে আসা পথিকের নিঃশ্বাস; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from cyclical renewal (as seen in Chapter 6) by focusing on static processes—how light, moisture, and fixed growth patterns interact with inert stone surfaces to create momentary chromatic experiences. It leans into textural intimacy more than broad ecological sweep."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলোতে স্থানের আগমন ও সংঘাত দেখানো হয়েছে; এই অংশটি সম্পূর্ণরূপে বুনো প্রকৃতির নিজস্ব ভাষাকে উদযাপন করে এবং পর্যবেক্ষকের ভূমিকাটিকে 'অসহায় শ্রোতা'তে পরিণত করে, যেখানে ফুলগুলো প্রধান বক্তা।"
   }
 }

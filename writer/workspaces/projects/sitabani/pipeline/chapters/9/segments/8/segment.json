@@ -4,17 +4,13 @@
   "chapter_index": 9,
   "segment_index": 8,
   "total_segments": 8,
-  "segment_title": "একই দিন, অন্য রং",
-  "segment_summary": "একই দিনে একই গাছের রং বদলায়; পথিক সেই পরিবর্তনকেই সময় বলে মেনে নেয়।",
-  "name": "8",
-  "word_target": 180,
-  "_subject_focus": "একই দিনে গাছের রঙের পরিবর্তন ও সময়ের ধারণা",
-  "_poetry_strand": "ধ্রুপদীবাদ — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
-  "_poet_strand": "সত্য — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
-  "_life_cycle_cue": "প্রাত্যহিকতা — দিনের আলোয় বদলে যাওয়া পাতার সবুজ; বস্তুকে মানুষের অনুভূতি দিও না।",
+  "segment_title": "নীরবতার সঙ্গে প্রস্থান",
+  "segment_summary": "এই উপলব্ধি তাকে প্রস্তুত করে সেই নীরব প্রস্থানের জন্য, যেখানে কোনো চিহ্ন বা প্রমাণ রেখে যাওয়ার প্রয়োজন পড়ে না, কেবল তন্ময়তাটুকু সঙ্গে নিয়ে যাওয়া হয়।",
+  "name": "9.8",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলি দ্বৈরথ ও একক মুহূর্তের চিত্রায়ণে সীমাবদ্ধ ছিল; এই অধ্যায়ে মনোযোগ সরে গিয়ে স্থানের সামগ্রিক 'গতিশীল প্রক্রিয়া' এবং অবিরাম প্রবাহকে গ্রহণ করা হয়েছে, যেখানে মানবীয় হস্তক্ষেপ অপ্রাসঙ্গিক হয়ে পড়ে।"
   }
 }

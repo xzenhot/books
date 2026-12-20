@@ -4,17 +4,13 @@
   "chapter_index": 8,
   "segment_index": 4,
   "total_segments": 8,
-  "segment_title": "নদীর কাজ",
-  "segment_summary": "নদী নিজে কিছু চায় না; সে কেবল বালি ও পাথর সরিয়ে নিজের পথ বানায়—এটাই তার কাজ।",
+  "segment_title": "অপ্রত্যাশিত অবস্থান",
+  "segment_summary": "উঁচু ডালে পরাশ্রয়ী ভান্ডা অর্কিড জ্বলে ওঠে, যা কোনো মানুষের যত্ন বা দৃষ্টির প্রয়োজন অনুভব করে না।",
   "name": "4",
-  "word_target": 180,
-  "_subject_focus": "নদীর নিজস্ব কাজ ও পথ বানানোর ধৈর্য",
-  "_poetry_strand": "ধ্বন্যাত্মক — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
-  "_poet_strand": "খ্যাতি — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
-  "_life_cycle_cue": "দায়িত্ব — নদীর স্রোতে ঘষে ওঠা নুড়িপাথর; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলো যেখানে বাহ্যিক ঘটনার গতি (আগমন/সন্ধ্যা নামা) তুলে ধরেছিল, এই অধ্যায়টি সম্পূর্ণভাবে স্থিতাবস্থা এবং ক্ষুদ্রতম উপাদানগুলোর স্বয়ংসম্পূর্ণতাকে ধরে রাখার উপর আলোকপাত করে।"
   }
 }

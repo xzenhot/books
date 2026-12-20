@@ -4,17 +4,13 @@
   "chapter_index": 10,
   "segment_index": 7,
   "total_segments": 8,
-  "segment_title": "সংরক্ষিত বনের রং",
-  "segment_summary": "সংরক্ষণ রিজার্ভের ভেতরে বটলব্রাশের রং সবচেয়ে গাঢ়; সেখানে মানুষের হাত কম পৌঁছায়।",
+  "segment_title": "প্রবাহের সঙ্গে একাত্মতা",
+  "segment_summary": "সে নিজের অস্তিত্বকে প্রকৃতির এই অনন্ত, অবিরাম প্রবাহের সঙ্গে একীভূত হতে শুরু করে, কোনো প্রতিরোধ ছাড়াই।",
   "name": "7",
-  "word_target": 180,
-  "_subject_focus": "সংরক্ষিত বনে বটলব্রাশের গাঢ় রং",
-  "_poetry_strand": "মার্ক্সবাদ — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
-  "_poet_strand": "দর্শন — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
-  "_life_cycle_cue": "সঞ্চয় — রিজার্ভের ভেতরে ফোটা গাঢ় লাল বটলব্রাশ; বস্তুকে মানুষের অনুভূতি দিও না।",
+  "word_target": 110,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+    "variety_note": "এই অধ্যায় পূর্ববর্তীchapters-এর স্থিতিশীলতা থেকে সরে এসে, 'প্রবাহের চরম মুহূর্ত'কে কেন্দ্র করে একটি বিশাল প্রাকৃতিক শক্তির অনুপ্রবেশ ফুটিয়ে তোলে। যেখানে আগের অধ্যায়গুলো অভ্যন্তরীণ বা ক্ষুদ্র প্রকৃতির দিকে ফোকাস করেছিল, এখানে মনোযোগ দিগন্ত ও মহাজাগতিক বলের উপর কেন্দ্রীভূত।"
   }
 }

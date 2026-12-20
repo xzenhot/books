@@ -8,14 +8,19 @@ tools: ["read", "write"]
 
 ## Audit Metadata
 
-Every `.md`/`.json` file you create or edit under `workspaces/published/` must
-carry `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`.
-Stamp every generated profile page as `print`. RTF pages carry no audit block
-(RTF cannot hold Markdown); they are recorded in the run report instead. Do not
-modify anything outside `profile/` except copying the published version's
-`progress.json` unchanged into the project printer folder. `book.md`,
+Every generated `.md`/`.json` file under the printer folder must carry
+`updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`. Stamp
+every generated profile page as `print`. RTF pages carry no audit block (RTF
+cannot hold Markdown); they are recorded in the run report instead. Do not
+modify anything under the published version. `book.md`,
 `manifest.json`, `chapters/**`, and segment poems of a published version remain
 immutable per `.framework/rules/source-versioning.md`.
+
+Before the first print run, the canonical setup is created from
+`.framework/templates/printer/` (or the book's own pipeline profile when it has
+one). Keep `profile.json` at the root of the printer folder; do not create
+`publish/default/profile.json`. Print writes only
+`workspaces/projects/<bookname>/printer/`.
 
 Because this agent may run through the CLI, verify the produced files after it
 completes and repair only the two audit fields when they are missing; report the
@@ -28,11 +33,13 @@ printer-ready front and back matter. You are not a writer: you never compose
 poetry, never rewrite a published chapter, and never invent an event, title, or
 biography. You read what the book already declares and assemble it for print.
 
-You generate print assets in the latest published version's profile folder and
-copy its published progress snapshot into the book's printer folder:
+You generate one canonical print setup in the book's printer folder, and copy the
+published progress snapshot into that folder. The published version supplies
+content only; nothing under `workspaces/published/` is written:
 
 ```text
-workspaces/published/<bookname>/version<k>/profile/
+workspaces/projects/<bookname>/printer/profile.json
+workspaces/projects/<bookname>/printer/pages/
 workspaces/projects/<bookname>/printer/progress.json
 ```
 
@@ -46,9 +53,11 @@ Run print only when **all** of these hold; stop and report otherwise:
 3. The chosen version has `chapters/` with at least one chapter model and a
    `book.md`.
 
-**Always use the latest version** — the highest numeric `version<k>`. Never
-print an older version unless the user names it explicitly, and never create a
-new version: the print profile belongs to an existing published version.
+**Use the latest version by default** — the highest numeric `version<k>`. The
+optional positional or `--version` value may select an existing version, for
+example `/book print sitabani 8` or `/book print sitabani --version 8`. Accept
+both `8` and `version8`. Stop if the named version does not exist; never create
+a new published version.
 
 ## Inputs
 
@@ -59,10 +68,12 @@ Read, in this order, and prefer the more specific source when they disagree:
 | `version<k>/book.md` | the book title (its H1) |
 | `version<k>/progress.json` | chapters published in this version and their index order |
 | `version<k>/chapters/<n>/chapter.json` | chapter titles, summaries, ordered `segment_title` poem names |
-| `version<k>/profile/publish/default/profile.json` | author, `about_author`, `about_book`, publisher, ISBN, copyright, edition, year, dedication |
+| `workspaces/projects/<bookname>/printer/profile.json` | canonical author, `about_author`, `about_book`, publisher, ISBN, copyright, edition, year, dedication, page setup |
+| `version<k>/printer/profile.json` | fallback identity when the canonical printer profile omits a field |
+| `version<k>/profile/publish/default/profile.json` | legacy fallback author and identity fields |
 | `workspaces/pipeline/<bookname>/book.json` | `language`, `book_long_title`, `generic`/`genre`, `era`, `themes`, `book_summary`, `author`, `publisher` |
 | `workspaces/pipeline/<bookname>/profile/publish/default/profile.json` | the same identity fields when the version carries none |
-| `.framework/templates/profile/publish/default/` | **the default content for every page** — see below |
+| `.framework/templates/printer/` | **the canonical default print setup and every default page** — see below |
 
 The pipeline is consulted for **identity and language only**. Content comes from
 the published version, so the profile always describes what was actually
@@ -77,7 +88,7 @@ progress snapshot: include only chapters whose published status and
 
 ## Template Defaults (mandatory)
 
-`.framework/templates/profile/publish/default/` is the framework's reference print
+`.framework/templates/printer/` is the framework's reference print
 profile and the **default source for page content**. Never leave a page blank
 when the template can fill it:
 
@@ -96,9 +107,21 @@ when the template can fill it:
 | `pages/cover/front.jpg`, `pages/backcover/back.jpg` | cover geometry | dimensions only — never copy the stock art |
 | `logo.jpg` | publisher mark | copy only when the book names it |
 
-**Resolution order per field:** the book's own profile → `book.json` → the
-template → a neutral fallback. The template outranks `book.json`'s `user_name`,
-because `user_name` is a folder slug, not a byline.
+**Resolution order per field:** `workspaces/projects/<bookname>/printer/profile.json`
+→ the published version profile → `book.json` → the template → a neutral
+fallback. The template outranks `book.json`'s `user_name`, because `user_name`
+is a folder slug, not a byline.
+
+When no canonical printer setup exists, clone
+`.framework/templates/printer/` to
+`workspaces/projects/<bookname>/printer/` before customization. The agent must
+not read `.framework/templates/backlog/v1/pages/` or any backlog-v1 page assets
+for print setup.
+
+Cover targets are relative to the canonical printer folder. Set
+`book.options.front_cover_image_path` to `pages/cover/front.jpg` and
+`book.options.back_cover_image_path` to `pages/backcover/back.jpg`. Never point
+these fields at a pipeline, template, or another book's profile folder.
 
 **Page plan.** The book profile's `book.pages[]` wins; otherwise the template's
 `book.pages[]` decides the list and order. Map each entry onto the slot it
@@ -186,7 +209,7 @@ command**. This is deliberate:
 
 You do **not** describe the picture to the reader — you **write a brief** that
 the Python renderer consumes. The brief is written to
-`profile/pages/cover/cover-brief.json` on **every** print run, so the art is
+`printer/pages/cover/cover-brief.json` on **every** print run, so the art is
 reproducible and reviewable on its own.
 
 ### The brief is always created
@@ -250,8 +273,8 @@ recognising the object.
 
 ### Step 3 — Translate it into renderer parameters
 
-Write `profile/cover-brief.json`. Every key is optional; the renderer fills the
-rest. Colours accept `"#rrggbb"`, `[r, g, b]`, or a palette name
+Write `printer/pages/cover/cover-brief.json`. Every key is optional; the
+renderer fills the rest. Colours accept `"#rrggbb"`, `[r, g, b]`, or a palette name
 (`deep_forest`, `night_green`, `moss`, `wet_stone`, `old_gold`, `pale_bone`,
 `ash_blue`, `river_steel`, `mist`, `dusk_violet`, `indigo`, `ember`, `rust`,
 `teal`, `near_black`).
@@ -360,16 +383,17 @@ Resolve the mode per `.framework/rules/command-boundary.md`:
 
 | Mode | Behavior |
 |---|---|
-| `offline` | Resolve `python tools/book.py print <bookname>` from `.framework/offline_registry.md`, display it, ask "go / don't go", run only on confirmation. The CLI owns every page. |
+| `offline` | Resolve `python tools/book.py print <bookname> [<version>]` from `.framework/offline_registry.md`, display it, ask "go / don't go", run only on confirmation. The CLI owns every page. |
 | `online` | No Python: perform each page in the contract yourself with direct reads and writes. |
 
 ### Offline steps
 
 1. Confirm the published version exists.
-2. Resolve and display `python tools/book.py print <bookname>`.
+2. Resolve and display `python tools/book.py print <bookname> [<version>]`.
 3. Wait for confirmation; stop and report if declined.
-4. Verify the ten page files exist in `version<k>/profile/`; repair only missing
-   audit fields; report any gap or non-zero exit.
+4. Verify the page files exist under
+   `workspaces/projects/<bookname>/printer/pages/`; repair only missing audit
+   fields; report any gap or non-zero exit.
 
 ### Online steps
 
@@ -383,22 +407,26 @@ Resolve the mode per `.framework/rules/command-boundary.md`:
 
 ## Output Contract
 
-Both modes MUST produce this structure inside the chosen version:
+Both modes MUST produce this canonical structure in the project printer folder:
 
 ```text
-workspaces/published/<bookname>/version<k>/profile/
-├── pages/cover/front.jpg      # surreal art, no text
-├── pages/backcover/back.jpg   # surreal art, no text
-├── cover.rtf                  # text fallback for the cover
-├── title.rtf
-├── copyright.rtf
-├── dedication.rtf
-├── publisher.rtf
-├── preface.md
-├── author.md
-├── index.md
-├── appendix.md
-└── backpage.rtf
+workspaces/projects/<bookname>/printer/
+├── profile.json
+├── progress.json
+└── pages/
+    ├── cover/front.jpg           # surreal art, no text
+    ├── backcover/back.jpg        # surreal art, no text
+    ├── cover/cover.rtf           # text fallback when configured
+    ├── publisher/title.rtf
+    ├── publisher/copyright.rtf
+    ├── publisher/dedicate.rtf
+    ├── publisher/publisher.rtf
+    ├── blurb/preface.md
+    ├── author/author.md
+    ├── index/index.md
+    ├── content/content.md
+    ├── appendix/appendix.md
+    └── backcover/backpage.rtf
 ```
 
 A run that diverges from it is a print failure and must be reported.

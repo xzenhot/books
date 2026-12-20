@@ -4,17 +4,13 @@
   "chapter_index": 4,
   "segment_index": 6,
   "total_segments": 8,
-  "segment_title": "রঙের মিছিল",
-  "segment_summary": "কাঞ্চনের রং একই ডালে বদলায়; পথিক সেই বদল দেখে, কিন্তু ফুলের নাম করে না।",
+  "segment_title": "অরণ্যের নিজস্ব সৌন্দর্য-নীতি",
+  "segment_summary": "অরণ্য তার নিজস্ব সৌন্দর্য-নীতি অনুসরণ করে, যেখানে প্রতিটি ফুল তার নিজস্ব সময়ে, নিজস্ব শর্তে প্রস্ফুটিত হয়, যা মানবীয় সময়জ্ঞানকে অতিক্রম করে।",
   "name": "6",
-  "word_target": 180,
-  "_subject_focus": "কাঞ্চনের রঙের পরিবর্তন ও নাম না-করা দৃষ্টি",
-  "_poetry_strand": "বিমূর্ততা — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
-  "_poet_strand": "প্রতীক — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
-  "_life_cycle_cue": "পরিপূর্ণতা — নাম না-জানা কাঞ্চনের রঙের বদল; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "word_target": 120,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter moves away from cyclical renewal (as seen in Chapter 6) by focusing on static processes—how light, moisture, and fixed growth patterns interact with inert stone surfaces to create momentary chromatic experiences. It leans into textural intimacy more than broad ecological sweep."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলোতে স্থানের আগমন ও সংঘাত দেখানো হয়েছে; এই অংশটি সম্পূর্ণরূপে বুনো প্রকৃতির নিজস্ব ভাষাকে উদযাপন করে এবং পর্যবেক্ষকের ভূমিকাটিকে 'অসহায় শ্রোতা'তে পরিণত করে, যেখানে ফুলগুলো প্রধান বক্তা।"
   }
 }

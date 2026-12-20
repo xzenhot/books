@@ -4,17 +4,13 @@
   "chapter_index": 10,
   "segment_index": 4,
   "total_segments": 8,
-  "segment_title": "বাঁশের ফুল",
-  "segment_summary": "বাঁশ বছরে একবার ফুল ফোটায়; ফুলের পর বাঁশঝাড় শুকিয়ে যায়—একটি দীর্ঘ চক্রের শেষ।",
+  "segment_title": "অসম্পূর্ণতার মুখোমুখি",
+  "segment_summary": "সে উপলব্ধি করে যে, কিছু ক্ষত ও সৃষ্টিকে অসমাপ্ত রেখে যাওয়াই প্রকৃতির চরম পবিত্রতা, যা তার ধারণার বাইরে।",
   "name": "4",
-  "word_target": 180,
-  "_subject_focus": "বাঁশের দীর্ঘ চক্রে ফুল ও ঝাড়ের শুকিয়ে যাওয়া",
-  "_poetry_strand": "আভাঁগার্দ — স্মৃতিকে অধিকার না করে দেখা",
-  "_poet_strand": "বিদ্রোহ — শব্দ নয়, বিরতিতে নিজেকে টের পাওয়া",
-  "_life_cycle_cue": "টান — ফুল ফোটানো বাঁশঝাড়ের ফিকে হয়ে আসা রং; এই ছবিটি দিয়ে পুরো কবিতার দিক ঠিক করো না।",
+  "word_target": 85,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+    "variety_note": "এই অধ্যায় পূর্ববর্তীchapters-এর স্থিতিশীলতা থেকে সরে এসে, 'প্রবাহের চরম মুহূর্ত'কে কেন্দ্র করে একটি বিশাল প্রাকৃতিক শক্তির অনুপ্রবেশ ফুটিয়ে তোলে। যেখানে আগের অধ্যায়গুলো অভ্যন্তরীণ বা ক্ষুদ্র প্রকৃতির দিকে ফোকাস করেছিল, এখানে মনোযোগ দিগন্ত ও মহাজাগতিক বলের উপর কেন্দ্রীভূত।"
   }
 }

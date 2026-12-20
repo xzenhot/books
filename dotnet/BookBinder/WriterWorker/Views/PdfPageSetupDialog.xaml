@@ -257,7 +257,7 @@
                             <TextBlock Style="{StaticResource BookLabelStyle}"
                                        TextWrapping="Wrap"
                                        Margin="0,8,0,0"
-                                       Text="The profile a book is set up from: the author, the book type and the size the book prints at, with the layout and the pages it starts with. A profile is kept in the settings folder - profile/default is the one a book uses when nothing else is chosen - so a book of the same shape is set up the same way without the workspace holding a copy of it." />
+                                       Text="The profile a book is set up from: the author, the book type and the size the book prints at, with the layout and the pages it starts with. The master is the framework's canonical print profile in .framework\templates\printer - the same one the print step clones into workspaces\projects\{book}\printer - so a book of the same shape is set up the same way without the workspace holding a copy of it." />
                         </StackPanel>
 
                         <ListBox x:Name="ProfileList"
@@ -315,7 +315,7 @@
                             <TextBlock Style="{StaticResource BookLabelStyle}"
                                        TextWrapping="Wrap"
                                        Margin="0,10,0,0"
-                                       Text="A profile is a folder named after the author, the book type and the size of the book, such as default or tagore-paperback-216x140. What is changed in a profile is what the next book cloned from it starts with; a book already set up keeps its own configuration and pages." />
+                                       Text="The printer template is the default profile; a named profile is a folder beside it with a profile.json of its own. What is changed in a profile is what the next book cloned from it starts with; a book already set up keeps its own printer folder." />
                         </StackPanel>
                     </Grid>
                 </ScrollViewer>

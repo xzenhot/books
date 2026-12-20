@@ -4,17 +4,13 @@
   "chapter_index": 11,
   "segment_index": 3,
   "total_segments": 8,
-  "segment_title": "হাতির পায়ের ছাপ",
-  "segment_summary": "এশীয় হাতির দল শুকনো মাটিতে গভীর ছাপ রেখে যায়; সেই ছাপে বৃষ্টির জল জমে।",
+  "segment_title": "অরণ্যের নিজস্ব সময়",
+  "segment_summary": "এখানে ঘড়ির মাপা সময় অর্থহীন; অরণ্য চলেছে এমন এক ছন্দে, যা মানুষের আরোপিত 'অপেক্ষা'র ধারণাকে ভেঙে দেয়।",
   "name": "3",
-  "word_target": 180,
-  "_subject_focus": "এশীয় হাতির পায়ের ছাপে জমা বৃষ্টির জল",
-  "_poetry_strand": "কিউবিজম — স্মৃতিকে অধিকার না করে দেখা",
-  "_poet_strand": "আত্মকথন — শব্দ নয়, বিরতিতে নিজেকে টের পাওয়া",
-  "_life_cycle_cue": "সহিষ্ণুতা — শুকনো মাটিতে হাতির গভীর পায়ের ছাপ; এই ছবিটি দিয়ে পুরো কবিতার দিক ঠিক করো না।",
+  "word_target": 85,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "Unlike chapters focused on explosive color or dynamic movement (like Item 6), this chapter prioritizes stillness, low energy states, and textural subtlety associated with winter dormancy."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলির যেখানে বহির্মুখী দৃশ্য বা দ্বান্দ্বিক সংঘাত ছিল, এখানে সম্পূর্ণভাবে অভ্যন্তরীণ, স্থিতিশীল এবং আত্মসমর্পণমুখী একটি ভাষিক অবস্থান গ্রহণ করা হচ্ছে।"
   }
 }

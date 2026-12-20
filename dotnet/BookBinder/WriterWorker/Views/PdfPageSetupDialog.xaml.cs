@@ -91,7 +91,7 @@ public partial class PdfPageSetupDialog : Window
     private readonly DispatcherTimer _saveTimer;
 
     /// <summary>Folder the page paths of the profile are recorded against; the book folder when none is open.</summary>
-    private string ProfileBase => _bookFolder is null ? string.Empty : BookProfile.ProfileFolderOf(_bookFolder);
+    private string ProfileBase => _bookFolder is null ? string.Empty : BookProfile.PageBaseOf(_bookFolder);
 
     private bool _updating;
     private bool _savePending;
@@ -415,14 +415,14 @@ public partial class PdfPageSetupDialog : Window
         FontSizePoints = seed.FontSize is > 0 ? seed.FontSize : null;
         FooterText = seed.FooterText;
         PageNumberFormat = seed.PageNumberFormat ?? PdfExportOptions.DefaultPageNumberFormat;
-        BackgroundImagePath = seed.BackgroundImagePath;
+        BackgroundImagePath = ExistingFile(seed.BackgroundImagePath);
         Layout = seed.Layout;
 
-        // A workspace keeps its covers in the page folders of the book, so they stand in for the
-        // images a configuration written elsewhere left out.
+        // The printer workspace keeps the covers in the page folders of the book, so they are what the
+        // book prints with; a path the profile recorded elsewhere is only a fallback.
         var covers = PageStore.Covers(_bookFolder);
-        FrontCoverImagePath = Empty(seed.FrontCoverImagePath) ?? covers.Front;
-        BackCoverImagePath = covers.Back ?? Empty(seed.BackCoverImagePath);
+        FrontCoverImagePath = covers.Front ?? ExistingFile(seed.FrontCoverImagePath);
+        BackCoverImagePath = covers.Back ?? ExistingFile(seed.BackCoverImagePath);
         IncludeCovers = seed.IncludeCovers;
 
         WidthBox.Text = Format(PageWidthMm);
@@ -475,6 +475,7 @@ public partial class PdfPageSetupDialog : Window
         SetupTabs.SelectedItem = _bookFolder is null ? PdfSetupTab : ProfileTab;
 
         BookModel = BookLayout.LoadBook(_bookFolder) ?? new BookMetadata();
+        BookModel.PublisherLogoPath = ExistingFile(BookModel.PublisherLogoPath);
         BookModel.DisplayName ??= Empty(_bookName);
         BookModel.Author ??= Empty(seed.Author);
         BookModel.YearOfProduction ??= DateTime.Now.Year;
@@ -1719,6 +1720,26 @@ public partial class PdfPageSetupDialog : Window
     {
         var trimmed = text?.Trim();
         return string.IsNullOrEmpty(trimmed) ? null : trimmed;
+    }
+
+    /// <summary>
+    /// Absolute path of an image the profile records - relative to the printer workspace of the book -
+    /// or null when the file is not there, so a profile that names a logo, a cover or a background the
+    /// book does not have still opens and exports.
+    /// </summary>
+    private string? ExistingFile(string? path)
+    {
+        var trimmed = Empty(path);
+        if (trimmed is null)
+        {
+            return null;
+        }
+
+        var resolved = _bookFolder is null
+            ? trimmed
+            : BookPages.Resolve(ProfileBase, trimmed) ?? trimmed;
+
+        return File.Exists(resolved) ? resolved : null;
     }
 
     private static bool TryParse(string? text, out double value)

@@ -65,7 +65,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book line <bookname> <chapter> sonnet [replace]                                     # 10g. sonnet calibration
 /book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]                         # 10h. sonnet composition
 /book publish <bookname> [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/published and assemble book.md
-/book print <bookname>                                                              # 12a. build profile/{preface,author,index}.md in the latest published version
+/book print <bookname> [<version>] [--version <version>]                           # 12a. build the canonical printer setup in workspaces/projects/<bookname>/printer
 /book preview <bookname> [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
 /book cleanup <bookname> <n>|range|all|*|continue [--enrich]                           # 14. remove write/review output; optional enrich cleanup
 
@@ -701,24 +701,28 @@ For `/book amitra <bookname> <n>|<chapter> [<scheme>] [replace]`:
 
 ## The Print Command
 
-For `/book print <bookname>`:
+For `/book print <bookname> [<version>]`:
 
 1. Stop if `workspaces/published/<bookname>/` does not exist — print requires a
    published book. Report `Run /book publish <bookname> first.`
-2. Route through the print agent (`.framework/agents/print/agent.md`). It always
-   targets the **latest** published version (highest `version<k>`) and never
-   creates a new one.
-3. The agent writes the print profile into that version's `profile/`: `cover`,
-   `title`, `copyright`, `dedication`, `publisher`, `backpage` as RTF, and
-   `preface`, `author`, `index`, `appendix` as Markdown.
+2. Route through the print agent (`.framework/agents/print/agent.md`). It
+   targets the **latest** published version (highest `version<k>`) by default;
+   a positional `<version>` or `--version <version>` selects an existing
+   version instead. Both `8` and `version8` are accepted, and a version that
+   does not exist is an error. It never creates a new published version.
+3. The agent writes one canonical print setup at
+   `workspaces/projects/<bookname>/printer/profile.json`, with generated pages
+   under `workspaces/projects/<bookname>/printer/pages/`. Print writes nothing
+   under `workspaces/published/`.
 4. Use that version's `progress.json` to determine the published chapters and
    their order for index pages, then copy it to
    `workspaces/projects/<bookname>/printer/progress.json`.
 5. Every page is produced in the language declared by the pipeline
    `book.json` → `language`; RTF pages Unicode-escape non-ASCII text.
 6. Apart from copying the progress snapshot, the run never modifies `book.md`,
-   `manifest.json`, `chapters/**`, or the pipeline. It reports the version
-   printed, the pages written, and any page skipped for missing input.
+   `manifest.json`, `chapters/**`, the published version folder, or the pipeline.
+   It reports the version printed, the pages written, and any page skipped for
+   missing input.
 7. Report the selected version, the language source, the profile path, and the
    printer progress-copy path.
 

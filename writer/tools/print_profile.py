@@ -55,7 +55,6 @@ def _pipeline(bookname):
 
 def _printer(bookname):
     return PRINTER_ROOT / bookname / "printer"
-PROFILE_DIR = "profile"
 AGENT = "print"
 VERSION_RE = re.compile(r"(?:version)?([0-9]+)")
 
@@ -138,7 +137,7 @@ _INDEX_HEADER = {
 # The framework's reference print profile. Defaults for every generated page come
 # from here, so a book without its own profile still prints with a complete,
 # printer-ready structure instead of empty pages.
-TEMPLATE_DIR = (REPO_ROOT / ".framework" / "templates" / "profile" / "publish" / "default")
+TEMPLATE_DIR = REPO_ROOT / ".framework" / "templates" / "printer"
 TEMPLATE_PROFILE = TEMPLATE_DIR / "profile.json"
 TEMPLATE_PAGES = TEMPLATE_DIR / "pages"
 
@@ -258,9 +257,9 @@ def _rtf_document(lines: list[tuple[str, int, bool]]) -> str:
 
 
 def _profile_json(version: Path, bookname: str) -> dict:
-    """Read the print profile travelling with the version, else the pipeline's."""
+    """Read the canonical printer profile, then the pipeline's as a fallback."""
     for path in (
-        version / "profile" / "publish" / "default" / "profile.json",
+        _printer(bookname) / "profile.json",
         _pipeline(bookname) / "profile" / "publish" / "default" / "profile.json",
     ):
         data = _read_json(path)
@@ -353,6 +352,26 @@ def latest_version(bookname: str) -> Path:
             f"`/book publish {bookname}` first."
         )
     return max(versions, key=lambda pair: pair[0])[1]
+
+
+def resolve_version(bookname: str, version: str | int | None) -> Path:
+    """Resolve an optional published version name, defaulting to the latest."""
+    if version is None:
+        return latest_version(bookname)
+    raw = str(version).strip()
+    match = VERSION_RE.fullmatch(raw)
+    if not match:
+        raise ValueError(
+            f"Invalid print version {raw!r}. Use 8 or version8."
+        )
+    number = int(match.group(1))
+    root = _published(bookname)
+    candidate = root / f"version{number}"
+    if not candidate.is_dir():
+        raise ValueError(
+            f"Published version {number} not found for '{bookname}'."
+        )
+    return candidate
 
 
 def _read_json(path: Path) -> dict:
@@ -460,8 +479,8 @@ def _author_name(book: dict, version: Path, bookname: str) -> tuple[str, str]:
     placeholder handle cannot silently become the book's byline.
     """
     for label, candidate in (
-        ("version profile",
-         _read_json(version / "profile" / "publish" / "default" / "profile.json")
+        ("printer profile",
+         _read_json(_printer(bookname) / "profile.json")
          .get("book", {}).get("author")),
         ("pipeline profile",
          _read_json(_pipeline(bookname) / "profile" / "publish" / "default" / "profile.json")
@@ -478,7 +497,7 @@ def _author_name(book: dict, version: Path, bookname: str) -> tuple[str, str]:
 
 def _about_author(book: dict, version: Path, bookname: str) -> str:
     for candidate in (
-        _read_json(version / "profile" / "publish" / "default" / "profile.json")
+        _read_json(_printer(bookname) / "profile.json")
         .get("book", {})
         .get("about_author"),
         _read_json(_pipeline(bookname) / "profile" / "publish" / "default" / "profile.json")
@@ -905,7 +924,7 @@ def _art_size(profile: dict) -> tuple[int, int]:
     return (int(round(width_mm / 25.4 * dpi)), int(round(height_mm / 25.4 * dpi)))
 
 
-def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]:
+def build(bookname: str, version: Path | str | int | None = None) -> tuple[Path, list[Path]]:
     """Write the print-profile pages for *bookname*.
 
     Every page is generated in the language declared by the pipeline
@@ -916,7 +935,10 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
     Returns the version folder and the written page paths.
     """
     bookname = check_bookname(bookname)
-    version = version or latest_version(bookname)
+    if isinstance(version, (str, int)):
+        version = resolve_version(bookname, version)
+    else:
+        version = version or latest_version(bookname)
     if not version.is_dir():
         raise ValueError(f"Published version not found: {version}")
 
@@ -929,7 +951,66 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
         )
 
     title = _book_title(version, bookname)
+    printer = _printer(bookname)
+    printer.mkdir(parents=True, exist_ok=True)
+    profile_dir = printer
+    canonical_profile = printer / "profile.json"
+    if not canonical_profile.is_file():
+        pipeline_profile = _pipeline(bookname) / "profile" / "publish" / "default" / "profile.json"
+        if pipeline_profile.is_file():
+            shutil.copy2(pipeline_profile, canonical_profile)
+            if (pipeline_profile.parent / "pages").is_dir():
+                for source in (pipeline_profile.parent / "pages").rglob("*"):
+                    if not source.is_file():
+                        continue
+                    target = printer / "pages" / source.relative_to(pipeline_profile.parent / "pages")
+                    if not target.exists():
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(source, target)
+        elif TEMPLATE_DIR.is_dir():
+            shutil.copy2(TEMPLATE_DIR / "profile.json", canonical_profile)
+            template_pages = TEMPLATE_DIR / "pages"
+            if template_pages.is_dir():
+                for source in template_pages.rglob("*"):
+                    if not source.is_file():
+                        continue
+                    target = printer / "pages" / source.relative_to(template_pages)
+                    if not target.exists():
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(source, target)
+        else:
+            canonical_profile.write_text(
+                json.dumps({"version": 3, "name": "default", "book": {}}, indent=2)
+                + "\n",
+                encoding="utf-8",
+            )
+
+    # The canonical profile must always say which book and published version it
+    # describes, so a copy read on its own - or handed to a printer - is
+    # traceable. A template or legacy copy leaves the block null.
     profile = _profile_json(version, bookname)
+    if canonical_profile.is_file():
+        stamp = _read_json(canonical_profile)
+        stamp["source"] = {
+            "book_name": bookname,
+            "source_format": "published",
+            "source_path": bookname,
+            "version": int(VERSION_RE.fullmatch(version.name).group(1)),
+        }
+        # A template copy names no book, so the profile's own title and footer
+        # are filled from the book plan. Values the book already set are kept.
+        block = stamp.setdefault("book", {})
+        options = block.setdefault("options", {})
+        if not block.get("display_name"):
+            block["display_name"] = book.get("book_long_title") or book.get("book_name") or bookname
+        if not options.get("footer_text"):
+            options["footer_text"] = block["display_name"]
+        canonical_profile.write_text(
+            json.dumps(stamp, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        profile = stamp
     meta = _meta(book, profile)
     if not meta["author"]:
         meta["author"], author_source = _author_name(book, version, bookname)
@@ -943,7 +1024,6 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
         meta["about_author"] = meta["about_author"].strip()
     total_poems = sum(len(record["poems"]) for record in records) or len(records)
     timestamp = _now()
-    profile_dir = version / PROFILE_DIR
 
     preface = _PREFACE[lang].format(
         summary=_summary(book, records, lang),
@@ -1008,9 +1088,17 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
     book_block = profile.get("book", {}) if isinstance(profile, dict) else {}
     options = book_block.get("options", {}) if isinstance(book_block, dict) else {}
     for key in ("front_cover_image_path", "back_cover_image_path"):
+        relative = (
+            "pages/cover/front.jpg"
+            if key == "front_cover_image_path"
+            else "pages/backcover/back.jpg"
+        )
         value = options.get(key)
-        if isinstance(value, str) and value.strip() and value.strip() not in art_targets:
-            art_targets.append(value.strip())
+        if key == "front_cover_image_path" or (
+            isinstance(value, str) and value.strip()
+        ):
+            if relative not in art_targets:
+                art_targets.append(relative)
     if art_targets:
         # The art brief lives with the cover it describes; the older profile-root
         # location is still read so an existing brief is never silently ignored.
@@ -1046,8 +1134,12 @@ def build(bookname: str, version: Path | None = None) -> tuple[Path, list[Path]]
             json.dumps(brief, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         origin = brief.get("source", "storyline")
+        try:
+            brief_location = brief_path.relative_to(PUBLISHED_ROOT).as_posix()
+        except ValueError:
+            brief_location = brief_path.as_posix()
         print(f"Note: cover brief written from {origin} "
-              f"({brief_path.relative_to(PUBLISHED_ROOT).as_posix()})")
+              f"({brief_location})")
         front, back = cover_art.render(bookname, _art_size(profile), brief)
         pairs = {"cover": front, "backcover": back}
         for relative in art_targets:
@@ -1091,17 +1183,27 @@ def main(argv: list[str] | list[object] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="print_profile.py",
-        description="Build profile/{preface,author,index}.md for the latest published version.",
+        description="Build the canonical printer setup for a named or latest published version.",
     )
     parser.add_argument("bookname")
+    parser.add_argument("version", nargs="?", help="Published version, such as 8 or version8")
+    parser.add_argument(
+        "--version",
+        dest="version_flag",
+        metavar="N",
+        help="Published version, such as 8 or version8.",
+    )
     args = parser.parse_args([str(a) for a in (argv if argv is not None else _sys.argv[1:])])
     try:
-        version, written = build(args.bookname)
+        version, written = build(args.bookname, args.version_flag or args.version)
     except (OSError, ValueError) as error:
         parser.exit(1, f"ERROR: {error}\n")
     print(f"Print profile for {args.bookname} ({version.name}):")
     for path in written:
-        print(f"  - {path.relative_to(PUBLISHED_ROOT)}")
+        try:
+            print(f"  - {path.relative_to(PUBLISHED_ROOT).as_posix()}")
+        except ValueError:
+            print(f"  - {path.as_posix()}")
     progress_copy = _printer(args.bookname) / "progress.json"
     if progress_copy.is_file():
         print(f"  - progress snapshot: {progress_copy}")

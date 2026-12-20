@@ -4,17 +4,13 @@
   "chapter_index": 8,
   "segment_index": 8,
   "total_segments": 8,
-  "segment_title": "নীরব শ্রম",
-  "segment_summary": "অরণ্যের প্রতিটি গাছ নীরবে নিজের কাজ করে—জল টানে, ছায়া দেয়, ফল ধরে; কেউ তা দেখে না।",
+  "segment_title": "স্বয়ংসম্পূর্ণ নীরবতা",
+  "segment_summary": "এই দৃশ্য প্রমাণ করে যে, সৌন্দর্য সর্বদা দর্শকের অনুমোদনের ওপর নির্ভরশীল নয়, বরং তার নিজস্ব প্রবাহে স্থির থাকে।",
   "name": "8",
-  "word_target": 180,
-  "_subject_focus": "অরণ্যের নীরব শ্রম ও অদৃশ্য কাজ",
-  "_poetry_strand": "অনুপ্রাস — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
-  "_poet_strand": "স্তুতি — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
-  "_life_cycle_cue": "অবসর — রাতভর নীরবে জল টানা শিকড়; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+    "variety_note": "পূর্ববর্তী অধ্যায়গুলো যেখানে বাহ্যিক ঘটনার গতি (আগমন/সন্ধ্যা নামা) তুলে ধরেছিল, এই অধ্যায়টি সম্পূর্ণভাবে স্থিতাবস্থা এবং ক্ষুদ্রতম উপাদানগুলোর স্বয়ংসম্পূর্ণতাকে ধরে রাখার উপর আলোকপাত করে।"
   }
 }

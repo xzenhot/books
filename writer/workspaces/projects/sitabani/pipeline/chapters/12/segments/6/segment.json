@@ -4,17 +4,13 @@
   "chapter_index": 12,
   "segment_index": 6,
   "total_segments": 8,
-  "segment_title": "ভাঙা মন্দিরের স্মৃতি",
-  "segment_summary": "ভাঙা মন্দির দাঁড়িয়ে থাকে স্মৃতি হয়ে; তার ফাটলে গজানো গাছই তার উত্তরাধিকার।",
+  "segment_title": "অস্তিত্বের সঙ্গে সহাবস্থান",
+  "segment_summary": "সে প্রকৃতির এই নীরব, অপূর্ণ প্রবাহের অংশ হয়ে ওঠে, যেখানে মানবীয় আকাঙ্ক্ষা বিলীন হয়ে যায়।",
   "name": "6",
-  "word_target": 180,
-  "_subject_focus": "ভাঙা মন্দিরের স্মৃতি ও ফাটলে গজানো গাছের উত্তরাধিকার",
-  "_poetry_strand": "লোকায়ত — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
-  "_poet_strand": "অন্তর্দৃষ্টি — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
-  "_life_cycle_cue": "পরিপূর্ণতা — ভাঙা মন্দিরের ফাটলে গজানো সবুজ চারা; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "word_target": 100,
   "further_references": [],
   "segment_enrichment": {
     "status": "enriched",
-    "variety_note": "Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness."
+    "variety_note": "এই অধ্যায় পূর্ববর্তী সবগুলি পর্ব থেকে আলাদা কারণ এটি কোনো নতুন উপাদান যোগ না করে সম্পূর্ণভাবে পূর্ববর্তী অভিজ্ঞতার বিয়োজন (dissolution) ও চেতনার ধীর গতির 'উপলব্ধি'-এর উপর জোর দেয়, যেখানে গতি কেবল প্রবাহের প্রতীক হিসেবে থাকে।"
   }
 }
