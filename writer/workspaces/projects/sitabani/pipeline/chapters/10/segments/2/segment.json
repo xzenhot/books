@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 10,
+  "segment_index": 2,
+  "total_segments": 8,
+  "segment_title": "বাঁশঝাড়ের ছায়া",
+  "segment_summary": "মেল বাঁশের ঘন ঝাড় অরণ্যের গভীরে ছায়ার দেয়াল তৈরি করে; হাতিরা সেই ছায়ায় আশ্রয় নেয়।",
+  "name": "2",
+  "word_target": 180,
+  "_subject_focus": "মেল বাঁশের ঘন ঝাড় ও ছায়ার দেয়াল",
+  "_poetry_strand": "প্রতীকবাদ — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
+  "_poet_strand": "সাম্য — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
+  "_life_cycle_cue": "তৃষ্ণা — বাঁশের সরু পাতায় ছাওয়া গাঢ় ছায়া; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+  }
+}

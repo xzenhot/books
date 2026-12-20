@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 10,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "বটলব্রাশের লাল মুকুল",
+  "segment_summary": "বটলব্রাশের নলাকার লাল মুকুল ব্রাশের মতো দাঁড়িয়ে থাকে; তার রং গাঢ়, তার গঠন কঠিন।",
+  "name": "1",
+  "word_target": 180,
+  "_subject_focus": "বটলব্রাশের নলাকার লাল মুকুলের গঠন",
+  "_poetry_strand": "পরাবাস্তববাদ — নীরবতা ও বিরতিকে অর্থের বাহন করা",
+  "_poet_strand": "মানবতা — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
+  "_life_cycle_cue": "আকাঙ্ক্ষা — ডালের আগায় দাঁড়ানো বটলব্রাশের লাল ব্রাশ; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter differentiates itself by focusing intensely on the mechanical interplay between hard, fixed forms (wood, bud, bamboo) and transient biological actions (feeding, striking), providing a different texture than the expansive visual focus of prior nature descriptions."
+  }
+}

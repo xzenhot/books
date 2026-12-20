@@ -34,6 +34,25 @@ def _write_publish_segment(chapter_dir: Path, index: int, text: str) -> None:
     segment.write_text(text, encoding="utf-8")
 
 
+def test_editor_segment_sync_does_not_archive_identical_review(
+    tmp_path: Path,
+) -> None:
+    chapter_dir = tmp_path / "chapters" / "1"
+    editor = chapter_dir / "segments" / "1" / "editor" / "segment.md"
+    latest = chapter_dir / "segments" / "1" / "latest" / "segment.md"
+    editor.parent.mkdir(parents=True)
+    latest.parent.mkdir(parents=True)
+    editor.write_text("Same reviewed poem\n", encoding="utf-8")
+    latest.write_text("Stale latest poem\n", encoding="utf-8")
+
+    written = review._write_editor_segment(chapter_dir, 1, "Same reviewed poem")
+
+    assert written == editor
+    assert editor.read_text(encoding="utf-8") == "Same reviewed poem\n"
+    assert latest.read_text(encoding="utf-8") == "Same reviewed poem\n"
+    assert not (chapter_dir / "segments" / "1" / "version").exists()
+
+
 def test_review_does_not_pass_segmented_chapter_with_no_publish_poems(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:

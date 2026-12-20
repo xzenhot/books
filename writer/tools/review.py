@@ -804,7 +804,9 @@ def _write_editor_segment(chapter_dir: Path, index: int, text: str) -> Path:
     version_dir = chapter_dir / "segments" / str(index) / "version"
     latest_file = chapter_dir / "segments" / str(index) / "latest" / "segment.md"
     editor_file.parent.mkdir(parents=True, exist_ok=True)
-    if editor_file.exists():
+    normalized = text + "\n"
+    editor_changed = not editor_file.exists() or editor_file.read_text(encoding="utf-8-sig") != normalized
+    if editor_changed and editor_file.exists():
         version_dir.mkdir(parents=True, exist_ok=True)
         versions = [int(m.group(1)) for p in version_dir.iterdir()
                     if (m := re.fullmatch(r"segment_v([0-9]+)\.md", p.name))]
@@ -817,16 +819,17 @@ def _write_editor_segment(chapter_dir: Path, index: int, text: str) -> Path:
                 break
             except FileExistsError:
                 version += 1
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=editor_file.parent, prefix=".editor-",
-                                         suffix=".tmp", delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write((text + "\n").encode("utf-8"))
-        os.replace(temporary, editor_file)
-    finally:
-        if temporary is not None and temporary.exists():
-            temporary.unlink()
+    if editor_changed:
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=editor_file.parent, prefix=".editor-",
+                                             suffix=".tmp", delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(normalized.encode("utf-8"))
+            os.replace(temporary, editor_file)
+        finally:
+            if temporary is not None and temporary.exists():
+                temporary.unlink()
     # Mirror the finalized poem into latest/ so it always reflects the current
     # reviewed segment content.
     latest_file.parent.mkdir(parents=True, exist_ok=True)
@@ -1049,13 +1052,14 @@ def run_review(bookname: str, target: str, language: str | None = None,
                         continue
                     if selected_segments is not None and int(seg.name) not in selected_segments:
                         continue
-                    # The current poem is the latest copy, then the editor copy,
-                    # then the writer draft. Cleanup always applies to it, so a
-                    # re-run never resurrects a removed summary or foreign text.
+                    # The writer draft is the source of truth for a fresh review:
+                    # it reflects any new rewrite by the write agent. Finalized
+                    # latest/editor copies are fallbacks for legacy or partial
+                    # pipelines that have no writer stage.
                     seg_text = None
-                    for candidate in (seg / "latest" / "segment.md",
-                                      seg / "editor" / "segment.md",
-                                      seg / "writer" / "segment.md"):
+                    for candidate in (seg / "writer" / "segment.md",
+                                      seg / "latest" / "segment.md",
+                                      seg / "editor" / "segment.md"):
                         if candidate.is_file():
                             text = candidate.read_text(encoding="utf-8-sig")
                             if text.strip():
@@ -1080,7 +1084,19 @@ def run_review(bookname: str, target: str, language: str | None = None,
                     if n:
                         seg_replaced += n
                     # Promote the reviewed poem into editor/ and latest/.
-                    if seg_text != original or not (seg / "editor" / "segment.md").is_file():
+                    # Always compare both final stages so a stale latest/editor
+                    # copy cannot survive after the writer draft changes.
+                    editor_file = seg / "editor" / "segment.md"
+                    latest_file = seg / "latest" / "segment.md"
+                    editor_changed = (
+                        not editor_file.is_file()
+                        or editor_file.read_text(encoding="utf-8-sig").strip() != seg_text.strip()
+                    )
+                    latest_changed = (
+                        not latest_file.is_file()
+                        or latest_file.read_text(encoding="utf-8-sig").strip() != seg_text.strip()
+                    )
+                    if seg_text != original or editor_changed or latest_changed:
                         _write_editor_segment(chapter_dir, int(seg.name), seg_text)
                 if summaries_removed:
                     print(f"  [{name}] removed {summaries_removed} summary section(s)")

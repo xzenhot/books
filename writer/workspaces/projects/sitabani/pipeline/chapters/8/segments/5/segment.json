@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "পানির ধৈর্য",
+  "segment_summary": "ফোঁটা ফোঁটা জল পাথরকে বছরের পর বছর ঘষে মসৃণ করে; ধৈর্য এখানে শব্দহীন।",
+  "name": "5",
+  "word_target": 180,
+  "_subject_focus": "ফোঁটায় ফোঁটায় পাথর ঘষার ধৈর্য",
+  "_poetry_strand": "আঞ্চলিকতা — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
+  "_poet_strand": "গৌরব — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
+  "_life_cycle_cue": "কর্তব্য — জলের ফোঁটায় মসৃণ হওয়া পাথরের কোণ; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+  }
+}

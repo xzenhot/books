@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "শুকনো ফুলের স্মৃতি",
+  "segment_summary": "শীতে ফুল কমে আসে; শুকনো ফুলের রং ডালে থেকে যায়, আর বীজ মাটিতে অপেক্ষা করে।",
+  "name": "7",
+  "word_target": 180,
+  "_subject_focus": "শীতে ফুলের কমে আসা ও বীজের মাটিতে অপেক্ষা",
+  "_poetry_strand": "উত্তর-উপনিবেশবাদ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
+  "_poet_strand": "ইতিহাস — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
+  "_life_cycle_cue": "শান্তি — শুকনো ফুলের ফিকে রং ধরে থাকা ডাল; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike chapters focused on explosive color or dynamic movement (like Item 6), this chapter prioritizes stillness, low energy states, and textural subtlety associated with winter dormancy."
+  }
+}

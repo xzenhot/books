@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 6,
+  "total_segments": 8,
+  "segment_title": "ফেরার পথ",
+  "segment_summary": "সন্ধ্যায় ফিরতি পথে পাখিরা ডাকতে ডাকতে যায়; পথিক সেই ডাক শুনে দাঁড়িয়ে থাকে।",
+  "name": "6",
+  "word_target": 180,
+  "_subject_focus": "সন্ধ্যায় পাখির ফেরা ও পথিকের দাঁড়িয়ে থাকা",
+  "_poetry_strand": "শব্দনির্মাণ — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
+  "_poet_strand": "বাউণ্ডুলেপনা — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
+  "_life_cycle_cue": "সান্ত্বনা — ফিরতি পাখির ডাকে ভরা সন্ধ্যার পথ; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike previous chapters which focused intensely on flora or stone texture, this chapter centers on the liminal time zone: twilight, where auditory signals (Kokil) clash against visual inertia (shadows/old photographs)."
+  }
+}

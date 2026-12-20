@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 6,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "গ্রিফনের উড়ান",
+  "segment_summary": "হিমালয়ান গ্রিফন শকুন উঁচু আকাশে বৃত্ত কেটে ওড়ে; তার ছায়া পাহাড়ের ঢালে পড়ে।",
+  "name": "3",
+  "word_target": 180,
+  "_subject_focus": "উঁচু আকাশে হিমালয়ান গ্রিফনের বৃত্ত ও ছায়া",
+  "_poetry_strand": "আধুনিকতা — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
+  "_poet_strand": "পর্যবেক্ষণ — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
+  "_life_cycle_cue": "নশ্বরতা — পাহাড়ের ঢালে পড়া গ্রিফনের ছায়া; বস্তুকে মানুষের অনুভূতি দিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter contrasts with earlier sensory descriptions by focusing intensely on processes of decay and transformation—the mechanics of transition rather than static beauty or immediate action."
+  }
+}

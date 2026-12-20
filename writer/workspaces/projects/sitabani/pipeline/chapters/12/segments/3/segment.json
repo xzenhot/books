@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 12,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "আলো ফিরে আসে",
+  "segment_summary": "রাত কাটলে আলো আবার মন্দিরের ফাটলে ফিরে আসে; অরণ্য প্রতিদিন নতুন করে জাগে।",
+  "name": "3",
+  "word_target": 180,
+  "_subject_focus": "রাতের পর মন্দিরের ফাটলে আলোর প্রত্যাবর্তন",
+  "_poetry_strand": "ব্যঙ্গকাব্য — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+  "_poet_strand": "মগ্নতা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+  "_life_cycle_cue": "অনুপ্রেরণা — দেওয়ালের ফাটলে ফিরে আসা প্রথম আলো; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Where previous chapters focused on specific floral details or singular encounters, this chapter broadens its scope to encompass macro-processes: decay, regeneration, and the eternal rhythm of light/darkness."
+  }
+}

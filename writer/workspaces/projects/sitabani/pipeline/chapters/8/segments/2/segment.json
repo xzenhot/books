@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 2,
+  "total_segments": 8,
+  "segment_title": "বেলের পবিত্র ছায়া",
+  "segment_summary": "বেল গাছের ত্রিপল পাতা মন্দিরের পাশে ছায়া দেয়; তার ফল কঠিন খোলসে মিষ্টি শাঁস ধরে রাখে।",
+  "name": "2",
+  "word_target": 180,
+  "_subject_focus": "বেলের ত্রিপল পাতা ও কঠিন খোলসে ফল",
+  "_poetry_strand": "অপভ্রংশ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
+  "_poet_strand": "প্রত্যাখ্যান — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
+  "_life_cycle_cue": "ধৈর্য — বেলের শুকনো খোলসে লুকিয়ে থাকা শাঁস; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+  }
+}

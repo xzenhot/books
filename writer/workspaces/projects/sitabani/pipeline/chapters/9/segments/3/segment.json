@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 9,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "বুচো পেঁচার ডাক",
+  "segment_summary": "দাগি বুচো পেঁচার গভীর ডাক রাতের নীরবতাকে ভারী করে তোলে; শিকারের খোঁজে সে ডাল বদলায়।",
+  "name": "3",
+  "word_target": 180,
+  "_subject_focus": "রাতে দাগি বুচো পেঁচার গভীর ডাক ও ডাল বদল",
+  "_poetry_strand": "শব্দার্থ — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
+  "_poet_strand": "ঈর্ষা — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
+  "_life_cycle_cue": "অনিত্যতা — অন্ধকার ডালে বসা বুচো পেঁচার নীরবতা; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+  }
+}

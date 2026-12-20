@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 2,
+  "total_segments": 8,
+  "segment_title": "জামুনের গাঢ় রং",
+  "segment_summary": "জামুনের ফল পেকে গাঢ় বেগুনি হয়; পাখি ও লংগুরেরা সেই ফলের দিকে ছুটে আসে।",
+  "name": "2",
+  "word_target": 180,
+  "_subject_focus": "জামুনের পাকা ফলের গাঢ় রং ও পশুপাখির টান",
+  "_poetry_strand": "সংকলন — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
+  "_poet_strand": "দিগন্ত — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
+  "_life_cycle_cue": "বিস্মৃতি — ডালে ঝুলে থাকা পাকা জামুনের গাঢ় রং; বস্তুকে মানুষের অনুভূতি দিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike previous chapters which focused intensely on flora or stone texture, this chapter centers on the liminal time zone: twilight, where auditory signals (Kokil) clash against visual inertia (shadows/old photographs)."
+  }
+}

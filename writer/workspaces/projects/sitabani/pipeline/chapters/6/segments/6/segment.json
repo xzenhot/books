@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 6,
+  "segment_index": 6,
+  "total_segments": 8,
+  "segment_title": "বীজের যাত্রা",
+  "segment_summary": "পাখির পেটে বীজ দূরের মাটিতে পৌঁছায়; মা গাছের ছায়া থেকে দূরে নতুন চারা জন্মায়।",
+  "name": "6",
+  "word_target": 180,
+  "_subject_focus": "পাখিবাহিত বীজের দূরযাত্রা ও নতুন চারা",
+  "_poetry_strand": "পদাবলি — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
+  "_poet_strand": "অন্ধকার — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
+  "_life_cycle_cue": "প্রতীক্ষা — পাখির পায়ে লেগে থাকা বীজ; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter contrasts with earlier sensory descriptions by focusing intensely on processes of decay and transformation—the mechanics of transition rather than static beauty or immediate action."
+  }
+}
