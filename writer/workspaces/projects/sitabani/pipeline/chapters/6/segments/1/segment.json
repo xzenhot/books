@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 6,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "মারোর ফলির প্যাঁচ",
+  "segment_summary": "মারোর ফলির ফুলের পর পাকানো ফল ঝুলে থাকে; সেই প্যাঁচে বীজ নিজের আকৃতি লুকিয়ে রাখে।",
+  "name": "1",
+  "word_target": 180,
+  "_subject_focus": "মারোর ফলির পাকানো ফল ও তার ভেতরের বীজ",
+  "_poetry_strand": "যুগসন্ধি — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+  "_poet_strand": "অনিদ্রা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+  "_life_cycle_cue": "পরিবর্তন — ডালে ঝুলে থাকা মারোর ফলির পাকানো ফল; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter contrasts with earlier sensory descriptions by focusing intensely on processes of decay and transformation—the mechanics of transition rather than static beauty or immediate action."
+  }
+}

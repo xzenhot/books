@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 8,
+  "total_segments": 8,
+  "segment_title": "ধৈর্যের পুরস্কার",
+  "segment_summary": "শীতের শেষে আবার ফুল ফোটে; ধৈর্যের ফল এখানে কোনো পুরস্কার নয়, স্বাভাবিক চক্র।",
+  "name": "8",
+  "word_target": 180,
+  "_subject_focus": "শীতের শেষে ফুল ফেরা ও ধৈর্যের স্বাভাবিক চক্র",
+  "_poetry_strand": "নন্দনতত্ত্ব — নীরবতা ও বিরতিকে অর্থের বাহন করা",
+  "_poet_strand": "উত্তরকাল — স্মৃতি ও বিস্মৃতির সীমায় দাঁড়িয়ে থাকা",
+  "_life_cycle_cue": "তৃপ্তি — শীতের শেষে ডালে ফোটা প্রথম কুঁড়ি; এই একটিমাত্র দৃশ্যেই ছবিটি ধরো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike chapters focused on explosive color or dynamic movement (like Item 6), this chapter prioritizes stillness, low energy states, and textural subtlety associated with winter dormancy."
+  }
+}

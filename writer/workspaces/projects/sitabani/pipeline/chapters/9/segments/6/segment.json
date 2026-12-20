@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 9,
+  "segment_index": 6,
+  "total_segments": 8,
+  "segment_title": "পাইনের নিচে",
+  "segment_summary": "চির পাইনের নিচে মাটির আর্দ্রতা কম; তবু সেখানেও শ্যাওলা ও ছোট ফার্ন বেঁচে থাকে।",
+  "name": "6",
+  "word_target": 180,
+  "_subject_focus": "চির পাইনের নিচে শুষ্ক মাটিতে শ্যাওলা-ফার্নের বেঁচে থাকা",
+  "_poetry_strand": "ভাষান্তর — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+  "_poet_strand": "অস্থিরতা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+  "_life_cycle_cue": "প্রতীক্ষা — পাইনের শুকনো ঝরা পাতায় জন্ম নেওয়া ফার্ন; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter moves away from immediate floral detail (like Chapter 2) to focus on atmospheric mechanics and temporal perception mediated by light frequency and vast scale. It foregrounds stillness as a physical weight."
+  }
+}

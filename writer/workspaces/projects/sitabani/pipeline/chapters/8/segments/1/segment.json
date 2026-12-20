@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "ঝাউয়ের নদীতীর",
+  "segment_summary": "রামগঙ্গা-কোসির বালুচরে ঝাউয়ের ছোট ফুলের কাটা দাঁড়িয়ে থাকে; নদীর জল তার শিকড় ভিজিয়ে রাখে।",
+  "name": "1",
+  "word_target": 180,
+  "_subject_focus": "নদীর বালুচরে ঝাউয়ের ফুল ও তার শিকড়",
+  "_poetry_strand": "ব্যুৎপত্তি — গদ্যছন্দে পর্যবেক্ষণের ধীর গতি, ছন্দের বাঁধন এড়িয়ে",
+  "_poet_strand": "উপেক্ষা — অতিরিক্ত সংযম ও না-ছোঁয়ার মধ্যে থাকা",
+  "_life_cycle_cue": "পরিশ্রম — বালুচরে দাঁড়ানো ঝাউয়ের ফুলের ছোট কাটা; বস্তুকে মানুষের অনুভূতি দিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+  }
+}

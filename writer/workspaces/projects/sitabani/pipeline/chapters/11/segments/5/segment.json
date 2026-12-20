@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 5,
+  "total_segments": 8,
+  "segment_title": "ক্ষয়ের ধৈর্য",
+  "segment_summary": "ভাঙা দেওয়াল বছরের পর বছর ধীরে ধীরে ক্ষয় হয়; ইটের গুঁড়ো মাটিতে মিশে যায়।",
+  "name": "5",
+  "word_target": 180,
+  "_subject_focus": "ভাঙা দেওয়ালের ধীর ক্ষয় ও ইটের গুঁড়ো",
+  "_poetry_strand": "ভবিষ্যৎবাদ — দৃশ্যকে বর্তমানের স্পর্শযোগ্য ভূগোল করে তোলা, অতীত-ভবিষ্যতের গল্প নয়",
+  "_poet_strand": "চিহ্ন — পথিকের দেখার ভঙ্গিতে প্রকাশ পাওয়া, আত্মকথন নয়",
+  "_life_cycle_cue": "অবসর — দেওয়ালের ফাটল থেকে ঝরতে থাকা ইটের গুঁড়ো; শব্দটি সরাসরি না উচ্চারণ করে দৃশ্যের ভিতরে রাখো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike chapters focused on explosive color or dynamic movement (like Item 6), this chapter prioritizes stillness, low energy states, and textural subtlety associated with winter dormancy."
+  }
+}

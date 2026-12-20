@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 3,
+  "total_segments": 8,
+  "segment_title": "কোকিলের সুর",
+  "segment_summary": "এশীয় কোকিলের ডাক সন্ধ্যার নীরবতাকে এক সুরে ভরিয়ে দেয়; সেই সুর স্মৃতির মতো ফিরে ফিরে আসে।",
+  "name": "3",
+  "word_target": 180,
+  "_subject_focus": "এশীয় কোকিলের ডাক ও স্মৃতির প্রত্যাবর্তন",
+  "_poetry_strand": "অনুবাদ — রূপককে বস্তুর ভিতরেই রাখা, ব্যাখ্যা দিয়ে নয়",
+  "_poet_strand": "প্রকৃতি — শ্বাস-শরীরের ক্ষুদ্র অনুভবে ধরা পড়া",
+  "_life_cycle_cue": "শোক — সন্ধ্যার নীরবতায় কোকিলের ফিরে আসা ডাক; জোর করে না মানালে এই ছবি বাদ দাও।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike previous chapters which focused intensely on flora or stone texture, this chapter centers on the liminal time zone: twilight, where auditory signals (Kokil) clash against visual inertia (shadows/old photographs)."
+  }
+}

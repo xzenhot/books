@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 8,
+  "segment_index": 7,
+  "total_segments": 8,
+  "segment_title": "বেলের ছায়ায় বিশ্রাম",
+  "segment_summary": "বেলের ছায়ায় দাঁড়িয়ে পথিকের ক্লান্তি কমে; গাছের কাজই হলো ছায়া দেওয়া।",
+  "name": "7",
+  "word_target": 180,
+  "_subject_focus": "বেলের ছায়ায় পথিকের বিশ্রাম ও গাছের ছায়া-দান",
+  "_poetry_strand": "সাধুরীতি — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+  "_poet_strand": "প্রশংসা — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+  "_life_cycle_cue": "বিশ্রাম — বেলের ছায়ায় নেমে আসা শীতলতা; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter shifts the focus from intense botanical spectacle to quiet geomorphological interaction; where previous sections detailed color and blossom, this one explores persistence through elemental force and boundary definition."
+  }
+}

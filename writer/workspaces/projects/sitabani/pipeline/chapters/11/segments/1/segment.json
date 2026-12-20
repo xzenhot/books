@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 11,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "সেগুনের বড় পাতা",
+  "segment_summary": "সেগুনের চওড়া পাতা শীতে ঝরে পড়ে; শুকনো পাতার আস্তরণে মাটি ঢেকে যায়।",
+  "name": "1",
+  "word_target": 180,
+  "_subject_focus": "সেগুনের চওড়া পাতার ঝরা ও শুকনো আস্তরণ",
+  "_poetry_strand": "অভিব্যক্তিবাদ — ফুল-পাতা-জলের নির্দিষ্ট গঠনকে কেন্দ্রে রাখা",
+  "_poet_strand": "দহন — কোনো উপদেশ বা বিজয়গাথা ছাড়া নীরব সহাবস্থান",
+  "_life_cycle_cue": "ধৈর্য — মাটিতে পড়ে থাকা সেগুনের বড় শুকনো পাতা; গাছ-জল-পাথরকে মানুষের মতো কথা বলিও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike chapters focused on explosive color or dynamic movement (like Item 6), this chapter prioritizes stillness, low energy states, and textural subtlety associated with winter dormancy."
+  }
+}

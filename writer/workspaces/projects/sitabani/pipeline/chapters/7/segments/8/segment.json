@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 7,
+  "segment_index": 8,
+  "total_segments": 8,
+  "segment_title": "স্মৃতি যেখানে থামে",
+  "segment_summary": "স্মৃতি এখানে পৌঁছে থামে; অরণ্য তাকে বহন করে না, কেবল নিজের ছন্দে চলে।",
+  "name": "8",
+  "word_target": 180,
+  "_subject_focus": "স্মৃতির সীমা ও অরণ্যের নিজস্ব চলন",
+  "_poetry_strand": "শব্দসৃজন — শেষে একটি অমীমাংসিত মূর্ত ছবি রেখে যাওয়া",
+  "_poet_strand": "দৈন্য — প্রকৃতির সঙ্গে সমান পায়ে দাঁড়ানো",
+  "_life_cycle_cue": "একাকিত্ব — স্মৃতির শেষে দাঁড়িয়ে থাকা নীরব গাছ; ছবিটিকে অন্য ছবির সঙ্গে মেশাও না।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "Unlike previous chapters which focused intensely on flora or stone texture, this chapter centers on the liminal time zone: twilight, where auditory signals (Kokil) clash against visual inertia (shadows/old photographs)."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "level": "segment",
+  "state": "enriched",
+  "chapter_index": 4,
+  "segment_index": 1,
+  "total_segments": 8,
+  "segment_title": "কাঞ্চনের তিন রং",
+  "segment_summary": "কাঞ্চনের সাদা, গোলাপি ও বেগুনি ফুল একই ডালে ফোটে; রঙের এই ভিন্নতা ঋতুর সূক্ষ্ম পরিবর্তন।",
+  "name": "1",
+  "word_target": 180,
+  "_subject_focus": "কাঞ্চনের সাদা-গোলাপি-বেগুনি রঙের ভিন্নতা",
+  "_poetry_strand": "স্বরবৃত্ত — শব্দের পুনরাবৃত্তি এড়িয়ে নতুন বাক্যছাঁদ গড়া",
+  "_poet_strand": "লয় — দৃষ্টির বিন্যাসেই ন্যায় খোঁজা",
+  "_life_cycle_cue": "স্নেহ — একই ডালে কাঞ্চনের তিন রঙের ফুল; ব্যাখ্যা না দিয়ে দৃশ্যেই ছবিটি রাখো।",
+  "further_references": [],
+  "segment_enrichment": {
+    "status": "enriched",
+    "variety_note": "This chapter moves away from cyclical renewal (as seen in Chapter 6) by focusing on static processes—how light, moisture, and fixed growth patterns interact with inert stone surfaces to create momentary chromatic experiences. It leans into textural intimacy more than broad ecological sweep."
+  }
+}
