@@ -10,8 +10,12 @@ import scaffold  # noqa: E402
 
 
 def test_scaffold_seeds_blank_chapter_override_and_preserves_existing(tmp_path, monkeypatch):
-    backlog = BOOKS_ROOT / "workspaces" / "projects" / bookname / "backlog"
-    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    # ROOT is the book-data root (the repo root): it holds `workspaces/`, and the
+    # engine — `.framework/`, `tools/` — is its `writer/` child.
+    root = tmp_path / "workspace"
+    bookname = "testbook"
+    backlog = root / "workspaces" / "projects" / bookname / "backlog"
+    backlog.mkdir(parents=True)
     chain = [
         "workshop", "research", "genre", "history", "spatality", "movement",
         "correctness", "override", "quality",
@@ -33,8 +37,9 @@ def test_scaffold_seeds_blank_chapter_override_and_preserves_existing(tmp_path, 
         }],
     }
     (backlog / "book.json").write_text(json.dumps(plan), encoding="utf-8")
+    writer = root / "writer"
     for filter_name in chain:
-        skill = root / ".framework" / "editor" / "poetry" / "filters" / filter_name / "SKILL.md"
+        skill = writer / ".framework" / "editor" / "poetry" / "filters" / filter_name / "SKILL.md"
         skill.parent.mkdir(parents=True, exist_ok=True)
         skill.write_text("", encoding="utf-8")
 

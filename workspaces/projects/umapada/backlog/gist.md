@@ -1,0 +1,14 @@
+# umapada — umapada: এর কবিতা
+
+- **updated_by:** init
+- **updated_date:** 2026-12-25T13:43:29Z
+
+## Canonical gist
+
+Umapada is a Bengali poet, and the book portrays the life of a poet — his philosophy, his living, his thinking, and his clash with everyday events.
+
+## Expansion
+
+Umapada Kar is fifty-three years old, has published four slim collections that no bookshop in Calcutta will stock, and still corrects his poems at four in the morning at a table wedged against the window of a two-room flat in north Calcutta, before the milk van's bell has turned the lane awake. His world is the narrow geography of one neighbourhood — the lending library on the first floor of a crumbling house where he catalogues other people's novels for four hundred rupees a month, the tea stall whose proprietor keeps a folding chair for him, the press that prints the little magazines in a room that smells of kerosene and toner, and the poets who meet there once a month to read to eight people. The engine of his life is a collision he cannot resolve: the poem demands the best hours of his mind, while the rent, his wife's insulin, and his daughter's examination fees demand that those same hours be sold. The conflict has a concrete weight — a steel trunk of his dead father's unpublished manuscripts, a blue exercise book he fills at the rate of one page a night, and a ceiling fan that will only turn on the second speed, so that every summer of his thinking is conducted in a slow, deliberate heat. His antagonists are not villains but neighbours: the former student who now writes jingles for television and drives a small car, the editor who will publish him only if he pays the printing cost, the landlord's son who has begun to speak of redevelopment, and the party worker who arrives with an offer to compose commemorative verse for a politician's centenary volume, with an honorarium large enough to clear three months of debt. Around him move the recurring images of his poems — the fan, the ledger of the lending library, the blank-verse line that must be counted on the fingers, the smell of rain on hot dust, and the second-hand book whose margin someone else has already written in. The stakes are not fame; they are whether a lifetime of attention to language can be justified at all in a city that has quietly stopped reading, and whether a man can remain the author of his own sentences when every institution around him offers money for the surrender of exactly that authorship. Umapada must choose: to write the commissioned verse and keep his family afloat, or to refuse and risk losing the room in which the poems are written — and the transformation that follows will not resolve the quarrel between living and thinking, but will teach him precisely what it costs to hold both at once.
+
+## Author Comment

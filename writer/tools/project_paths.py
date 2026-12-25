@@ -15,6 +15,7 @@ BOOKS_ROOT = WRITER_ROOT.parent
 
 
 def project_dir(root: Path, bookname: str) -> Path:
+    root = Path(root)
     canonical = root / "workspaces" / "projects" / bookname
     legacy = root / "projects" / bookname
     if canonical.exists():

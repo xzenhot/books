@@ -21,8 +21,12 @@ from quality import (read_json, write_json, canonical_names, require_publishable
                      publish_stage_is_complete, publish_poem_sources,
                      publish_poems)
 
-ROOT = str(Path(__file__).resolve().parent.parent)
-sys.path.insert(0, str(Path(ROOT) / "tools"))
+WRITER_ROOT = Path(__file__).resolve().parent.parent
+# The live book data (workspaces/) lives at the repository root, one level above
+# writer/. ROOT names that data root: it is the value to repoint in tests.
+ROOT = str(WRITER_ROOT.parent)
+BOOKS_ROOT = Path(ROOT)
+sys.path.insert(0, str(WRITER_ROOT / "tools"))
 from project_paths import pipeline_dir, published_dir
 
 PUBLISH_STAGE = "latest"

@@ -17,9 +17,10 @@ from quality import (read_json, write_json, atomic_bytes, canonical_names, sync_
 from pipeline_readme import write_for_pipeline
 from project_paths import backlog_dir as project_backlog_dir, pipeline_dir
 
-ROOT = str(Path(__file__).resolve().parent.parent)
-# The live book data (workspaces/) lives at the repository root, one level above writer/.
-BOOKS_ROOT = ROOT.parent
+WRITER_ROOT = Path(__file__).resolve().parent.parent
+# The live book data (workspaces/) lives at the repository root, one level above
+# writer/. ROOT names that data root: it is the value a test may repoint.
+ROOT = str(WRITER_ROOT.parent)
 AUDIT_FIELDS = ("updated_by", "updated_date", "updated_at")
 
 # The quality dimensions a poetry pipeline assigns per poem, mirroring the
@@ -94,7 +95,9 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
              word_target=None, filter_chain=None):
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
-        root = ROOT
+    # ROOT is the book-data root (books/); the engine (.framework, tools) is writer/.
+    root = Path(ROOT)
+    writer_root = root / "writer"
     plan_path = project_backlog_dir(root, bookname) / "book.json"
     plan = read_json(plan_path)
 
@@ -152,7 +155,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
         segment_counts[entry["name"]] = segment_count
     chain = reconcile_filter_chain(plan)
     for name in chain:
-        if not _filter_skill_path(root, name, plan.get("form", "poetry")).is_file():
+        if not _filter_skill_path(writer_root, name, plan.get("form", "poetry")).is_file():
             raise ValueError(f"Missing filter skill: {name}")
     # A plan laid out with the novel option declares the novel chain. Poetry
     # requires the ordered workshop-through-quality chain, so reconcile the plan
@@ -220,7 +223,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     # enrich.py (and write.py) read their lenses/twists/prompts from the book's
     # own pipeline layout/ folder, not the shared framework tree. Clone the
     # v1 layout/ subtree so the pipeline is self-contained before enrichment.
-    layout_src = root / ".framework" / "templates" / "backlog" / "v1" / "layout"
+    layout_src = writer_root / ".framework" / "templates" / "backlog" / "v1" / "layout"
     layout_dst = pipeline / "layout"
     if layout_src.is_dir() and not layout_dst.exists():
         shutil.copytree(layout_src, layout_dst)
@@ -230,7 +233,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     # phase staged: the plan inputs (gist, storyline, progress) and the book's
     # vocabulary seed. Never overwrite an existing pipeline file: progress.json
     # holds live writing state, and the sources are cloned only on first scaffold.
-    backlog_dir = project_backlog_dir(BOOKS_ROOT, bookname)
+    backlog_dir = project_backlog_dir(root, bookname)
     for src_name in ("gist.md", "storyline.md", "progress.json", "bookseed.md"):
         src = backlog_dir / src_name
         dest = pipeline / src_name
@@ -240,7 +243,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     # The selected style's signature lives with the framework, not in the
     # backlog, so scaffold resolves it directly from the style folder. Plain
     # text seed files are copied verbatim; the Markdown signature is stamped.
-    signature_source = root / ".framework/editor/poetry/styles" / style / "signature.md"
+    signature_source = writer_root / ".framework/editor/poetry/styles" / style / "signature.md"
     signature_dest = pipeline / "signature.md"
     if signature_dest.exists():
         print("Preserving existing pipeline style signature")
