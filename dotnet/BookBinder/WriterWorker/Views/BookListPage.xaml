@@ -79,7 +79,18 @@
                               Style="{StaticResource BookDataGridStyle}"
                               ItemsSource="{Binding Reader.Books}"
                               SelectedItem="{Binding Reader.SelectedBook, Mode=TwoWay}"
-                              MouseDoubleClick="BooksGrid_MouseDoubleClick">
+                              MouseDoubleClick="BooksGrid_MouseDoubleClick"
+                              PreviewMouseRightButtonDown="BooksGrid_PreviewMouseRightButtonDown"
+                              ContextMenuOpening="BooksGrid_ContextMenuOpening">
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="AuthorBookMenuItem" Header="Author Book" Click="AuthorBook_Click" />
+                                <Separator x:Name="PipelineCommandSeparator" />
+                                <MenuItem x:Name="EnrichBookMenuItem" Header="Enrich Book" Click="EnrichBook_Click" />
+                                <MenuItem x:Name="WriteBookMenuItem" Header="Write Book" Click="WriteBook_Click" />
+                                <MenuItem x:Name="PublishBookMenuItem" Header="Publish Book" Click="PublishBook_Click" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Book" Binding="{Binding DisplayName}" Width="*" />
                             <DataGridTextColumn Header="Folder" Binding="{Binding FolderName}" Width="130" />
@@ -94,7 +105,7 @@
 
                     <Border Grid.Row="2" Style="{StaticResource BookStatusBarStyle}">
                         <Grid>
-                            <TextBlock Text="{Binding Reader.Status}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding PipelineStatus}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
                             <TextBlock Text="Double-click a book to open it"
                                        Style="{StaticResource BookLabelStyle}"
                                        HorizontalAlignment="Right" />
@@ -152,7 +163,15 @@
                               Style="{StaticResource BookDataGridStyle}"
                               ItemsSource="{Binding BacklogReader.Books}"
                               SelectedItem="{Binding BacklogReader.SelectedBook, Mode=TwoWay}"
-                              MouseDoubleClick="BacklogGrid_MouseDoubleClick">
+                              MouseDoubleClick="BacklogGrid_MouseDoubleClick"
+                              PreviewMouseRightButtonDown="BacklogGrid_PreviewMouseRightButtonDown"
+                              ContextMenuOpening="BacklogGrid_ContextMenuOpening">
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="LayoutBookMenuItem" Header="Layout Book" Click="LayoutBook_Click" />
+                                <MenuItem x:Name="ScaffoldBookMenuItem" Header="Scaffold Book" Click="ScaffoldBook_Click" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Book" Binding="{Binding DisplayName}" Width="*" />
                             <DataGridTextColumn Header="Folder" Binding="{Binding FolderName}" Width="130" />
@@ -167,7 +186,7 @@
 
                     <Border Grid.Row="2" Style="{StaticResource BookStatusBarStyle}">
                         <Grid>
-                            <TextBlock Text="{Binding BacklogReader.Status}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding BacklogStatus}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
                             <TextBlock Text="Double-click a backlog book to open it"
                                        Style="{StaticResource BookLabelStyle}"
                                        HorizontalAlignment="Right" />
@@ -225,7 +244,14 @@
                               Style="{StaticResource BookDataGridStyle}"
                               ItemsSource="{Binding PublishedReader.Editions}"
                               SelectedItem="{Binding PublishedReader.SelectedEdition, Mode=TwoWay}"
-                              MouseDoubleClick="PublishedGrid_MouseDoubleClick">
+                              MouseDoubleClick="PublishedGrid_MouseDoubleClick"
+                              PreviewMouseRightButtonDown="PublishedGrid_PreviewMouseRightButtonDown"
+                              ContextMenuOpening="PublishedGrid_ContextMenuOpening">
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Book" Binding="{Binding BookName}" Width="150" />
                             <DataGridTextColumn Header="Version" Binding="{Binding VersionText}" Width="90" />
@@ -239,7 +265,7 @@
 
                     <Border Grid.Row="2" Style="{StaticResource BookStatusBarStyle}">
                         <Grid>
-                            <TextBlock Text="{Binding PublishedReader.Status}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding PublishedStatus}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
                             <TextBlock Text="Double-click an edition to open it"
                                        Style="{StaticResource BookLabelStyle}"
                                        HorizontalAlignment="Right" />

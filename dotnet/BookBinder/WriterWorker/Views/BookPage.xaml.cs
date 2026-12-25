@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -15,7 +17,8 @@ namespace WriterWorker.Views
     /// <summary>
     /// Shows the chapters of one book. The book is read through <see cref="BookParsers"/>, so the
     /// page only ever works with <see cref="Book"/>; double-clicking a chapter opens the
-    /// <see cref="ChapterPage"/> tab.
+    /// <see cref="ChapterPage"/> tab, and right-clicking one offers the writer commands - enrich,
+    /// write and review the chapter and publish the book that holds it.
     /// </summary>
     public partial class BookPage : UserControl, IBookPage
     {
@@ -107,6 +110,8 @@ namespace WriterWorker.Views
                 DocumentsList.SelectedIndex = 0;
             }
 
+            StatusTextBlock.Text = StatusText;
+
             _host?.UpdatePageTitle(this, HeaderTitle);
         }
 
@@ -164,6 +169,131 @@ namespace WriterWorker.Views
 
         private static string FirstNonEmpty(params string?[] values)
             => values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;
+
+        /// <summary>The chapter the commands of the context menu act on.</summary>
+        private Chapter? SelectedChapter => ChaptersGrid.SelectedItem as Chapter;
+
+        /// <summary>Selects the chapter that was right-clicked, so the menu acts on it.</summary>
+        private void ChaptersGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (ItemsControl.ContainerFromElement(ChaptersGrid, (DependencyObject)e.OriginalSource) is DataGridRow row)
+            {
+                row.IsSelected = true;
+                ChaptersGrid.SelectedItem = row.Item;
+            }
+        }
+
+        /// <summary>
+        /// The chapter verbs scale the explorer menu down to one chapter: enrich and write it, review
+        /// it, then publish the book that holds it. Every verb needs a host and a chapter folder.
+        /// </summary>
+        private void ChaptersGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            var hasChapter = SelectedChapter is not null;
+            var canRunChapter = hasChapter && _host is not null && TryChapterIndex(out _);
+
+            EnrichChapterMenuItem.Header = TitleOf("Enrich Chapter", SelectedChapter);
+            EnrichChapterMenuItem.IsEnabled = canRunChapter;
+            WriteChapterMenuItem.IsEnabled = canRunChapter;
+            ReviewChapterMenuItem.IsEnabled = canRunChapter;
+            PublishBookMenuItem.IsEnabled = _host is not null && _folderPath.Length > 0;
+            ChapterCommandSeparator.Visibility = canRunChapter ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async void EnrichChapter_Click(object sender, RoutedEventArgs e) =>
+            await RunChapterCommandAsync("enrich", "Enriching", "enriched");
+
+        private async void WriteChapter_Click(object sender, RoutedEventArgs e) =>
+            await RunChapterCommandAsync("write", "Writing", "written");
+
+        private async void ReviewChapter_Click(object sender, RoutedEventArgs e) =>
+            await RunChapterCommandAsync("review", "Reviewing", "reviewed");
+
+        private async void PublishBook_Click(object sender, RoutedEventArgs e)
+        {
+            if (_host is null || _folderPath.Length == 0)
+            {
+                return;
+            }
+
+            StatusText = "Publishing the book…";
+            StatusTextBlock.Text = StatusText;
+
+            var exitCode = await _host.RunWriterCommandAsync(_folderPath, "publish", null, "Publish Book", "Publishing");
+
+            Refresh(exitCode == 0 ? "Book published." : "Publishing failed.");
+        }
+
+        /// <summary>
+        /// Runs one verb of <c>book.ps1</c> for the selected chapter. The scripts take the book name
+        /// and the chapter number, so only the chapter index is passed along.
+        /// </summary>
+        private async Task RunChapterCommandAsync(string verb, string label, string done)
+        {
+            if (_host is null || !TryChapterIndex(out var chapterIndex))
+            {
+                return;
+            }
+
+            StatusText = $"{label} chapter {chapterIndex}…";
+            StatusTextBlock.Text = StatusText;
+
+            var header = $"{char.ToUpperInvariant(verb[0])}{verb[1..]} Chapter";
+            var exitCode = await _host.RunWriterCommandAsync(_folderPath, verb, chapterIndex, header, label);
+
+            Refresh(exitCode == 0
+                ? $"Chapter {chapterIndex} {done}."
+                : $"{label} chapter {chapterIndex} failed (exit code {exitCode}).");
+        }
+
+        /// <summary>
+        /// Number of the selected chapter as the scripts take it: the name of its folder
+        /// (<c>chapters\3</c> is chapter 3), falling back to its position in the book.
+        /// </summary>
+        private bool TryChapterIndex(out string chapterIndex)
+        {
+            chapterIndex = string.Empty;
+
+            if (SelectedChapter is not { } chapter)
+            {
+                return false;
+            }
+
+            chapterIndex = chapter.FolderPath is { Length: > 0 } folder
+                && Path.GetFileName(folder) is { Length: > 0 } folderName
+                    ? folderName
+                    : chapter.Index.ToString(CultureInfo.InvariantCulture);
+            return chapterIndex.Length > 0;
+        }
+
+        private static string TitleOf(string header, Chapter? chapter) =>
+            chapter is null ? header : $"{header} \"{chapter.DisplayTitle}\"";
+
+        /// <summary>
+        /// Re-reads the book after a command and reports its outcome: the selection the next command
+        /// needs is put back, and the status keeps the outcome instead of the read summary.
+        /// </summary>
+        private void Refresh(string? message)
+        {
+            var selected = SelectedChapter?.Index;
+            Load(_folderPath);
+
+            if (selected is { } index && Book is { } book)
+            {
+                var row = book.Chapters.FirstOrDefault(chapter => chapter.Index == index);
+                ChaptersGrid.SelectedItem = row;
+                if (row is not null)
+                {
+                    ChaptersGrid.ScrollIntoView(row);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(message))
+            {
+                StatusText = message;
+                StatusTextBlock.Text = message;
+            }
+        }
 
         private void DocumentsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

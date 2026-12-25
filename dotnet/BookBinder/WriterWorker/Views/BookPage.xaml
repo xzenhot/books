@@ -68,7 +68,18 @@
                 <DataGrid x:Name="ChaptersGrid"
                           Style="{StaticResource BookDataGridStyle}"
                           ItemsSource="{Binding Book.Chapters}"
-                          MouseDoubleClick="ChaptersGrid_MouseDoubleClick">
+                          MouseDoubleClick="ChaptersGrid_MouseDoubleClick"
+                          PreviewMouseRightButtonDown="ChaptersGrid_PreviewMouseRightButtonDown"
+                          ContextMenuOpening="ChaptersGrid_ContextMenuOpening">
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="EnrichChapterMenuItem" Header="Enrich Chapter" Click="EnrichChapter_Click" />
+                            <MenuItem x:Name="WriteChapterMenuItem" Header="Write Chapter" Click="WriteChapter_Click" />
+                            <MenuItem x:Name="ReviewChapterMenuItem" Header="Review Chapter" Click="ReviewChapter_Click" />
+                            <Separator x:Name="ChapterCommandSeparator" />
+                            <MenuItem x:Name="PublishBookMenuItem" Header="Publish Book" Click="PublishBook_Click" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="50" />
                         <DataGridTextColumn Header="Title" Binding="{Binding DisplayTitle}" Width="*" />
@@ -114,7 +125,9 @@
 
         <Border Grid.Row="3" Style="{StaticResource BookStatusBarStyle}">
             <Grid>
-                <TextBlock Text="{Binding StatusText}" Style="{StaticResource BookLabelStyle}" HorizontalAlignment="Left" />
+                <TextBlock x:Name="StatusTextBlock"
+                           Style="{StaticResource BookLabelStyle}"
+                           HorizontalAlignment="Left" />
                 <TextBlock Text="{Binding FolderPath}"
                            Style="{StaticResource BookLabelStyle}"
                            HorizontalAlignment="Right" />

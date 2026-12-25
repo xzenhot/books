@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -23,7 +25,8 @@ namespace WriterWorker.Views
     /// Lists the books of a pipeline root (defaults to the pipeline folder of the current
     /// workspace) and opens the selected book in a <see cref="BookPage"/> tab, lists the books that
     /// are still only a plan in the backlog root, and lists the published editions of a published
-    /// root and opens them in a <see cref="BookPipelinePage"/> tab.
+    /// root and opens them in a <see cref="BookPipelinePage"/> tab. Right-clicking a row offers the
+    /// same verbs the explorer menu offers over that kind of folder.
     /// </summary>
     public partial class BookListPage : UserControl, INotifyPropertyChanged, IBookPage
     {
@@ -34,6 +37,9 @@ namespace WriterWorker.Views
         private string _rootFolderText = string.Empty;
         private string _backlogRootFolderText = string.Empty;
         private string _publishedRootFolderText = string.Empty;
+        private string? _pipelineStatus;
+        private string? _backlogStatus;
+        private string? _publishedStatus;
 
         public BookListPage()
             : this(null, null)
@@ -172,10 +178,22 @@ namespace WriterWorker.Views
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        /// <summary>Status of the pipeline tab: the outcome of the last command, else the read status.</summary>
+        public string PipelineStatus => _pipelineStatus ?? _reader.Status;
+
+        /// <summary>Status of the backlog tab: the outcome of the last command, else the read status.</summary>
+        public string BacklogStatus => _backlogStatus ?? _backlogReader.Status;
+
+        /// <summary>Status of the published tab: the outcome of the last command, else the read status.</summary>
+        public string PublishedStatus => _publishedStatus ?? _publishedReader.Status;
+
         private void UpdateTitle()
         {
             OnPropertyChanged(nameof(HeaderTitle));
             OnPropertyChanged(nameof(CreatedOn));
+            OnPropertyChanged(nameof(PipelineStatus));
+            OnPropertyChanged(nameof(BacklogStatus));
+            OnPropertyChanged(nameof(PublishedStatus));
             _host?.UpdatePageTitle(this, TabTitle);
         }
 
@@ -194,10 +212,15 @@ namespace WriterWorker.Views
             }
 
             RootFolderText = dialog.FolderName;
+            _pipelineStatus = null;
             _reader.Read(RootFolderText);
         }
 
-        private void Refresh_Click(object sender, RoutedEventArgs e) => _reader.Read(RootFolderText);
+        private void Refresh_Click(object sender, RoutedEventArgs e)
+        {
+            _pipelineStatus = null;
+            _reader.Read(RootFolderText);
+        }
 
         private void Open_Click(object sender, RoutedEventArgs e) => OpenSelectedBook();
 
@@ -208,6 +231,7 @@ namespace WriterWorker.Views
                 return;
             }
 
+            _pipelineStatus = null;
             _reader.Read(RootFolderText);
             e.Handled = true;
         }
@@ -236,6 +260,100 @@ namespace WriterWorker.Views
             });
         }
 
+        /// <summary>The pipeline book the commands of the context menu act on.</summary>
+        private BookListEntry? SelectedPipelineBook => BooksGrid.SelectedItem as BookListEntry;
+
+        /// <summary>Selects the row that was right-clicked, so the menu acts on it.</summary>
+        private void BooksGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (ItemsControl.ContainerFromElement(BooksGrid, (DependencyObject)e.OriginalSource) is DataGridRow row)
+            {
+                row.IsSelected = true;
+                BooksGrid.SelectedItem = row.Item;
+            }
+        }
+
+        /// <summary>
+        /// The pipeline verbs follow the explorer menu: a working copy is authored, enriched, written
+        /// and published, and every verb needs a book and a host to run.
+        /// </summary>
+        private void BooksGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            var hasBook = SelectedPipelineBook is not null;
+            var canRun = hasBook && _host is not null;
+
+            AuthorBookMenuItem.Header = TitleOf("Author Book", SelectedPipelineBook);
+            AuthorBookMenuItem.IsEnabled = hasBook;
+            EnrichBookMenuItem.IsEnabled = canRun;
+            WriteBookMenuItem.IsEnabled = canRun;
+            PublishBookMenuItem.IsEnabled = canRun;
+            PipelineCommandSeparator.Visibility = canRun ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void AuthorBook_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPipelineBook is not { } book)
+            {
+                return;
+            }
+
+            _host?.ShowPage(new BookPageRequest
+            {
+                Title = book.DisplayName,
+                Glyph = BookGlyphs.Book,
+                Key = $"bookview:{book.FolderPath}",
+                Content = new BookPipelinePage(book.FolderPath),
+            });
+        }
+
+        private async void EnrichBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBookCommandAsync(SelectedPipelineBook, "enrich", "Enriching");
+
+        private async void WriteBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBookCommandAsync(SelectedPipelineBook, "write", "Writing");
+
+        private async void PublishBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBookCommandAsync(SelectedPipelineBook, "publish", "Publishing");
+
+        /// <summary>
+        /// Runs one verb of <c>book.ps1</c> for the pipeline book the menu was opened on and re-reads
+        /// the list, keeping the row the user acted on selected.
+        /// </summary>
+        private async Task RunBookCommandAsync(BookListEntry? book, string verb, string label)
+        {
+            if (book is null || _host is null)
+            {
+                return;
+            }
+
+            _pipelineStatus = $"{label} {book.DisplayName}…";
+            OnPropertyChanged(nameof(PipelineStatus));
+
+            var header = $"{char.ToUpperInvariant(verb[0])}{verb[1..]} Book";
+            var exitCode = await _host.RunWriterCommandAsync(book.FolderPath, verb, null, header, label);
+
+            _pipelineStatus = exitCode == 0
+                ? $"{label} {book.DisplayName} finished."
+                : $"{label} {book.DisplayName} failed (exit code {exitCode}).";
+
+            ReloadPipeline(book.FolderPath);
+            OnPropertyChanged(nameof(PipelineStatus));
+        }
+
+        /// <summary>
+        /// Re-reads the pipeline list after a command. Resetting the item source would cost the
+        /// selection, so the row of the folder the command ran on is selected again.
+        /// </summary>
+        private void ReloadPipeline(string folderPath)
+        {
+            _reader.Reload();
+            _reader.SelectedBook = _reader.Books.FirstOrDefault(book => book.FolderPath == folderPath)
+                ?? _reader.Books.FirstOrDefault();
+        }
+
+        private static string TitleOf(string header, BookListEntry? book) =>
+            book is null ? header : $"{header} \"{book.DisplayName}\"";
+
         private void BacklogBrowse_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFolderDialog
@@ -251,10 +369,15 @@ namespace WriterWorker.Views
             }
 
             BacklogRootFolderText = dialog.FolderName;
+            _backlogStatus = null;
             _backlogReader.Read(BacklogRootFolderText);
         }
 
-        private void BacklogRefresh_Click(object sender, RoutedEventArgs e) => _backlogReader.Read(BacklogRootFolderText);
+        private void BacklogRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            _backlogStatus = null;
+            _backlogReader.Read(BacklogRootFolderText);
+        }
 
         private void BacklogOpen_Click(object sender, RoutedEventArgs e) => OpenSelectedBacklogBook();
 
@@ -265,6 +388,7 @@ namespace WriterWorker.Views
                 return;
             }
 
+            _backlogStatus = null;
             _backlogReader.Read(BacklogRootFolderText);
             e.Handled = true;
         }
@@ -293,6 +417,65 @@ namespace WriterWorker.Views
             });
         }
 
+        /// <summary>The backlog book the commands of the context menu act on.</summary>
+        private BookListEntry? SelectedBacklogBook => BacklogGrid.SelectedItem as BookListEntry;
+
+        /// <summary>Selects the row that was right-clicked, so the menu acts on it.</summary>
+        private void BacklogGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (ItemsControl.ContainerFromElement(BacklogGrid, (DependencyObject)e.OriginalSource) is DataGridRow row)
+            {
+                row.IsSelected = true;
+                BacklogGrid.SelectedItem = row.Item;
+            }
+        }
+
+        /// <summary>
+        /// A backlog book is only a plan, so it is laid out and then scaffolded into the pipeline -
+        /// the two verbs the explorer offers over a backlog folder.
+        /// </summary>
+        private void BacklogGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            var canRun = SelectedBacklogBook is not null && _host is not null;
+
+            LayoutBookMenuItem.Header = TitleOf("Layout Book", SelectedBacklogBook);
+            LayoutBookMenuItem.IsEnabled = canRun;
+            ScaffoldBookMenuItem.IsEnabled = canRun;
+        }
+
+        private async void LayoutBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBacklogCommandAsync(SelectedBacklogBook, "layout", "Laying out");
+
+        private async void ScaffoldBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBacklogCommandAsync(SelectedBacklogBook, "scaffold", "Scaffolding");
+
+        /// <summary>
+        /// Runs one verb of <c>book.ps1</c> for the backlog book the menu was opened on and re-reads
+        /// the list, keeping the row the user acted on selected.
+        /// </summary>
+        private async Task RunBacklogCommandAsync(BookListEntry? book, string verb, string label)
+        {
+            if (book is null || _host is null)
+            {
+                return;
+            }
+
+            _backlogStatus = $"{label} {book.DisplayName}…";
+            OnPropertyChanged(nameof(BacklogStatus));
+
+            var header = $"{char.ToUpperInvariant(verb[0])}{verb[1..]} Book";
+            var exitCode = await _host.RunWriterCommandAsync(book.FolderPath, verb, null, header, label);
+
+            _backlogStatus = exitCode == 0
+                ? $"{label} {book.DisplayName} finished."
+                : $"{label} {book.DisplayName} failed (exit code {exitCode}).";
+
+            _backlogReader.Reload();
+            _backlogReader.SelectedBook = _backlogReader.Books.FirstOrDefault(entry => entry.FolderPath == book.FolderPath)
+                ?? _backlogReader.Books.FirstOrDefault();
+            OnPropertyChanged(nameof(BacklogStatus));
+        }
+
         private void PublishedBrowse_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFolderDialog
@@ -308,11 +491,15 @@ namespace WriterWorker.Views
             }
 
             PublishedRootFolderText = dialog.FolderName;
+            _publishedStatus = null;
             _publishedReader.Read(PublishedRootFolderText);
         }
 
         private void PublishedRefresh_Click(object sender, RoutedEventArgs e)
-            => _publishedReader.Read(PublishedRootFolderText);
+        {
+            _publishedStatus = null;
+            _publishedReader.Read(PublishedRootFolderText);
+        }
 
         private void PublishedOpen_Click(object sender, RoutedEventArgs e) => OpenSelectedEdition();
 
@@ -323,6 +510,7 @@ namespace WriterWorker.Views
                 return;
             }
 
+            _publishedStatus = null;
             _publishedReader.Read(PublishedRootFolderText);
             e.Handled = true;
         }
@@ -366,6 +554,44 @@ namespace WriterWorker.Views
                 Key = $"published:{edition.FolderPath}",
                 Content = new BookPublishedPage(book, edition.FolderPath),
             });
+        }
+
+        /// <summary>The edition the commands of the context menu act on.</summary>
+        private PublishedListEntry? SelectedEdition => PublishedGrid.SelectedItem as PublishedListEntry;
+
+        /// <summary>Selects the row that was right-clicked, so the menu acts on it.</summary>
+        private void PublishedGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (ItemsControl.ContainerFromElement(PublishedGrid, (DependencyObject)e.OriginalSource) is DataGridRow row)
+            {
+                row.IsSelected = true;
+                PublishedGrid.SelectedItem = row.Item;
+            }
+        }
+
+        /// <summary>
+        /// An edition never changes, so the only verb of the explorer menu that applies is reading it
+        /// back: "Bind Book" opens the edition the row stands for.
+        /// </summary>
+        private void PublishedGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            var edition = SelectedEdition;
+
+            BindBookMenuItem.Header = edition is null
+                ? "Bind Book"
+                : $"Bind Book \"{edition.DisplayName}\"";
+            BindBookMenuItem.IsEnabled = edition is not null;
+        }
+
+        private void BindBook_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedEdition is { } edition)
+            {
+                _publishedStatus = $"Binding {edition.DisplayName}…";
+                OnPropertyChanged(nameof(PublishedStatus));
+            }
+
+            OpenSelectedEdition();
         }
 
         private void OnPropertyChanged([CallerMemberName] string? name = null)
