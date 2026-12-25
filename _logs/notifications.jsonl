@@ -1367,3 +1367,11 @@
 {"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "2", "title": "লেন্ডিং লাইব্রেরির হিসাবের খাতা", "message": "Chapter 2 enriched.", "ts": "2026-12-25T13:54:20.122745+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "1", "title": "উমপাদা — পর্ব 1", "message": "Chapter 1 written (2589 chars).", "ts": "2026-12-25T13:57:50.768782+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "2", "title": "লেন্ডিং লাইব্রেরির হিসাবের খাতা", "message": "Chapter 2 written (2186 chars).", "ts": "2026-12-25T13:58:24.530532+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "1", "title": "mandar — পর্ব 1 — mandar", "message": "Chapter 1 enriched.", "ts": "2026-12-25T14:53:24.100768+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "2", "title": "mandar — পর্ব 2 — mandar", "message": "Chapter 2 enriched.", "ts": "2026-12-25T14:53:41.456776+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "3", "title": "mandar — পর্ব 3 — mandar", "message": "Chapter 3 enriched.", "ts": "2026-12-25T14:53:58.147257+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "4", "title": "mandar — পর্ব 4 — mandar", "message": "Chapter 4 enriched.", "ts": "2026-12-25T14:54:14.188413+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "1", "title": "Chapter 1", "message": "Chapter 1 enriched.", "ts": "2026-12-25T15:10:29.173325+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "2", "title": "mandar1 — পর্ব 2", "message": "Chapter 2 enriched.", "ts": "2026-12-25T15:10:43.603357+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "1", "title": "Chapter 1", "message": "Chapter 1 written (11080 chars).", "ts": "2026-12-25T15:12:19.661818+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "2", "title": "mandar1 — পর্ব 2", "message": "Chapter 2 written (11457 chars).", "ts": "2026-12-25T15:13:51.770133+00:00"}

@@ -188,7 +188,7 @@ Pipeline (owned by pipeline.md):
   cleanup <bookname> <n>|range|all|*|continue
   style <bookname> [<style>]
   translate <bookname> <n>|all|continue <language>
-  publish <bookname> [<language>]
+  publish <bookname>
   print <bookname> [<version>] [--version <version>]  build the printer setup for the selected or latest published version
   form <bookname> <novel|poetry>
   config <bookname> book|chapter <attr>=<value> ...
@@ -389,9 +389,8 @@ function Invoke-Author {
     # --- publish: promote to a new immutable version.
     if (& $should 'publish') {
         Write-Host "`n--- [7/8] publish ---" -ForegroundColor Magenta
-        $publishArgs = @('writer/tools/book.py', 'publish', $BookName)
-        if ($language) { $publishArgs += $language }
-        Invoke-Python $publishArgs
+        # Publish takes no language: it always promotes the standard stages.
+        Invoke-Python @('writer/tools/book.py', 'publish', $BookName)
     }
 
     # --- print: build the print profile of the newest published version.

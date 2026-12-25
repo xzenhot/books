@@ -63,7 +63,7 @@ writer/
 /book haiku <bookname> <n>|<chapter> [replace]                     # 5-7-5 akshar haiku
 /book line <bookname> <chapter> sonnet [replace]                   # sonnet calibration (line agent)
 /book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]       # sonnet composition (rhyme agent)
-/book publish <bookname> [<language>]                              # promote segments to workspaces/projects/<bookname>/published
+/book publish <bookname>                                            # promote segments to workspaces/projects/<bookname>/published
 /book preview <bookname> [<language>]                              # draft preview (skips quality gate)
 /book form <bookname> <formname>                                   # set/change the book's form
 /book config <bookname> book|chapter <attr>=<value> ...            # get/set book config
@@ -231,7 +231,7 @@ server process itself.
 /book enrich behula                                    # fuse active filters into one pass
 /book write behula                                     # write finished chapters
 /book translate behula bengali                         # translate to Bengali
-/book publish behula bengali                           # promote to workspaces/projects/<bookname>/published
+/book publish behula                                   # promote to workspaces/projects/<bookname>/published
 ```
 
 See `AGENTS.md` for the runtime steering contract, `.framework/workflows/book.md` for the command registry, and `.framework/workflows/pipeline.md` for the full pipeline specification — including *The Write Command*, which owns the four-task compose sequence (enrich → draft → transform → compose).

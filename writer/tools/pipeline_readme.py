@@ -187,7 +187,7 @@ def render(bookname, *, form="poetry", chapter_count=None, word_target=None,
         f"/book review {bookname} *|all|<n>",
         f"/book humanize {bookname} *|all|<n>",
         f"/book translate {bookname} <n>|all|continue <language>",
-        f"/book publish {bookname} [<language>]",
+        f"/book publish {bookname}",
         "```",
         "",
         "Outputs never become reader-facing here: finished text is promoted only into "

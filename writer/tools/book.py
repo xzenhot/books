@@ -367,7 +367,7 @@ def _gist_too_short(text: str) -> bool:
     return _gist_word_count(text) < GIST_MIN_WORDS
 
 
-def _expand_gist_seed(seed: str) -> tuple[str, str, str] | None:
+def _expand_gist_seed(seed: str, bookname: str = "") -> tuple[str, str, str] | None:
     """Expand a short seed into a dense, information-rich gist via Ollama.
 
     The gist is the actual starting point and seed for every later stage
@@ -1560,7 +1560,7 @@ def create_gist(bookname: str, gist: str | None, form: str, refresh: bool) -> No
         # meets the floor is kept verbatim.
         expansion = ""
         if _gist_too_short(resolved_gist):
-            grown = _expand_gist_seed(resolved_gist)
+            grown = _expand_gist_seed(resolved_gist, bookname)
             if grown is not None:
                 resolved_gist, expansion, _auto_comment = grown
 
@@ -1626,7 +1626,7 @@ def create_backlog(
     # floor is kept verbatim.
     gist_expansion = ""
     if _gist_too_short(resolved_gist):
-        grown = _expand_gist_seed(resolved_gist)
+        grown = _expand_gist_seed(resolved_gist, bookname)
         if grown is not None:
             resolved_gist, gist_expansion, _auto_comment = grown
 
@@ -2584,22 +2584,17 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
     return target, style
 
 
-def publish_workflow(bookname: str, language: str | None = None, draft: bool = False, stage: str = "latest") -> None:
+def publish_workflow(bookname: str, draft: bool = False, stage: str = "latest") -> None:
     """Promote reviewed editor-stage segments to workspaces/projects/<bookname>/published/.
 
     Legacy chapters without a segment plan publish their chapter-root draft.
     Each published editor poem is mirrored into the pipeline segment ``latest/``
-    folder as well. The *language* parameter is reserved for future
-    translator-stage support. When *draft* is True, publication bypasses the
-    quality-pass validation and promotes the available editor-stage or legacy
-    chapter drafts. The *stage* selects the pipeline stage to publish from
-    (``writer``, ``editor`` or ``latest``).
+    folder as well. Publish always promotes the standard stages; the former
+    language-specific (translator-stage) publish is disabled. When *draft* is
+    True, publication bypasses the quality-pass validation and promotes the
+    available editor-stage or legacy chapter drafts. The *stage* selects the
+    pipeline stage to publish from (``writer``, ``editor`` or ``latest``).
     """
-    if language:
-        raise ValueError(
-            "Language-specific publish is not yet supported. "
-            "Omit the language argument to publish editor-stage drafts."
-        )
     publisher = _load_module("writer_publish_engine", "publish.py")
     publisher.publish(bookname, draft=draft, stage=stage)
 
@@ -2837,17 +2832,14 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
         return
 
     if verb == "publish":
-        language = next(
-            (v for v in (args.objective, args.option, args.range)
-             if v and v not in {"all", "*"}),
-            None,
-        )
-        publish_workflow(bookname, language, draft=args.draft, stage=args.stage)
+        # Language-specific publish was removed: publish always promotes the
+        # standard stages, so any extra positional token is ignored.
+        publish_workflow(bookname, draft=args.draft, stage=args.stage)
         return
 
     if verb == "preview":
         # Assemble the same output as publish but skip the quality gate/review.
-        publish_workflow(bookname, None, draft=True)
+        publish_workflow(bookname, draft=True)
         return
 
     if verb == "print":

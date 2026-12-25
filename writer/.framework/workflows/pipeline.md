@@ -64,7 +64,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 /book haiku <bookname> <n>|<chapter> [replace]                                       # 10f. fixed haiku
 /book line <bookname> <chapter> sonnet [replace]                                     # 10g. sonnet calibration
 /book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]                         # 10h. sonnet composition
-/book publish <bookname> [<language>]                                                # 12. publish reviewed editor-stage segments to workspaces/projects/<bookname>/published and assemble book.md
+/book publish <bookname>                                                             # 12. publish reviewed editor-stage segments to workspaces/projects/<bookname>/published and assemble book.md
 /book print <bookname> [<version>] [--version <version>]                           # 12a. build the canonical printer setup in workspaces/projects/<bookname>/printer
 /book preview <bookname> [<language>]                                                # 13. assemble book.md from current drafts without quality review (draft preview)
 /book cleanup <bookname> <n>|range|all|*|continue [--enrich]                           # 14. remove write/review output; optional enrich cleanup
@@ -79,7 +79,7 @@ Every `.md` or `.json` file this workflow's agents create or edit under `workspa
 | `<agentname>` | Runs any registered agent against selected chapters in an existing pipeline. Does not promote output to `workspaces/projects/<bookname>/published/`. |
 | `write` | Runs the four-task composition sequence (enrich -> draft -> transform -> compose) and writes the finished chapter to `chapters/<n>/chapter.md`, updating `progress.json`. It does not promote to `workspaces/projects/<bookname>/published/` — that is `publish`. Routes through the **write agent** (`.framework/agents/write/agent.md`), which resolves the form and dispatches to the poetry or novel skill online, or the confirmed Python CLI offline. Both routes enforce `workspaces/projects/<bookname>/pipeline/gist.md` as the highest story authority and stop if it is missing or empty. Ensures the writer-stage segment exists, archiving any prior copy first. Language resolves from `book.json` when not supplied. |
 | `chapter` / `story` | Aliases of `write` — write finished chapters through the **write agent** (`.framework/agents/write/agent.md`), routing to the poetry or novel skill by form. |
-| `publish [<language>]` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/projects/<bookname>/published/version<k>/`, copy the pipeline `book.json`, and assemble `version<k>/book.md`. After updating pipeline `progress.json`, it copies that progress snapshot into the version. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. With `<language>`, copies the translator segment instead (reserved). Writes to `workspaces/projects/<bookname>/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
+| `publish` | Routes through the publish agent (`.framework/agents/publish/agent.md`) to promote the **latest-stage** segments to a versioned folder `workspaces/projects/<bookname>/published/version<k>/`, copy the pipeline `book.json`, and assemble `version<k>/book.md`. After updating pipeline `progress.json`, it copies that progress snapshot into the version. For a per-segment chapter, publish reads each segment's `chapters/<n>/segments/<m>/latest/segment.md` (falling back to `editor/segment.md` only when no latest copy exists), requires every planned segment to have one, and writes the poem to both `editor/segment.md` and `latest/segment.md` in the published version, refreshing the live pipeline's segment `latest/` too. It also writes an assembled `chapters/<n>/chapter.md` for compatibility. A legacy/novel chapter falls back to `chapters/<n>/chapter.md`. Language-specific (translator-stage) publish is disabled; publish always promotes the standard stages. Writes to `workspaces/projects/<bookname>/published/`, the pipeline segment `latest/` mirrors, and the pipeline `progress.json`; every other pipeline file is read-only. Each publish creates a new version, so multiple published versions coexist. |
 | `preview [<language>]` | Assembles the same output structure as `publish` but promotes the available editor-stage segments (or legacy chapter-root drafts) into a versioned `workspaces/projects/<bookname>/published/version<k>/` folder and assembles `version<k>/book.md`. It **skips the quality gate** and may publish incomplete editor-stage chapters. Useful for inspecting current reviewed-stage content without waiting for quality to pass. |
 | `cleanup [--enrich]` | Routes through `.framework/agents/cleanup/agent.md`. By default removes write/review output, history, and segment drafts while preserving enrichment; `--enrich` also removes enrichment state and segment creative profiles. |
 
@@ -1020,18 +1020,18 @@ After every `write` run, report next steps per `.framework/rules/next-steps.md`:
 
 ## The Publish Command
 
-For `/book publish <bookname> [<language>]`:
+For `/book publish <bookname>`:
 
 > **Delegate to the repository CLI (display, don't execute).** Publish is a
 > structural, repeatable operation resolved as `python writer/tools/book.py publish
-> <bookname> [language]`. In `offline` mode, **do not run Python yourself** — resolve
+> <bookname>`. In `offline` mode, **do not run Python yourself** — resolve
 > the exact command, display it to the user, and ask whether to proceed; run it only
 > after the user confirms.
 
 1. Stop if the pipeline does not exist; use `scaffold` first.
 2. Route through the publish agent (`.framework/agents/publish/agent.md`), passing
-   the book name and optional `<language>`. The agent owns version allocation,
-   latest-stage (or translator-stage) promotion, `book.md` assembly, the pipeline
+   the book name. The agent owns version allocation,
+   latest-stage promotion, `book.md` assembly, the pipeline
    segment `latest/` refresh, and the `progress.json` update — see its
    `## Publish Output Contract` section for the full step contract. It writes only
    to `workspaces/projects/<bookname>/published/`, the pipeline segment `latest/` mirrors, and the

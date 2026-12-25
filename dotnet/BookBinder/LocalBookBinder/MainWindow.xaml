@@ -169,6 +169,8 @@
                 <MenuItem Header="_Settings" InputGestureText="Ctrl+," Command="{Binding OpenSettingsCommand}" />
             </MenuItem>
             <MenuItem Header="_Book">
+                <MenuItem Header="_New Book..." Click="NewBooks_Click" />
+                <Separator />
                 <MenuItem Header="_List Books" InputGestureText="Ctrl+Shift+B" Command="{Binding BookListCommand}" />
             </MenuItem>
             <MenuItem Header="_Help">

@@ -61,7 +61,7 @@ For every `/book [args...]` request, follow this procedure:
 /book story <bookname> <target> [<style>] [offline|online]  # alias of write
 /book style <bookname> [<style>]
 /book translate <bookname> <n>|all|continue <language>
-/book publish <bookname> [<language>]
+/book publish <bookname>
 /book preview <bookname> [<language>]                             # draft preview (skips the quality gate)
 /book cleanup <bookname> <n>|range|all|*|continue [--enrich]      # remove write/review output; optional enrich cleanup
 /book form <bookname> <novel|poetry>

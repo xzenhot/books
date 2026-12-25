@@ -22,7 +22,7 @@ using WriterWorker.Views;
 
 namespace LocalBookBinder;
 
-public partial class MainWindow : Window, IBookPageHost
+public partial class MainWindow : Window, IBookPageHost, INewBookHost
 {
     private const string ExplorerContentId = "explorer";
     private const string AssistantContentId = "assistant";
@@ -578,6 +578,98 @@ public partial class MainWindow : Window, IBookPageHost
         var book = BookProjects.BookNameOf(bookFolder);
         var job = new WriterCommandJob(root, verb, book, arguments, header, label);
         return await RunJobAsync(job, book, label);
+    }
+
+    /// <summary>Opens the form that creates a book by running <c>book.ps1 author</c>.</summary>
+    private void NewBooks_Click(object sender, RoutedEventArgs e)
+    {
+        // The form opens even while another writer command runs: it can be filled now and started
+        // when the command finishes, which CreateBookAsync checks again before it launches.
+        var window = new NewBookWindow(this) { Owner = this };
+        window.Show();
+    }
+
+    /// <summary>Root folder of the writer command line, found from the application folder.</summary>
+    public string? FindWriterRoot() =>
+        WriterCommandRunner.FindRoot(AppContext.BaseDirectory)
+        ?? WriterCommandRunner.FindRoot(Environment.CurrentDirectory);
+
+    /// <summary>Folder a new book of that name would be created in.</summary>
+    public string? BookFolderOf(string bookName)
+    {
+        var root = FindWriterRoot();
+        return root is null ? null : Path.Combine(root, "workspaces", "projects", bookName);
+    }
+
+    /// <summary>
+    /// Runs <c>book.ps1 author</c> for the New Book window: every stage of the lifecycle in one
+    /// process, with the console output streamed to the window and the explorer refreshed when the
+    /// book exists.
+    /// </summary>
+    public async Task<NewBookResult> CreateBookAsync(NewBookRequest request, IProgress<string> output, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var root = FindWriterRoot();
+        if (root is null)
+        {
+            return new NewBookResult
+            {
+                ExitCode = -1,
+                FailureMessage = "book.ps1 was not found above the application folder.",
+            };
+        }
+
+        if (_bookCommandRunning)
+        {
+            return new NewBookResult
+            {
+                ExitCode = -1,
+                FailureMessage = "A writer command is already running.",
+            };
+        }
+
+        var folder = Path.Combine(root, "workspaces", "projects", request.BookName);
+        var job = new WriterCommandJob(root, "author", request.BookName, request.Arguments, "Create Book", "Creating");
+        job.OutputReceived += line => output.Report(line);
+
+        _bookCommandRunning = true;
+        _viewModel.StatusMessage = $"Creating {request.BookName}...";
+        try
+        {
+            var exitCode = await job.RunAsync(cancellationToken);
+            if (exitCode == 0)
+            {
+                _viewModel.StatusMessage = $"Book {request.BookName} created at {folder}.";
+                _viewModel.RefreshExplorer();
+            }
+            else
+            {
+                _viewModel.StatusMessage = $"Creating {request.BookName} failed (exit code {exitCode})"
+                    + (job.FailureMessage is { } reason ? $": {reason}" : ".");
+            }
+
+            return new NewBookResult
+            {
+                ExitCode = exitCode,
+                FailureMessage = job.FailureMessage,
+                BookFolder = folder,
+            };
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            _viewModel.StatusMessage = $"Creating {request.BookName} failed: {exception.Message}";
+            return new NewBookResult
+            {
+                ExitCode = -1,
+                FailureMessage = exception.Message,
+                BookFolder = folder,
+            };
+        }
+        finally
+        {
+            _bookCommandRunning = false;
+        }
     }
 
     /// <summary>Shows the command window, runs the job and reports the outcome on the status bar.</summary>
