@@ -39,14 +39,15 @@ from quality import (  # noqa: E402
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BOOKS_ROOT = REPO_ROOT.parent
 
 
 def _pipeline(bookname: str) -> Path:
-    return REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    return BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
 
 
 def _published_root(bookname: str) -> Path:
-    return REPO_ROOT / "workspaces" / "projects" / bookname / "published"
+    return BOOKS_ROOT / "workspaces" / "projects" / bookname / "published"
 
 
 def _read_json(path: Path):

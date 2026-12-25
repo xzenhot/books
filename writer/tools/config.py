@@ -47,8 +47,9 @@ from quality import reconcile_filter_chain, stamp_json
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = REPO_ROOT.parent
+PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 
 
 def validate_bookname(bookname: str) -> str:

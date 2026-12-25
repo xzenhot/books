@@ -2,12 +2,12 @@
 """
 mcp_sync.py — keep every MCP client config derived from `.vscode/mcp.json`.
 
-`.vscode/mcp.json` is the single source of truth for MCP servers in this repo.
-VS Code reads it directly (with the `server` -> `servers` shape); the Copilot
-CLI cannot, because it expects `mcpServers` in `.mcp.json`,
-`.github/mcp.json`, or `~/.copilot/mcp-config.json`. This script generates
-those files from the canonical one and detects drift, so no client is ever
-hand-edited into a divergent state.
+`.vscode/mcp.json` at the repository root is the single source of truth for MCP
+servers in this repo. VS Code reads it directly (with the `server` -> `servers`
+shape); the Copilot CLI cannot, because it expects `mcpServers` in `.mcp.json`
+or `~/.copilot/mcp-config.json`. This script generates those files from the
+canonical one and detects drift, so no client is ever hand-edited into a
+divergent state.
 
 Usage
 -----
@@ -53,11 +53,6 @@ from pathlib import Path
 from typing import Any
 
 WRITER_ROOT = Path(__file__).resolve().parent.parent
-CANONICAL = WRITER_ROOT / ".vscode" / "mcp.json"
-
-# Servers the Copilot CLI already provides; a user-level duplicate only confuses
-# `copilot mcp list`.
-BUILTIN_SERVERS = {"github"}
 
 
 def find_repo_root(start: Path) -> Path:
@@ -69,6 +64,13 @@ def find_repo_root(start: Path) -> Path:
 
 
 REPO_ROOT = find_repo_root(WRITER_ROOT)
+# `.vscode/` (and so the canonical MCP config) lives at the repository root,
+# alongside `book.ps1` and `workspaces/`, not inside `writer/`.
+CANONICAL = REPO_ROOT / ".vscode" / "mcp.json"
+
+# Servers the Copilot CLI already provides; a user-level duplicate only confuses
+# `copilot mcp list`.
+BUILTIN_SERVERS = {"github"}
 
 
 def targets() -> dict[str, dict[str, Any]]:
@@ -117,7 +119,14 @@ def resolve_workspace_vars(value: str) -> str:
 
     def replace(match) -> str:
         name = match.group(1)
-        folder = WRITER_ROOT if name in (None, "", "writer") else REPO_ROOT / name.lstrip("\\/")
+        if name in (None, ""):
+            # Bare `${workspaceFolder}` is the repository root (the VS Code
+            # workspace), because `.vscode/` lives there now.
+            folder = REPO_ROOT
+        elif name == "writer":
+            folder = WRITER_ROOT
+        else:
+            folder = REPO_ROOT / name.lstrip("\\/")
         return str(folder).replace("\\", "/")
 
     import re

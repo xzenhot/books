@@ -65,6 +65,8 @@ from datetime import datetime
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE_ROOT = os.path.dirname(TOOLS_DIR)
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(WORKSPACE_ROOT)
 
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
@@ -205,7 +207,7 @@ def split_caesura(client, line):
 # ---------------------------------------------------------------------------
 
 def resolve_paths(book, chapter):
-    base = os.path.join(WORKSPACE_ROOT, "workspaces", "pipeline", book,
+    base = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", book,
                         "chapters", str(chapter))
     return {
         "chapter_md":  os.path.join(base, "chapter.md"),

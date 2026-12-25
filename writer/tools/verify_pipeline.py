@@ -27,6 +27,8 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(ROOT)
 
 
 def load(path):
@@ -38,8 +40,8 @@ def verify(bookname: str) -> int:
     errors: list[str] = []
     notes: list[str] = []
 
-    backlog = os.path.join(ROOT, "workspaces", "backlog", bookname)
-    pipeline = os.path.join(ROOT, "workspaces", "pipeline", bookname)
+    backlog = os.path.join(BOOKS_ROOT, "workspaces", "backlog", bookname)
+    pipeline = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", bookname)
     plan_path = os.path.join(backlog, "book.json")
     model_path = os.path.join(pipeline, "book.json")
     if not os.path.isfile(model_path):
@@ -225,7 +227,7 @@ def verify(bookname: str) -> int:
                 if not str(item.get("category", "")).strip():
                     notes.append(f"progress.json chapter {item.get('chapter_number')} has an empty category")
 
-    if os.path.isdir(os.path.join(ROOT, "workspaces", "published", bookname)):
+    if os.path.isdir(os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)):
         notes.append("workspaces/published/<bookname> exists (scaffold must not create it)")
 
     print(f"book: {bookname} | form: {form} | chapters: {len(chapters)}")

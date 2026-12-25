@@ -59,6 +59,8 @@ import math
 MCPBANGLA_DIR = os.path.dirname(os.path.abspath(__file__))
 TOOLS_DIR = os.path.dirname(MCPBANGLA_DIR)
 WORKSPACE_ROOT = os.path.dirname(TOOLS_DIR)
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(WORKSPACE_ROOT)
 
 for _d in (MCPBANGLA_DIR, TOOLS_DIR):
     if _d not in sys.path:
@@ -162,7 +164,7 @@ def resolve_lines(args) -> list:
     if getattr(args, "lines", None):
         return load_lines(args.lines)
     if getattr(args, "book", None) and getattr(args, "chapter", None):
-        draft = Path("workspaces") / "pipeline" / args.book / "chapters" / str(args.chapter) / "chapter.md"
+        draft = Path(BOOKS_ROOT) / "workspaces" / "pipeline" / args.book / "chapters" / str(args.chapter) / "chapter.md"
         if draft.is_file():
             got = load_lines(draft)
             if got:

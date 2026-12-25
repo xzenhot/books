@@ -44,6 +44,7 @@ from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, par
 from chatmodel import anychat
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BOOKS_ROOT = REPO_ROOT.parent
 # The active form's template folder, resolved per book from the pipeline's own
 # layout/ folder. The shared .framework/templates/backlog tree is no longer used.
 _ACTIVE_DIR: Path | None = None
@@ -185,7 +186,7 @@ def check_bookname(bookname):
 
 def resolve_chapters_root(bookname):
     """Resolve a book folder relative to this script's repository root."""
-    chapters_root = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline" / "chapters"
+    chapters_root = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline" / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root
@@ -198,7 +199,7 @@ def resolve_layout_dir(bookname):
     ValueError when it is missing, since enrich templates are no longer read
     from the shared framework tree.
     """
-    layout = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline" / "layout"
+    layout = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline" / "layout"
     if not layout.is_dir():
         raise ValueError(
             f"Pipeline layout folder not found: {layout}\n"
@@ -209,7 +210,7 @@ def resolve_layout_dir(bookname):
 
 def load_book_model(bookname):
     """Read the pipeline book plan (book.json, falling back to model.json) that gives every chapter its context."""
-    pipeline = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
     for name in ("book.json", "model.json"):
         book_file = pipeline / name
         if book_file.is_file():
@@ -239,7 +240,7 @@ def load_book_sources(bookname):
     from the backlog, because a stale backlog must never override live pipeline
     state.
     """
-    pipeline = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
     resolved = {"gist.md": "", "storyline.md": "", "override.md": ""}
     missing = []
     for name in resolved:
@@ -484,7 +485,7 @@ def resolve_model(bookname):
     never assumes a model. A `--model` CLI override is resolved by the caller
     before this function.
     """
-    pipeline = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
     f = pipeline / "book.json"
     if f.is_file():
         try:
@@ -514,7 +515,7 @@ def regenerate_style_md(bookname, book, model_name=None, chat_context=None):
     ``resolve_model`` (which raises if no model is declared, so the agent stops
     before making any Ollama call).
     """
-    pipeline = REPO_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / check_bookname(bookname) / "pipeline"
     style_file = pipeline / "style.md"
 
     # Ensure the base exists (copy the template if missing).

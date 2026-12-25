@@ -27,6 +27,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
+BOOKS_ROOT = REPO_ROOT.parent
 SYNTAX_POETRY = REPO_ROOT / ".framework" / "editor" / "poetry" / "syntax"
 SYNTAX_NOVEL = REPO_ROOT / ".framework" / "editor" / "novel" / "syntax"
 
@@ -36,7 +37,7 @@ DEFAULT_SAMPLE_NOVEL = "generic.md"
 
 
 def resolve_chapters_root(bookname: str) -> Path:
-    chapters_root = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
+    chapters_root = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root
@@ -61,7 +62,7 @@ def parse_chapter_input(value: str, chapters_root: Path) -> list[int]:
 
 
 def load_book_form(bookname: str) -> str:
-    pipeline = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
     model = pipeline / "book.json"
     if not model.exists():
         model = pipeline / "model.json"
@@ -123,7 +124,7 @@ def apply_syntax(model_file: Path, form: str) -> None:
 
 
 def write_filter_outputs(bookname: str, form: str, numbers: list[int]) -> None:
-    filters_dir = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "filters" / "syntax"
+    filters_dir = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "filters" / "syntax"
     filters_dir.mkdir(parents=True, exist_ok=True)
     records = [
         {"chapter_index": n, "form": form, "sample": syntax_object(form)["sample"]}
@@ -138,7 +139,7 @@ def write_filter_outputs(bookname: str, form: str, numbers: list[int]) -> None:
              f"Book: {bookname} ({form}). Scope: chapters {numbers[0]}-{numbers[-1]}.",
              "", "| # | Chapter |", "|---|---------|"]
     for n in numbers:
-        chapter_dir = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters" / str(n)
+        chapter_dir = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters" / str(n)
         title = ""
         if chapter_dir.is_dir():
             m = json.loads(chapter_file(chapter_dir).read_text(encoding="utf-8-sig"))

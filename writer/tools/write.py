@@ -41,6 +41,8 @@ from chatmodel import anychat
 BASE_DIR = Path(__file__).resolve().parent
 # Repo root is one level above tools/
 REPO_ROOT = BASE_DIR.parent
+# The live book data (workspaces/) lives at the repository root, one level up.
+BOOKS_ROOT = REPO_ROOT.parent
 
 # The single-page Pijush/Dehlij master prompt lives in the framework.
 
@@ -286,7 +288,7 @@ def resolve_chapters_root(bookname: str) -> Path:
         char in bookname for char in '/\\:<>"|?*'
     ):
         raise ValueError("Bookname must be a single pipeline folder name")
-    chapters_root = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
+    chapters_root = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root

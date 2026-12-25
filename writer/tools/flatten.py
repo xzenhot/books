@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BOOKS_ROOT = REPO_ROOT.parent
 
 
 def _scalar(value) -> str:
@@ -113,7 +114,7 @@ def main() -> int:
     args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"flatten"}, tool="flatten.py"))
 
     chapter_dir = (
-        REPO_ROOT / "workspaces" / "projects" / args.bookname / "pipeline"
+        BOOKS_ROOT / "workspaces" / "projects" / args.bookname / "pipeline"
         / "chapters" / args.chapter
     )
     model_file = chapter_dir / "chapter.json"

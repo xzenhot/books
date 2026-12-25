@@ -585,7 +585,7 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=("register-existing",))
     args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"quality"}, tool="quality.py"))
     root = Path(__file__).resolve().parent.parent
-    pipeline = root / "workspaces" / "projects" / args.bookname / "pipeline"
+    pipeline = root.parent / "workspaces" / "projects" / args.bookname / "pipeline"
     try:
         registered, skipped = register_existing_book(pipeline)
     except (OSError, ValueError, KeyError) as error:

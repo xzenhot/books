@@ -10,10 +10,8 @@ import scaffold  # noqa: E402
 
 
 def test_scaffold_seeds_blank_chapter_override_and_preserves_existing(tmp_path, monkeypatch):
-    root = tmp_path / "workspace"
-    bookname = "testbook"
-    backlog = root / "workspaces" / "projects" / bookname / "backlog"
-    backlog.mkdir(parents=True)
+    backlog = BOOKS_ROOT / "workspaces" / "projects" / bookname / "backlog"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
     chain = [
         "workshop", "research", "genre", "history", "spatality", "movement",
         "correctness", "override", "quality",

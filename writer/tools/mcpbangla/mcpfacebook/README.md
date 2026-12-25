@@ -93,7 +93,7 @@ Use the shape your client expects — **VS Code reads `servers`**, while
 ```
 
 VS Code can prompt for the tokens instead of hardcoding them. This is exactly
-what [`.vscode/mcp.json`](../../../.vscode/mcp.json) does:
+what [`.vscode/mcp.json`](../../../../.vscode/mcp.json) does:
 
 ```json
 {

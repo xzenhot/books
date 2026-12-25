@@ -38,7 +38,8 @@ from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, par
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = REPO_ROOT.parent
+PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 FILTERS_DIR = REPO_ROOT / ".framework" / "editor" / "poetry"
 
 if str(BASE_DIR) not in sys.path:

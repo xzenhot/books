@@ -18,6 +18,8 @@ from pipeline_readme import write_for_pipeline
 from project_paths import backlog_dir as project_backlog_dir, pipeline_dir
 
 ROOT = str(Path(__file__).resolve().parent.parent)
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = ROOT.parent
 AUDIT_FIELDS = ("updated_by", "updated_date", "updated_at")
 
 # The quality dimensions a poetry pipeline assigns per poem, mirroring the
@@ -92,7 +94,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
              word_target=None, filter_chain=None):
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
-    root = Path(ROOT)
+        root = ROOT
     plan_path = project_backlog_dir(root, bookname) / "book.json"
     plan = read_json(plan_path)
 
@@ -228,7 +230,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     # phase staged: the plan inputs (gist, storyline, progress) and the book's
     # vocabulary seed. Never overwrite an existing pipeline file: progress.json
     # holds live writing state, and the sources are cloned only on first scaffold.
-    backlog_dir = project_backlog_dir(root, bookname)
+    backlog_dir = project_backlog_dir(BOOKS_ROOT, bookname)
     for src_name in ("gist.md", "storyline.md", "progress.json", "bookseed.md"):
         src = backlog_dir / src_name
         dest = pipeline / src_name

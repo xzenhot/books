@@ -25,6 +25,8 @@ from pydantic import BaseModel
 
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(ROOT)
 
 app = FastAPI(
     title="Novelist Publish Service",
@@ -104,15 +106,15 @@ class ChapterContent(BaseModel):
 # ---------------------------------------------------------------------------
 
 def _backlog_dir(bookname: str) -> str:
-    return os.path.join(ROOT, "workspaces", "backlog", bookname)
+    return os.path.join(BOOKS_ROOT, "workspaces", "backlog", bookname)
 
 
 def _pipeline_dir(bookname: str) -> str:
-    return os.path.join(ROOT, "workspaces", "pipeline", bookname)
+    return os.path.join(BOOKS_ROOT, "workspaces", "pipeline", bookname)
 
 
 def _src_dir(bookname: str) -> str:
-    return os.path.join(ROOT, "workspaces", "published", bookname)
+    return os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)
 
 
 def _chapter_dir(bookname: str, chapter: str | int) -> str:
@@ -159,8 +161,8 @@ def _resolve_chapter_identifier(plan: dict, chapter: str) -> str:
 
 def publish(bookname: str, language: Optional[str] = None) -> PublishResult:
     BOOK = bookname
-    PIPE = os.path.join(ROOT, "workspaces", "pipeline", BOOK)
-    SRC = os.path.join(ROOT, "workspaces", "published", BOOK)
+    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
+    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", BOOK)
 
     if not os.path.isdir(PIPE):
         raise HTTPException(
@@ -294,7 +296,7 @@ def health() -> dict:
 
 @app.get("/books/{bookname}/versions", response_model=list[str])
 def list_versions(bookname: str) -> list[str]:
-    SRC = os.path.join(ROOT, "workspaces", "published", bookname)
+    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)
     if not os.path.isdir(SRC):
         raise HTTPException(
             status_code=404, detail=f"no source folder for '{bookname}'"

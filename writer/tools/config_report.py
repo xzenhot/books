@@ -45,7 +45,8 @@ from quality import (read_json, read_book_plan, read_chapter_model,
                      publish_poem_sources, audit_timestamp, atomic_bytes)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = REPO_ROOT.parent
+PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 
 # The reference shape staged into a pipeline after a write: the profile that
 # prints the book's pages, and the page designs it prints. A book keeps the copy

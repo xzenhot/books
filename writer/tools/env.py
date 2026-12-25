@@ -31,6 +31,9 @@ from typing import Optional
 
 # tools/env.py -> tools -> <writer>
 WRITER_ROOT = Path(__file__).resolve().parent.parent
+# The live book data (workspaces/) moved to the repository root, one level above
+# writer/. BOOKS_ROOT is that repository root; WRITER_ROOT still holds the engine.
+BOOKS_ROOT = WRITER_ROOT.parent
 ENV_PATH = WRITER_ROOT / ".env"
 
 _loaded: Optional[dict[str, str]] = None

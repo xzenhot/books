@@ -22,6 +22,8 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(ROOT)
 
 # (title, summary) pairs for the new chapters. Edit this list to add chapters.
 NEW_CHAPTERS = [
@@ -94,8 +96,8 @@ def _segment_plan(chapter_title: str, chapter_summary: str,
 
 def add_chapters(bookname: str) -> None:
     BOOK = bookname
-    BACKLOG = os.path.join(ROOT, "workspaces", "backlog", BOOK)
-    PIPE = os.path.join(ROOT, "workspaces", "pipeline", BOOK)
+    BACKLOG = os.path.join(BOOKS_ROOT, "workspaces", "backlog", BOOK)
+    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
 
     backlog_path = os.path.join(BACKLOG, "book.json")
     with open(backlog_path, encoding="utf-8") as f:

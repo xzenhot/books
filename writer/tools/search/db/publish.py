@@ -19,12 +19,14 @@ import shutil
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(ROOT)
 
 
 def publish(bookname: str, language: str | None = None) -> None:
     BOOK = bookname
-    PIPE = os.path.join(ROOT, "workspaces", "pipeline", BOOK)
-    SRC = os.path.join(ROOT, "workspaces", "published", BOOK)
+    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
+    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", BOOK)
 
     if not os.path.isdir(PIPE):
         sys.exit(f"ERROR: pipeline missing for '{BOOK}'. Run scaffold first.")

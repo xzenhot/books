@@ -118,8 +118,10 @@ if hasattr(sys.stdout, "reconfigure"):
 # ---------------------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent          # tools/
-REPO_ROOT = BASE_DIR.parent                          # repo root
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
+REPO_ROOT = BASE_DIR.parent                          # writer root (engine)
+# The live book data (workspaces/) lives at the repository root, one level up.
+BOOKS_ROOT = REPO_ROOT.parent
+BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 BACKLOG_V1_TEMPLATE = REPO_ROOT / ".framework" / "templates" / "backlog" / "v1"
 BOOK_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.json"
 BOOK_MIN_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.min.json"
@@ -1801,7 +1803,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     # count and scaffold exactly the chapters declared in the plan.
     chapter_count = len(chapters)
 
-    pipeline = REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
     if pipeline.exists():
         raise FileExistsError(
             f"Pipeline already exists: {pipeline}\n"

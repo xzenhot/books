@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Iterable, Optional, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BOOKS_ROOT = REPO_ROOT.parent
 
 # Measured seconds per chapter: (median, mean) — see the module docstring.
 PACING: dict[str, tuple[float, float]] = {
@@ -38,7 +39,7 @@ PREVIEW_COUNT = 3
 
 
 def _resolve_pipeline(bookname: str) -> Path:
-    return REPO_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    return BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
 
 
 def sync_progress(bookname: str) -> bool:

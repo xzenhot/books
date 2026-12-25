@@ -38,10 +38,11 @@ from pathlib import Path  # noqa: E402
 import cover_art  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BOOKS_ROOT = REPO_ROOT.parent
 from project_paths import published_dir, pipeline_dir, printer_dir
-PUBLISHED_ROOT = REPO_ROOT / "workspaces" / "projects"
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
-PRINTER_ROOT = REPO_ROOT / "workspaces" / "projects"
+PUBLISHED_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+PRINTER_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 
 def _published(bookname):
     if PUBLISHED_ROOT.name.lower() == "projects":
@@ -678,7 +679,7 @@ def _book_storyline(bookname: str) -> str:
         _pipeline(bookname) / "storyline.md",
         (PIPELINE_ROOT / bookname / "backlog" / "storyline.md"
          if PIPELINE_ROOT.name.lower() == "projects"
-         else REPO_ROOT / "workspaces" / "backlog" / bookname / "storyline.md"),
+         else BOOKS_ROOT / "workspaces" / "backlog" / bookname / "storyline.md"),
     ):
         if path.is_file():
             try:

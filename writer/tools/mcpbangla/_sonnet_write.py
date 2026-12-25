@@ -67,6 +67,8 @@ from datetime import datetime
 MCPBANGLA_DIR = os.path.dirname(os.path.abspath(__file__))
 TOOLS_DIR = os.path.dirname(MCPBANGLA_DIR)
 WORKSPACE_ROOT = os.path.dirname(TOOLS_DIR)
+# The live book data (workspaces/) lives at the repository root, one level above writer/.
+BOOKS_ROOT = os.path.dirname(WORKSPACE_ROOT)
 
 for _d in (MCPBANGLA_DIR, TOOLS_DIR):
     if _d not in sys.path:
@@ -166,7 +168,7 @@ def resolve_lines(book, chapter, lines_path=None, lines_json=None) -> list:
     if lines_path:
         return load_lines(lines_path)
     if book and chapter:
-        draft = Path(WORKSPACE_ROOT) / "workspaces" / "pipeline" / book / "chapters" / str(chapter) / "chapter.md"
+        draft = Path(BOOKS_ROOT) / "workspaces" / "pipeline" / book / "chapters" / str(chapter) / "chapter.md"
         if draft.is_file():
             got = load_lines(draft)
             if got:
@@ -255,7 +257,7 @@ def split_caesura(client, line):
 # ---------------------------------------------------------------------------
 
 def resolve_paths(book, chapter):
-    base = os.path.join(WORKSPACE_ROOT, "workspaces", "pipeline", book,
+    base = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", book,
                         "chapters", str(chapter))
     return {
         "chapter_md":  os.path.join(base, "chapter.md"),

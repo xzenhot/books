@@ -5,11 +5,11 @@ multi-agent literary engine. Books are planned, scaffolded, enriched, written, r
 translated and published from a single command surface:
 
 ```text
-/book <bookname> <command> [args...]
+/book <verb> <bookname> [args...]
 ```
 
-The repository holds three things: the engine (`writer/`), the live workspace where books are
-planned and built (`writer/workspaces/`), and exported snapshots of finished books (`storage/`).
+The repository separates **the engine** (`writer/`) from **the data it works on**
+(`workspaces/`), and keeps exported snapshots of finished books in `storage/`.
 
 ---
 
@@ -17,12 +17,16 @@ planned and built (`writer/workspaces/`), and exported snapshots of finished boo
 
 | Path | Role |
 |------|------|
-| [writer/](writer/) | The engine: agent framework, Python tools, workspaces, entry points. See [writer/README.md](writer/README.md). |
-| [writer/.framework/](writer/.framework/) | The engine proper — workflows, agents, filters, skills, rules, templates, context. |
+| [book.ps1](book.ps1) | PowerShell entry point at the repository root — routes the `/book` command shape to [writer/tools/](writer/tools/). |
+| [rewrite.ps1](rewrite.ps1) | Earlier, superseded variant of the wrapper, kept for reference. Use `book.ps1`. |
+| [.github/prompts/](.github/prompts/) | VS Code prompt files for `/book`, `backlog` and `pipeline` — the agent-facing entry points that route to the writer specs. |
+| [writer/](writer/) | The engine: agent framework, Python tools, MCP servers. See [writer/README.md](writer/README.md). |
+| [writer/.framework/](writer/.framework/) | The engine proper — workflows, agents, skills, rules, editor context, templates. |
 | [writer/tools/](writer/tools/) | Python tooling: the `book.py` CLI, enrich/write/publish engines, MCP servers, search layer. |
-| [writer/workspaces/](writer/workspaces/) | Live data: `backlog/` (plans), `pipeline/` (work in progress), `published/` (versioned output), `discovery/` (source material). |
-| [storage/](storage/) | Exported snapshot of finished books, keyed by book name (`book.md`, `manifest.json`, `chapters/`). |
-| [.pkbook/](.pkbook/) | Legacy .NET BookWriter run state (`Init.json`, `Layout.json`, `Draft.json`, `Published.json`). |
+| [workspaces/](workspaces/) | Live data: `projects/` (one folder per book), `discovery/` (raw source material). |
+| [storage/](storage/) | Exported snapshots of finished books, keyed by book name (`book.md`, `manifest.json`, `chapters/`). |
+| [dotnet/BookBinder/](dotnet/BookBinder/) | .NET desktop tooling — `LocalBookBinder` (runs `book.ps1`), `WriterWorker` (parsers), `XZen.AI.Client`. |
+| [.pkbook/](.pkbook/) | Legacy .NET BookWriter run state (`.pkbook/workspaces/<book>/`). |
 
 ---
 
@@ -30,14 +34,15 @@ planned and built (`writer/workspaces/`), and exported snapshots of finished boo
 
 The system separates **what does the work** from **the data it works on**:
 
-- **`.framework/`** — workflows (`backlog.md`, `pipeline.md`, `book.md`, `eval-judge.md`),
-  21 role agents, 8 chain filters, 17 skills, shared rules, and templates.
-- **`writer/workspaces/`** — inputs (`backlog/`, `pipeline/`) and outputs
-  (`published/<book>/<version>/`).
+- **`writer/.framework/`** — workflows (`backlog.md`, `pipeline.md`, `book.md`, `eval-judge.md`),
+  25 role agents, 19 skills, 12 shared rules, and the editor context
+  (`editor/<form>/{signatures,references,themes,syntax,styles,filters}`).
+- **`workspaces/projects/<book>/`** — one isolated project per book, holding its `backlog/`,
+  `pipeline/`, `published/`, `printer/` and `promotion/` stages.
 
-An agent host (Claude Code, GitHub Copilot CLI, VS Code, Codex, Kiro) reads
-[writer/AGENTS.md](writer/AGENTS.md) as root steering, resolves `/book` through
-[writer/.framework/workflows/book.md](writer/.framework/workflows/book.md), and delegates to the two
+An agent host (Claude Code, GitHub Copilot CLI, VS Code, Codex, Kiro) resolves `/book` through
+[writer/.framework/workflows/book.md](writer/.framework/workflows/book.md) — the command registry —
+reached from the prompts in [.github/prompts/](.github/prompts/). It delegates to the two
 start-point specs: `backlog.md` for Phase 0–1 and `pipeline.md` for everything after.
 
 ---
@@ -45,20 +50,20 @@ start-point specs: `backlog.md` for Phase 0–1 and `pipeline.md` for everything
 ## Lifecycle
 
 ```text
-/book <book> <gist>           →  backlog epic         (gist.md, storyline.md)
-/book <book> init|layout      →  book plan            (book.json: chapters + filter_chain)
-/book <book> scaffold         →  pipeline tree        (workspaces/pipeline/<book>/, progress.json)
-/book <book> enrich           →  fuse active filters into one guidance pass
-/book <book> write            →  finished chapters    (enrich → draft → transform → compose)
-/book <book> review           →  quality gate
-/book <book> humanize         →  target-language polish
-/book <book> translate <lang> →  translator stage
-/book <book> publish          →  workspaces/published/<book>/version<N>/
+/book init <book> [gist] [form]  →  backlog epic      (backlog/gist.md, storyline.md)
+/book layout <book> [count]      →  book plan         (backlog/book.json: chapters + filter_chain)
+/book scaffold <book>            →  pipeline tree     (pipeline/book.json, progress.json)
+/book enrich <book>              →  fuse active filters into one guidance pass
+/book write <book>               →  finished chapters (enrich → draft → transform → compose)
+/book review <book>              →  quality gate
+/book humanize <book>            →  target-language polish
+/book translate <book> <lang>    →  translator stage
+/book publish <book>             →  published/version<N>/
 ```
 
 `write` (aliases `chapter`, `story`) owns the whole composition path; there is no separate
 transform or compose command. Fixed forms are produced by dedicated commands: `poet`, `poyar`,
-`lyrics`, `limerick`, `haiku`, `line`/`rhyme` (sonnet).
+`amitra`, `lyrics`, `limerick`, `haiku`, `line`/`rhyme` (sonnet).
 
 ### Forms
 
@@ -67,30 +72,45 @@ A book is either **poetry** or **novel**, declared in its plan's `form` field.
 | Signal | Poetry | Novel |
 |--------|--------|-------|
 | Source of truth | `book.json` `chapters[]` (topics) | `storyline.md` |
-| Segments per chapter | exactly one (`segments/1`) | many |
-| Word target | short verse pieces (~200–300 words) | long prose chapters (4,500–5,500 words) |
-| Filter chain | `workshop → research → correctness → theme → syntax → override → quality` | `workshop → research → seeds → correctness → theme → syntax` |
+| Segments per chapter | one or more (`segments/<m>`) | many |
+| Word target | short verse pieces (~500–800 words, split across segments) | long prose chapters (4,500–5,500 words) |
+| Context root | `writer/.framework/editor/poetry/` | `writer/.framework/editor/novel/` |
+
+### Filter chain
+
+Filters run in a fixed order inside the pipeline; the chain is declared in `book.json`'s
+`filter_chain` and materialized as `pipeline/filters/filters.json`.
+
+- **Poetry:** `workshop → research → genre → history → spatality → movement → correctness → override → quality`
+- **Novel:** `workshop → research → seeds → genre → history → spatality → movement → correctness → override → quality`
+
+If a book's chain does not match its form, `scaffold` reconciles it to the form's canonical chain
+and rewrites the backlog `book.json` instead of failing. `enrich` fuses the active
+(`autorun: true`) filters into one combined pass.
 
 ### Voice and grounding
 
 Every chapter selects a **signature** (authorial voice), a **reference** (source text), a **theme
-set**, and a **syntax sample** from `.framework/context/<form>/`. Poetry ships 18 signatures
-(Rabindranath, Jibanananda, Nazrul, Shakti, Sukanta, Rilke, Gibran, Hafez, Whitman, …); novels ship
-22 (Bankim, Bibhutibhushan, Sarat, Manik, Tarashankar, Mahasweta, Dostoevsky, Tolstoy, Kafka,
-Marquez, Woolf, …). Transformer **styles** live under `context/poetry/styles/` (`pijush`,
-`pijushbangali`, `poyar`, `srijato`, `desh`, `lyrical`, …).
+set**, and a **syntax sample** from `writer/.framework/editor/<form>/`. Poetry ships 39 signature
+folders (Rabindranath, Jibanananda, Nazrul, Shakti, Sukanta, Rilke, Gibran, Hafez, Whitman, …);
+novels ship 22 (Bankim, Bibhutibhushan, Sarat, Manik, Tarashankar, Mahasweta, Dostoevsky, Tolstoy,
+Kafka, Marquez, Woolf, …). Transformer **styles** live under `editor/poetry/styles/` (`pijush`,
+`pijushbangali`, `poyar`, `srijato`, `desh`, `mughal`, `amitra`).
 
 ---
 
 ## Workspace data model
 
 ```text
-writer/workspaces/
-├── backlog/<book>/            gist.md · storyline.md · book.json · progress.json · override.md
-├── pipeline/<book>/           book.json · progress.json · filters/filters.json · style.md · chapters/
-│   └── chapters/<n>/          chapter.md · chapter.json · context.md · history/ · segments/1/
-├── published/<book>/<ver>/    book.md · manifest.json · chapters/<n>/
-└── discovery/<book>/          raw source material fed to research/workshop
+workspaces/
+├── projects/<book>/             one isolated project per book
+│   ├── backlog/                 gist.md · storyline.md · book.json · progress.json · override.md
+│   ├── pipeline/                book.json · progress.json · filters/ · qualities/ · style.md · chapters/
+│   │   └── chapters/<n>/        chapter.md · chapter.json · context.md · history/ · segments/<m>/
+│   ├── published/<version>/     book.md · manifest.json · chapters/<n>/
+│   ├── printer/                 print profile and printer assets
+│   └── promotion/               promotion staging
+└── discovery/<book>/            raw source material fed to research/workshop
 ```
 
 `manifest.json` records each published chapter's SHA-256 and the publish timestamp. Published
@@ -103,12 +123,11 @@ number.
 
 | Entry point | Purpose |
 |-------------|---------|
-| `/book …` | The agent command surface (VS Code prompts in [writer/.github/prompts/](writer/.github/prompts/), steering in [writer/AGENTS.md](writer/AGENTS.md)). |
-| `writer/book.ps1` | PowerShell wrapper — routes the same command shape to the Python tools; defines no behavior of its own. |
-| `python tools/book.py <book> <verb>` | Unified CLI: `init`, `backlog`, `layout`, `scaffold`, `enrich`, `filter`, `write`, `review`, `humanize`, `style`, `publish`, `preview`, `cleanup`, `poet`, `lyrics`, `limerick`, `haiku`, `line`, `rhyme`. |
-| `python app.py` | Tkinter desktop front-end that lists books and streams engine output. `--list` prints books and exits. |
-| `python tools/verify_pipeline.py <book>` | Verifies a scaffolded pipeline against its backlog plan; exits non-zero on contract errors. |
-| `writer/pipeline.bat` | Worked example of a full poetry run (init → layout → scaffold → enrich → write → review → publish). |
+| `/book …` | The agent command surface (spec: [writer/.framework/workflows/book.md](writer/.framework/workflows/book.md); VS Code prompts in [.github/prompts/](.github/prompts/)). |
+| `.\book.ps1 <verb> <bookname> [args...]` | PowerShell wrapper at the repository root — routes the same command shape to the Python tools; defines no behavior of its own. |
+| `python writer/tools/book.py <verb> <bookname>` | Unified CLI: `init`, `backlog`, `layout`, `build`, `scaffold`, `enrich`, `filter`, `write` (`chapter`, `story`), `review`, `humanize`, `style`, `translate`, `publish`, `preview`, `print`, `cleanup`, `status`, `form`, `config`, `add`, `poet`, `poyar`, `amitra`, `lyrics`, `limerick`, `haiku`, `line`, `rhyme`, `eval`. |
+| `python writer/tools/verify_pipeline.py <book>` | Verifies a scaffolded pipeline against its backlog plan; exits non-zero on contract errors. |
+| `python writer/tools/status.py <book>` | Read-only status snapshot for one book. |
 
 ### Execution modes
 
@@ -123,9 +142,9 @@ Each book plan carries a `factory` switch that overrides every other instruction
 
 ## Setup
 
-Requires Python 3.10+ (developed against 3.12) and, for the GUI, Tk. The `/book` engine itself uses
-only the standard library; the optional packages cover the search layer, the FastAPI publish
-service and the MCP servers:
+Requires Python 3.10+ (developed against 3.12). The `/book` engine itself uses only the standard
+library; the optional packages in [writer/requirements.txt](writer/requirements.txt) cover the
+search layer, the FastAPI publish service, the MCP servers and the `.env` loader:
 
 ```powershell
 cd writer
@@ -135,19 +154,19 @@ pip install -r requirements.txt
 Copy-Item .env.example .env      # then fill in provider keys
 ```
 
-`.env` is the single credential location (git-ignored); every Python entry point loads it through
-`tools/env.py`, and real environment variables win over the file. `python tools/env.py` shows what
-was resolved.
+`.env` is the single credential location (git-ignored at `writer/.env`); every Python entry point
+loads it through [writer/tools/env.py](writer/tools/env.py), and real environment variables win over
+the file. `python writer/tools/env.py` shows what was resolved.
 
 ### MCP servers
 
-[writer/.vscode/mcp.json](writer/.vscode/mcp.json) is the single source of truth. VS Code reads it
-directly; CLI clients need generated files instead, so never hand-edit those:
+[.vscode/mcp.json](.vscode/mcp.json) at the repository root is the single source of truth. VS Code
+reads it directly; CLI clients need generated files instead, so never hand-edit those:
 
 ```powershell
-python tools/mcp_sync.py          # report canonical source, targets, and drift
-python tools/mcp_sync.py sync     # regenerate .mcp.json + ~/.copilot/mcp-config.json
-python tools/mcp_sync.py check    # exit 1 on drift (for CI or a pre-commit hook)
+python writer/tools/mcp_sync.py          # report canonical source, targets, and drift
+python writer/tools/mcp_sync.py sync     # regenerate .mcp.json + ~/.copilot/mcp-config.json
+python writer/tools/mcp_sync.py check    # exit 1 on drift (for CI or a pre-commit hook)
 ```
 
 Configured servers: `novelist-search` (SearXNG/Brave/Tavily adapter), `novelist-book` (book HTTP
@@ -167,19 +186,22 @@ Part of the toolchain is .NET, shipped prebuilt:
   configured in `writer/config.json` (git-ignored; the executable must be supplied locally).
   Every metrical decision in the fixed-form tools (`sonnet_utils.py`, `verse.py`,
   `_sonnet_measure.py`) goes through it.
+- **[dotnet/BookBinder/](dotnet/BookBinder/)** — the desktop binder. `LocalBookBinder` locates and
+  runs `book.ps1` for a book folder (`WriterCommandRunner` / `WriterCommandJob`), so the GUI never
+  reimplements a workflow step; `WriterWorker` holds the backlog/pipeline/published parsers.
 - **[.pkbook/](.pkbook/)** — state written by the legacy .NET `BookWriter` engine
-  (`Init.json`, `Layout.json`, `Draft.json`, `Published.json`, `BookPublished.html`), retained for
-  reference. The current engine keeps its state under `writer/workspaces/` instead.
+  (`.pkbook/workspaces/<book>/`), retained for reference. The current engine keeps its state under
+  `workspaces/projects/` instead.
 
 ---
 
 ## Example: `behula`
 
-The flagship book is an 81-poem Bengali collection (`form: poetry`, `style: pijush`,
-`word_target: 280`) built through the full chain. Its live output is
-[writer/workspaces/published/behula/](writer/workspaces/published/behula/) (versions 1–4, each with
-an assembled `book.md`, `manifest.json` and 81 chapters), and the exported snapshot —
-`book.md`, `manifest.json`, all 81 chapters — is [storage/Behula/](storage/Behula/).
+The flagship book is an 81-poem Bengali collection (`form: poetry`, `language: বাংলা`, eight
+segments per chapter, `word_target: 500` per chapter) built through the full chain. Its live output
+is [workspaces/projects/behula/published/](workspaces/projects/behula/published/) (`version1`,
+`version2`, each with an assembled `book.md`, `manifest.json` and 81 chapters), and the exported
+snapshot — `book.md`, `manifest.json`, all 81 chapters — is [storage/Behula/](storage/Behula/).
 
 ---
 

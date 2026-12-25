@@ -3,21 +3,21 @@
     PowerShell command wrapper for the /book workflow registry.
 
 .DESCRIPTION
-    book.ps1 mirrors the command surface defined in .framework/workflows/book.md.
+    book.ps1 mirrors the command surface defined in writer/.framework/workflows/book.md.
     It parses the same arguments as `/book <subcommand> <bookname> ...` and forwards
-    each command to the appropriate Python tool under tools/. It defines no workflow
+    each command to the appropriate Python tool under writer/tools/. It defines no workflow
     behavior of its own - it only routes, exactly like the Markdown registry.
 
     The command is split into two phases, matching the two workflow specs:
 
-    Backlog creation (Phase 0-1, owned by .framework/workflows/backlog.md):
+    Backlog creation (Phase 0-1, owned by writer/.framework/workflows/backlog.md):
       - init <bookname>            create/update the backlog gist.md only
       - backlog <bookname>         create/update gist.md (alias of init)
       - layout <bookname>          rewrite storyline.md from gist + materials,
                                    then derive book.json (the chapter plan)
       - init <bookname> idea       rewrite the gist with AI assistance
 
-    Pipeline (Phase 2 onward, owned by .framework/workflows/pipeline.md):
+    Pipeline (Phase 2 onward, owned by writer/.framework/workflows/pipeline.md):
       - scaffold                   build the pipeline tree from the backlog plan
       - enrich / write / review    produce and refine finished chapters
       - filter / humanize / eval   run a single filter, language cleanup, or check
@@ -94,10 +94,10 @@
     - Exit code 1 is returned when the forwarded Python command fails.
 
 .LINK
-    .framework/workflows/book.md
-    .framework/workflows/backlog.md
-    .framework/workflows/pipeline.md
-    .framework/offline_registry.md
+    writer/.framework/workflows/book.md
+    writer/.framework/workflows/backlog.md
+    writer/.framework/workflows/pipeline.md
+    writer/.framework/offline_registry.md
 #>
 
 # No param() block and no [CmdletBinding()]: this script passes its arguments
@@ -109,14 +109,16 @@
 # notably the em-dash (U+2014) - decodes to a stray double-quote and breaks the
 # parser ("missing terminator" errors). Use ASCII hyphens and quotes only.
 $ErrorActionPreference = 'Stop'
-# Repo root = the directory containing this script (parent of tools/).
+# Repo root = the directory containing this script. The engine lives one level
+# down under writer/ (writer/tools/, writer/.framework/, writer/.env); the live
+# book data lives at the root under workspaces/.
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-# Every Python tool expects to run from the workspace root: paths are relative to
-# it (workspaces/, .framework/, tools/) and tools/env.py resolves .env from there.
+# The Python tools run from the repo root (book.ps1 now lives here), and each
+# tool resolves its own engine root from its location under writer/tools/.
 # Anchor the working directory to the script rather than the caller's shell.
 Set-Location -LiteralPath $RepoRoot
-# The Python interpreter used to run tools/*.py. Override to a venv path if the
-# system 'python' does not have the required dependencies.
+# The Python interpreter used to run writer/tools/*.py. Override to a venv path
+# if the system 'python' does not have the required dependencies.
 $Python = 'python'
 
 # The raw arguments exactly as typed (preserves -o, --help, and other tokens).
@@ -126,7 +128,7 @@ $Remaining = @($args | ForEach-Object { [string]$_ })
 # --- Verb groups ------------------------------------------------------------
 # Each subcommand keyword maps to exactly one group. A group decides which
 # Python tool (or which routing note) the command forwards to. The grouping
-# mirrors the Command Reference in .framework/workflows/book.md.
+# mirrors the Command Reference in writer/.framework/workflows/book.md.
 
 # Backlog subcommands owned by backlog.md (Phase 0-1).
 $BacklogVerbs = @('init', 'backlog', 'layout')
@@ -138,9 +140,9 @@ $BookPyVerbs = @('scaffold', 'enrich', 'review', 'humanize', 'write', 'publish',
 $WriteAliases = @('chapter', 'story')
 
 # Pipeline subcommands routed to a dedicated tool (not book.py's verb list).
-#  - form/config -> tools/config.py
-#  - add          -> tools/add_chapters.py
-#  - eval         -> tools/verify_pipeline.py (read-only)
+#  - form/config -> writer/tools/config.py
+#  - add          -> writer/tools/add_chapters.py
+#  - eval         -> writer/tools/verify_pipeline.py (read-only)
 $ConfigVerbs = @('form', 'config')
 
 # Agentic-only commands (no standalone Python CLI): filter, style, translate,
@@ -229,19 +231,21 @@ function Get-BookList {
         List every book folder across the three workspace roots.
 
     .DESCRIPTION
-        Scans workspaces/backlog/, workspaces/pipeline/, and workspaces/published/
-        and prints each book folder name, grouped by root. This backs the read-only
-        `-o` / `--options` / `list` command. It writes nothing and changes nothing.
+        Scans workspaces/projects/ and prints each book folder name grouped by the
+        project stages it holds (backlog, pipeline, published). This backs the
+        read-only `-o` / `--options` / `list` command. It writes nothing and
+        changes nothing.
     #>
-    $roots = @(
-        (Join-Path $RepoRoot 'workspaces\backlog'),
-        (Join-Path $RepoRoot 'workspaces\pipeline'),
-        (Join-Path $RepoRoot 'workspaces\published')
-    )
-    foreach ($root in $roots) {
-        if (Test-Path $root) {
-            Write-Host "`n== $root ==" -ForegroundColor Yellow
-            Get-ChildItem $root -Directory | Sort-Object Name | ForEach-Object { Write-Host "  $($_.Name)" }
+    $projects = Join-Path $RepoRoot 'workspaces\projects'
+    if (-not (Test-Path $projects)) {
+        Write-Host "No projects found under $projects" -ForegroundColor Yellow
+        return
+    }
+    $stages = @('backlog', 'pipeline', 'published', 'printer', 'promotion')
+    foreach ($stage in $stages) {
+        Write-Host "`n== $stage ==" -ForegroundColor Yellow
+        Get-ChildItem $projects -Directory | Sort-Object Name | ForEach-Object {
+            if (Test-Path (Join-Path $_.FullName $stage)) { Write-Host "  $($_.Name)" }
         }
     }
 }
@@ -283,7 +287,7 @@ if ($first -in $ReadOnlyFlags) {
 # eval-judge (read-only, agentic).
 if ($first -eq 'eval-judge') {
     Write-Host "eval-judge is a read-only agentic check (no Python CLI)." -ForegroundColor Yellow
-    Write-Host "See .framework/workflows/eval-judge.md and .framework/rules/self-eval.md."
+    Write-Host "See writer/.framework/workflows/eval-judge.md and writer/.framework/rules/self-eval.md."
     exit 0
 }
 
@@ -325,21 +329,21 @@ switch ($verb) {
     { $_ -in $BacklogVerbs } {
         # init [gist] [form] [refresh]; init idea; layout [count] [form] [offline|online]
         if ($verb -eq 'init' -and $verbRest.Count -gt 0 -and $verbRest[0] -eq 'idea') {
-            Invoke-Python @('tools/book.py', 'init', $bookname, 'idea')
+            Invoke-Python @('writer/tools/book.py', 'init', $bookname, 'idea')
         }
         else {
-            $pyArgs = @('tools/book.py', $verb, $bookname) + $verbRest
+            $pyArgs = @('writer/tools/book.py', $verb, $bookname) + $verbRest
             Invoke-Python $pyArgs
         }
     }
     { $_ -in $BookPyVerbs } {
         # scaffold/enrich/review/humanize/write/publish/preview -> book.py
-        $pyArgs = @('tools/book.py', $verb, $bookname) + $verbRest
+        $pyArgs = @('writer/tools/book.py', $verb, $bookname) + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $WriteAliases } {
         # chapter/story are aliases of write.
-        $pyArgs = @('tools/book.py', 'write', $bookname) + $verbRest
+        $pyArgs = @('writer/tools/book.py', 'write', $bookname) + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $ConfigVerbs } {
@@ -349,7 +353,7 @@ switch ($verb) {
                 throw "form requires a value: novel or poetry"
             }
             $formValue = $verbRest[0]
-            Invoke-Python @('tools/config.py', 'book', $bookname, "form=$formValue")
+            Invoke-Python @('writer/tools/config.py', 'book', $bookname, "form=$formValue")
         }
         else {
             # config [<clause> ...] -> pass through to config.py, which expects
@@ -358,7 +362,7 @@ switch ($verb) {
                 throw "config requires a clause: config <bookname> book <attr>=<value> | config <bookname> chapter <range> <attr>=<value>"
             }
             elseif ($verbRest[0] -in @('book', 'chapter')) {
-                $pyArgs = @('tools/config.py', $verbRest[0], $bookname) + @($verbRest | Select-Object -Skip 1)
+                $pyArgs = @('writer/tools/config.py', $verbRest[0], $bookname) + @($verbRest | Select-Object -Skip 1)
                 Invoke-Python $pyArgs
             }
             else {
@@ -381,14 +385,14 @@ switch ($verb) {
             }
             $filterName = if ($filterIdx + 1 -lt $verbRest.Count) { $verbRest[$filterIdx + 1] } else { $null }
             Write-Host "Appending chapters via tools/add_chapters.py (the NEW_CHAPTERS list; requested: $count)" -ForegroundColor Yellow
-            Invoke-Python @('tools/add_chapters.py', 'add', $bookname)
+            Invoke-Python @('writer/tools/add_chapters.py', 'add', $bookname)
             if ($filterName) {
-                Write-Host "Filter '$filterName' runs through the filter agent (.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
+                Write-Host "Filter '$filterName' runs through the filter agent (writer/.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
             }
         }
         else {
             # Single fully-detailed chapter: the add agent owns this path.
-            Write-Host "Adding one chapter through the add agent (.framework/agents/add/agent.md)" -ForegroundColor Yellow
+            Write-Host "Adding one chapter through the add agent (writer/.framework/agents/add/agent.md)" -ForegroundColor Yellow
             Write-Host "  book   : $bookname"
             Write-Host "  title  : $($verbRest[0])"
             Write-Host "  seed   : $($verbRest[1])"
@@ -397,7 +401,7 @@ switch ($verb) {
     }
     'eval' {
         # eval (read-only) -> verify_pipeline.py
-        Invoke-Python @('tools/verify_pipeline.py', 'eval', $bookname)
+        Invoke-Python @('writer/tools/verify_pipeline.py', 'eval', $bookname)
     }
     'workshop' {
         # workshop <bookname> chapter <n|range|*> update <verb> -> tools/expand.py
@@ -413,26 +417,26 @@ switch ($verb) {
         if ($updateIdx -ge 0 -and $updateIdx + 1 -lt $verbRest.Count) {
             $updateVerb = $verbRest[$updateIdx + 1]
         }
-        Invoke-Python @('tools/expand.py', 'workshop', $bookname, $scope, '--verb', $updateVerb)
+        Invoke-Python @('writer/tools/expand.py', 'workshop', $bookname, $scope, '--verb', $updateVerb)
     }
     { $_ -in $AgenticVerbs } {
         $agent = $_
         Write-Host "'$agent' is agent-driven (no standalone Python CLI)." -ForegroundColor Yellow
         Write-Host "  Book: $bookname" -ForegroundColor Yellow
-        Write-Host "  filter    -> .framework/agents/filter/agent.md"
-        Write-Host "  style     -> .framework/agents/style/agent.md"
-        Write-Host "  translate -> .framework/agents/translate/agent.md"
-        Write-Host "  poet      -> .framework/agents/write/agent.md (single finished poem)"
+        Write-Host "  filter    -> writer/.framework/agents/filter/agent.md"
+        Write-Host "  style     -> writer/.framework/agents/style/agent.md"
+        Write-Host "  translate -> writer/.framework/agents/translate/agent.md"
+        Write-Host "  poet      -> writer/.framework/agents/write/agent.md (single finished poem)"
         switch ($agent) {
-            'poyar'     { Write-Host "  poyar     -> .framework/agents/poyar/agent.md -> .framework/skills/poyar/SKILL.md" -ForegroundColor Cyan }
+            'poyar'     { Write-Host "  poyar     -> writer/.framework/agents/poyar/agent.md -> writer/.framework/skills/poyar/SKILL.md" -ForegroundColor Cyan }
             'payar'     { Write-Host "  payar     -> alias of poyar" -ForegroundColor Cyan }
-            'amitra'    { Write-Host "  amitra    -> .framework/agents/amitra/agent.md -> .framework/skills/amitra/SKILL.md" -ForegroundColor Cyan }
-            'line'      { Write-Host "  line      -> .framework/agents/line/agent.md -> .framework/skills/sonnet/SKILL.md (calibration)" -ForegroundColor Cyan }
-            'rhyme'     { Write-Host "  rhyme     -> .framework/agents/rhyme/agent.md -> .framework/skills/sonnet/SKILL.md (composition)" -ForegroundColor Cyan }
-            'lyrics'     { Write-Host "  lyrics     -> .framework/agents/lyrics/agent.md -> .framework/skills/lyrics/SKILL.md" -ForegroundColor Cyan }
-            'limerick'  { Write-Host "  limerick  -> .framework/agents/limerick/agent.md -> .framework/skills/limerick/SKILL.md" -ForegroundColor Cyan }
+            'amitra'    { Write-Host "  amitra    -> writer/.framework/agents/amitra/agent.md -> writer/.framework/skills/amitra/SKILL.md" -ForegroundColor Cyan }
+            'line'      { Write-Host "  line      -> writer/.framework/agents/line/agent.md -> writer/.framework/skills/sonnet/SKILL.md (calibration)" -ForegroundColor Cyan }
+            'rhyme'     { Write-Host "  rhyme     -> writer/.framework/agents/rhyme/agent.md -> writer/.framework/skills/sonnet/SKILL.md (composition)" -ForegroundColor Cyan }
+            'lyrics'     { Write-Host "  lyrics     -> writer/.framework/agents/lyrics/agent.md -> writer/.framework/skills/lyrics/SKILL.md" -ForegroundColor Cyan }
+            'limerick'  { Write-Host "  limerick  -> writer/.framework/agents/limerick/agent.md -> writer/.framework/skills/limerick/SKILL.md" -ForegroundColor Cyan }
             'limeric'   { Write-Host "  limeric   -> alias of limerick" -ForegroundColor Cyan }
-            'haiku'     { Write-Host "  haiku     -> .framework/agents/haiku/agent.md -> .framework/skills/haiku/SKILL.md" -ForegroundColor Cyan }
+            'haiku'     { Write-Host "  haiku     -> writer/.framework/agents/haiku/agent.md -> writer/.framework/skills/haiku/SKILL.md" -ForegroundColor Cyan }
         }
     }
     default {

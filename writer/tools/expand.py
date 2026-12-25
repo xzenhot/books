@@ -44,7 +44,8 @@ from promptkit import PromptSet, framework_layout_dir, render
 from chatmodel import anychat
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BACKLOG_ROOT = REPO_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = REPO_ROOT.parent
+BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 EXPAND_SCHEMA = (
     REPO_ROOT / ".framework" / "templates" / "backlog" / "v1" / "layout" / "expand.json"
 )

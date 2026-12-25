@@ -32,7 +32,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-PIPELINE_ROOT = REPO_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = REPO_ROOT.parent
+PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 
 def _pipeline(bookname):
     if PIPELINE_ROOT.name.lower() == "projects":

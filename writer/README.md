@@ -200,18 +200,19 @@ Rules:
   on a Windows code page console without setting `PYTHONIOENCODING`.
 - The only exception is a **remote HTTP** MCP server, which runs outside this
   process and cannot read the file — see the `stitch` entry in
-  `.vscode/mcp.json`.
+  [.vscode/mcp.json](../.vscode/mcp.json) at the repository root.
 
 ## MCP Servers
 
-**`.vscode/mcp.json` is the single source of truth** for MCP server definitions.
+**[.vscode/mcp.json](../.vscode/mcp.json)** at the repository root **is the single
+source of truth** for MCP server definitions.
 VS Code reads it directly. The Copilot CLI cannot (it needs `mcpServers` in
 `.mcp.json`), so those files are *generated* — never hand-edited:
 
 ```text
-python tools/mcp_sync.py           # what is canonical, and is anything drifted?
-python tools/mcp_sync.py sync      # regenerate .mcp.json + ~/.copilot/mcp-config.json
-python tools/mcp_sync.py check     # exit 1 on drift (CI / pre-commit)
+python writer/tools/mcp_sync.py           # what is canonical, and is anything drifted?
+python writer/tools/mcp_sync.py sync      # regenerate .mcp.json + ~/.copilot/mcp-config.json
+python writer/tools/mcp_sync.py check     # exit 1 on drift (CI / pre-commit)
 ```
 
 To add, change, or remove a server: edit `.vscode/mcp.json`, then `sync`.

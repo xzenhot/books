@@ -470,7 +470,7 @@ def _read_plan(bookname: str) -> dict[str, Any]:
     if not bookname or not str(bookname).strip():
         return {}
     root = Path(__file__).resolve().parent.parent.parent
-    plan_file = (root / "workspaces" / "projects" / str(bookname).strip()
+    plan_file = (root.parent / "workspaces" / "projects" / str(bookname).strip()
                  / "pipeline" / "book.json")
     try:
         data = json.loads(plan_file.read_text(encoding="utf-8-sig"))
