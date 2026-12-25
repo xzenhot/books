@@ -29,6 +29,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import argparse
 import json
@@ -44,8 +45,8 @@ from promptkit import PromptSet, framework_layout_dir, render
 from chatmodel import anychat
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = REPO_ROOT.parent
-BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = appconfig.workspace_root()
+BACKLOG_ROOT = appconfig.projects_root()
 EXPAND_SCHEMA = (
     REPO_ROOT / ".framework" / "templates" / "backlog" / "v1" / "layout" / "expand.json"
 )

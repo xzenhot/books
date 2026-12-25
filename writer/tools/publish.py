@@ -7,6 +7,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import split_verb as _split_verb  # noqa: E402
+import appconfig  # noqa: E402
 import argparse
 import sys
 import os
@@ -24,7 +25,7 @@ from quality import (read_json, write_json, canonical_names, require_publishable
 WRITER_ROOT = Path(__file__).resolve().parent.parent
 # The live book data (workspaces/) lives at the repository root, one level above
 # writer/. ROOT names that data root: it is the value to repoint in tests.
-ROOT = str(WRITER_ROOT.parent)
+ROOT = str(appconfig.workspace_root())
 BOOKS_ROOT = Path(ROOT)
 sys.path.insert(0, str(WRITER_ROOT / "tools"))
 from project_paths import pipeline_dir, published_dir

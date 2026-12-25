@@ -23,6 +23,12 @@ Every command in this workflow **must pass through** `.framework/rules/command-b
 - This workflow owns **backlog commands only**. It must never cross into `workspaces/projects/<bookname>/pipeline/` or `workspaces/projects/<bookname>/published/`.
 - If a command would violate the boundary, stop and respond with the exact error form defined in that rule.
 
+## Workspace Root
+
+Every `workspaces/projects/<bookname>/...` path below is relative to the workspace root declared by `application.workspaceStartPath` in `writer/config.json`, never to the current working directory and never to the folder holding `book.ps1`. Read `.framework/rules/workspace-root.md` first; it is binding.
+
+`init` (and its `backlog`/`layout` aliases) creates `<workspaceStartPath>/workspaces/projects` when it does not exist, so a workspace the user just pointed at becomes usable on the first `init` with no manual folder setup. Report the absolute path that was created.
+
 ## Next Steps
 
 After **every** command in this workflow completes — including read-only, no-op, and early-stop results — append a **Next Steps** section to the response, following `.framework/rules/next-steps.md`. That rule is mandatory and unconditional; it maps each completed command to its recommended next action and optional follow-ups. Read it and apply it to every response.

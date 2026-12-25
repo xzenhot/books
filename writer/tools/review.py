@@ -19,6 +19,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import hashlib
 import json
@@ -38,8 +39,9 @@ from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, par
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-BOOKS_ROOT = REPO_ROOT.parent
-PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = appconfig.workspace_root()
+# Test override: when set, overrides the resolver for this module.
+PIPELINE_ROOT = None
 FILTERS_DIR = REPO_ROOT / ".framework" / "editor" / "poetry"
 
 if str(BASE_DIR) not in sys.path:
@@ -47,9 +49,11 @@ if str(BASE_DIR) not in sys.path:
 from chatmodel import anychat  # noqa: E402
 
 def _pipeline(bookname):
-    if PIPELINE_ROOT.name.lower() == "projects":
-        return PIPELINE_ROOT / bookname / "pipeline"
-    return PIPELINE_ROOT / bookname
+    if PIPELINE_ROOT is not None:
+        if PIPELINE_ROOT.name.lower() == "projects":
+            return PIPELINE_ROOT / bookname / "pipeline"
+        return PIPELINE_ROOT / bookname
+    return appconfig.pipeline_dir(bookname)
 TIMEOUT = 900
 DEFAULT_LANGUAGE = "bengali"
 MAX_REPAIRS = 4

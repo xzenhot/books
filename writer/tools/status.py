@@ -23,6 +23,7 @@ from env import bootstrap as _env_bootstrap  # noqa: E402
 
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import json
 import sys
@@ -39,15 +40,15 @@ from quality import (  # noqa: E402
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = REPO_ROOT.parent
+BOOKS_ROOT = appconfig.workspace_root()
 
 
 def _pipeline(bookname: str) -> Path:
-    return BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    return appconfig.pipeline_dir(bookname)
 
 
 def _published_root(bookname: str) -> Path:
-    return BOOKS_ROOT / "workspaces" / "projects" / bookname / "published"
+    return appconfig.published_dir(bookname)
 
 
 def _read_json(path: Path):

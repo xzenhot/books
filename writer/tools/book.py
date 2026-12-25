@@ -89,6 +89,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
+import appconfig  # noqa: E402
 
 import argparse
 import copy
@@ -119,9 +120,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 BASE_DIR = Path(__file__).resolve().parent          # writer/tools/
 REPO_ROOT = BASE_DIR.parent                          # writer root (engine)
-# The live book data (workspaces/) lives at the repository root, one level up.
-BOOKS_ROOT = REPO_ROOT.parent
-BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+# The engine root (REPO_ROOT) holds .framework, templates, and the tools. The
+# book data root is the configured workspace, resolved by appconfig and exported
+# into the environment for every engine that book.py loads or spawns. Engine
+# assets stay engine-relative; book data always asks appconfig.
+BOOKS_ROOT = appconfig.workspace_root()
 BACKLOG_V1_TEMPLATE = REPO_ROOT / ".framework" / "templates" / "backlog" / "v1"
 BOOK_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.json"
 BOOK_MIN_TEMPLATE = BACKLOG_V1_TEMPLATE / "book.min.json"
@@ -1453,7 +1456,7 @@ def rewrite_gist_idea(bookname: str) -> None:
     writes both back to gist.md (total at least GIST_MIN_WORDS words). It does not
     touch storyline.md or book.json.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
+    book_dir = appconfig.backlog_dir(validate_bookname(bookname))
     book_dir.mkdir(parents=True, exist_ok=True)
     gist_file = book_dir / "gist.md"
 
@@ -1532,7 +1535,7 @@ def create_gist(bookname: str, gist: str | None, form: str, refresh: bool) -> No
         form:     'novel' or 'poetry' (used only to build a default gist when absent).
         refresh:  When True, overwrites an existing gist.md.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
+    book_dir = appconfig.backlog_dir(validate_bookname(bookname))
     book_dir.mkdir(parents=True, exist_ok=True)
 
     gist_file = book_dir / "gist.md"
@@ -1598,7 +1601,7 @@ def create_backlog(
         refresh:       When True, overwrites an existing gist.md.
         chapter_count: Optional explicit chapter count override.
     """
-    book_dir = BACKLOG_ROOT / validate_bookname(bookname) / "backlog"
+    book_dir = appconfig.backlog_dir(validate_bookname(bookname))
     book_dir.mkdir(parents=True, exist_ok=True)
 
     # Human-authored research materials folder — created empty, never overwritten.
@@ -1782,7 +1785,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     Raises FileExistsError  if the pipeline already exists (avoid silent re-scaffold).
     Raises ValueError        if the book.json does not match the requested novel form.
     """
-    book_dir = BACKLOG_ROOT / bookname / "backlog"
+    book_dir = appconfig.backlog_dir(bookname)
     plan_file = book_dir / "book.json"
     if not plan_file.exists():
         raise FileNotFoundError(
@@ -1814,7 +1817,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     # count and scaffold exactly the chapters declared in the plan.
     chapter_count = len(chapters)
 
-    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    pipeline = appconfig.pipeline_dir(bookname)
     if pipeline.exists():
         raise FileExistsError(
             f"Pipeline already exists: {pipeline}\n"
@@ -2973,6 +2976,11 @@ def main() -> int:
 
     Returns 0 on success, 1 on any handled error.
     """
+    # book.py is the only entry point that reads writer/config.json. Resolve the
+    # roots once and export them, so every engine module loaded in-process and
+    # every tool spawned as a subprocess resolves the same workspace.
+    appconfig.export_environment()
+
     parser = build_parser()
     args = parser.parse_args(normalize_legacy_order(sys.argv[1:]))
 
@@ -2994,7 +3002,11 @@ def main() -> int:
 
     try:
         bookname = validate_bookname(args.bookname)
-        book_dir = BACKLOG_ROOT / bookname / "backlog"
+        # A verb that creates a book also creates the workspace tree on a fresh
+        # machine (workspaceStartPath may point at an empty folder).
+        if args.verb in appconfig.CREATING_VERBS:
+            appconfig.ensure_workspace()
+        book_dir = appconfig.backlog_dir(bookname)
 
         # Treat 'refresh' as a modifier flag regardless of which positional
         # slot it lands in (objective, option, range, or extra).

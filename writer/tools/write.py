@@ -22,6 +22,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import argparse
 import json
@@ -42,7 +43,7 @@ BASE_DIR = Path(__file__).resolve().parent
 # Repo root is one level above writer/tools/
 REPO_ROOT = BASE_DIR.parent
 # The live book data (workspaces/) lives at the repository root, one level up.
-BOOKS_ROOT = REPO_ROOT.parent
+BOOKS_ROOT = appconfig.workspace_root()
 
 # The single-page Pijush/Dehlij master prompt lives in the framework.
 
@@ -288,7 +289,7 @@ def resolve_chapters_root(bookname: str) -> Path:
         char in bookname for char in '/\\:<>"|?*'
     ):
         raise ValueError("Bookname must be a single pipeline folder name")
-    chapters_root = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
+    chapters_root = appconfig.pipeline_dir(bookname) / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root

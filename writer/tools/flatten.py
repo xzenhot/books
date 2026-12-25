@@ -17,6 +17,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import argparse
 import json
@@ -24,7 +25,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = REPO_ROOT.parent
+BOOKS_ROOT = appconfig.workspace_root()
 
 
 def _scalar(value) -> str:
@@ -114,7 +115,7 @@ def main() -> int:
     args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"flatten"}, tool="flatten.py"))
 
     chapter_dir = (
-        BOOKS_ROOT / "workspaces" / "projects" / args.bookname / "pipeline"
+        appconfig.pipeline_dir(args.bookname)
         / "chapters" / args.chapter
     )
     model_file = chapter_dir / "chapter.json"

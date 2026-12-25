@@ -26,6 +26,7 @@ import unicodedata
 
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
+import appconfig  # noqa: E402
 
 _env_bootstrap()
 
@@ -38,11 +39,11 @@ from pathlib import Path  # noqa: E402
 import cover_art  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = REPO_ROOT.parent
+BOOKS_ROOT = appconfig.workspace_root()
 from project_paths import published_dir, pipeline_dir, printer_dir
-PUBLISHED_ROOT = BOOKS_ROOT / "workspaces" / "projects"
-PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
-PRINTER_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+PUBLISHED_ROOT = appconfig.projects_root()
+PIPELINE_ROOT = appconfig.projects_root()
+PRINTER_ROOT = appconfig.projects_root()
 
 def _published(bookname):
     if PUBLISHED_ROOT.name.lower() == "projects":
@@ -678,8 +679,8 @@ def _book_storyline(bookname: str) -> str:
     for path in (
         _pipeline(bookname) / "storyline.md",
         PIPELINE_ROOT / bookname / "backlog" / "storyline.md",
-        BOOKS_ROOT / "workspaces" / "projects" / bookname / "backlog" / "storyline.md",
-        BOOKS_ROOT / "workspaces" / "backlog" / bookname / "storyline.md",
+        appconfig.backlog_dir(bookname) / "storyline.md",
+        appconfig.workspace_root() / "workspaces" / "backlog" / bookname / "storyline.md",
     ):
         if path.is_file():
             try:

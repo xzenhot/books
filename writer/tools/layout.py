@@ -37,8 +37,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent          # .framework/scripts/
 FRAMEWORK = SCRIPT_DIR.parent                          # .framework/
 REPO_ROOT = FRAMEWORK.parent                           # novelist/
 TEMPLATE = FRAMEWORK / "templates" / "novel"
-PIPELINE_DIR = REPO_ROOT / "workspaces" / "projects"
-SOURCE_DIR = REPO_ROOT / "workspaces" / "projects"
+sys.path.insert(0, str(SCRIPT_DIR))
+import appconfig  # noqa: E402
+
+# Book data resolves from the configured workspace, never from the engine root.
+PIPELINE_DIR = appconfig.projects_root()
+SOURCE_DIR = appconfig.projects_root()
 
 # Prompt dataset templates (masterprompt.md, workshop_metadata.md). FRAMEWORK
 # here resolves to the writer repo root (this script lives in writer/tools/, so

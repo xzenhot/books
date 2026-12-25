@@ -19,11 +19,12 @@ import shutil
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-# The live book data (workspaces/) lives at the repository root, one level above writer/.
-BOOKS_ROOT = os.path.dirname(ROOT)
-
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import appconfig  # noqa: E402
 from project_paths import pipeline_dir, published_dir  # noqa: E402
+
+# The book data root is the configured workspace (book.py exports it).
+BOOKS_ROOT = str(appconfig.workspace_root())
 
 
 def publish(bookname: str, language: str | None = None) -> None:

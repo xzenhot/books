@@ -110,8 +110,7 @@
 # parser ("missing terminator" errors). Use ASCII hyphens and quotes only.
 $ErrorActionPreference = 'Stop'
 # Repo root = the directory containing this script. The engine lives one level
-# down under writer/ (writer/tools/, writer/.framework/, writer/.env); the live
-# book data lives at the root under workspaces/.
+# down under writer/ (writer/tools/, writer/.framework/, writer/.env).
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 # The Python tools run from the repo root (book.ps1 now lives here), and each
 # tool resolves its own engine root from its location under writer/tools/.
@@ -120,6 +119,31 @@ Set-Location -LiteralPath $RepoRoot
 # The Python interpreter used to run writer/tools/*.py. Override to a venv path
 # if the system 'python' does not have the required dependencies.
 $Python = 'python'
+
+# --- Workspace root ---------------------------------------------------------
+# The book data root is writer/config.json -> application.workspaceStartPath,
+# resolved by book.py (appconfig.py). Only dataRootPath and secretRootPath are
+# exported here so a tool that runs before book.py still sees a consistent
+# engine root; book.py resolves and exports the workspace itself. An explicit
+# WRITER_WORKSPACE_ROOT set by the caller always wins and is left untouched.
+$env:WRITER_DATA_ROOT = $RepoRoot
+$ProjectConfig = Join-Path (Join-Path $RepoRoot 'writer') 'config.json'
+if (-not (Test-Path -LiteralPath $ProjectConfig)) {
+    $ProjectConfig = Join-Path $RepoRoot 'config.json'
+}
+if ((Test-Path -LiteralPath $ProjectConfig) -and -not $env:WRITER_SECRET_ROOT) {
+    try {
+        $ProjectSettings = Get-Content -LiteralPath $ProjectConfig -Raw | ConvertFrom-Json
+        if ($ProjectSettings.application -and $ProjectSettings.application.secretRootPath) {
+            $env:WRITER_SECRET_ROOT = [string]$ProjectSettings.application.secretRootPath
+        }
+    }
+    catch {
+        # An unreadable or partial configuration is not fatal here: book.py
+        # reports it. Never fail the wrapper before the tool runs.
+    }
+}
+Remove-Variable ProjectConfig, ProjectSettings -ErrorAction SilentlyContinue
 
 # The raw arguments exactly as typed (preserves -o, --help, and other tokens).
 # Each is cast to [string] so numeric and wildcard tokens stay verbatim.
@@ -518,6 +542,8 @@ $verbRest = @($verbRest | Select-Object -Skip 1)
 switch ($verb) {
     { $_ -in $BacklogVerbs } {
         # init [gist] [form] [refresh]; init idea; layout [count] [form] [offline|online]
+        # The workspace tree is created by book.py (appconfig.ensure_workspace) for
+        # every creating verb, so the wrapper does not duplicate that rule.
         if ($verb -eq 'init' -and $verbRest.Count -gt 0 -and $verbRest[0] -eq 'idea') {
             Invoke-Python @('writer/tools/book.py', 'init', $bookname, 'idea')
         }

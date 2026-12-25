@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -466,12 +467,20 @@ class ChatContext:
 
 
 def _read_plan(bookname: str) -> dict[str, Any]:
-    """Read a pipeline plan, tolerating its absence or a malformed file."""
+    """Read a pipeline plan, tolerating its absence or a malformed file.
+
+    The plan lives in the configured workspace (``appconfig``), so a book keeps
+    resolving after ``workspaceStartPath`` changes. Imported lazily because
+    ``appconfig`` sits beside this package rather than inside it.
+    """
     if not bookname or not str(bookname).strip():
         return {}
-    root = Path(__file__).resolve().parent.parent.parent
-    plan_file = (root.parent / "workspaces" / "projects" / str(bookname).strip()
-                 / "pipeline" / "book.json")
+    tools_dir = Path(__file__).resolve().parent.parent
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    import appconfig  # noqa: E402
+
+    plan_file = appconfig.pipeline_dir(str(bookname).strip()) / "book.json"
     try:
         data = json.loads(plan_file.read_text(encoding="utf-8-sig"))
     except (OSError, json.JSONDecodeError, ValueError):

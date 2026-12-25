@@ -17,6 +17,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import argparse
 import json
@@ -27,7 +28,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-BOOKS_ROOT = REPO_ROOT.parent
+BOOKS_ROOT = appconfig.workspace_root()
 SYNTAX_POETRY = REPO_ROOT / ".framework" / "editor" / "poetry" / "syntax"
 SYNTAX_NOVEL = REPO_ROOT / ".framework" / "editor" / "novel" / "syntax"
 
@@ -37,7 +38,7 @@ DEFAULT_SAMPLE_NOVEL = "generic.md"
 
 
 def resolve_chapters_root(bookname: str) -> Path:
-    chapters_root = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters"
+    chapters_root = appconfig.pipeline_dir(bookname) / "chapters"
     if not chapters_root.is_dir():
         raise ValueError(f"Chapters directory not found: {chapters_root}")
     return chapters_root
@@ -62,7 +63,7 @@ def parse_chapter_input(value: str, chapters_root: Path) -> list[int]:
 
 
 def load_book_form(bookname: str) -> str:
-    pipeline = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline"
+    pipeline = appconfig.pipeline_dir(bookname)
     model = pipeline / "book.json"
     if not model.exists():
         model = pipeline / "model.json"
@@ -124,7 +125,7 @@ def apply_syntax(model_file: Path, form: str) -> None:
 
 
 def write_filter_outputs(bookname: str, form: str, numbers: list[int]) -> None:
-    filters_dir = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "filters" / "syntax"
+    filters_dir = appconfig.pipeline_dir(bookname) / "filters" / "syntax"
     filters_dir.mkdir(parents=True, exist_ok=True)
     records = [
         {"chapter_index": n, "form": form, "sample": syntax_object(form)["sample"]}
@@ -139,7 +140,7 @@ def write_filter_outputs(bookname: str, form: str, numbers: list[int]) -> None:
              f"Book: {bookname} ({form}). Scope: chapters {numbers[0]}-{numbers[-1]}.",
              "", "| # | Chapter |", "|---|---------|"]
     for n in numbers:
-        chapter_dir = BOOKS_ROOT / "workspaces" / "projects" / bookname / "pipeline" / "chapters" / str(n)
+        chapter_dir = appconfig.pipeline_dir(bookname) / "chapters" / str(n)
         title = ""
         if chapter_dir.is_dir():
             m = json.loads(chapter_file(chapter_dir).read_text(encoding="utf-8-sig"))

@@ -60,7 +60,9 @@ MCPBANGLA_DIR = os.path.dirname(os.path.abspath(__file__))
 TOOLS_DIR = os.path.dirname(MCPBANGLA_DIR)
 WORKSPACE_ROOT = os.path.dirname(TOOLS_DIR)
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
-BOOKS_ROOT = os.path.dirname(WORKSPACE_ROOT)
+sys.path.insert(0, TOOLS_DIR)
+import appconfig  # noqa: E402
+BOOKS_ROOT = str(appconfig.workspace_root())
 
 for _d in (MCPBANGLA_DIR, TOOLS_DIR):
     if _d not in sys.path:

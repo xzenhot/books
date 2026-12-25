@@ -18,6 +18,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 
 import hashlib
 import json
@@ -32,8 +33,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-BOOKS_ROOT = REPO_ROOT.parent
-PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = appconfig.workspace_root()
+PIPELINE_ROOT = appconfig.projects_root()
 
 def _pipeline(bookname):
     if PIPELINE_ROOT.name.lower() == "projects":

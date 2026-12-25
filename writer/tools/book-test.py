@@ -24,12 +24,95 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import book  # noqa: E402
+import appconfig  # noqa: E402
 import config_report  # noqa: E402
 import pipeline_readme  # noqa: E402
 import publish  # noqa: E402
 import quality  # noqa: E402
 import review  # noqa: E402
 import segment_target  # noqa: E402
+
+
+class TestWorkspaceRoot(unittest.TestCase):
+    """The workspace root is the single source every book path resolves from."""
+
+    def setUp(self):
+        import os
+        self._saved = {name: os.environ.pop(name, None) for name in (
+            appconfig.ENV_WORKSPACE, appconfig.ENV_DATA,
+            appconfig.ENV_SECRET, appconfig.ENV_CONFIG)}
+
+    def tearDown(self):
+        import os
+        for name, value in self._saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+    def _config(self, tmp: Path, **application) -> Path:
+        import os
+        path = tmp / "config.json"
+        path.write_text(json.dumps({"application": application}), encoding="utf-8")
+        os.environ[appconfig.ENV_CONFIG] = str(path)
+        return path
+
+    def test_workspace_start_path_roots_the_book_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._config(root, workspaceStartPath=str(root / "wf1"),
+                         dataRootPath=str(root / "engine"))
+            self.assertEqual(appconfig.workspace_root(), (root / "wf1").resolve())
+            self.assertEqual(appconfig.data_root(), (root / "engine").resolve())
+            self.assertEqual(
+                appconfig.pipeline_dir("demo"),
+                (root / "wf1" / "workspaces" / "projects" / "demo" / "pipeline"),
+            )
+
+    def test_data_root_is_the_fallback_when_no_workspace_is_stated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._config(root, dataRootPath=str(root / "engine"))
+            self.assertEqual(appconfig.workspace_root(), (root / "engine").resolve())
+
+    def test_environment_override_beats_the_config(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._config(root, workspaceStartPath=str(root / "from_config"))
+            os.environ[appconfig.ENV_WORKSPACE] = str(root / "from_env")
+            self.assertEqual(appconfig.workspace_root(), (root / "from_env").resolve())
+
+    def test_ensure_workspace_creates_the_projects_tree(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "fresh"
+            os.environ[appconfig.ENV_WORKSPACE] = str(root)
+            self.assertFalse((root / "workspaces" / "projects").exists())
+            created = appconfig.ensure_workspace()
+            self.assertEqual(created, (root / "workspaces" / "projects").resolve())
+            self.assertTrue(created.is_dir())
+
+    def test_export_environment_makes_every_engine_agree(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._config(root, workspaceStartPath=str(root / "wf"),
+                         dataRootPath=str(root / "engine"),
+                         secretRootPath=str(root / "secrets"))
+            exported = appconfig.export_environment()
+            self.assertEqual(exported[appconfig.ENV_WORKSPACE], str((root / "wf").resolve()))
+            self.assertEqual(os.environ[appconfig.ENV_WORKSPACE], exported[appconfig.ENV_WORKSPACE])
+            self.assertEqual(exported[appconfig.ENV_SECRET], str((root / "secrets").resolve()))
+
+    def test_legacy_book_keeps_working_with_a_notice(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            os.environ[appconfig.ENV_WORKSPACE] = str(root / "wf")
+            legacy = appconfig.REPOSITORY_ROOT / "workspaces" / "projects" / "behula"
+            if legacy.is_dir():
+                self.assertEqual(appconfig.project_dir("behula"), legacy)
 
 
 class TestSegmentTargetParser(unittest.TestCase):

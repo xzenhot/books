@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project_paths import BOOKS_ROOT, pipeline_dir  # noqa: E402
+import appconfig  # noqa: E402
+from project_paths import pipeline_dir  # noqa: E402
+BOOKS_ROOT = appconfig.workspace_root()
 
 bookname = sys.argv[1] if len(sys.argv) > 1 else "haveli"
 chapter = sys.argv[2] if len(sys.argv) > 2 else "1"

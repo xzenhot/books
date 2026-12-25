@@ -22,6 +22,7 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
+import appconfig  # noqa: E402
 import json
 import os
 import sys
@@ -29,7 +30,7 @@ from pathlib import Path
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
-BOOKS_ROOT = os.path.dirname(ROOT)
+BOOKS_ROOT = str(appconfig.workspace_root())
 
 from project_paths import backlog_dir, pipeline_dir, published_dir  # noqa: E402
 

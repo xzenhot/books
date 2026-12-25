@@ -65,14 +65,17 @@ from datetime import datetime
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE_ROOT = os.path.dirname(TOOLS_DIR)
-# The live book data (workspaces/) lives at the repository root, one level above writer/.
-BOOKS_ROOT = os.path.dirname(WORKSPACE_ROOT)
 
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
+import appconfig
 from mcpclient import McpClient, default_server_path
 from project_paths import pipeline_dir
+
+# The book data root is the configured workspace, resolved by appconfig (book.py
+# exports WRITER_WORKSPACE_ROOT so a subprocess agrees with its parent).
+BOOKS_ROOT = str(appconfig.workspace_root())
 
 TARGET = 14
 VOLTA_LINE = 9

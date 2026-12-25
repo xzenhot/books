@@ -33,6 +33,7 @@ from __future__ import annotations
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
+import appconfig  # noqa: E402
 _env_bootstrap()
 
 import json
@@ -47,9 +48,7 @@ from quality import reconcile_filter_chain, stamp_json
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-BOOKS_ROOT = REPO_ROOT.parent
-PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
-BACKLOG_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = appconfig.workspace_root()
 
 
 def validate_bookname(bookname: str) -> str:
@@ -60,12 +59,8 @@ def validate_bookname(bookname: str) -> str:
 
 def resolve_book_json(bookname: str) -> Path:
     """Resolve the book plan to edit: pipeline first, then backlog."""
-    pipeline = (PIPELINE_ROOT / bookname / "pipeline"
-                if PIPELINE_ROOT.name.lower() == "projects"
-                else PIPELINE_ROOT / bookname)
-    backlog = (BACKLOG_ROOT / bookname / "backlog"
-               if BACKLOG_ROOT.name.lower() == "projects"
-               else BACKLOG_ROOT / bookname)
+    pipeline = appconfig.pipeline_dir(bookname)
+    backlog = appconfig.backlog_dir(bookname)
     for root in (pipeline, backlog):
         candidate = root / "book.json"
         if candidate.exists():

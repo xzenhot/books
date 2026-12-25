@@ -17,6 +17,10 @@ Every command in this workflow **must pass through** `.framework/rules/command-b
 - This workflow owns **pipeline commands**. It must never modify `workspaces/projects/<bookname>/backlog/storyline.md`; only scaffold may repair `book.json`'s filter chain, and scaffold never stages backlog files (see `.framework/rules/command-boundary.md`).
 - If a command would violate the boundary, stop and respond with the exact error form defined in that rule.
 
+## Workspace Root
+
+Every `workspaces/projects/<bookname>/...` path in this workflow is relative to the workspace root declared by `application.workspaceStartPath` in `writer/config.json` — never to the current working directory and never to the folder holding `book.ps1`. Read `.framework/rules/workspace-root.md` first; it is binding on every command. When a book is not found in the configured workspace, stop and report the absolute path that was searched, recommending `init`/`scaffold`.
+
 ## Next Steps
 
 After **every** command in this workflow completes — including read-only, no-op, and early-stop results — append a **Next Steps** section to the response, following `.framework/rules/next-steps.md`. That rule is mandatory and unconditional; it maps each completed command to its recommended next action and optional follow-ups. Read it and apply it to every response.
@@ -162,6 +166,7 @@ before the command that needs it):
 | Rule | File | Applies to |
 |------|------|------------|
 | Command boundary & execution mode (`factory`) | `.framework/rules/command-boundary.md` | every command |
+| Workspace root (every book path) | `.framework/rules/workspace-root.md` | every command |
 | Next steps (mandatory after every command) | `.framework/rules/next-steps.md` | every command |
 | Audit metadata (`updated_by` / `updated_date`) | `.framework/rules/audit-metadata.md` | every workspace write (except chapters and history snapshots) |
 | Poetry lifecycle contract | `.framework/rules/poetry-lifecycle.md` | poetry pipelines |

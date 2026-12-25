@@ -39,7 +39,11 @@ def framework_layout_dir(repo_root: Path) -> Path:
 
 
 def resolve_layout_dir(bookname: str, repo_root: Path) -> Path:
-    """Return the book's own pipeline layout dataset tree."""
+    """Return the book's own pipeline layout dataset tree.
+
+    *repo_root* names the workspace root (``appconfig.workspace_root()``); it is
+    not the engine folder, because a book's layout lives with its data.
+    """
     return Path(repo_root) / "workspaces" / "projects" / bookname / "pipeline" / "layout"
 
 

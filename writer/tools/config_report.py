@@ -34,6 +34,7 @@ from __future__ import annotations
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
+import appconfig  # noqa: E402
 _env_bootstrap()
 
 import json
@@ -45,8 +46,9 @@ from quality import (read_json, read_book_plan, read_chapter_model,
                      publish_poem_sources, audit_timestamp, atomic_bytes)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = REPO_ROOT.parent
-PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
+BOOKS_ROOT = appconfig.workspace_root()
+# Test override: when set, overrides the resolver for this module.
+PIPELINE_ROOT = None
 
 # The reference shape staged into a pipeline after a write: the profile that
 # prints the book's pages, and the page designs it prints. A book keeps the copy
@@ -55,9 +57,11 @@ PIPELINE_ROOT = BOOKS_ROOT / "workspaces" / "projects"
 PROFILE_TEMPLATE = REPO_ROOT / ".framework" / "templates" / "profile" / "publish" / "default"
 
 def _pipeline(bookname):
-    if PIPELINE_ROOT.name.lower() == "projects":
-        return PIPELINE_ROOT / bookname / "pipeline"
-    return PIPELINE_ROOT / bookname
+    if PIPELINE_ROOT is not None:
+        if PIPELINE_ROOT.name.lower() == "projects":
+            return PIPELINE_ROOT / bookname / "pipeline"
+        return PIPELINE_ROOT / bookname
+    return appconfig.pipeline_dir(bookname)
 TEMPLATE_PROFILE = PROFILE_TEMPLATE / "profile.json"
 TEMPLATE_PAGES = PROFILE_TEMPLATE / "pages"
 
