@@ -10,7 +10,7 @@ namespace WriterWorker.Parser.BacklogParser.Contents
 {
     /// <summary>
     /// Finds the backlog book folders below a backlog root (for example
-    /// <c>...\writer\workspaces\backlog</c>, or the projects folder whose books keep a
+    /// <c>...\workspaces\projects\{book}\backlog</c>, or the older <c>...\workspaces\backlog</c> tree whose books keep a
     /// <c>backlog</c> stage). A backlog book only exists as a plan: it holds <c>book.json</c>,
     /// <c>progress.json</c> and the seed documents, but no chapter text yet, so the list page can
     /// show what is queued for writing before any of it is drafted.

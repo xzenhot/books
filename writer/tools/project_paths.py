@@ -4,7 +4,7 @@
 The engine lives under ``writer/`` (``.framework``, ``tools``, ``.env``), while
 the live book data (``workspaces/``) moved to the repository root, one level
 above ``writer/``. ``BOOKS_ROOT`` is that repository root; ``WRITER_ROOT`` is
-the engine root (the parent of ``tools/``).
+the engine root (the parent of ``writer/tools/``).
 """
 
 from pathlib import Path

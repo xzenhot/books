@@ -72,7 +72,7 @@ def search(
         max_results: Maximum number of results to return (default 5).
         backend: Search provider to use. Defaults to the value of the
             DEFAULT_SEARCH_PROVIDER environment variable, or 'searxng' if unset.
-            Available providers are discovered from tools/search/providers/.
+            Available providers are discovered from writer/tools/search/providers/.
         engines: Optional list of SearXNG engines to use (e.g. ['wikipedia',
             'google']). When omitted, SearXNG uses its default engine set.
             Use this to skip problematic engines such as DuckDuckGo.

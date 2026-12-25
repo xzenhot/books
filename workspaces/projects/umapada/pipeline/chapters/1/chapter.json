@@ -45,15 +45,15 @@
     "variety_note": "এই অধ্যায় প্রতিবেশী অধ্যায়টির শ্রেণিবিন্যাস (classification) এবং গ্রন্থাগারিকতার বিপরীতে, গভীর ব্যক্তিগত অভ্যন্তরীণ সংঘাত এবং সৃষ্টিকর্মের জন্মের মুহূর্তকে কেন্দ্র করে শুরু হচ্ছে।"
   },
   "draft": {
-    "sha256": "d46710bc8e91deb44ffdd5a92fb9cd39fb6e59ad457545796556cfbb208a1cea",
+    "sha256": "50d4d2de7dc3b8008a003710961835d5b2c0161b03e5199c2409933603262805",
     "written_at": "2026-12-25T13:57:50.765752+00:00",
     "origin": "review"
   },
   "quality_review": {
     "status": "passed",
-    "sha256": "d46710bc8e91deb44ffdd5a92fb9cd39fb6e59ad457545796556cfbb208a1cea",
+    "sha256": "50d4d2de7dc3b8008a003710961835d5b2c0161b03e5199c2409933603262805",
     "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-25T13:59:13+00:00",
+    "reviewed_at": "2026-12-25T14:18:35+00:00",
     "notes": [
       "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
       "Philosophical depth: present",

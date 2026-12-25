@@ -192,12 +192,12 @@ class McpClient:
         return result
 
     def list_tools(self):
-        result = self.request("tools/list")
+        result = self.request("writer/tools/list")
         return result.get("tools", [])
 
     def call_tool(self, name, arguments=None):
         params = {"name": name, "arguments": arguments if arguments is not None else {}}
-        return self.request("tools/call", params)
+        return self.request("writer/tools/call", params)
 
     def ping(self):
         return self.request("ping")
@@ -234,7 +234,7 @@ def print_tool_result(result):
 def show_help():
     print(
         "Commands:\n"
-        "  list                    List available tools\n"
+        "  list                    List available writer/tools\n"
         "  call <tool> [json]      Call a tool with optional JSON arguments\n"
         "  book <op> [json]        Call book.<op>   (e.g. book write, book version)\n"
         "  chapter <op> [json]     Call chapter.<op> (e.g. chapter model {\"chapter\":1})\n"

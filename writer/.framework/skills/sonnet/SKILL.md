@@ -64,7 +64,7 @@ This skill is never executed directly by a workflow. It is reached through the
 
 ## MCP Protocol
 
-All MCP traffic uses `tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
+All MCP traffic uses `writer/tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
 endpoint, `BASE_URL`). Call tools with `call_tool(name, arguments)` and read
 results with `extract_text(result)`. Do not launch a stdio server and do not open a
 stdio session.
@@ -162,7 +162,7 @@ marks), archive the prior draft to `chapters/<n>/history/`, and record in
 - Every line lands in the **12–16** band (±10 % of 14); a line inside the band is
   never rewritten merely to read exactly 14.
 - Never write to `chapter.md` without archiving the prior version to `history/`.
-- Work only inside `workspaces/pipeline/<bookname>/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
 - Valid only for books with `form: poetry`.
 
 ## Report Format

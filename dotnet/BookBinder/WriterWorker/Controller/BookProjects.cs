@@ -160,7 +160,7 @@ namespace WriterWorker.Controller
         /// <summary>The printer workspace of the project the folder belongs to, or null when it has none.</summary>
         public static string? PrinterFolderOf(string? folder) => StageFolderOf(ProjectFolderOf(folder), Printer);
 
-        /// <summary>The projects root that holds the folder, for example <c>...\writer\workspaces\projects</c>.</summary>
+        /// <summary>The projects root that holds the folder, for example <c>...\workspaces\projects</c>.</summary>
         public static string? ProjectsRootOf(string? folder)
         {
             var project = ProjectFolderOf(folder);

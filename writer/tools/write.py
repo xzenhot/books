@@ -8,15 +8,15 @@ form-default preset) + that context, runs it through Ollama,
 and saves the result to chapters/<n>/chapter.md.
 
 Usage:
-    python tools/write.py behula 2       # single chapter
-    python tools/write.py behula 2-5     # inclusive range
-    python tools/write.py behula 2,5,8   # list
-    python tools/write.py behula 2-5,8   # mixed
-    python tools/write.py behula all     # all chapters
-    python tools/write.py behula "*"     # all chapters (quote the wildcard)
+    python writer/tools/write.py behula 2       # single chapter
+    python writer/tools/write.py behula 2-5     # inclusive range
+    python writer/tools/write.py behula 2,5,8   # list
+    python writer/tools/write.py behula 2-5,8   # mixed
+    python writer/tools/write.py behula all     # all chapters
+    python writer/tools/write.py behula "*"     # all chapters (quote the wildcard)
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -39,7 +39,7 @@ from segment_target import SegmentTarget, chapter_numbers, group_by_chapter, par
 from chatmodel import anychat
 
 BASE_DIR = Path(__file__).resolve().parent
-# Repo root is one level above tools/
+# Repo root is one level above writer/tools/
 REPO_ROOT = BASE_DIR.parent
 # The live book data (workspaces/) lives at the repository root, one level up.
 BOOKS_ROOT = REPO_ROOT.parent
@@ -54,7 +54,7 @@ DEFAULT_PRESET = PRESET_DIR / "pijush.md"
 SUBJECTS_FILE = REPO_ROOT / ".framework" / "editor" / "poetry" / "syntax" / "gosai_bangla" / "syntax.md"
 
 # Form-specific writer templates (system prompts + user prompt template) live
-# per book in workspaces/pipeline/<bookname>/layout/write-{poetry|novel}/. They
+# per book in workspaces/projects/<bookname>/pipeline/layout/write-{poetry|novel}/. They
 # are cloned into each pipeline at scaffold time and are the sole source of
 # truth for the writer; the framework is no longer consulted for these.
 _ACTIVE_DIR: Path | None = None
@@ -179,7 +179,7 @@ def load_templates(form: str, layout_dir: Path) -> None:
     """(Re)load the writer templates for a book form (`poetry` or `novel`).
 
     Templates are read from the book's own pipeline folder
-    `workspaces/pipeline/<bookname>/layout/write-{form}/` (passed as
+    `workspaces/projects/<bookname>/pipeline/layout/write-{form}/` (passed as
     *layout_dir*). This is the sole source of writer templates; the shared
     `.framework/templates/backlog` tree is no longer consulted.
     """
@@ -1603,30 +1603,30 @@ def main() -> int:
         description="Generate pipeline chapters via Ollama.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
-  python tools/write.py behula 2          Single chapter
-  python tools/write.py behula 2.3        Chapter 2, segment 3 only (float-segment)
-  python tools/write.py behula 2.3-2.5    Chapter 2, segments 3 through 5
-  python tools/write.py behula 2-5        Inclusive chapter range
-  python tools/write.py behula 2,5,8      Chapter list
-  python tools/write.py behula 2.1,4.2    Mixed float-segment list
-  python tools/write.py behula 2-5,8      Range and list combined
-  python tools/write.py behula all        All numbered chapters, in order
-  python tools/write.py behula "*"        All chapters (quote the wildcard)
-  python tools/write.py behula 2 -v      Verbose logging
-  python tools/write.py behula 2 -p      Show prompt, then generate
-  python tools/write.py help             Show this help
-  python tools/write.py --help           Show this help (also -h)
+  python writer/tools/write.py behula 2          Single chapter
+  python writer/tools/write.py behula 2.3        Chapter 2, segment 3 only (float-segment)
+  python writer/tools/write.py behula 2.3-2.5    Chapter 2, segments 3 through 5
+  python writer/tools/write.py behula 2-5        Inclusive chapter range
+  python writer/tools/write.py behula 2,5,8      Chapter list
+  python writer/tools/write.py behula 2.1,4.2    Mixed float-segment list
+  python writer/tools/write.py behula 2-5,8      Range and list combined
+  python writer/tools/write.py behula all        All numbered chapters, in order
+  python writer/tools/write.py behula "*"        All chapters (quote the wildcard)
+  python writer/tools/write.py behula 2 -v      Verbose logging
+  python writer/tools/write.py behula 2 -p      Show prompt, then generate
+  python writer/tools/write.py help             Show this help
+  python writer/tools/write.py --help           Show this help (also -h)
 
-Input:  workspaces/pipeline/<bookname>/chapters/<n>/model.json
-Context: workspaces/pipeline/<bookname>/chapters/<n>/context.md (regenerated from full JSON)
-Output: workspaces/pipeline/<bookname>/chapters/<n>/chapter.md
+Input:  workspaces/projects/<bookname>/pipeline/chapters/<n>/model.json
+Context: workspaces/projects/<bookname>/pipeline/chapters/<n>/context.md (regenerated from full JSON)
+Output: workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md
 Previous drafts: chapters/<n>/segments/<x>/version/chapter_v<k>.md
 Poetry: each segment is its own poem; a float target (2.3) writes only segment 3.
 Novels: --segment selects an existing segment (1, 2, ...).
 Paths are resolved relative to the repository, regardless of your current directory.
 """,
     )
-    parser.add_argument("bookname", help="Book folder under workspaces/pipeline/.")
+    parser.add_argument("bookname", help="Book folder under workspaces/projects/<bookname>/pipeline/.")
     parser.add_argument(
         "chapters",
         help="Chapter/segment selector: <n>, <n.m>, <n.m>-<n.k>, <n>-<k>, list, all, '*', or continue.",

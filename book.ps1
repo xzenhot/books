@@ -22,7 +22,7 @@
       - enrich / write / review    produce and refine finished chapters
       - filter / humanize / eval   run a single filter, language cleanup, or check
       - style / translate          apply a style or produce a translation
-      - publish / preview          promote to workspaces/published/ (with or
+      - publish / preview          promote to workspaces/projects/<bookname>/published/ (with or
                                    without the quality gate)
       - form / config              inspect or change book-level configuration
       - add ... filter             append chapters and run one filter on them
@@ -49,8 +49,8 @@
 
 .PARAMETER bookname
     The logical book name (the second positional argument). Maps to
-    workspaces/backlog/<bookname>/, workspaces/pipeline/<bookname>/, and
-    workspaces/published/<bookname>/<version>/.
+    workspaces/projects/<bookname>/backlog/, workspaces/projects/<bookname>/pipeline/, and
+    workspaces/projects/<bookname>/published/<version>/.
 
 .INPUTS
     None. All arguments are positional strings read from the automatic $args.
@@ -153,6 +153,11 @@ $AgenticVerbs = @('filter', 'style', 'translate', 'poet', 'poetry', 'poem', 'poy
 $ReadOnlyFlags = @('-o', '--options', 'list', '-h', '--help', 'help')
 $EvalJudge = @('eval-judge')
 
+# The end-to-end orchestration verb. It is not a single stage: it runs the whole
+# lifecycle (init -> layout -> scaffold -> enrich -> write -> review -> publish
+# -> print) by invoking the stage CLIs in order. See Invoke-Author.
+$AuthorVerbs = @('author')
+
 function Write-Usage {
     @"
 book.ps1 - PowerShell wrapper for the /book command registry.
@@ -202,6 +207,15 @@ Read-only (owned by pipeline.md / eval-judge.md):
   -h | --help
   eval-judge [--completeness] [--effectiveness] [--book <bookname>] [--all]
 
+Orchestration:
+  author <bookname> [-gist "<premise>"] [-form poetry|novel] [-chapter <n>]
+                     [-segment <n>] [-language <lang>] [-style <nickname>]
+                     [-from <stage>] [-to <stage>]
+                     Run the whole lifecycle in order:
+                     init -> layout -> scaffold -> enrich -> write -> review
+                     -> publish -> print. Each stage is the same CLI the
+                     individual verbs call; -from/-to resume or stop part-way.
+
 Note: the retired '<bookname> <verb>' order still runs, but prints a
 deprecation warning and is rewritten to '<verb> <bookname>' internally.
 "@
@@ -223,6 +237,170 @@ function Invoke-Python {
     if ($LASTEXITCODE -ne 0) {
         throw "Command failed with exit code $LASTEXITCODE"
     }
+}
+
+function Get-AuthorOptions {
+    <#
+    .SYNOPSIS
+        Parse the named options of the `author` verb.
+
+    .DESCRIPTION
+        Accepts -name value pairs (case-insensitive): -gist, -form, -chapter,
+        -segment, -language, -style, -from, -to. Values are taken verbatim, so a
+        quoted premise keeps its spaces. Unknown tokens are collected as errors
+        rather than silently ignored. Returns a hashtable.
+    #>
+    param([string[]]$Tokens)
+    $known = @{
+        '-gist' = 'Gist'; '-form' = 'Form'; '-chapter' = 'Chapter'
+        '-segment' = 'Segment'; '-language' = 'Language'; '-style' = 'Style'
+        '-from' = 'From'; '-to' = 'To'
+    }
+    $options = @{
+        Gist = $null; Form = $null; Chapter = $null; Segment = $null
+        Language = $null; Style = $null; From = $null; To = $null
+    }
+    $i = 0
+    while ($i -lt $Tokens.Count) {
+        $token = $Tokens[$i]
+        $key = $token.ToLowerInvariant()
+        if (-not $known.ContainsKey($key)) {
+            throw "author: unknown option '$token'. Known options: -gist -form -chapter -segment -language -style -from -to"
+        }
+        if ($i + 1 -ge $Tokens.Count) {
+            throw "author: '$token' requires a value."
+        }
+        $options[$known[$key]] = $Tokens[$i + 1]
+        $i += 2
+    }
+    return $options
+}
+
+function Invoke-Author {
+    <#
+    .SYNOPSIS
+        Orchestrate the whole book lifecycle for one book.
+
+    .DESCRIPTION
+        Runs the stages in order, each by invoking the same CLI the individual
+        verb uses, so `author` adds sequencing only and defines no stage behavior:
+
+          init -> layout -> scaffold -> enrich -> write -> review -> publish -> print
+
+        Values are applied with writer/tools/config.py right after scaffold, which is
+        the first point a pipeline book.json exists for them to land in.
+
+        -from and -to trim the run (for example -from scaffold to resume after a
+        finished backlog, or -to enrich to stop before writing). Every stage is
+        checked against the trimmed sequence, so skipping is explicit.
+    #>
+    param([string]$BookName, [hashtable]$Options)
+
+    $stages = @('init', 'layout', 'scaffold', 'enrich', 'write', 'review', 'publish', 'print')
+    $from = if ($Options.From) { $Options.From.ToLowerInvariant() } else { 'init' }
+    $to = if ($Options.To) { $Options.To.ToLowerInvariant() } else { 'print' }
+    foreach ($name in @($from, $to)) {
+        if ($name -notin $stages) {
+            throw "author: invalid stage '$name'. Stages: $($stages -join ' -> ')"
+        }
+    }
+    $startIdx = [Array]::IndexOf($stages, $from)
+    $endIdx = [Array]::IndexOf($stages, $to)
+    if ($startIdx -gt $endIdx) {
+        throw "author: -from '$from' comes after -to '$to'."
+    }
+
+    # Poetry defaults; only poetry accepts -segment.
+    $form = if ($Options.Form) { $Options.Form.ToLowerInvariant() } else { 'poetry' }
+    if ($form -notin @('poetry', 'novel')) {
+        throw "author: -form must be 'poetry' or 'novel', got '$($Options.Form)'."
+    }
+    $chapter = if ($Options.Chapter) { $Options.Chapter } else { '12' }
+    if ($chapter -notmatch '^\d+$' -or [int]$chapter -lt 1) {
+        throw "author: -chapter must be a positive integer, got '$chapter'."
+    }
+    $segment = if ($Options.Segment) { $Options.Segment } else { $null }
+    if ($segment -and ($segment -notmatch '^\d+$' -or [int]$segment -lt 1)) {
+        throw "author: -segment must be a positive integer, got '$segment'."
+    }
+    if ($segment -and $form -ne 'poetry') {
+        throw "author: -segment applies to poetry only (form is '$form')."
+    }
+    $language = if ($Options.Language) { $Options.Language } else { 'bengali' }
+    $style = if ($Options.Style) { $Options.Style } else { 'pijush' }
+
+    $should = {
+        param([string]$stage)
+        $idx = [Array]::IndexOf($stages, $stage)
+        return ($idx -ge $startIdx -and $idx -le $endIdx)
+    }
+
+    Write-Host "`n=== author $BookName ===" -ForegroundColor Green
+    Write-Host "  form     : $form"
+    Write-Host "  chapters : $chapter"
+    Write-Host "  segments : $(if ($segment) { $segment } else { '8 (layout default)' })"
+    Write-Host "  language : $language"
+    Write-Host "  style    : $style"
+    Write-Host "  stages   : $from -> $to"
+
+    # --- init: backlog gist (full bootstrap so layout has a grounded storyline).
+    if (& $should 'init') {
+        Write-Host "`n--- [1/8] init ---" -ForegroundColor Magenta
+        $initArgs = @('writer/tools/book.py', 'init', $BookName, $form, 'refresh')
+        if ($Options.Gist) { $initArgs += @('--gist', $Options.Gist) }
+        Invoke-Python $initArgs
+    }
+
+    # --- layout: storyline.md + book.json (chapter/segment/language authored here).
+    if (& $should 'layout') {
+        Write-Host "`n--- [2/8] layout ---" -ForegroundColor Magenta
+        $layoutArgs = @('writer/tools/book.py', 'layout', $BookName, $chapter, $form,
+                        '--language', $language)
+        if ($segment) { $layoutArgs += @('--segment', $segment) }
+        Invoke-Python $layoutArgs
+    }
+
+    # --- scaffold: build the pipeline tree from the backlog plan.
+    if (& $should 'scaffold') {
+        Write-Host "`n--- [3/8] scaffold ---" -ForegroundColor Magenta
+        Invoke-Python @('writer/tools/book.py', 'scaffold', $BookName)
+        # Style is a pipeline-level setting; the pipeline book.json exists only now.
+        Invoke-Python @('writer/tools/config.py', 'book', $BookName, "style=$style")
+    }
+
+    # --- enrich: fuse the active filters into one guidance pass.
+    if (& $should 'enrich') {
+        Write-Host "`n--- [4/8] enrich ---" -ForegroundColor Magenta
+        Invoke-Python @('writer/tools/book.py', 'enrich', $BookName, 'all')
+    }
+
+    # --- write: compose every chapter, carrying the style nickname.
+    if (& $should 'write') {
+        Write-Host "`n--- [5/8] write ---" -ForegroundColor Magenta
+        Invoke-Python @('writer/tools/book.py', 'write', $BookName, 'all', $style)
+    }
+
+    # --- review: the quality gate.
+    if (& $should 'review') {
+        Write-Host "`n--- [6/8] review ---" -ForegroundColor Magenta
+        Invoke-Python @('writer/tools/book.py', 'review', $BookName, 'all', $language)
+    }
+
+    # --- publish: promote to a new immutable version.
+    if (& $should 'publish') {
+        Write-Host "`n--- [7/8] publish ---" -ForegroundColor Magenta
+        $publishArgs = @('writer/tools/book.py', 'publish', $BookName)
+        if ($language) { $publishArgs += $language }
+        Invoke-Python $publishArgs
+    }
+
+    # --- print: build the print profile of the newest published version.
+    if (& $should 'print') {
+        Write-Host "`n--- [8/8] print ---" -ForegroundColor Magenta
+        Invoke-Python @('writer/tools/book.py', 'print', $BookName)
+    }
+
+    Write-Host "`n=== author $BookName complete ($from -> $to) ===" -ForegroundColor Green
 }
 
 function Get-BookList {
@@ -291,8 +469,21 @@ if ($first -eq 'eval-judge') {
     exit 0
 }
 
+# author (end-to-end orchestration). It takes <bookname> then named options, so it
+# resolves before the generic <verb> <bookname> parser below.
+if ($first -in $AuthorVerbs) {
+    if ($rest.Count -eq 0) {
+        throw "author requires a book name: .\book.ps1 author <bookname> [-gist ""...""] [-form poetry] [-chapter 12] [-segment 4] [-language bengali] [-style desh]"
+    }
+    $authorBook = $rest[0]
+    $authorTokens = @($rest | Select-Object -Skip 1)
+    $authorOptions = Get-AuthorOptions -Tokens $authorTokens
+    Invoke-Author -BookName $authorBook -Options $authorOptions
+    exit 0
+}
+
 # --- Verb-first resolution with a legacy-order shim ------------------------
-$AllVerbs = @($BacklogVerbs + $BookPyVerbs + $WriteAliases + $ConfigVerbs + $AgenticVerbs + @('add', 'eval', 'workshop'))
+$AllVerbs = @($BacklogVerbs + $BookPyVerbs + $WriteAliases + $ConfigVerbs + $AgenticVerbs + $AuthorVerbs + @('add', 'eval', 'workshop'))
 $verb = $null
 $verbRest = @()
 
@@ -384,7 +575,7 @@ switch ($verb) {
                 throw "add requires a chapter count before 'filter': add <bookname> <count> filter <filter>"
             }
             $filterName = if ($filterIdx + 1 -lt $verbRest.Count) { $verbRest[$filterIdx + 1] } else { $null }
-            Write-Host "Appending chapters via tools/add_chapters.py (the NEW_CHAPTERS list; requested: $count)" -ForegroundColor Yellow
+            Write-Host "Appending chapters via writer/tools/add_chapters.py (the NEW_CHAPTERS list; requested: $count)" -ForegroundColor Yellow
             Invoke-Python @('writer/tools/add_chapters.py', 'add', $bookname)
             if ($filterName) {
                 Write-Host "Filter '$filterName' runs through the filter agent (writer/.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
@@ -404,7 +595,7 @@ switch ($verb) {
         Invoke-Python @('writer/tools/verify_pipeline.py', 'eval', $bookname)
     }
     'workshop' {
-        # workshop <bookname> chapter <n|range|*> update <verb> -> tools/expand.py
+        # workshop <bookname> chapter <n|range|*> update <verb> -> writer/tools/expand.py
         $scope = 'all'
         $updateVerb = 'expand'
         # Find the scope token after the literal 'chapter' keyword.

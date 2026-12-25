@@ -309,7 +309,7 @@ necessarily sentence boundaries.
 ## MCP Rhyme & Syllable Protocol (verified against the live Book.Backend)
 
 The Book.Backend MCP endpoint is live at `BASE_URL = https://localhost:6469`
-(see `tools/mcpbangla/kamolika.py`). It exposes 80 tools; the ones this style needs are:
+(see `writer/tools/mcpbangla/kamolika.py`). It exposes 80 tools; the ones this style needs are:
 
 | Tool | Purpose |
 |---|---|
@@ -326,7 +326,7 @@ The Book.Backend MCP endpoint is live at `BASE_URL = https://localhost:6469`
 ### 1. Call shape
 
 ```python
-import sys; sys.path.insert(0, "tools/mcpbangla")
+import sys; sys.path.insert(0, "writer/tools/mcpbangla")
 from kamolika import initialize, call_tool, extract_text
 initialize()                                   # MCP handshake
 r = extract_text(call_tool("word.rhyme-test", {"word": a, "withWord": b}))

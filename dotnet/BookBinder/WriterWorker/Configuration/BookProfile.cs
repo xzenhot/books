@@ -1070,7 +1070,7 @@ internal static class BookProfile
 
     /// <summary>
     /// Path of <paramref name="folder"/> relative to the workspace folder of
-    /// <paramref name="format"/> - <c>workspaces/pipeline</c> or <c>workspaces/published</c> - so a
+    /// <paramref name="format"/> - <c>projects/{book}/pipeline</c> or <c>projects/{book}/published</c> - so a
     /// source stays valid when the workspace is moved to another machine. Null when the folder is not
     /// inside a workspace of that format.
     /// </summary>

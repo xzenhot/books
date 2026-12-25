@@ -8,10 +8,10 @@ a writer (or a human), not to reproduce the raw JSON tree. context.md is written
 beside the model.json.
 
 Usage:
-    python tools/flatten.py ma 1
+    python writer/tools/flatten.py ma 1
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -109,7 +109,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Flatten a chapter model.json into a readable context.md."
     )
-    parser.add_argument("bookname", help="Book folder under workspaces/pipeline/.")
+    parser.add_argument("bookname", help="Book folder under workspaces/projects/<bookname>/pipeline/.")
     parser.add_argument("chapter", help="Chapter number (e.g. 1).")
     args = parser.parse_args(_normalize_arg_order(sys.argv[1:], {"flatten"}, tool="flatten.py"))
 

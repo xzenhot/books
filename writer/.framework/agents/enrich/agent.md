@@ -44,12 +44,12 @@ You never author prose.
   `*` / `all` — never via Python.
 - In `offline` mode, **always** resolve the exact command from
   `.framework/offline_registry.md` and run it via Python, for **every** scope:
-  `python tools/book.py enrich <bookname> [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all]`.
+  `python writer/tools/book.py enrich <bookname> [<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|all]`.
   Display it and run only after the user confirms.
 
 ## Dispatch (Form Resolution)
 
-1. Read `workspaces/pipeline/<bookname>/book.json` (fall back to the backlog copy) and the
+1. Read `workspaces/projects/<bookname>/pipeline/book.json` (fall back to the backlog copy) and the
    chapter's `chapter.json`. Resolve the form from the pipeline model's `form` field
    first, then the cloned book plan; stop if missing/unsupported — never guess.
 2. poetry → `.framework/skills/enrich-poetry/SKILL.md`; novel →
@@ -89,7 +89,7 @@ researcher:
 3. **Reject drift** — drop any stale subject not present in `gist.md`/`storyline.md`
    (e.g. a Behula template); do not propagate it.
 
-**Style reference.** Ensure `workspaces/pipeline/<bookname>/style.md` exists (copy
+**Style reference.** Ensure `workspaces/projects/<bookname>/pipeline/style.md` exists (copy
 `.framework/editor/poetry/styles/pijush/style.md` if missing, without overwriting a
 human-edited file), then re-ground it from `book.json` and `override.md`
 to this book's topics — keep voice/register, change only the "what".
@@ -133,11 +133,11 @@ the author's sources), form-correct, and ready for the writer.
 
 After the **full enrichment scope** has completed (all scoped chapters enriched), and
 only for the `enrich` command path (never for the single-chapter write/style
-prerequisite), customize `workspaces/pipeline/<bookname>/override.md` so its subject
-matter aligns with `workspaces/pipeline/<bookname>/gist.md`:
+prerequisite), customize `workspaces/projects/<bookname>/pipeline/override.md` so its subject
+matter aligns with `workspaces/projects/<bookname>/pipeline/gist.md`:
 
-1. Read `workspaces/pipeline/<bookname>/gist.md` — the author's declared essence.
-2. Read `workspaces/pipeline/<bookname>/override.md` — the master craft prompt.
+1. Read `workspaces/projects/<bookname>/pipeline/gist.md` — the author's declared essence.
+2. Read `workspaces/projects/<bookname>/pipeline/override.md` — the master craft prompt.
 3. Re-ground the **"what"** of `override.md` to the gist: keep the author's craft
    rules, voice, register, and style directives exactly as they are; change only the
    subject-matter references (premise, protagonist, theme, imagery) so they trace to the
@@ -156,7 +156,7 @@ per chapter. Report the file written and what was re-grounded.
 
 After the **full enrichment scope** has completed, and only for the `enrich` command path
 (never for the single-chapter write/style prerequisite), synthesize the book's own
-lexicon into `workspaces/pipeline/<bookname>/bookseed.md` from the enrichment you just
+lexicon into `workspaces/projects/<bookname>/pipeline/bookseed.md` from the enrichment you just
 produced across every chapter:
 
 1. **Read every enriched `chapter.json` in the scope** — especially
@@ -172,7 +172,7 @@ produced across every chapter:
    `storyline.md`, or an enriched `chapter.json`. Never invent a word from outside the
    author's declared world.
 4. **Write the lexicon in the book's language.** Read `language` from
-   `workspaces/pipeline/<bookname>/book.json` and write every derived entry in that
+   `workspaces/projects/<bookname>/pipeline/book.json` and write every derived entry in that
    language and its own script — never in the language the enrichment notes happen to be
    written in, and never in the language `override.md` is worded in
    (`.framework/rules/language-authority.md`). The enrichment values are the *source* of
@@ -217,7 +217,7 @@ segment file is left untouched and the chapter's `segments[]` plan stays complet
   `variety_note` and `status: "enriched"` — so each segment carries the complete
   creative direction, not just a single angle.
 
-Do not write `chapter.md`, `workspaces/published/`, or per-filter files; do not overwrite
+Do not write `chapter.md`, `workspaces/projects/<bookname>/published/`, or per-filter files; do not overwrite
 unrelated `chapter.json` or `segment.json` fields.
 
 ## Enrichment Prerequisite (for write/style)
@@ -242,13 +242,13 @@ After every enrichment completes, emit a structured report covering:
    the resulting `state` (`enriched`), the number of `segments/<m>/segment.json` files
    written/enriched, and any gap left as `"(not in source)"`.
 4. **Master-prompt alignment (Step 4, when it ran).** State that
-   `workspaces/pipeline/<bookname>/override.md` was re-aligned to
-   `workspaces/pipeline/<bookname>/gist.md`, and enumerate specifically what was
+   `workspaces/projects/<bookname>/pipeline/override.md` was re-aligned to
+   `workspaces/projects/<bookname>/pipeline/gist.md`, and enumerate specifically what was
    re-grounded (the premise/protagonist/theme/imagery references that were pulled
    back to the gist) versus what was preserved (craft rules, voice, register, style
    directives, and the human's already-aligned wording).
 5. **Book seed growth (Step 5, when it ran).** State that
-   `workspaces/pipeline/<bookname>/bookseed.md` was derived from the enriched
+   `workspaces/projects/<bookname>/pipeline/bookseed.md` was derived from the enriched
    chapters, list the entries added per category (vocabulary, images & motifs,
    phrases & refrains, sound & diction), confirm human-authored lines were preserved,
    and confirm no entry was invented beyond `gist.md`/`storyline.md`/the enrichments.

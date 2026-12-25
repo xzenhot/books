@@ -7,19 +7,21 @@ book.json, and reconciles model.json, progress.json, and the
 chapter folders. New chapters are defined inline in NEW_CHAPTERS below.
 
 Usage:
-    python tools/add_chapters.py <bookname>
+    python writer/tools/add_chapters.py <bookname>
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
 _env_bootstrap()
 from argorder import normalize as _normalize_arg_order  # noqa: E402
 from quality import audit_timestamp, stamp_json
+from project_paths import backlog_dir, pipeline_dir  # noqa: E402
 import json
 import os
 import sys
+from pathlib import Path
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
@@ -96,8 +98,8 @@ def _segment_plan(chapter_title: str, chapter_summary: str,
 
 def add_chapters(bookname: str) -> None:
     BOOK = bookname
-    BACKLOG = os.path.join(BOOKS_ROOT, "workspaces", "backlog", BOOK)
-    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
+    BACKLOG = str(backlog_dir(Path(BOOKS_ROOT), BOOK))
+    PIPE = str(pipeline_dir(Path(BOOKS_ROOT), BOOK))
 
     backlog_path = os.path.join(BACKLOG, "book.json")
     with open(backlog_path, encoding="utf-8") as f:
@@ -216,5 +218,5 @@ def add_chapters(bookname: str) -> None:
 if __name__ == "__main__":
     _argv = _normalize_arg_order(sys.argv[1:], {"add"}, tool="add_chapters.py")
     if len(_argv) != 1 or _argv[0].startswith("-") or _argv[0] == "":
-        sys.exit("Usage: python tools/add_chapters.py add <bookname>")
+        sys.exit("Usage: python writer/tools/add_chapters.py add <bookname>")
     add_chapters(_argv[0])

@@ -8,48 +8,48 @@ dedicated engine modules (enrich.py, write.py, publish.py).
 
 USAGE
 -----
-    python tools/book.py <verb> <bookname> [options...]
+    python writer/tools/book.py <verb> <bookname> [options...]
 
 VERBS
 -----
     init      Create backlog artifacts (gist.md, storyline.md, book.json) then
               generate book.json layout via Ollama.
 
-              python tools/book.py init <bookname> ["seed text"] [novel|poetry]
+              python writer/tools/book.py init <bookname> ["seed text"] [novel|poetry]
 
-              python tools/book.py init <bookname> idea   # rewrite the gist with AI
+              python writer/tools/book.py init <bookname> idea   # rewrite the gist with AI
 
     build     Alias for init with an optional chapter count as the first
               positional argument after the verb.
 
-              python tools/book.py build <bookname> 20 novel
+              python writer/tools/book.py build <bookname> 20 novel
 
     layout    Regenerate book.json from an existing storyline.md via Ollama.
               Does not touch gist.md or storyline.md.
 
-              python tools/book.py layout <bookname> [novel|poetry]
+              python writer/tools/book.py layout <bookname> [novel|poetry]
 
-    scaffold  Build the pipeline folder structure (workspaces/pipeline/<bookname>/)
+    scaffold  Build the pipeline folder structure (workspaces/projects/<bookname>/pipeline/)
               from the backlog book.json. Requires init to have run first.
 
-              python tools/book.py scaffold <bookname> [count] [novel|poetry]
+              python writer/tools/book.py scaffold <bookname> [count] [novel|poetry]
 
     enrich    Run the enrich engine (enrich.py) on selected chapters.
 
-              python tools/book.py enrich <bookname> [all|1|1-5|continue]
+              python writer/tools/book.py enrich <bookname> [all|1|1-5|continue]
 
     write     Run the chapter writer (write.py) on selected chapters.
 
-              python tools/book.py write <bookname> [all|1|1-5|continue]
+              python writer/tools/book.py write <bookname> [all|1|1-5|continue]
 
-    publish   Promote pipeline segments to workspaces/published/ via publish.py.
+    publish   Promote pipeline segments to workspaces/projects/<bookname>/published/ via publish.py.
 
-              python tools/book.py publish <bookname>
+              python writer/tools/book.py publish <bookname>
 
     preview   Assemble the same output as publish, but skip the quality gate
               and review. Equivalent to publish --draft.
 
-              python tools/book.py preview <bookname>
+              python writer/tools/book.py preview <bookname>
 
     cleanup   Reset selected pipeline chapters back to their scaffolded
               baseline: delete chapter.md/context.md, clear history/ and
@@ -57,7 +57,7 @@ VERBS
               segment.json. Preserve enrichment by default; --enrich also
               removes enrichment state and segment creative profiles.
 
-              python tools/book.py cleanup <bookname> [all|1|1-5|continue]
+              python writer/tools/book.py cleanup <bookname> [all|1|1-5|continue]
 
 COMMON FLAGS
 ------------
@@ -68,23 +68,23 @@ COMMON FLAGS
 EXAMPLES
 --------
     # Create a Bengali poetry book from scratch
-    python tools/book.py init cosmos "মহাবিশ্বের অসীম রহস্য" poetry
+    python writer/tools/book.py init cosmos "মহাবিশ্বের অসীম রহস্য" poetry
 
     # Regenerate layout from an existing epic (large book, batched)
-    python tools/book.py layout cosmos 30 poetry
+    python writer/tools/book.py layout cosmos 30 poetry
 
     # Scaffold novel pipeline then enrich all chapters
-    python tools/book.py scaffold mynovel 15 novel
-    python tools/book.py enrich mynovel all
+    python writer/tools/book.py scaffold mynovel 15 novel
+    python writer/tools/book.py enrich mynovel all
 
     # Write chapters 1–5 then publish
-    python tools/book.py write mynovel 1-5
-    python tools/book.py publish mynovel
+    python writer/tools/book.py write mynovel 1-5
+    python writer/tools/book.py publish mynovel
 """
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -117,7 +117,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # Repository paths
 # ---------------------------------------------------------------------------
 
-BASE_DIR = Path(__file__).resolve().parent          # tools/
+BASE_DIR = Path(__file__).resolve().parent          # writer/tools/
 REPO_ROOT = BASE_DIR.parent                          # writer root (engine)
 # The live book data (workspaces/) lives at the repository root, one level up.
 BOOKS_ROOT = REPO_ROOT.parent
@@ -181,7 +181,7 @@ def _template_filter_chain() -> list[str]:
 # book.py is the orchestrator: it builds exactly one ChatContext per command,
 # resets it at command start, and passes it to every engine module. The engines
 # never build a URL, read provider env vars, or run a retry loop themselves --
-# all of that lives in tools/chatmodel/anychat.py.
+# all of that lives in writer/tools/chatmodel/anychat.py.
 # ---------------------------------------------------------------------------
 
 OLLAMA_BATCH_SIZE = 10     # chapters per model call when count > 10
@@ -570,7 +570,7 @@ def ensure_backlog_bookseed(book_dir: Path) -> Path:
     """Stage the book's vocabulary seed in the backlog.
 
     Layout copies ``.framework/templates/backlog/v1/bookseed.md`` into
-    ``workspaces/backlog/<bookname>/bookseed.md`` so the book has its own
+    ``workspaces/projects/<bookname>/backlog/bookseed.md`` so the book has its own
     editable vocabulary and phrase list. ``scaffold`` later copies it into the
     pipeline. An existing backlog copy is always preserved — it may be
     human-edited — so seeding is create-if-missing only.
@@ -608,7 +608,7 @@ def make_epic(
         f"# {make_title(bookname, form)}",
         "",
         f"- **Book name:** {bookname}",
-        f"- **Storyline path:** workspaces/backlog/{bookname}/storyline.md",
+        f"- **Storyline path:** workspaces/projects/{bookname}/backlog/storyline.md",
         f"- **Created:** {now}",
         f"- **Updated:** {now}",
         "- **Updated by:** book.py",
@@ -675,7 +675,7 @@ def _epic_header(
         f"# {make_title(bookname, form)}",
         "",
         f"- **Book name:** {bookname}",
-        f"- **Storyline path:** workspaces/backlog/{bookname}/storyline.md",
+        f"- **Storyline path:** workspaces/projects/{bookname}/backlog/storyline.md",
         f"- **Created:** {now}",
         f"- **Updated:** {now}",
         "- **Updated by:** book.py",
@@ -1295,6 +1295,8 @@ def generate_layout(
     form: str | None = None,
     chapter_count: int | None = None,
     materials: str = "",
+    segment_count: int | None = None,
+    language: str | None = None,
 ) -> None:
     """Generate (or regenerate) book.json from storyline.md using the local Ollama model.
 
@@ -1321,7 +1323,7 @@ def generate_layout(
     if not epic_file.exists():
         raise FileNotFoundError(
             f"Epic not found: {epic_file}\n"
-            "Create the backlog first with: python tools/book.py init <bookname>"
+            "Create the backlog first with: python writer/tools/book.py init <bookname>"
         )
     if not BOOK_TEMPLATE.exists():
         raise FileNotFoundError(f"Book template not found: {BOOK_TEMPLATE}")
@@ -1368,6 +1370,9 @@ def generate_layout(
         print(f"  → chapter {index}/{chapter_count}: {title}")
 
     word_target = 500 if form == "poetry" else 4500
+    # An explicit --segment wins; otherwise keep whatever the plan already declares,
+    # else the poetry default of 8.
+    default_segments = segment_count if (segment_count and form == "poetry") else None
     chapters: list[dict[str, object]] = []
     for i in range(1, chapter_count + 1):
         chapter = chapters_by_index.get(i) or _placeholder_chapter(i, form)
@@ -1375,6 +1380,9 @@ def generate_layout(
         chapter.setdefault("word_target", word_target)
         chapter.setdefault("further_references", [])
         if form == "poetry":
+            if default_segments:
+                chapter["segment_count"] = default_segments
+                chapter.pop("segments", None)
             chapter.setdefault("segment_count", 8)
             if type(chapter["segment_count"]) is not int or chapter["segment_count"] < 1:
                 raise ValueError(f"Chapter {i} segment_count must be a positive integer.")
@@ -1387,7 +1395,7 @@ def generate_layout(
         "book_long_title": make_title(bookname, form),
         "generic": "আত্মঅনুসন্ধানী কবিতা" if form == "poetry" else "সাহিত্যিক কাহিনি",
         "era": "সমকালীন ও রূপক সময়",
-        "language": "বাংলা",
+        "language": language or "বাংলা",
         "target_audience": "বাংলা সাহিত্য ও মননশীল পাঠের পাঠক",
         "chapter_count": chapter_count,
         "form": form,
@@ -1697,6 +1705,8 @@ def run_layout(
     form: str,
     chapter_count: int | None,
     gist: str | None,
+    segment_count: int | None = None,
+    language: str | None = None,
 ) -> None:
     """Run the `layout` command: rewrite storyline.md from gist.md + materials,
     then derive book.json (the layout).
@@ -1733,7 +1743,8 @@ def run_layout(
     (book_dir / "storyline.md").write_text(epic_text, encoding="utf-8")
 
     # 2. Derive book.json (the layout) from the (possibly refreshed) storyline.md.
-    generate_layout(book_dir, bookname, form, chapter_count, materials)
+    generate_layout(book_dir, bookname, form, chapter_count, materials,
+                    segment_count=segment_count, language=language)
 
     # 3. Create the backlog progress.json from the template, customized to the plan.
     progress_file = write_backlog_progress(book_dir)
@@ -1755,7 +1766,7 @@ def run_layout(
 # ---------------------------------------------------------------------------
 
 def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
-    """Build the workspaces/pipeline/<bookname>/ folder tree for a novel.
+    """Build the workspaces/projects/<bookname>/pipeline/ folder tree for a novel.
 
     Reads the backlog book.json to get the chapter plan and filter chain,
     then creates all required pipeline folders and placeholder files.
@@ -1776,7 +1787,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     if not plan_file.exists():
         raise FileNotFoundError(
             f"Backlog book plan not found: {plan_file}\n"
-            "Run init first: python tools/book.py init <bookname>"
+            "Run init first: python writer/tools/book.py init <bookname>"
         )
 
     plan = json.loads(plan_file.read_text(encoding="utf-8-sig"))
@@ -1787,7 +1798,7 @@ def scaffold_novel(bookname: str, chapter_count: int, gist: str = "") -> None:
     if plan.get("form") != "novel":
         raise ValueError(
             "scaffold_novel requires form='novel' in book.json. "
-            "For poetry use: python tools/book.py scaffold <bookname> [count] poetry"
+            "For poetry use: python writer/tools/book.py scaffold <bookname> [count] poetry"
         )
     style = plan.get("style") or "dialogue"
     if (
@@ -1987,9 +1998,9 @@ _MODULE_CACHE: dict[tuple[str, str], object] = {}
 
 
 def _load_module(name: str, script: str):
-    """Dynamically load a tools/ Python module by file path.
+    """Dynamically load a writer/tools/ Python module by file path.
 
-    This avoids adding tools/ to sys.path while still allowing book.py to
+    This avoids adding writer/tools/ to sys.path while still allowing book.py to
     dispatch to enrich.py, write.py, and publish.py without subprocess overhead.
     Loaded modules are cached for the life of the process so repeated commands
     share one module state (which ``reset_writer_session`` clears per command).
@@ -2008,7 +2019,7 @@ def _load_module(name: str, script: str):
     if not module_path.exists():
         raise RuntimeError(
             f"Required tool not found: {module_path}\n"
-            f"Ensure {script} is present in tools/."
+            f"Ensure {script} is present in writer/tools/."
         )
     spec = importlib.util.spec_from_file_location(name, module_path)
     if spec is None or spec.loader is None:
@@ -2042,7 +2053,7 @@ def _chapter_model_file(chapter_dir: Path) -> Path:
 
 
 def run_tool(script: str, arguments: list[str]) -> None:
-    """Invoke a tools/ script as a subprocess with the current interpreter.
+    """Invoke a writer/tools/ script as a subprocess with the current interpreter.
 
     Use this for tools that cannot be loaded as modules (e.g. they use
     if __name__ == '__main__' guards with side effects at import time).
@@ -2574,7 +2585,7 @@ def _write_style(args: argparse.Namespace) -> tuple[str, str | None]:
 
 
 def publish_workflow(bookname: str, language: str | None = None, draft: bool = False, stage: str = "latest") -> None:
-    """Promote reviewed editor-stage segments to workspaces/published/.
+    """Promote reviewed editor-stage segments to workspaces/projects/<bookname>/published/.
 
     Legacy chapters without a segment plan publish their chapter-root draft.
     Each published editor poem is mirrored into the pipeline segment ``latest/``
@@ -2654,13 +2665,13 @@ def build_parser() -> argparse.ArgumentParser:
             "Uniform command shape:\n"
             "  book.py <verb> <bookname> <objective> <option> <range>\n\n"
             "Quick examples:\n"
-            "  python tools/book.py init cosmos \"মহাবিশ্বের রহস্য\" poetry\n"
-            "  python tools/book.py layout cosmos 30 poetry\n"
-            "  python tools/book.py scaffold mynovel 15 novel\n"
-            "  python tools/book.py enrich mynovel all\n"
-            "  python tools/book.py write mynovel 1-5\n"
-            "  python tools/book.py publish mynovel\n\n"
-            "Run 'python tools/book.py help' to show full usage."
+            "  python writer/tools/book.py init cosmos \"মহাবিশ্বের রহস্য\" poetry\n"
+            "  python writer/tools/book.py layout cosmos 30 poetry\n"
+            "  python writer/tools/book.py scaffold mynovel 15 novel\n"
+            "  python writer/tools/book.py enrich mynovel all\n"
+            "  python writer/tools/book.py write mynovel 1-5\n"
+            "  python writer/tools/book.py publish mynovel\n\n"
+            "Run 'python writer/tools/book.py help' to show full usage."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -2673,7 +2684,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "bookname",
         nargs="?",
-        help="Book folder name under workspaces/backlog/ (no path separators).",
+        help="Book folder name under workspaces/projects/<bookname>/backlog/ (no path separators).",
     )
     parser.add_argument(
         "objective",
@@ -2737,6 +2748,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--version",
         metavar="N",
         help="Published version to print, such as 8 or version8.",
+    )
+    parser.add_argument(
+        "--segment",
+        type=int,
+        default=None,
+        metavar="N",
+        help="Poetry only: segments per chapter for layout (default 8).",
+    )
+    parser.add_argument(
+        "--language",
+        default=None,
+        metavar="LANG",
+        help="Output language recorded in book.json (for example bengali).",
     )
     return parser
 
@@ -2838,7 +2862,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
 
     if verb == "filter":
         raise ValueError(
-            "'filter' has no standalone runner in tools/.\n"
+            "'filter' has no standalone runner in writer/tools/.\n"
             "Invoke the registered filter agent through /book or run the filter agent directly."
         )
 
@@ -2854,7 +2878,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
             if filter_index + 1 < len(slots):
                 filter_name = slots[filter_index + 1]
             count = next((v for v in slots[:filter_index] if v), None)
-        print("Appending chapters via tools/add_chapters.py (the NEW_CHAPTERS list)")
+        print("Appending chapters via writer/tools/add_chapters.py (the NEW_CHAPTERS list)")
         if count:
             print(f"  requested chapter count: {count}")
         run_tool("add_chapters.py", ["add", bookname])
@@ -2901,7 +2925,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
 
     if verb == "translate":
         raise ValueError(
-            "'translate' has no standalone runner in tools/.\n"
+            "'translate' has no standalone runner in writer/tools/.\n"
             "Invoke it through /book (or .framework/workflows/book.md) so the "
             "translate agent handles the work directly."
         )
@@ -2910,7 +2934,7 @@ def dispatch_workflow(args: argparse.Namespace, bookname: str, book_dir: Path) -
     if verb in {"style", "poet", "poetry", "poem", "poyar", "payar", "amitra", "line", "rhyme",
                 "lyrics", "limerick", "limeric", "haiku"}:
         raise ValueError(
-            f"'{verb}' has no standalone runner in tools/.\n"
+            f"'{verb}' has no standalone runner in writer/tools/.\n"
             "Invoke it through /book (or .framework/workflows/book.md) so the "
             "corresponding agent (and its skill) handles the work directly."
         )
@@ -2968,12 +2992,12 @@ def main() -> int:
 
     if not args.verb:
         parser.error(
-            "a verb is required: python tools/book.py <verb> <bookname> [args...]"
+            "a verb is required: python writer/tools/book.py <verb> <bookname> [args...]"
         )
     if not args.bookname:
         parser.error(
             f"'{args.verb}' requires a book name: "
-            f"python tools/book.py {args.verb} <bookname> [args...]"
+            f"python writer/tools/book.py {args.verb} <bookname> [args...]"
         )
 
     try:
@@ -3024,7 +3048,10 @@ def main() -> int:
         if args.verb in {"build", "layout"}:
             count = resolve_count([args.objective, args.option, args.range])
             layout_form = resolve_form([args.range, args.option], fallback=form)
-            run_layout(book_dir, bookname, layout_form, count, gist)
+            if args.segment is not None and args.segment < 1:
+                raise ValueError("--segment must be a positive integer")
+            run_layout(book_dir, bookname, layout_form, count, gist,
+                       segment_count=args.segment, language=args.language)
             return 0
 
         # --- all other pipeline verbs ---

@@ -20,7 +20,7 @@ Use this skill for a poetry pipeline to write (or rewrite) one chapter's core co
 The write agent invokes this skill only for an `online` write. In that route,
 perform the required reads and writes directly; never invoke Python, the
 repository CLI, or a helper script. For an `offline` write, the write agent
-resolves and runs `python tools/book.py write ...` after confirmation; this
+resolves and runs `python writer/tools/book.py write ...` after confirmation; this
 skill is not invoked because the CLI owns the complete offline write. The
 offline Python writer must enforce the same project-gist guardrail and stop if
 the gist is missing or empty.
@@ -57,9 +57,9 @@ For a **multi-segment** chapter, the same flatten rule applies to each segment p
 
 This skill works on **one chapter at a time** in an existing pipeline, driven by the chapter's metadata:
 
-- Chapter guidance: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — structured chapter focus and metadata. It is not the story authority; use only details consistent with the project gist. `chapter.md` is not read as a source.
-- Human override instructions (always present; seeded at scaffold): `workspaces/pipeline/<bookname>/filters/override/filter.md`
-- Output: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`
+- Chapter guidance: `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — structured chapter focus and metadata. It is not the story authority; use only details consistent with the project gist. `chapter.md` is not read as a source.
+- Human override instructions (always present; seeded at scaffold): `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`
+- Output: `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md`
 
 ## Project Gist Guardrail (mandatory for every write)
 
@@ -80,13 +80,13 @@ new plot or changing the model.
 Before writing, read these files in order:
 
 1. `workspaces/projects/<bookname>/pipeline/gist.md` — the canonical story guardrail. Read it first, before interpreting chapter or segment instructions.
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model; use only details consistent with the gist. Resolve `chapter_title` (the poem's title), `word_target`, `segment_count`, and ordered `segments[]`. For a multi-segment chapter, each segment's `segment_title`, `segment_summary`, `word_target`, and `segment_enrichment` comes from `segments/<m>/segment.json`; these narrow the focus but never overrule the gist.
-3. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if broader context is needed.
-4. Resolve the **effective master override** for this chapter: use `workspaces/pipeline/<bookname>/chapters/<n>/override.md` only if it contains at least 20 whitespace-separated words; otherwise use `workspaces/pipeline/<bookname>/override.md`. This is mandatory on every write and governs craft, not story content.
-5. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file. Read its `## Instructions` section for every rewrite; apply it as craft direction only.
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the chapter model; use only details consistent with the gist. Resolve `chapter_title` (the poem's title), `word_target`, `segment_count`, and ordered `segments[]`. For a multi-segment chapter, each segment's `segment_title`, `segment_summary`, `word_target`, and `segment_enrichment` comes from `segments/<m>/segment.json`; these narrow the focus but never overrule the gist.
+3. `workspaces/projects/<bookname>/pipeline/book.json` — the book identity and summary, if broader context is needed.
+4. Resolve the **effective master override** for this chapter: use `workspaces/projects/<bookname>/pipeline/chapters/<n>/override.md` only if it contains at least 20 whitespace-separated words; otherwise use `workspaces/projects/<bookname>/pipeline/override.md`. This is mandatory on every write and governs craft, not story content.
+5. `workspaces/projects/<bookname>/pipeline/filters/override/filter.md` — the pipeline override command file. Read its `## Instructions` section for every rewrite; apply it as craft direction only.
 6. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template. If its folder contains `signature.md`, read that as the interpretive authority for voice and tone.
 7. `workspaces/projects/<bookname>/pipeline/storyline.md` — thematic grounding, subordinate to the gist for story premise and events.
-8. `workspaces/pipeline/<bookname>/bookseed.md` — supplemental vocabulary only; it cannot override the gist or add story facts.
+8. `workspaces/projects/<bookname>/pipeline/bookseed.md` — supplemental vocabulary only; it cannot override the gist or add story facts.
 
 ## Segment Composition (multi-segment chapters)
 
@@ -179,10 +179,10 @@ overwrite. Writer-stage segment poems are **not** archived here — they are
 overwritten in place (versioning of the editor stage is done by the review agent,
 not the writer).
 
-1. If `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` does **not** exist, create it — this is a first write; no archive is required.
-2. If it **already** exists, copy it to `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/version/` (creating that folder if missing) before overwriting. Name the copy `chapter_v<k>.md`, where `<k>` is one greater than the highest existing `chapter_v*.md` in that version folder (start at `1`).
+1. If `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` does **not** exist, create it — this is a first write; no archive is required.
+2. If it **already** exists, copy it to `workspaces/projects/<bookname>/pipeline/chapters/<n>/segments/1/version/` (creating that folder if missing) before overwriting. Name the copy `chapter_v<k>.md`, where `<k>` is one greater than the highest existing `chapter_v*.md` in that version folder (start at `1`).
 3. Never overwrite an existing archived copy; always increment.
-4. After archiving, overwrite `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` (single-segment) or assemble it from the segment poems (multi-segment). Do not write a multi-segment result into `segments/1/writer/`.
+4. After archiving, overwrite `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` (single-segment) or assemble it from the segment poems (multi-segment). Do not write a multi-segment result into `segments/1/writer/`.
 
 ## Rewriting Rules
 
@@ -209,7 +209,7 @@ the written content:
 
 The effective master override is the chapter's `override.md` when it contains at
 least 20 whitespace-separated words; otherwise it is the book-root
-`workspaces/pipeline/<bookname>/override.md`. The selected file carries
+`workspaces/projects/<bookname>/pipeline/override.md`. The selected file carries
 mandatory, book-specific craft constraints. Resolve it on **every** write
 (before `filters/override/filter.md`) and apply every directive within the
 selected style's voice and tone. It may refine a general craft choice but does
@@ -251,7 +251,7 @@ specific constraint while preserving the selected style's voice and tone.
 
 ## The Override Layer (`filters/override/filter.md`)
 
-`workspaces/pipeline/<bookname>/filters/override/filter.md` is the **pipeline override command file** — a human-authored instruction file created by the scaffold step. It must **always be present** in the pipeline. Apply it to **every** rewrite:
+`workspaces/projects/<bookname>/pipeline/filters/override/filter.md` is the **pipeline override command file** — a human-authored instruction file created by the scaffold step. It must **always be present** in the pipeline. Apply it to **every** rewrite:
 
 - If the file is somehow missing, recreate its baseline from `.framework/editor/poetry/filters/override/SKILL.md` (form-customized, empty `## Instructions`) before rewriting; if you cannot, rewrite without override and report the missing file.
 - If the `## Instructions` section (below the `---` line) is empty, rewrite the chapter normally — no override applies.
@@ -287,15 +287,15 @@ lines. Avoid repeating a word within a line or passage; reach for a synonym.
 ## Output Format
 
 For a **multi-segment** chapter, write each segment as its own **complete poem**
-to `workspaces/pipeline/<bookname>/chapters/<n>/segments/<m>/writer/segment.md`
+to `workspaces/projects/<bookname>/pipeline/chapters/<n>/segments/<m>/writer/segment.md`
 (flat, continuous poetic prose — no section headings — unless the master
 `override.md` instructs otherwise, e.g. line breaks), then assemble
-`workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` as the ordered
+`workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` as the ordered
 anthology of those poems, each under its `segment_title` heading. No segment
 poem may read as a fragment, stanza, or continuation of another segment.
 
 For a **single-segment** chapter, write the poem to
-`workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` as **flat, continuous
+`workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` as **flat, continuous
 poetic prose** — no section headings — **unless the master `override.md`
 instructs otherwise** (e.g. line breaks). Follow that format constraint while
 preserving the resolved style's voice and tone. Always begin the file with the
@@ -313,9 +313,9 @@ Do not add extra metadata, comments, or explanation outside the chapter text.
 
 - Do not scaffold pipelines.
 - Do not run filters.
-- Do not consult the backlog `workspaces/backlog/<bookname>/override.md`; apply the chapter-first effective master override and the pipeline override command file `workspaces/pipeline/<bookname>/filters/override/filter.md`.
+- Do not consult the backlog `workspaces/projects/<bookname>/backlog/override.md`; apply the chapter-first effective master override and the pipeline override command file `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`.
 - Do not write a single-segment chapter into `segments/1/writer/` — its output is `chapters/<n>/chapter.md` only. For a multi-segment chapter, each segment poem is written to its own `segments/<m>/writer/segment.md` and then assembled into `chapters/<n>/chapter.md`. The writer stage is **not** versioned (no writer→version copies); only the chapter-root `chapter.md` is archived to `segments/1/version/` before overwrite.
-- Do not write to `workspaces/published/` — this skill produces the chapter in the pipeline only.
+- Do not write to `workspaces/projects/<bookname>/published/` — this skill produces the chapter in the pipeline only.
 - Do not update `progress.json` — progress tracking is the writer workflow's responsibility.
 - Do not merge versions or decide which version is final.
 - Do not re-introduce section headings — the flatten rule is absolute.

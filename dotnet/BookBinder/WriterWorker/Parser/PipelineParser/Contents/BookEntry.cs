@@ -7,8 +7,8 @@ using WriterWorker.Parser.PipelineParser.Models;
 namespace WriterWorker.Parser.PipelineParser.Contents
 {
     /// <summary>
-    /// One book folder inside a pipeline root (for example <c>...\workspaces\pipeline\nouka</c> or
-    /// <c>...\projects\nouka\pipeline</c>) together with the <c>book.json</c> plan read from it.
+    /// One book folder inside a pipeline root (for example <c>...\workspaces\projects\nouka\pipeline</c> or
+    /// the older <c>...\workspaces\pipeline\nouka</c>) together with the <c>book.json</c> plan read from it.
     /// </summary>
     internal sealed class BookEntry
     {

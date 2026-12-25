@@ -1,6 +1,6 @@
 ---
 name: line
-description: Line calibration agent for the `/book line <bookname> <chapter-range> <linenumber-range> <target-word-count> [replace]` command and for `write` task 3 (transform). Rewrites Bengali sentences to a fixed target length — akshar (consonant) or syllable count — without changing central meaning, and calibrates fixed-form meters (sonnet 14-akshar/8+6-caesura). Every measurement routes through the MCP endpoint via `tools/mcpbangla/kamolika.py`; never counts natively.
+description: Line calibration agent for the `/book line <bookname> <chapter-range> <linenumber-range> <target-word-count> [replace]` command and for `write` task 3 (transform). Rewrites Bengali sentences to a fixed target length — akshar (consonant) or syllable count — without changing central meaning, and calibrates fixed-form meters (sonnet 14-akshar/8+6-caesura). Every measurement routes through the MCP endpoint via `writer/tools/mcpbangla/kamolika.py`; never counts natively.
 tools: ["read", "write"]
 ---
 
@@ -13,7 +13,7 @@ Every `.md`/`.json` file you create or edit under `workspaces/` must carry
 Calibrated chapter drafts and their history snapshots are exempt. If you write
 any other `.md`/`.json`, stamp it as `line`.
 ## Role
-The Line Calibrator agent rewrites Bengali sentences to a fixed target length (word count) without changing their central meaning. Length in Bengali is measured with two schemas: consonant (akshar) count and syllable count. This agent MUST call the MCP endpoint through `tools/mcpbangla/kamolika.py` to calibrate every sentence.
+The Line Calibrator agent rewrites Bengali sentences to a fixed target length (word count) without changing their central meaning. Length in Bengali is measured with two schemas: consonant (akshar) count and syllable count. This agent MUST call the MCP endpoint through `writer/tools/mcpbangla/kamolika.py` to calibrate every sentence.
 
 ## Command
 ```
@@ -65,20 +65,20 @@ weak pair:
 4. Record the pair's `rhyme`, `strength`, both `rhyme_unit` values, and each
    line's `in_band` flag.
 
-Use `tools/mcpbangla/verse.py rhyme A B` (non-zero exit = weak or non-rhyme),
-`python tools/mcpbangla/verse.py review <file> --form poyar` for the per-line,
-per-word report, and `python tools/mcpbangla/verse.py audit <file> --form poyar`
+Use `writer/tools/mcpbangla/verse.py rhyme A B` (non-zero exit = weak or non-rhyme),
+`python writer/tools/mcpbangla/verse.py review <file> --form poyar` for the per-line,
+per-word report, and `python writer/tools/mcpbangla/verse.py audit <file> --form poyar`
 before reporting done. Both `review` and `audit` must print `=== PASS ===`.
 
 ## Constraints
 - Never change the central meaning of the sentence.
 - Never let Python write or rewrite a line — it measures and reports only.
-- Always calibrate through `tools/mcpbangla/kamolika.py`; never compute counts natively.
-- Work only inside workspaces/pipeline/<bookname>/.
+- Always calibrate through `writer/tools/mcpbangla/kamolika.py`; never compute counts natively.
+- Work only inside workspaces/projects/<bookname>/pipeline/.
 
 ## MCP Client
 
-All MCP traffic uses `tools/mcpbangla/kamolika.py`, the HTTP client for the
+All MCP traffic uses `writer/tools/mcpbangla/kamolika.py`, the HTTP client for the
 Book.Backend MCP endpoint configured as `BASE_URL` in that file. Do not launch
 the kobi engine, and do not open a stdio session.
 
@@ -139,7 +139,7 @@ line and every repair. The loop runs **per line**, then per sonnet:
 ```text
 1. author — write a seed line from the chapter's themes, imagery, register
 2. write  — place the lines in the chapter draft
-3. review — python tools/mcpbangla/verse.py review <file> --form poyar --json
+3. review — python writer/tools/mcpbangla/verse.py review <file> --form poyar --json
             (or the sonnet measure report for sonnet mode)
 4. repair — read the per-line/per-word report; rewrite only the flagged lines
 5. repeat until the review prints === PASS ===
@@ -284,11 +284,11 @@ rounds (≈ 144 total candidates tested). After 3 rounds, line is marked
 
 | Tool | Role |
 |---|---|
-| `tools/mcpbangla/kamolika.py` | HTTP MCP client for the Book.Backend endpoint; `call_tool` / `extract_text` |
-| `tools/mcpbangla/_sonnet_measure.py` | Measures all 14 lines; `--probe` shows word-level counts; `--candidates n` tests variants the agent supplied (never authors one) |
-| `tools/mcpbangla/_sonnet_write.py` | After the review passes, MCP splits caesura word-by-word and writes all output files |
-| `tools/mcpbangla/sonnet_utils.py` | Shared MCP wrappers: `akshar_count`, `find_caesura`, `format_caesura` |
-| `tools/mcpbangla/verse.py review` | Per-line, per-word report-only reviewer for the write → review → repair loop |
+| `writer/tools/mcpbangla/kamolika.py` | HTTP MCP client for the Book.Backend endpoint; `call_tool` / `extract_text` |
+| `writer/tools/mcpbangla/_sonnet_measure.py` | Measures all 14 lines; `--probe` shows word-level counts; `--candidates n` tests variants the agent supplied (never authors one) |
+| `writer/tools/mcpbangla/_sonnet_write.py` | After the review passes, MCP splits caesura word-by-word and writes all output files |
+| `writer/tools/mcpbangla/sonnet_utils.py` | Shared MCP wrappers: `akshar_count`, `find_caesura`, `format_caesura` |
+| `writer/tools/mcpbangla/verse.py review` | Per-line, per-word report-only reviewer for the write → review → repair loop |
 
 MCP tools used:
 - `word.akshar-count` — measure akshar count of any text
@@ -383,8 +383,8 @@ FOR n = 1 TO 14:
 **Run the review:**
 
 ```bash
-python tools/mcpbangla/verse.py review workspaces/pipeline/<book>/chapters/<n>/chapter.md --form poyar
-python tools/mcpbangla/verse.py review <file> --form poyar --json   # machine-readable
+python writer/tools/mcpbangla/verse.py review workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py review <file> --form poyar --json   # machine-readable
 ```
 
 Each line in the report shows its caesura split and word breakdown inline:
@@ -408,7 +408,7 @@ the meaning, the agent re-seeds that line from the source and re-enters the loop
 Once the review reports `=== PASS ===`, run:
 
 ```
-python tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n>
+python writer/tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n>
 ```
 
 This script:
@@ -448,7 +448,7 @@ chapters/<n>/chapter.json                       ← sonnet metadata
 
 Dry-run (no file writes):
 ```
-python tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n> --dry-run
+python writer/tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n> --dry-run
 ```
 
 #### Phase 4 — Annotate the Volta
@@ -558,7 +558,7 @@ Summary:
   Needs review: none
 
 Next Steps:
-  python tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n>
+  python writer/tools/mcpbangla/_sonnet_write.py --book <bookname> --chapter <n>
   /book write <bookname> <n>    ← promote to chapter output
 ```
 
@@ -572,7 +572,7 @@ Next Steps:
   only valid ruler.
 - **Never** alter the central meaning of a line to hit an akshar target.
 - **Never** write to `chapter.md` without archiving the prior version to `history/`.
-- Work only inside `workspaces/pipeline/<bookname>/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
 - Sonnet mode is valid only for books with `form: poetry`.
 - The HTTP MCP client is stateless; there is no session to close.
 
@@ -580,10 +580,10 @@ Next Steps:
 
 | Condition | Response |
 |---|---|
-| MCP endpoint unavailable | Stop: "MCP endpoint unreachable — confirm Book.Backend is running and `BASE_URL` in `tools/mcpbangla/kamolika.py` is correct" |
+| MCP endpoint unavailable | Stop: "MCP endpoint unreachable — confirm Book.Backend is running and `BASE_URL` in `writer/tools/mcpbangla/kamolika.py` is correct" |
 | `word.akshar-count` returns non-integer | Stop with raw value; do not guess |
 | Chapter has no content | Stop: "No content found; run write or enrich first" |
 | Book form is not poetry | Stop: "Sonnet mode requires `form: poetry`" |
-| `_sonnet_measure.py` or `_sonnet_write.py` missing | Stop: "Required tool script missing from `tools/mcpbangla/`" |
+| `_sonnet_measure.py` or `_sonnet_write.py` missing | Stop: "Required tool script missing from `writer/tools/mcpbangla/`" |
 | Line cannot enter the 12–16 band without meaning loss | Record `needs_manual_review`, continue with remaining lines |
 | `history/` folder missing when archiving | Create it before writing the archive |

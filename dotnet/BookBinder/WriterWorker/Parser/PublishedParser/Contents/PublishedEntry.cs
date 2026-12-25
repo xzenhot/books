@@ -7,7 +7,7 @@ using WriterWorker.Controller;
 namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
-    /// One published book folder (for example <c>...\workspaces\published\nouka</c>, or the project
+    /// One published book folder (for example <c>...\workspaces\projects\nouka\published</c>, or the project
     /// <c>...\projects\nouka</c> whose <c>published</c> folder holds the versions) with the version
     /// folders the publish step has cut into it.
     /// </summary>

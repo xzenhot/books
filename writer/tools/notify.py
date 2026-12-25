@@ -4,12 +4,12 @@ A tiny publish/subscribe event bus with a durable append-only transport.
 
 Design goals (no tight coupling):
 
-- **Producers** (``tools/write.py``, ``tools/enrich.py``) call ``emit(...)``
+- **Producers** (``writer/tools/write.py``, ``writer/tools/enrich.py``) call ``emit(...)``
   without knowing whether anyone is listening, or in which process.
 - **Consumers** (e.g. ``app.py``) call ``subscribe(handler)`` to receive
   events in-process.
 - **Cross-process transport.** Because ``app.py`` drives the engine through
-  ``tools/book.py`` as a separate subprocess, every event is *also* appended
+  ``writer/tools/book.py`` as a separate subprocess, every event is *also* appended
   to ``_logs/notifications.jsonl``. A consumer can tail that file to observe
   events raised in a child process. The file is the only coupling point, and
   both sides agree on it independently.
@@ -20,7 +20,7 @@ never lets a subscriber's error break the producer.
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -32,8 +32,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-LOG_PATH = REPO_ROOT / "_logs" / "notifications.jsonl"
+WRITER_ROOT = Path(__file__).resolve().parent.parent
+# The live book data (workspaces/) and the shared _logs/ live at the repository
+# root, one level above writer/, so every producer and consumer agrees on one file.
+BOOKS_ROOT = WRITER_ROOT.parent
+LOG_PATH = BOOKS_ROOT / "_logs" / "notifications.jsonl"
 
 # Well-known event kinds.
 CHAPTER_WRITTEN = "chapter_written"

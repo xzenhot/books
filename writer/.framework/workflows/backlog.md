@@ -20,7 +20,7 @@ These are **Phase 0 (Backlog)** and **Phase 1 (Init)** of the overall `/book` wo
 Every command in this workflow **must pass through** `.framework/rules/command-boundary.md` before executing. That rule is the authoritative boundary contract and applies to all commands, in all workflows, in both forms (novel and poetry).
 
 - Read `.framework/rules/command-boundary.md` first, and treat its backlog/pipeline boundary and sequence rules as binding on every command below.
-- This workflow owns **backlog commands only**. It must never cross into `workspaces/pipeline/<bookname>/` or `workspaces/published/`.
+- This workflow owns **backlog commands only**. It must never cross into `workspaces/projects/<bookname>/pipeline/` or `workspaces/projects/<bookname>/published/`.
 - If a command would violate the boundary, stop and respond with the exact error form defined in that rule.
 
 ## Next Steps
@@ -41,7 +41,7 @@ Every `.md` or `.json` file this workflow creates or edits under `workspaces/` m
 The backlog workflow operates **only inside the backlog**:
 
 ```text
-workspaces/backlog/<bookname>/
+workspaces/projects/<bookname>/backlog/
 ├── gist.md     # the seed idea — a single-sentence gist + dense expansion (≥400 words total)
 ├── storyline.md     # the full narrative foundation (novel) or thematic grounding (poetry)
 ├── book.json   # the chapter-layout plan + ordered filter chain (blueprint for scaffold)
@@ -50,8 +50,8 @@ workspaces/backlog/<bookname>/
 
 It must **never** create, read, or modify:
 
-- `workspaces/pipeline/<bookname>/` (the pipeline is scaffolded later by `pipeline.md`)
-- `workspaces/published/` (reader-facing output)
+- `workspaces/projects/<bookname>/pipeline/` (the pipeline is scaffolded later by `pipeline.md`)
+- `workspaces/projects/<bookname>/published/` (reader-facing output)
 - any filter directory, chapter folder, or `model.json`
 
 The backlog is **metadata**; the pipeline is **execution state**. Commands here produce metadata only.
@@ -63,7 +63,7 @@ The backlog is **metadata**; the pipeline is **execution state**. Commands here 
 | `init <bookname> [<gist>] [form]` | Creates or edits **only `gist.md`** — the seed idea. Does **not** create `storyline.md` or `book.json`. Use `layout` to derive them, or `init ... refresh` to regenerate the full backlog. |
 | `init <bookname> ... refresh` | Full bootstrap: regenerates `gist.md`, `storyline.md`, and `book.json` from the premise (grounded in `materials/`). |
 | `layout <bookname> [<count>] [form]` | Rewrites `storyline.md` from `gist.md` plus any research materials in `materials/`, then derives `book.json` (the layout). An explicit `<count>` and `form` control the resulting plan. When `<count>` is omitted, the plan defaults to **4 chapters** (`chapter_count: 4`); for poetry, each chapter defaults to **8 segments** (`segment_count: 8`). |
-| `init <bookname> idea` | Rewrites the book's gist with AI assistance — reads the existing `gist.md` (or the book name if absent), generates a stronger, more dramatically charged one-line premise, and writes it back to `gist.md` (updating its expansion to match). Never touches `storyline.md`, `book.json`, the pipeline, or `workspaces/published/`. |
+| `init <bookname> idea` | Rewrites the book's gist with AI assistance — reads the existing `gist.md` (or the book name if absent), generates a stronger, more dramatically charged one-line premise, and writes it back to `gist.md` (updating its expansion to match). Never touches `storyline.md`, `book.json`, the pipeline, or `workspaces/projects/<bookname>/published/`. |
 
 Every subcommand keyword is literal and unambiguous. `backlog` is a synonym of `init`. `idea` is a subcommand of `init`. `layout` is its own command — not an alias of `init`.
 

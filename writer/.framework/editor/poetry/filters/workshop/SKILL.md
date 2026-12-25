@@ -20,9 +20,9 @@ one-line seed alone.
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/book.json` — the plan (topic list, `chapters[]`).
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the only per-chapter input.
-3. `workspaces/backlog/<bookname>/gist.md` + `storyline.md` — the declared world.
+1. `workspaces/projects/<bookname>/pipeline/book.json` — the plan (topic list, `chapters[]`).
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the only per-chapter input.
+3. `workspaces/projects/<bookname>/backlog/gist.md` + `storyline.md` — the declared world.
 
 Never read an existing `chapters/<n>/chapter.md`; if it exists, leave it untouched.
 
@@ -50,6 +50,6 @@ Merge into `chapter.json` (never drop unrelated fields):
 
 - Work only in the named pipeline and the initial chapter-root draft (create-if-absent).
 - Never read or overwrite an existing `chapter.md`.
-- Do not write to `workspaces/published/` or `segments/1/writer/`.
+- Do not write to `workspaces/projects/<bookname>/published/` or `segments/1/writer/`.
 - Do not invent history, figures, events, or sources absent from the gist/epic.
 - Report the run summary on screen; write no `filter-summary.md` file.

@@ -31,14 +31,14 @@ the lyrics skill, which owns the full contract.
 
 ## Dispatch (your only job)
 
-1. Confirm the book's `form` is `poetry` (read `workspaces/pipeline/<bookname>/book.json`
+1. Confirm the book's `form` is `poetry` (read `workspaces/projects/<bookname>/pipeline/book.json`
    → `form`). If it is not poetry, stop: "lyrics mode requires `form: poetry`".
-2. Confirm the pipeline exists (`workspaces/pipeline/<bookname>/`); otherwise stop
+2. Confirm the pipeline exists (`workspaces/projects/<bookname>/pipeline/`); otherwise stop
    and direct the user to `scaffold`.
 3. Delegate the composition to **`.framework/skills/lyrics/SKILL.md`**. The skill
    owns: the refrain (স্থায়ী) + verse (অন্তরা) structure, the syllable-signature
    contract (default 8/line), the Bengali-only rule, the MCP measurement protocol
-   (`word.syllable-count` via `tools/mcpbangla/kamolika.py`), file output, and the
+   (`word.syllable-count` via `writer/tools/mcpbangla/kamolika.py`), file output, and the
    `chapter.json` record.
 4. Report the skill's result (refrain, syllable signature, per-verse counts,
    calibrated/needs-review).
@@ -54,8 +54,8 @@ Read the book's `factory` per `.framework/rules/command-boundary.md`:
 
 ## Scope and Guardrails
 
-- Work only inside `workspaces/pipeline/<bookname>/`.
-- Never write to `workspaces/published/` or `workspaces/backlog/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
+- Never write to `workspaces/projects/<bookname>/published/` or `workspaces/projects/<bookname>/backlog/`.
 - Never compose lyrics content yourself — always delegate to the lyrics skill.
 - Valid only for books with `form: poetry`.
 

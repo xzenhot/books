@@ -63,7 +63,7 @@ writer/
 /book haiku <bookname> <n>|<chapter> [replace]                     # 5-7-5 akshar haiku
 /book line <bookname> <chapter> sonnet [replace]                   # sonnet calibration (line agent)
 /book rhyme <bookname> <chapter> sonnet [<scheme>] [replace]       # sonnet composition (rhyme agent)
-/book publish <bookname> [<language>]                              # promote segments to workspaces/published
+/book publish <bookname> [<language>]                              # promote segments to workspaces/projects/<bookname>/published
 /book preview <bookname> [<language>]                              # draft preview (skips quality gate)
 /book form <bookname> <formname>                                   # set/change the book's form
 /book config <bookname> book|chapter <attr>=<value> ...            # get/set book config
@@ -78,10 +78,10 @@ writer/
 ```text
 /book init <bookname> <gist>   →  backlog epic (gist.md, storyline.md)
 /book layout <bookname>      →  book.json (chapter plan + filter chain)
-/book scaffold <bookname>    →  workspaces/pipeline/<bookname>/ (structure)
+/book scaffold <bookname>    →  workspaces/projects/<bookname>/pipeline/ (structure)
 /book filter <bookname> *    →  run the filter chain (or enrich)
-/book write <bookname>       →  workspaces/published/<bookname>/<version>/
-/book publish <bookname>     →  workspaces/published/<bookname>/version<k>/
+/book write <bookname>       →  workspaces/projects/<bookname>/published/<version>/
+/book publish <bookname>     →  workspaces/projects/<bookname>/published/version<k>/
 ```
 
 ---
@@ -102,7 +102,7 @@ A book is either **poetry** (verse) or **novel** (prose), declared in the pipeli
 
 ## The Filter Chain
 
-Filters run in a fixed order inside the pipeline. The chain is declared in `book.json`'s `filter_chain` and materialized as `workspaces/pipeline/<bookname>/filters/filters.json`.
+Filters run in a fixed order inside the pipeline. The chain is declared in `book.json`'s `filter_chain` and materialized as `workspaces/projects/<bookname>/pipeline/filters/filters.json`.
 
 **Poetry:** `workshop → research → genre → history → spatality → movement → correctness → override → quality`
 
@@ -134,7 +134,7 @@ Each filter is a skill under `.framework/editor/<form>/filters/<filter>/SKILL.md
 | `limerick` | Dispatch the 5-line AABBA Bengali limerick to `skills/limerick`. |
 | `haiku` | Dispatch the 5-7-5 akshar Bengali haiku to `skills/haiku`. |
 | `translate` | Translate writer-stage chapters. |
-| `publish` | Promote segments to `workspaces/published/` and assemble the book. |
+| `publish` | Promote segments to `workspaces/projects/<bookname>/published/` and assemble the book. |
 | `add` | Append one fully-detailed chapter (`add <chapter-title> <chapter-summary-seed>`). |
 
 Filter skills (`.framework/editor/<form>/filters/`): `workshop`, `research`, `seeds`, `genre`, `history`, `spatality`, `movement`, `correctness`, `override`, `quality`.
@@ -181,12 +181,12 @@ Reference libraries live under `.framework/editor/<form>/references/` (`narrativ
 ## Environment (.env)
 
 Every Python entry point loads **one** file: `.env` at the workspace root
-(`writer/.env`). `tools/env.py` resolves it relative to its own location, so a
-tool behaves identically whether you run it from `writer/`, from `tools/`, or
+(`writer/.env`). `writer/tools/env.py` resolves it relative to its own location, so a
+tool behaves identically whether you run it from `writer/`, from `writer/tools/`, or
 from an MCP client that launches it with an arbitrary working directory.
 
 ```text
-python tools/env.py            # show the file, and which keys are set
+python writer/tools/env.py            # show the file, and which keys are set
 ```
 
 Rules:
@@ -231,7 +231,7 @@ server process itself.
 /book enrich behula                                    # fuse active filters into one pass
 /book write behula                                     # write finished chapters
 /book translate behula bengali                         # translate to Bengali
-/book publish behula bengali                           # promote to workspaces/published
+/book publish behula bengali                           # promote to workspaces/projects/<bookname>/published
 ```
 
 See `AGENTS.md` for the runtime steering contract, `.framework/workflows/book.md` for the command registry, and `.framework/workflows/pipeline.md` for the full pipeline specification — including *The Write Command*, which owns the four-task compose sequence (enrich → draft → transform → compose).

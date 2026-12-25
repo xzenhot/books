@@ -2,7 +2,7 @@
 """CLI wrapper around the novelist search adapter.
 
 Usage:
-    python tools/search/cli.py "your query" [--backend searxng] [--max 5] [--engines wikipedia]
+    python writer/tools/search/cli.py "your query" [--backend searxng] [--max 5] [--engines wikipedia]
 
 This is useful for invoking the same search providers from any terminal,
 including GitHub Copilot CLI suggested commands, without needing a full

@@ -39,13 +39,13 @@ Use this table to choose the recommended follow-up command. Remember the boundar
 | `/book style <bookname> [<style>]` | New writer-stage version created under `segments/1/writer/` | `/book write <bookname> <n>\|all` (to promote) or `/book publish <bookname>` | `/book translate <bookname> <n> <language>` |
 | `/book translate <bookname> <n>\|all\|continue <language>` | Translated derivative written to `segments/1/translator/` | `/book publish <bookname> <language>` | `/book write <bookname> continue` |
 | `/book poet\|poetry\|poem <bookname>` | A single finished poem produced | `/book filter <bookname> quality` | `/book publish <bookname>` |
-| `/book filter <bookname> quality` | Quality gate passed or recorded | `/book publish <bookname> [<language>]` | Review `workspaces/published/<bookname>/chapters/` |
-| `/book review <bookname> *\|all\|<n>` | Quality audit passed; all chapter models have `quality_review` and `state: "completed"` | `/book humanize <bookname> *\|all\|<n>` | Review `workspaces/published/<bookname>/chapters/` |
-| `/book humanize <bookname> *\|all\|<n>` | Chapter drafts humanized to target language only; all foreign characters replaced | `/book publish <bookname> [<language>]` | Review `workspaces/published/<bookname>/version<k>/` |
+| `/book filter <bookname> quality` | Quality gate passed or recorded | `/book publish <bookname> [<language>]` | Review `workspaces/projects/<bookname>/published/chapters/` |
+| `/book review <bookname> *\|all\|<n>` | Quality audit passed; all chapter models have `quality_review` and `state: "completed"` | `/book humanize <bookname> *\|all\|<n>` | Review `workspaces/projects/<bookname>/published/chapters/` |
+| `/book humanize <bookname> *\|all\|<n>` | Chapter drafts humanized to target language only; all foreign characters replaced | `/book publish <bookname> [<language>]` | Review `workspaces/projects/<bookname>/published/version<k>/` |
 | `/book add <bookname> <chapter-count> filter <filter>` | New chapters added; filter run on new chapters | `/book write <bookname> continue` | `/book enrich <bookname> *` |
 | `/book form <bookname> <formname>` | Form changed in `model.json` | `/book scaffold <bookname>` (if structure needs rebuilding) | `/book config <bookname> book <attr>=<value>` |
 | `/book config <bookname> book\|chapter <attr>=<value> ...` | Configuration inspected or updated | `/book write <bookname> all` | `/book enrich <bookname> *` |
-| `/book publish <bookname> [<language>]` | Versioned output promoted to `workspaces/published/<bookname>/version<k>/` | Review `workspaces/published/<bookname>/version<k>/book.md` | Start a new book: `/book init <bookname>` |
+| `/book publish <bookname> [<language>]` | Versioned output promoted to `workspaces/projects/<bookname>/published/version<k>/` | Review `workspaces/projects/<bookname>/published/version<k>/book.md` | Start a new book: `/book init <bookname>` |
 | `/book -o` / `--options` / `list` | Read-only list displayed | Choose any book and run its next logical command | `/book write <bookname> continue` |
 | `/book eval <bookname> all\|*\|<n>\|<range>\|continue` | Pipeline completeness evaluated (read-only) | `/book write <bookname> continue` | `/book publish <bookname>` |
 | `/book status <bookname>` | Complete book status reported (read-only) | `/book write <bookname> continue` (if unwritten chapters remain) | `/book publish <bookname>` |
@@ -65,7 +65,7 @@ Use this table to choose the recommended follow-up command. Remember the boundar
 
 ## Determining the Next Filter
 
-When recommending a single next filter, look up the current filter chain in `workspaces/pipeline/<bookname>/filters/filters.json` and suggest the filter with the next higher `order` value after the one just completed. If the completed filter was the last in the chain, recommend `write all` (or `publish` if chapters are already written) instead.
+When recommending a single next filter, look up the current filter chain in `workspaces/projects/<bookname>/pipeline/filters/filters.json` and suggest the filter with the next higher `order` value after the one just completed. If the completed filter was the last in the chain, recommend `write all` (or `publish` if chapters are already written) instead.
 
 ## Format
 

@@ -39,7 +39,7 @@ grounded to the book before composing — and the grounded result is **cached** 
 the book's operative style reference:
 
 ```text
-workspaces/pipeline/<bookname>/style.md
+workspaces/projects/<bookname>/pipeline/style.md
 ```
 
 Dispatch must resolve that cache **before** handing off:
@@ -62,9 +62,9 @@ The skill owns the section list, the provenance block, and the synthesis rules.
 ## Dispatch (your only job)
 
 1. Confirm the book's `form` is `poetry` — read
-   `workspaces/pipeline/<bookname>/book.json` → `form`. If not, stop:
+   `workspaces/projects/<bookname>/pipeline/book.json` → `form`. If not, stop:
    "Poyar requires `form: poetry`".
-2. Confirm the pipeline exists (`workspaces/pipeline/<bookname>/`); otherwise stop
+2. Confirm the pipeline exists (`workspaces/projects/<bookname>/pipeline/`); otherwise stop
    and direct the user to `scaffold`.
 3. Resolve the target chapter model `chapters/<n>/chapter.json`; stop if absent.
 4. Resolve the **cached poyar style** (above) and note whether it was reused or
@@ -113,7 +113,7 @@ Read the book's `factory` per `.framework/rules/command-boundary.md`:
 
 - Treat it as a **form** request and dispatch here.
 - Default the style to `poyar`: resolve the per-book cache at
-  `workspaces/pipeline/<bookname>/style.md`, synthesizing it from
+  `workspaces/projects/<bookname>/pipeline/style.md`, synthesizing it from
   `styles/poyar/{sample.md,signature.md,style.md}` plus the book's
   `book.json`/`storyline.md` on a cache miss.
 - Do not additionally apply a second transformer style unless the user names one.
@@ -122,8 +122,8 @@ Read the book's `factory` per `.framework/rules/command-boundary.md`:
 
 ## Scope and Guardrails
 
-- Work only inside `workspaces/pipeline/<bookname>/`.
-- Never write to `workspaces/published/` or `workspaces/backlog/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
+- Never write to `workspaces/projects/<bookname>/published/` or `workspaces/projects/<bookname>/backlog/`.
 - Never compose poyar content yourself — always delegate to the poyar skill.
 - Never overwrite `chapter.md` without archiving the prior copy.
 - Never let the skill buffer finished couplets in memory — they are appended to

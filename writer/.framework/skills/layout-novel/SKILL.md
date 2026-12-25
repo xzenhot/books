@@ -1,6 +1,6 @@
 ---
 name: layout-novel
-description: "Use when scaffolding or repairing the structural skeleton of a novel pipeline. Creates workspaces/pipeline/<bookname>/, root planning JSON/Markdown, named filter folders, chapter folders, segment folders, and the empty workspaces/published destination. Does not write finished prose or runtime filter results."
+description: "Use when scaffolding or repairing the structural skeleton of a novel pipeline. Creates workspaces/projects/<bookname>/pipeline/, root planning JSON/Markdown, named filter folders, chapter folders, segment folders, and the empty workspaces/projects/<bookname>/published destination. Does not write finished prose or runtime filter results."
 ---
 
 # Layout Novel - Pipeline Scaffold
@@ -20,25 +20,25 @@ You are the structural architect for a novel pipeline. Create only the scaffold 
 A scaffolded novel lives at:
 
 ```text
-workspaces/pipeline/<bookname>/
+workspaces/projects/<bookname>/pipeline/
 ```
 
 Finished content later lives at:
 
 ```text
-workspaces/published/<bookname>/
+workspaces/projects/<bookname>/published/
 ```
 
 ## Source Of Truth
 
-Use this skill together with `.framework/workflows/pipeline.md`. Do not inspect existing book pipelines such as `workspaces/pipeline/<bookname>/` to discover or imitate layout conventions; existing books may be legacy, experimental, or partially migrated.
+Use this skill together with `.framework/workflows/pipeline.md`. Do not inspect existing book pipelines such as `workspaces/projects/<bookname>/pipeline/` to discover or imitate layout conventions; existing books may be legacy, experimental, or partially migrated.
 
 If this skill conflicts with `.framework/workflows/pipeline.md`, prefer the workflow for command semantics and filter-chain naming, then update this skill. Do not resolve conflicts by sampling another book pipeline.
 
 For novel story content, use the backlog epic:
 
 ```text
-workspaces/backlog/<bookname>/storyline.md
+workspaces/projects/<bookname>/backlog/storyline.md
 ```
 
 The epic is the narrative source of truth. The scaffold may summarize and structure it, but must not invent a different story.
@@ -66,7 +66,7 @@ workshop -> research -> seeds -> correctness -> theme -> syntax
 ## Canonical Folder Shape
 
 ```text
-workspaces/pipeline/<bookname>/
+workspaces/projects/<bookname>/pipeline/
 |-- book.json
 |-- characters.json
 |-- masterprompt.md
@@ -100,11 +100,11 @@ Every filter folder uses the same four-file shape as `workshop/`, with the role 
 
 This is mandatory.
 
-- Chapter folders live only under `workspaces/pipeline/<bookname>/chapters/`.
-- Segment folders live only under `workspaces/pipeline/<bookname>/chapters/<chapter>/segments/`.
-- Writer, editor, latest, translator, and version folders live only under `workspaces/pipeline/<bookname>/chapters/<chapter>/segments/<segment>/`.
-- Each chapter has a `history/` folder (`workspaces/pipeline/<bookname>/chapters/<n>/history/`) that holds superseded drafts of `chapter.md`; the live `chapter.md` always holds the current state.
-- Do not create root-level chapter folders under `workspaces/pipeline/<bookname>/`.
+- Chapter folders live only under `workspaces/projects/<bookname>/pipeline/chapters/`.
+- Segment folders live only under `workspaces/projects/<bookname>/pipeline/chapters/<chapter>/segments/`.
+- Writer, editor, latest, translator, and version folders live only under `workspaces/projects/<bookname>/pipeline/chapters/<chapter>/segments/<segment>/`.
+- Each chapter has a `history/` folder (`workspaces/projects/<bookname>/pipeline/chapters/<n>/history/`) that holds superseded drafts of `chapter.md`; the live `chapter.md` always holds the current state.
+- Do not create root-level chapter folders under `workspaces/projects/<bookname>/pipeline/`.
 - Do not create `chapter_<n>` or `segment_<n>` folders in new scaffolds; use `1`, `2`, etc.
 - If repairing legacy folders, rename only after confirming there is no collision and no user-authored content will be overwritten.
 
@@ -135,16 +135,16 @@ Create these at the pipeline root.
 ### `bookseed.md` (book vocabulary seed)
 
 The book's own vocabulary and phrases. **Layout stages it** in the backlog at
-`workspaces/backlog/<bookname>/bookseed.md` from
+`workspaces/projects/<bookname>/backlog/bookseed.md` from
 `.framework/templates/backlog/v1/bookseed.md`; the human may fill it. **Scaffold
-copies it** verbatim to `workspaces/pipeline/<bookname>/bookseed.md` (plain text,
+copies it** verbatim to `workspaces/projects/<bookname>/pipeline/bookseed.md` (plain text,
 no audit stamp).
 
 ### `signature.md` (selected style's signature)
 
 The selected style's companion signature. **Scaffold copies it** from
 `.framework/editor/<form>/styles/<style>/signature.md` to
-`workspaces/pipeline/<bookname>/signature.md` and stamps the copy `scaffold`.
+`workspaces/projects/<bookname>/pipeline/signature.md` and stamps the copy `scaffold`.
 It is never staged in the backlog.
 
 ### `book.json`
@@ -280,7 +280,7 @@ Segment-level `segment.json` minimum shape:
 
 ## Filter Registry
 
-Before creating the filter registry, read `workspaces/backlog/<bookname>/book.json`. If it does not exist, invoke the init agent (`.framework/agents/init/agent.md`) to create it from the form-specific default template. The init agent will also create/confirm the book plan file.
+Before creating the filter registry, read `workspaces/projects/<bookname>/backlog/book.json`. If it does not exist, invoke the init agent (`.framework/agents/init/agent.md`) to create it from the form-specific default template. The init agent will also create/confirm the book plan file.
 
 Use the ordered `filter_chain` list declared in the resulting book plan as the canonical filter chain. If for any reason the book plan cannot be read or created, fall back to the default novel chain declared in this skill's *Preset* section:
 
@@ -288,7 +288,7 @@ Use the ordered `filter_chain` list declared in the resulting book plan as the c
 workshop -> research -> seeds -> correctness -> theme -> syntax
 ```
 
-Create `workspaces/pipeline/<bookname>/filters/filters.json` with the selected chain in order.
+Create `workspaces/projects/<bookname>/pipeline/filters/filters.json` with the selected chain in order.
 
 Each registry entry must include:
 
@@ -311,8 +311,8 @@ Leave runtime content empty unless the active workflow explicitly runs that filt
 **Override command file (novel customization):** the `override` filter is the one structural exception. Its exact seeding content is **dynamically derived at scaffold time** from the novel stereotype index at `.framework/editor/novel/readme.md` — do not treat this paragraph as the fixed recipe. Before you create the override files, read that readme and let it govern the shape:
 
 1. **Read `.framework/editor/novel/readme.md`** — the master index of the novel stereotype folder. It tells you the canonical contents and conventions: the `qualities/` (seed analyses), `references/` (source texts), `signatures/` (prose voices), `syntax/`, and `themes/` sub-indexes. Use the readme's published conventions as the source of truth for how a novel pipeline's override layer is structured.
-2. **Seed the pipeline override command file from the readme's declared structure.** The human-facing command file for a novel pipeline is `workspaces/pipeline/<bookname>/filters/override/filter.md` — create it on first use (not at scaffold) with the agent-driven role content (see step 3) and leave the `## Instructions` section empty for the human below the `---` line.
-3. **Derive the role content from `.framework/editor/novel/filters/override/SKILL.md`**, customized to the novel form per the readme conventions: identity "novel pipeline", applies to every chapter, command file at `workspaces/pipeline/<bookname>/filters/override/filter.md`, model updates on `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`, instruction scope "every chapter" (`Introduction`, `1..N`, `Conclusion`).
+2. **Seed the pipeline override command file from the readme's declared structure.** The human-facing command file for a novel pipeline is `workspaces/projects/<bookname>/pipeline/filters/override/filter.md` — create it on first use (not at scaffold) with the agent-driven role content (see step 3) and leave the `## Instructions` section empty for the human below the `---` line.
+3. **Derive the role content from `.framework/editor/novel/filters/override/SKILL.md`**, customized to the novel form per the readme conventions: identity "novel pipeline", applies to every chapter, command file at `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`, model updates on `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`, instruction scope "every chapter" (`Introduction`, `1..N`, `Conclusion`).
 4. **Align with whatever the readme's sub-indexes declare** (the prose voice/signature set, reference texts, syntax samples, and theme sets under `signatures/`, `references/`, `syntax/`, `themes/`) — the override layer must not contradict the stereotype set the pipeline will use.
 5. Leave the trailing `## Instructions` section empty below the `---` line and never overwrite existing human instructions there.
 
@@ -323,7 +323,7 @@ Leave runtime content empty unless the active workflow explicitly runs that filt
 Create:
 
 ```text
-workspaces/published/<bookname>/chapters/
+workspaces/projects/<bookname>/published/chapters/
 ```
 
 Do not write finished chapters or `book.md` during layout.
@@ -337,4 +337,4 @@ Before reporting completion, verify:
 - Every chapter in `Introduction -> 1..N -> Conclusion` has `model.json`, `mood.json`, `chapter.md`, a `history/` folder, and `segments/1/segment.json`.
 - Every `segments/1/` has `writer/`, `editor/`, `latest/`, `version/`, and `translator/` folders.
 - No chapter or segment folders were created outside the canonical paths.
-- `workspaces/published/<bookname>/chapters/` exists and contains no unfinished generated prose unless a later workflow created it.
+- `workspaces/projects/<bookname>/published/chapters/` exists and contains no unfinished generated prose unless a later workflow created it.

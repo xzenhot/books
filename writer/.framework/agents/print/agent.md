@@ -35,7 +35,7 @@ biography. You read what the book already declares and assemble it for print.
 
 You generate one canonical print setup in the book's printer folder, and copy the
 published progress snapshot into that folder. The published version supplies
-content only; nothing under `workspaces/published/` is written:
+content only; nothing under `workspaces/projects/<bookname>/published/` is written:
 
 ```text
 workspaces/projects/<bookname>/printer/profile.json
@@ -47,7 +47,7 @@ workspaces/projects/<bookname>/printer/progress.json
 
 Run print only when **all** of these hold; stop and report otherwise:
 
-1. `workspaces/published/<bookname>/` exists — otherwise:
+1. `workspaces/projects/<bookname>/published/` exists — otherwise:
    `'<bookname>' has not been published. Run /book publish <bookname> first.`
 2. It contains at least one `version<k>/` folder.
 3. The chosen version has `chapters/` with at least one chapter model and a
@@ -71,8 +71,8 @@ Read, in this order, and prefer the more specific source when they disagree:
 | `workspaces/projects/<bookname>/printer/profile.json` | canonical author, `about_author`, `about_book`, publisher, ISBN, copyright, edition, year, dedication, page setup |
 | `version<k>/printer/profile.json` | fallback identity when the canonical printer profile omits a field |
 | `version<k>/profile/publish/default/profile.json` | legacy fallback author and identity fields |
-| `workspaces/pipeline/<bookname>/book.json` | `language`, `book_long_title`, `generic`/`genre`, `era`, `themes`, `book_summary`, `author`, `publisher` |
-| `workspaces/pipeline/<bookname>/profile/publish/default/profile.json` | the same identity fields when the version carries none |
+| `workspaces/projects/<bookname>/pipeline/book.json` | `language`, `book_long_title`, `generic`/`genre`, `era`, `themes`, `book_summary`, `author`, `publisher` |
+| `workspaces/projects/<bookname>/pipeline/profile/publish/default/profile.json` | the same identity fields when the version carries none |
 | `.framework/templates/printer/` | **the canonical default print setup and every default page** — see below |
 
 The pipeline is consulted for **identity and language only**. Content comes from
@@ -236,7 +236,7 @@ example:
 ### Step 1 — Read the book for its visual world
 
 **The storyline is the authority for what the cover may depict.** Read
-`workspaces/pipeline/<bookname>/storyline.md` first and take the cover's objects
+`workspaces/projects/<bookname>/pipeline/storyline.md` first and take the cover's objects
 from it — never from a generic idea of what a book "looks like". Then gather:
 
 | Read | Extract |
@@ -383,13 +383,13 @@ Resolve the mode per `.framework/rules/command-boundary.md`:
 
 | Mode | Behavior |
 |---|---|
-| `offline` | Resolve `python tools/book.py print <bookname> [<version>]` from `.framework/offline_registry.md`, display it, ask "go / don't go", run only on confirmation. The CLI owns every page. |
+| `offline` | Resolve `python writer/tools/book.py print <bookname> [<version>]` from `.framework/offline_registry.md`, display it, ask "go / don't go", run only on confirmation. The CLI owns every page. |
 | `online` | No Python: perform each page in the contract yourself with direct reads and writes. |
 
 ### Offline steps
 
 1. Confirm the published version exists.
-2. Resolve and display `python tools/book.py print <bookname> [<version>]`.
+2. Resolve and display `python writer/tools/book.py print <bookname> [<version>]`.
 3. Wait for confirmation; stop and report if declined.
 4. Verify the page files exist under
    `workspaces/projects/<bookname>/printer/pages/`; repair only missing audit
@@ -435,7 +435,7 @@ A run that diverges from it is a print failure and must be reported.
 
 - Do not create a new version folder, re-publish, or run review.
 - Do not modify `book.md`, `manifest.json`, `chapters/**`, or any segment poem.
-- Do not write to `workspaces/pipeline/**`.
+- Do not write to `workspaces/projects/<bookname>/pipeline/**`.
 - Do not invent a biography, dedication, ISBN, publisher, price, or year.
 - Do not compose or rewrite poetry, or add a critical introduction.
 - Do not translate chapter titles away from the book's declared language.

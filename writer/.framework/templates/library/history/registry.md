@@ -156,7 +156,7 @@ Execution Methods, Constraint-Driven Methods (Oulipo), Revision & Compression Me
 
 | ID | Severity | Defect | Fix |
 |---|---|---|---|
-| **D1** | blocker | **Entire directory is orphaned.** Zero references across `.framework/**` (agents, workflows, rules, skills, filters) and `tools/*.py`. 67 KB of the framework's deepest poetry knowledge is unreachable. | Wire into the poetry filters (see *Integration Plan*). |
+| **D1** | blocker | **Entire directory is orphaned.** Zero references across `.framework/**` (agents, workflows, rules, skills, filters) and `writer/tools/*.py`. 67 KB of the framework's deepest poetry knowledge is unreachable. | Wire into the poetry filters (see *Integration Plan*). |
 | **D2** | major | **No per-form split.** `editor/history/` sits as a sibling of `editor/poetry/` and `editor/novel/`, breaking the `editor/<form>/<corpus>/` convention. Content is effectively poetry-only — a single incidental mention of "novel" in 107 lines. | Move to `editor/poetry/history/`, or declare it explicitly shared and add a form-resolution note. |
 | **D3** | major | **`poetry/genre/` is a byte-identical clone of `novel/genre/`** — 19/19 registry files identical. Poetry's actual taxonomy (`classification.md`, 16 poetic classifications) is stranded here instead. | Replace `poetry/genre/` seed sources with the `classification.md` taxonomy. |
 | **D4** | major | **`movement.md` (34) vs `poetry-slider.json` (7)** — enrich's operative slider knows Stoicism, Sufism, Confessionalism, Language Poetry, New Formalism, Spoken Word, Instapoetry. Twenty-seven documented movements cannot be selected. | Extend `poetry-slider.json` with `parameter_weights` for the remaining 27, or document the 7 as a deliberate shortlist. |
@@ -250,7 +250,7 @@ chapters/<n>/chapter.json          <- add a `poetics` block keyed by types.md di
   within.
 - **No audit stamp.** `.framework/**` is exempt from `.framework/rules/audit-metadata.md`.
 - **Every entry needs a machine-readable home.** Until a `.json` companion exists, an
-  agent must parse prose — acceptable for an LLM, unusable for `tools/`.
+  agent must parse prose — acceptable for an LLM, unusable for `writer/tools/`.
 
 ---
 

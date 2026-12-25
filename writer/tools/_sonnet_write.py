@@ -72,6 +72,7 @@ if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 from mcpclient import McpClient, default_server_path
+from project_paths import pipeline_dir
 
 TARGET = 14
 VOLTA_LINE = 9
@@ -207,8 +208,7 @@ def split_caesura(client, line):
 # ---------------------------------------------------------------------------
 
 def resolve_paths(book, chapter):
-    base = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", book,
-                        "chapters", str(chapter))
+    base = str(pipeline_dir(BOOKS_ROOT, book) / "chapters" / str(chapter))
     return {
         "chapter_md":  os.path.join(base, "chapter.md"),
         "chapter_json": os.path.join(base, "chapter.json"),

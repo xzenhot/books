@@ -12,7 +12,7 @@ Two layout sources are supported:
 * **Framework source** — ``.framework/templates/backlog/v1/layout/``. Used by the
   backlog-phase tools (``book.py``, ``expand.py``) that run before the pipeline
   is scaffolded.
-* **Per-book pipeline** — ``workspaces/pipeline/<bookname>/layout/``. Used by the
+* **Per-book pipeline** — ``workspaces/projects/<bookname>/pipeline/layout/``. Used by the
   pipeline-phase engines (``enrich.py``, ``write.py``) that read the book's own
   cloned copy.
 
@@ -23,7 +23,7 @@ are safe).
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402

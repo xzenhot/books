@@ -36,7 +36,7 @@ namespace WriterWorker.Ctl;
 public static class PageSetupHarness
 {
     private const string OutputVariable = "PAGE_SETUP_HARNESS";
-    private const string DefaultWorkspace = @"D:\lab\github\books\writer\workspaces\projects\nouka\pipeline";
+    private const string DefaultWorkspace = @"D:\lab\github\books\workspaces\projects\nouka\pipeline";
 
     /// <summary>Runs the harness when <c>PAGE_SETUP_HARNESS</c> names an output folder.</summary>
     public static bool TryRunFromEnvironment()

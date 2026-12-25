@@ -1363,3 +1363,7 @@
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "11", "title": "আত্মপরিচয়ের মুখোমুখি", "message": "Chapter 11 written (4812 chars).", "ts": "2026-12-20T12:50:55.702183+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "12", "title": "প্রবাহের নীরব প্রস্থান", "message": "Chapter 12 written (5366 chars).", "ts": "2026-12-20T12:52:51.914933+00:00"}
 {"kind": "chapter_written", "bookname": "pipeline", "chapter": "2", "title": "ঝরনার পাশে প্রথম আলো", "message": "Chapter 2 written (4918 chars).", "ts": "2026-12-20T13:21:57.477670+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "1", "title": "উমপাদা — পর্ব 1", "message": "Chapter 1 enriched.", "ts": "2026-12-25T13:54:06.562014+00:00"}
+{"kind": "chapter_enriched", "bookname": "pipeline", "chapter": "2", "title": "লেন্ডিং লাইব্রেরির হিসাবের খাতা", "message": "Chapter 2 enriched.", "ts": "2026-12-25T13:54:20.122745+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "1", "title": "উমপাদা — পর্ব 1", "message": "Chapter 1 written (2589 chars).", "ts": "2026-12-25T13:57:50.768782+00:00"}
+{"kind": "chapter_written", "bookname": "pipeline", "chapter": "2", "title": "লেন্ডিং লাইব্রেরির হিসাবের খাতা", "message": "Chapter 2 written (2186 chars).", "ts": "2026-12-25T13:58:24.530532+00:00"}

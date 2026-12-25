@@ -7,7 +7,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
     /// One immutable publication folder, for example
-    /// <c>...\writer\workspaces\published\nouka\version6</c>. The publish step builds the folder
+    /// <c>...\workspaces\projects\nouka\published\version6</c>. The publish step builds the folder
     /// privately and renames it into place, so a version never changes once it appears.
     /// </summary>
     internal sealed class PublishedVersion

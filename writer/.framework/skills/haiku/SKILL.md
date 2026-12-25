@@ -57,7 +57,7 @@ routes the poetry request to this skill. `haiku` selects the fixed haiku form.
 
 ## MCP Protocol
 
-All MCP traffic uses `tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
+All MCP traffic uses `writer/tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
 endpoint, `BASE_URL`). Call tools with `call_tool(name, arguments)` and read
 results with `extract_text(result)`. Do not launch a stdio server and do not open a
 stdio session.
@@ -138,16 +138,16 @@ Write the finished haiku to `chapters/<n>/chapter.md`, archive the prior draft t
 - Each line stays inside its **±10 %** band (4–6 / 6–8 / 4–6); an in-band line is
   never rewritten to read exactly 5, 7, or 5.
 - No rhyme — the haiku is image and rhythm only.
-- Work only inside `workspaces/pipeline/<bookname>/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
 - Valid only for books with `form: poetry`.
 
 ## Audit Tooling
 
-`tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
+`writer/tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
 re-deriving checks inline:
 
 ```bash
-python tools/mcpbangla/verse.py audit <file> --form haiku
+python writer/tools/mcpbangla/verse.py audit <file> --form haiku
 ```
 
 It measures every line via MCP and fails the run on any contract violation.

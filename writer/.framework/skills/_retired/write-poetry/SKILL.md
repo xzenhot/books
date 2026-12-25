@@ -15,17 +15,17 @@ The chapter output is **always flat, continuous poetic prose** — never section
 
 This skill works on **one chapter at a time** in an existing pipeline, driven by the chapter's metadata:
 
-- Chapter guidance (authoritative, carries every prior filter's result): `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the authoritative chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). This is the sole per-chapter input; `chapter.md` is not read as a source.
-- Human override instructions (always present; seeded at scaffold): `workspaces/pipeline/<bookname>/filters/override/filter.md`
-- Output: `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`
+- Chapter guidance (authoritative, carries every prior filter's result): `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the authoritative chapter metadata (topic/title, `chapter_summary`, `category`, `subject`, `era`, `place`, `figures`, `events`, `theme`, `theme_essence`, `metaphor_family`, `contemporary_mapping`, `stereotype` including `signature`/`reference`/`syntax_sample`/`theme_set`, and `word_target`). This is the sole per-chapter input; `chapter.md` is not read as a source.
+- Human override instructions (always present; seeded at scaffold): `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`
+- Output: `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md`
 
 ## What to Read
 
 Before writing, read these files in order:
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter model (the only per-chapter input; never `chapter.md`).
-2. `workspaces/pipeline/<bookname>/book.json` — the book identity and summary, if you need broader context.
-3. `workspaces/pipeline/<bookname>/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
+1. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the chapter model (the only per-chapter input; never `chapter.md`).
+2. `workspaces/projects/<bookname>/pipeline/book.json` — the book identity and summary, if you need broader context.
+3. `workspaces/projects/<bookname>/pipeline/filters/override/filter.md` — the pipeline override command file (always present; created at scaffold). Read its `## Instructions` section for **every** rewrite and apply non-empty instructions to the new version (see *The Override Layer*).
 4. `.framework/editor/poetry/styles/<style>/style.md` — the transformer style template (resolve `<style>`, default `pijush`, before reading). If the style folder contains `signature.md`, read it as the interpretive authority for resolving ambiguity in `style.md` (see *The Style Layer*).
 
 ## Chapter Layout Contract
@@ -37,10 +37,10 @@ Before writing, read these files in order:
 
 ## Archive Before Overwrite
 
-1. If `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` does **not** exist, create it — this is a first write; no archive is required.
-2. If it **already** exists, copy it to `workspaces/pipeline/<bookname>/chapters/<n>/segments/1/version/` (creating that folder if missing) before overwriting. Name the copy `chapter_v<k>.md`, where `<k>` is one greater than the highest existing `chapter_v*.md` in that version folder (start at `1`).
+1. If `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` does **not** exist, create it — this is a first write; no archive is required.
+2. If it **already** exists, copy it to `workspaces/projects/<bookname>/pipeline/chapters/<n>/segments/1/version/` (creating that folder if missing) before overwriting. Name the copy `chapter_v<k>.md`, where `<k>` is one greater than the highest existing `chapter_v*.md` in that version folder (start at `1`).
 3. Never overwrite an existing archived copy; always increment.
-4. After archiving, overwrite `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` with the new draft. Do not write the result into `segments/1/writer/`.
+4. After archiving, overwrite `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` with the new draft. Do not write the result into `segments/1/writer/`.
 
 ## Rewriting Rules
 
@@ -64,7 +64,7 @@ the written content:
 
 ## The Override Layer (`filters/override/filter.md`)
 
-`workspaces/pipeline/<bookname>/filters/override/filter.md` is the **pipeline override command file** — a human-authored instruction file created by the scaffold step. It must **always be present** in the pipeline. Apply it to **every** rewrite:
+`workspaces/projects/<bookname>/pipeline/filters/override/filter.md` is the **pipeline override command file** — a human-authored instruction file created by the scaffold step. It must **always be present** in the pipeline. Apply it to **every** rewrite:
 
 - If the file is somehow missing, recreate its baseline from `.framework/editor/poetry/filters/override/SKILL.md` (form-customized, empty `## Instructions`) before rewriting; if you cannot, rewrite without override and report the missing file.
 - If the `## Instructions` section (below the `---` line) is empty, rewrite the chapter normally — no override applies.
@@ -77,7 +77,7 @@ Read the `language` field from the pipeline (`book.json` or `model.json`). Use t
 
 ## Output Format
 
-Write the rewritten chapter to `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` as **flat, continuous poetic prose** — no section headings. The only heading permitted is the chapter title (`# {chapter_title}`) if the pipeline convention requires a title. Do not add `## Question`, `## Oration`, `## Benediction`, or any other section labels.
+Write the rewritten chapter to `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` as **flat, continuous poetic prose** — no section headings. The only heading permitted is the chapter title (`# {chapter_title}`) if the pipeline convention requires a title. Do not add `## Question`, `## Oration`, `## Benediction`, or any other section labels.
 
 Do not add extra metadata, comments, or explanation outside the chapter text.
 
@@ -85,9 +85,9 @@ Do not add extra metadata, comments, or explanation outside the chapter text.
 
 - Do not scaffold pipelines.
 - Do not run filters.
-- Do not consult the backlog `workspaces/backlog/<bookname>/override.md`; apply only the pipeline override command file `workspaces/pipeline/<bookname>/filters/override/filter.md`.
+- Do not consult the backlog `workspaces/projects/<bookname>/backlog/override.md`; apply only the pipeline override command file `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`.
 - Do not write the chapter into `segments/1/writer/` — the output is `chapters/<n>/chapter.md` only. Prior copies are archived to `segments/1/version/`.
-- Do not write to `workspaces/published/` — this skill produces the chapter in the pipeline only.
+- Do not write to `workspaces/projects/<bookname>/published/` — this skill produces the chapter in the pipeline only.
 - Do not update `progress.json` — progress tracking is the writer workflow's responsibility.
 - Do not merge versions or decide which version is final.
 - Do not re-introduce section headings — the flatten rule is absolute.

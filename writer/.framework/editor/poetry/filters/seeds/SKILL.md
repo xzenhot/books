@@ -20,9 +20,9 @@ poem: it has exactly one segment (`segments/1`), no multi-segment layout, and no
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the poem metadata.
-2. `workspaces/pipeline/<bookname>/book.json` — the plan (`chapters[]`, topic list).
-3. `workspaces/backlog/<bookname>/gist.md` + `storyline.md` — the declared world.
+1. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the poem metadata.
+2. `workspaces/projects/<bookname>/pipeline/book.json` — the plan (`chapters[]`, topic list).
+3. `workspaces/projects/<bookname>/backlog/gist.md` + `storyline.md` — the declared world.
 
 ## Method
 

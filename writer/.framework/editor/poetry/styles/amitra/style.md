@@ -98,7 +98,7 @@ loose; `শব্দ/গন্ধ` returns `1` and is **weak** — reject it.
 
 ## Tooling
 
-All Bangla word-processing scripts live in `tools/mcpbangla/` and are reusable.
+All Bangla word-processing scripts live in `writer/tools/mcpbangla/` and are reusable.
 
 | Script | Purpose | Key parameters |
 |---|---|---|
@@ -115,11 +115,11 @@ All Bangla word-processing scripts live in `tools/mcpbangla/` and are reusable.
 
 ```bash
 # review an amitra (blank) chapter
-python tools/mcpbangla/verse.py review workspaces/pipeline/poddo/chapters/1/chapter.md --form amitra --scheme blank
+python writer/tools/mcpbangla/verse.py review workspaces/projects/poddo/pipeline/chapters/1/chapter.md --form amitra --scheme blank
 
 # audit an amitra chapter in poyar rhyme mode
-python tools/mcpbangla/verse.py audit workspaces/pipeline/poddo/chapters/1/chapter.md --form amitra --scheme poyar
+python writer/tools/mcpbangla/verse.py audit workspaces/projects/poddo/pipeline/chapters/1/chapter.md --form amitra --scheme poyar
 
 # test a single rhyme pair (0 and -1 are rejections)
-python tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
+python writer/tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
 ```

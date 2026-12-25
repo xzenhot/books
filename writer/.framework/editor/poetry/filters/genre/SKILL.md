@@ -29,9 +29,9 @@ declared sources.
 
 ## Your Task
 
-1. Read the chapter model at `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` —
+1. Read the chapter model at `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` —
    its `subject`, `chapter_summary`, `era`, and any prior `genre` record.
-2. Read the book plan at `workspaces/pipeline/<bookname>/book.json` for the `form`
+2. Read the book plan at `workspaces/projects/<bookname>/pipeline/book.json` for the `form`
    and the book's declared `generic` (genre) where present.
 3. Select the chapter's genre from `.framework/editor/<form>/genre/<genre>/registry.md`
    (poetry or novel, matching the book's form), or confirm the plan's declared
@@ -48,7 +48,7 @@ declared sources.
 
 ## Chapter Model
 
-For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`:
+For each chapter, update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`:
 
 - `genre` — the selected genre name (e.g. `"philosophy"`, `"literary-fiction"`).
 - `state` — set to `"genre"` once assigned.

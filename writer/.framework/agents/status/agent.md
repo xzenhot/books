@@ -24,7 +24,7 @@ scaffolds, filters, writes, reviews, publishes, or mutates any file.
 
 ## Execution Mode
 
-Read `factory` from `workspaces/pipeline/<bookname>/book.json` (falling back to
+Read `factory` from `workspaces/projects/<bookname>/pipeline/book.json` (falling back to
 the backlog plan), then choose a route:
 
 - **online** — read the files directly and report the status; do not invoke
@@ -32,7 +32,7 @@ the backlog plan), then choose a route:
 - **offline** — resolve and present the exact command, then wait for confirmation:
 
 ```text
-python tools/book.py status <bookname>
+python writer/tools/book.py status <bookname>
 ```
 
 Never run the Python command before explicit user confirmation.
@@ -51,12 +51,12 @@ The status agent must:
    - a per-chapter table (title, state, written, validated, published, segment
      coverage);
    - totals (written / validated / published);
-   - the published versions under `workspaces/published/<bookname>/`.
+   - the published versions under `workspaces/projects/<bookname>/published/`.
 4. Derive every field from on-disk state only — never from memory.
 
 It must not:
 
-- write to `workspaces/published/`, `progress.json`, or any config file;
+- write to `workspaces/projects/<bookname>/published/`, `progress.json`, or any config file;
 - run filters, write, style, translate, review, or publish;
 - default the language silently or invent completeness.
 

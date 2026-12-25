@@ -11,7 +11,7 @@ namespace WriterWorker.Parser.PipelineParser.Contents
 {
     /// <summary>
     /// Finds the book folders of a pipeline root (for example
-    /// <c>...\writer\workspaces\pipeline</c>) and reads their <c>book.json</c> plans. A book of the
+    /// <c>...\workspaces\projects\{book}\pipeline</c>) and reads their <c>book.json</c> plans. A book of the
     /// project layout is the <c>pipeline</c> folder of a project (<c>...\projects\{book}\pipeline</c>),
     /// so the root can also be the projects folder itself.
     /// </summary>
@@ -110,7 +110,7 @@ namespace WriterWorker.Parser.PipelineParser.Contents
         /// <summary>
         /// A book of a pipeline: the <c>pipeline</c> folder of a project
         /// (<c>...\projects\nouka\pipeline</c>), or a book folder whose parent chain contains a folder
-        /// named <c>pipeline</c> (<c>...\writer\workspaces\pipeline\nouka</c>).
+        /// named <c>pipeline</c> (<c>...\workspaces\projects\nouka\pipeline</c>).
         /// </summary>
         public static bool IsPipelineBook(string? folder)
         {

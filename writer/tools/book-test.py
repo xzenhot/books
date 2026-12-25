@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for tools/book.py.
+"""Unit tests for writer/tools/book.py.
 
 Covers the pure, deterministic helpers and validators in book.py — the
 functions that do not require Ollama, the filesystem, or network access.
@@ -1205,7 +1205,7 @@ class TestConfigReport(unittest.TestCase):
             finally:
                 config_report.PIPELINE_ROOT = original
             profile = self._read_profile(pipeline)
-            # `source_path` is relative to workspaces/pipeline, so the workspace
+            # `source_path` is relative to the pipeline folder, so the workspace
             # can be moved to another machine without the profile changing.
             self.assertEqual(
                 profile["source"],

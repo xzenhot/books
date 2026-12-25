@@ -1,6 +1,18 @@
-import json, hashlib
+"""Print the quality-review audit for one chapter's chapter.md.
+
+Usage: python writer/tools/check_publish.py <bookname> [<chapter>]
+"""
+import hashlib
+import json
+import sys
 from pathlib import Path
-ch = Path(r'D:\lab\github\books\writer\workspaces/pipeline/haveli/chapters/1')
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from project_paths import BOOKS_ROOT, pipeline_dir  # noqa: E402
+
+bookname = sys.argv[1] if len(sys.argv) > 1 else "haveli"
+chapter = sys.argv[2] if len(sys.argv) > 2 else "1"
+ch = pipeline_dir(BOOKS_ROOT, bookname) / "chapters" / str(chapter)
 md_text = (ch / 'chapter.md').read_bytes()
 sha = hashlib.sha256(md_text).hexdigest()
 model = json.loads((ch / 'chapter.json').read_text(encoding='utf-8-sig'))

@@ -38,16 +38,16 @@ must serve the poem — its image, its sound, its turn — never a prose arc.
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/filters/filters.json` — the authoritative filter list.
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the poem's metadata (the only per-chapter input), including `segment_count`.
-3. The active filters' own outputs under `workspaces/pipeline/<bookname>/filters/<filter>/` — the fused guidance's source material.
+1. `workspaces/projects/<bookname>/pipeline/filters/filters.json` — the authoritative filter list.
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the poem's metadata (the only per-chapter input), including `segment_count`.
+3. The active filters' own outputs under `workspaces/projects/<bookname>/pipeline/filters/<filter>/` — the fused guidance's source material.
 4. `.framework/editor/poetry/signatures/<poet>/signature.md` — the poetic signatures (see *Poetic Signature*).
 5. `.framework/editor/poetry/styles/<style>/` — the resolved style (see *Style Grounding*).
 
 `chapter.md` is **not** an input here. It is an output file of the writing/authorship
 path; you never read the poem's current prose. You do **not** read the backlog or the epic.
 
-`workspaces/pipeline/<bookname>/bookseed.md` **is** an input: it holds the book's
+`workspaces/projects/<bookname>/pipeline/bookseed.md` **is** an input: it holds the book's
 vocabulary and phrase seed. Read it before Step 5 so new derivations append instead of
 duplicating what is already there.
 
@@ -236,7 +236,7 @@ this enrichment metadata and compose `chapter.md` accordingly.
 
 After the **full enrichment scope** has completed — never per poem, and never on the
 single-chapter write/style prerequisite — synthesize this book's own lexicon into
-`workspaces/pipeline/<bookname>/bookseed.md`. The point of the ordering: by now every
+`workspaces/projects/<bookname>/pipeline/bookseed.md`. The point of the ordering: by now every
 poem's `creative_enrichment` exists, so the recurring words and images of the whole book
 are visible at once.
 
@@ -253,7 +253,7 @@ are visible at once.
    `gist.md`, `storyline.md`, or an enriched `chapter.json`; invent no word from outside
    the author's declared world.
 4. **Write it in the book's language.** Read `language` from
-   `workspaces/pipeline/<bookname>/book.json` and render every entry in that language
+   `workspaces/projects/<bookname>/pipeline/book.json` and render every entry in that language
    and its own script. The language of the enrichment values is irrelevant — they are
    the *source*, not the output language. This is the same authority that governs the
    poems themselves (`.framework/rules/language-authority.md`); an English-language
@@ -285,7 +285,7 @@ are visible at once.
 
 ## Output
 
-1. **Chapter model** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` without dropping unrelated fields:
+1. **Chapter model** — update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` without dropping unrelated fields:
    - `state` — set to `"enriched"`.
    - `enrich` — an object recording the result: `{ active_filters: [...], status: "enriched" }`, where `active_filters` lists the fused filter names in order.
    - `stereotype` — the poetic signature: `{ signature: "<poet>", style: "<desh|pijush|...>" }`.
@@ -306,13 +306,13 @@ per-segment `segment_enrichment` (the full fused profile for that segment:
 `research_question`/`structural_variant`, and the chapter's `variety_note`).
 Never create segment folders outside the chapter's configured range.
 
-- **Book seed** — after the full scope, `workspaces/pipeline/<bookname>/bookseed.md`
+- **Book seed** — after the full scope, `workspaces/projects/<bookname>/pipeline/bookseed.md`
   gains a `<!-- bookseed:derived -->` block holding the book's recurring vocabulary,
   images & motifs, phrases & refrains, and sound notes (Step 4). Plain text; no audit
   stamp; human-authored lines preserved.
 
 `chapter.md` is **not** written here; it is written only later by the writing/authorship
-agents. Do not write to `workspaces/published/`. Do not create per-filter files. Do not overwrite
+agents. Do not write to `workspaces/projects/<bookname>/published/`. Do not create per-filter files. Do not overwrite
 unrelated `chapter.json` fields.
 
 ## Report

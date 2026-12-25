@@ -31,15 +31,15 @@ request to the limerick skill, which owns the full contract.
 
 ## Dispatch (your only job)
 
-1. Confirm the book's `form` is `poetry` (read `workspaces/pipeline/<bookname>/book.json`
+1. Confirm the book's `form` is `poetry` (read `workspaces/projects/<bookname>/pipeline/book.json`
    → `form`). If it is not poetry, stop: "Limerick mode requires `form: poetry`".
-2. Confirm the pipeline exists (`workspaces/pipeline/<bookname>/`); otherwise stop
+2. Confirm the pipeline exists (`workspaces/projects/<bookname>/pipeline/`); otherwise stop
    and direct the user to `scaffold`.
 3. Delegate the composition to **`.framework/skills/limerick/SKILL.md`**. The
    skill owns: the 5-line AABBA structure, a randomly chosen long/short syllable
    pattern (compact 14/7, canonical 16/8, long-line 20/10, extended 22/12), the
    Bengali-only rule, the MCP measurement and rhyme protocol (`word.syllable-count`,
-   `word.rhyme-test` via `tools/mcpbangla/kamolika.py`), file output, and the
+   `word.rhyme-test` via `writer/tools/mcpbangla/kamolika.py`), file output, and the
    `chapter.json` record.
 4. Report the skill's result (per-line counts, rhyme verification, punchline).
 
@@ -54,7 +54,7 @@ Read the book's `factory` per `.framework/rules/command-boundary.md`:
 
 ## Scope and Guardrails
 
-- Work only inside `workspaces/pipeline/<bookname>/`.
-- Never write to `workspaces/published/` or `workspaces/backlog/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
+- Never write to `workspaces/projects/<bookname>/published/` or `workspaces/projects/<bookname>/backlog/`.
 - Never compose limerick content yourself — always delegate to the limerick skill.
 - Valid only for books with `form: poetry`.

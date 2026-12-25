@@ -20,7 +20,7 @@ The positional form `enrich` is also accepted as a switch:
 
 ## Execution Mode
 
-Read `factory` from `workspaces/pipeline/<bookname>/book.json`, falling back to
+Read `factory` from `workspaces/projects/<bookname>/pipeline/book.json`, falling back to
 the backlog plan. This agent is a structural pipeline command.
 
 - **online**: perform the reset directly through file operations. Do not invoke
@@ -28,7 +28,7 @@ the backlog plan. This agent is a structural pipeline command.
 - **offline**: resolve and present this exact command, then wait for confirmation:
 
 ```text
-python tools/book.py cleanup <bookname> <target> [--enrich]
+python writer/tools/book.py cleanup <bookname> <target> [--enrich]
 ```
 
 Never run the Python command before explicit user confirmation.
@@ -83,8 +83,8 @@ Reconcile `progress.json` and `config.json` after the reset.
 
 ## Responsibility
 
-- Never touch `workspaces/backlog/`.
-- Never delete or modify `workspaces/published/`.
+- Never touch `workspaces/projects/<bookname>/backlog/`.
+- Never delete or modify `workspaces/projects/<bookname>/published/`.
 - Never re-scaffold from scratch.
 - Never alter root `book.json`.
 - Reconcile `progress.json` and `config.json` after a reset.

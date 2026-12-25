@@ -16,7 +16,7 @@ Use this skill for a poetry pipeline to assign one chapter its **theme** (the ph
 
 ## Inputs (only these)
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter's metadata. This is the only per-chapter input; `chapter.md` is an output file owned by the write path and is never read.
+1. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the chapter's metadata. This is the only per-chapter input; `chapter.md` is an output file owned by the write path and is never read.
 
 Everything you need is in the chapter model.
 
@@ -76,6 +76,6 @@ If `model.json` already has a `stereotype` object, update it in place; otherwise
 
 - Work only in the named pipeline and its chapter model.
 - Do not read the backlog or the epic.
-- Do not create or modify `workspaces/published/`.
+- Do not create or modify `workspaces/projects/<bookname>/published/`.
 - Do not run research, correctness, syntax, override, or quality.
 - The result must remain a poetry chapter; do not apply novel-only sections or voices.

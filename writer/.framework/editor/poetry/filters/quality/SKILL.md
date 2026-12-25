@@ -56,4 +56,4 @@ For each poem, update `chapters/<n>/chapter.json`:
 
 - Depth over cleverness; metaphorical coherence; subject grounding; emotional resonance.
 - The human's word is final.
-- Do not write to `workspaces/published/`.
+- Do not write to `workspaces/projects/<bookname>/published/`.

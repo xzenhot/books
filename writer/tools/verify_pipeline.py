@@ -4,7 +4,7 @@
 Implements the scaffold contract of `.framework/workflows/pipeline.md`
 (step 12: "Verify the model contract before completing scaffold"):
 
-    python tools/verify_pipeline.py <bookname>
+    python writer/tools/verify_pipeline.py <bookname>
 
 Checks: root `book.json` equals the backlog plan as parsed JSON; every plan
 chapter has a matching `chapter.json` carrying all source fields; `history/`
@@ -16,7 +16,7 @@ the root planning files (`progress.json`, `override.md`) exist and match.
 Exit code 0 means the pipeline matches the contract; 1 means at least one error.
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -25,10 +25,13 @@ from argorder import normalize as _normalize_arg_order  # noqa: E402
 import json
 import os
 import sys
+from pathlib import Path
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
 BOOKS_ROOT = os.path.dirname(ROOT)
+
+from project_paths import backlog_dir, pipeline_dir, published_dir  # noqa: E402
 
 
 def load(path):
@@ -40,8 +43,8 @@ def verify(bookname: str) -> int:
     errors: list[str] = []
     notes: list[str] = []
 
-    backlog = os.path.join(BOOKS_ROOT, "workspaces", "backlog", bookname)
-    pipeline = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", bookname)
+    backlog = str(backlog_dir(Path(BOOKS_ROOT), bookname))
+    pipeline = str(pipeline_dir(Path(BOOKS_ROOT), bookname))
     plan_path = os.path.join(backlog, "book.json")
     model_path = os.path.join(pipeline, "book.json")
     if not os.path.isfile(model_path):
@@ -227,8 +230,8 @@ def verify(bookname: str) -> int:
                 if not str(item.get("category", "")).strip():
                     notes.append(f"progress.json chapter {item.get('chapter_number')} has an empty category")
 
-    if os.path.isdir(os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)):
-        notes.append("workspaces/published/<bookname> exists (scaffold must not create it)")
+    if published_dir(Path(BOOKS_ROOT), bookname).is_dir():
+        notes.append("workspaces/projects/<bookname>/published exists (scaffold must not create it)")
 
     print(f"book: {bookname} | form: {form} | chapters: {len(chapters)}")
     print(f"filter chain: {' -> '.join(chain)}")
@@ -245,5 +248,5 @@ def verify(bookname: str) -> int:
 if __name__ == "__main__":
     _argv = _normalize_arg_order(sys.argv[1:], {"eval", "verify_pipeline"}, tool="verify_pipeline.py")
     if len(_argv) != 1 or _argv[0].startswith("-"):
-        sys.exit("Usage: python tools/verify_pipeline.py eval <bookname>")
+        sys.exit("Usage: python writer/tools/verify_pipeline.py eval <bookname>")
     sys.exit(verify(_argv[0]))

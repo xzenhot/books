@@ -1,6 +1,6 @@
 ---
 name: amitra
-description: Dedicated Bengali অমিত্রাক্ষর ছন্দ (blank-verse) skill — continuous enjambed sentences whose line breaks fall at the 14-akshar (8 + 6) measure with ±10% tolerance (12–16 akshar). Rhyme is optional and scheme-selected: `blank` (chhanda/meter only, no rhyme), `poyar` (L2~L1 strong rhyme per couplet), or `srijato` (L3~L1, L4~L2 per quatrain). Daily-used spoken register, couplets/quatrains bound by continuous meaning. Default style is `amitra`, grounded from `.framework/editor/poetry/styles/amitra/` and cached per book as `workspaces/pipeline/<bookname>/style.md`. Owns amitra composition end to end; never delegates to the generic poetry skill.
+description: Dedicated Bengali অমিত্রাক্ষর ছন্দ (blank-verse) skill — continuous enjambed sentences whose line breaks fall at the 14-akshar (8 + 6) measure with ±10% tolerance (12–16 akshar). Rhyme is optional and scheme-selected: `blank` (chhanda/meter only, no rhyme), `poyar` (L2~L1 strong rhyme per couplet), or `srijato` (L3~L1, L4~L2 per quatrain). Daily-used spoken register, couplets/quatrains bound by continuous meaning. Default style is `amitra`, grounded from `.framework/editor/poetry/styles/amitra/` and cached per book as `workspaces/projects/<bookname>/pipeline/style.md`. Owns amitra composition end to end; never delegates to the generic poetry skill.
 ---
 
 # Amitra Skill (অমিত্রাক্ষর ছন্দ)
@@ -8,7 +8,7 @@ description: Dedicated Bengali অমিত্রাক্ষর ছন্দ (b
 ## Audit Metadata
 
 Chapter drafts and their history/version snapshots are exempt. The per-book style
-cache `workspaces/pipeline/<bookname>/style.md` is non-exempt: it must carry
+cache `workspaces/projects/<bookname>/pipeline/style.md` is non-exempt: it must carry
 `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`, stamped
 as the invoking `amitra` agent.
 
@@ -41,7 +41,7 @@ mandatory. They are incompatible outputs.
 > **The agent composes and repairs. MCP measures. Python reports. The agent reads
 > the report.**
 
-MCP (`word.akshar-count`, `word.rhyme-test`) is a ruler. `tools/mcpbangla/verse.py`
+MCP (`word.akshar-count`, `word.rhyme-test`) is a ruler. `writer/tools/mcpbangla/verse.py`
 is a **reviewer**, not a writer: it measures and emits a per-line, per-word report.
 It never composes, rewrites, replaces, or "fixes" a line — every repair is the
 agent's own authored edit. Bengali conjuncts (যুক্তব্যঞ্জন) make visual counting
@@ -51,7 +51,7 @@ The loop is **write → review → repair**, repeated until the exit criteria pa
 
 ```text
 1. write  — the agent authors the lines and appends them to chapter.md
-2. review — python tools/mcpbangla/verse.py review <file> --form amitra [--scheme <mode>]
+2. review — python writer/tools/mcpbangla/verse.py review <file> --form amitra [--scheme <mode>]
 3. repair — the agent reads the report and rewrites only the flagged lines
 4. repeat until review prints === PASS ===
 ```
@@ -201,7 +201,7 @@ book's operative style reference.
 ### Cache location
 
 ```text
-workspaces/pipeline/<bookname>/style.md
+workspaces/projects/<bookname>/pipeline/style.md
 ```
 
 This is the same file the style agent writes and the quality/review agents
@@ -209,7 +209,7 @@ re-ground — one operative style reference per book, never a second copy.
 
 ### Resolution order (every amitra write)
 
-1. **Cache hit** — `workspaces/pipeline/<bookname>/style.md` exists **and** its
+1. **Cache hit** — `workspaces/projects/<bookname>/pipeline/style.md` exists **and** its
    provenance block declares `style: amitra` for this book **and** its form
    contract still states the 14-akshar target in the `8 + 6` measure (with the
    ±10 % / 12–16 band). **Use it. Do not regenerate.**
@@ -233,9 +233,9 @@ Read, in order:
    (create if missing).
 3. `.framework/editor/poetry/styles/amitra/style.md` — the full contract (create if
    missing).
-4. `workspaces/pipeline/<bookname>/book.json` — `gist`, `book_summary`, `era`,
+4. `workspaces/projects/<bookname>/pipeline/book.json` — `gist`, `book_summary`, `era`,
    `language`, `form`, `chapters[]` titles and summaries.
-5. `workspaces/pipeline/<bookname>/storyline.md` — premise, thematic threads,
+5. `workspaces/projects/<bookname>/pipeline/storyline.md` — premise, thematic threads,
    voice, imagery.
 6. Read the book-root `override.md` and `filters/override/filter.md` for the
    shared, book-grounded style reference. Do not fold a chapter-specific
@@ -386,10 +386,10 @@ run leaves a valid shorter poem.
 ## Review Loop — Python reports, the agent repairs
 
 ```bash
-python tools/mcpbangla/verse.py review workspaces/pipeline/<book>/chapters/<n>/chapter.md --form amitra --scheme blank
-python tools/mcpbangla/verse.py review <file> --form amitra --scheme poyar
-python tools/mcpbangla/verse.py review <file> --form amitra --scheme srijato
-python tools/mcpbangla/verse.py review <file> --form amitra --json   # machine-readable
+python writer/tools/mcpbangla/verse.py review workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form amitra --scheme blank
+python writer/tools/mcpbangla/verse.py review <file> --form amitra --scheme poyar
+python writer/tools/mcpbangla/verse.py review <file> --form amitra --scheme srijato
+python writer/tools/mcpbangla/verse.py review <file> --form amitra --json   # machine-readable
 ```
 
 `review` is **read-only**; it prints a per-line, per-word verdict. Per line it
@@ -415,8 +415,8 @@ Re-run `review` after every repair batch. The loop exits only on `=== PASS ===`.
 After the last line is appended:
 
 ```bash
-python tools/mcpbangla/verse.py review workspaces/pipeline/<book>/chapters/<n>/chapter.md --form amitra [--scheme <mode>]
-python tools/mcpbangla/verse.py audit  workspaces/pipeline/<book>/chapters/<n>/chapter.md --form amitra --scheme <mode>
+python writer/tools/mcpbangla/verse.py review workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form amitra [--scheme <mode>]
+python writer/tools/mcpbangla/verse.py audit  workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form amitra --scheme <mode>
 ```
 
 Both must print `=== PASS ===`. If either fails on a line written earlier, repair
@@ -426,7 +426,7 @@ that line in place and re-run both. Then record the form evidence in `chapter.js
 
 - **Never** route amitra work to the generic `poetry` skill.
 - **Never** compose amitra against a style that is not `amitra`-grounded.
-- **Never** regenerate `workspaces/pipeline/<bookname>/style.md` when it already
+- **Never** regenerate `workspaces/projects/<bookname>/pipeline/style.md` when it already
   carries a valid `style: amitra` provenance block for this book — reuse it.
 - Never use MCP or Python to generate, complete, or rewrite a line; MCP measures
   and Python reports only. Every line is authored by the agent.
@@ -447,20 +447,20 @@ that line in place and re-run both. Then record the form evidence in `chapter.js
   already on disk.
 - Never write `chapter.md` without archiving the prior copy first.
 - Never revert a cache marked `human_edited: true`.
-- Write only inside `workspaces/pipeline/<bookname>/`. Never promote to
-  `workspaces/published/` — that is `publish`.
+- Write only inside `workspaces/projects/<bookname>/pipeline/`. Never promote to
+  `workspaces/projects/<bookname>/published/` — that is `publish`.
 - Valid only for books with `form: poetry`.
 
 ## Audit Tooling
 
 | Script | Use |
 |---|---|
-| `tools/mcpbangla/verse.py review <file> --form amitra [--scheme <mode>]` | report-only per-line review; `=== PASS ===` required |
-| `tools/mcpbangla/verse.py audit <file> --form amitra --scheme <mode>` | full contract audit; `=== PASS ===` required |
-| `tools/mcpbangla/verse.py measure <file> --syllable` | per-line akshar (and syllable, for reference) |
-| `tools/mcpbangla/verse.py rhyme A B` | single pair; exit 1 on weak or non-rhyme |
-| `tools/mcpbangla/verse.py family <word>` | verified rhyme-class candidates |
-| `tools/mcpbangla/kamolika.py` | MCP HTTP client (`BASE_URL`), imported not run |
+| `writer/tools/mcpbangla/verse.py review <file> --form amitra [--scheme <mode>]` | report-only per-line review; `=== PASS ===` required |
+| `writer/tools/mcpbangla/verse.py audit <file> --form amitra --scheme <mode>` | full contract audit; `=== PASS ===` required |
+| `writer/tools/mcpbangla/verse.py measure <file> --syllable` | per-line akshar (and syllable, for reference) |
+| `writer/tools/mcpbangla/verse.py rhyme A B` | single pair; exit 1 on weak or non-rhyme |
+| `writer/tools/mcpbangla/verse.py family <word>` | verified rhyme-class candidates |
+| `writer/tools/mcpbangla/kamolika.py` | MCP HTTP client (`BASE_URL`), imported not run |
 
 ## Report Format
 
@@ -470,7 +470,7 @@ Book     : <bookname>
 Chapter  : <n>
 Mode     : amitra (অমিত্রাক্ষর ছন্দ — 14-akshar lines, 8 + 6, band 12–16)
 Scheme   : blank (no rhyme) | poyar (L2~L1) | srijato (L3~L1, L4~L2)
-Style    : amitra (<reused|synthesized> → workspaces/pipeline/<bookname>/style.md)
+Style    : amitra (<reused|synthesized> → workspaces/projects/<bookname>/pipeline/style.md)
 Target   : 32 lines (default) | <count directive> | <word_target> words
 Language : <language>
 

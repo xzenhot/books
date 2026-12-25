@@ -159,7 +159,7 @@ Then confirm the scheme cannot be mistaken for `AABB`:
 
 ## Tooling (retained scripts — use these, do not rewrite inline)
 
-All Bangla word-processing scripts live in `tools/mcpbangla/` and are **reusable
+All Bangla word-processing scripts live in `writer/tools/mcpbangla/` and are **reusable
 across any book and chapter** — nothing is hardcoded to a specific manuscript.
 
 | Script | Purpose | Key parameters |
@@ -172,34 +172,34 @@ across any book and chapter** — nothing is hardcoded to a specific manuscript.
 
 **Line-source resolution order** (both sonnet scripts): explicit `--lines` /
 `--lines-json` → the chapter draft at
-`workspaces/pipeline/<book>/chapters/<n>/chapter.md` → a built-in fallback.
+`workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md` → a built-in fallback.
 
 ### Examples
 
 ```bash
 # measure any poetry chapter (akshar + syllable)
-python tools/mcpbangla/verse.py measure workspaces/pipeline/durga/chapters/7/chapter.md --syllable
+python writer/tools/mcpbangla/verse.py measure workspaces/projects/durga/pipeline/chapters/7/chapter.md --syllable
 
 # audit a poyar chapter against its contract
-python tools/mcpbangla/verse.py audit workspaces/pipeline/durga/chapters/7/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py audit workspaces/projects/durga/pipeline/chapters/7/chapter.md --form poyar
 
 # audit a srijato chapter (scheme + the must-NOT-rhyme guard)
-python tools/mcpbangla/verse.py audit workspaces/pipeline/durga/chapters/4/chapter.md --form srijato --scheme ACBD
+python writer/tools/mcpbangla/verse.py audit workspaces/projects/durga/pipeline/chapters/4/chapter.md --form srijato --scheme ACBD
 
 # test a single rhyme pair (0 and -1 are rejections)
-python tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
+python writer/tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
 
 # enumerate verified rhyme-class candidates
-python tools/mcpbangla/verse.py family মাটি --limit 10
+python writer/tools/mcpbangla/verse.py family মাটি --limit 10
 
 # measure a sonnet draft straight from its chapter
-python tools/mcpbangla/_sonnet_measure.py --book durga --chapter 4
+python writer/tools/mcpbangla/_sonnet_measure.py --book durga --chapter 4
 
 # measure arbitrary lines without touching the file
-python tools/mcpbangla/_sonnet_measure.py --lines-json '["line one","line two"]'
+python writer/tools/mcpbangla/_sonnet_measure.py --lines-json '["line one","line two"]'
 
 # sonnet caesura split (dry run first)
-python tools/mcpbangla/_sonnet_write.py --book durga --chapter 4 --dry-run
+python writer/tools/mcpbangla/_sonnet_write.py --book durga --chapter 4 --dry-run
 ```
 
 ### Form-specific audit parameters
@@ -216,5 +216,5 @@ Every form also reports what it *cannot* check mechanically. `lyrics` rhyme and 
 refrain are reported, not enforced, because the song contract allows variation
 there; `limerick` and `poyar` treat an identical end word as a **redif** and fail it.
 
-**Retention rule:** these scripts are permanent. Never delete `tools/mcpbangla/`
+**Retention rule:** these scripts are permanent. Never delete `writer/tools/mcpbangla/`
 or its intermediates between runs.

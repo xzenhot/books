@@ -18,14 +18,14 @@ Getting the export
 Usage
 -----
     # point at the extracted folder OR the downloaded .zip
-    python tools/friends_export.py "C:\\Users\\me\\Downloads\\facebook-username-2026-10-31"
+    python writer/tools/friends_export.py "C:\\Users\\me\\Downloads\\facebook-username-2026-10-31"
 
     # write a table/JSON/markdown summary
-    python tools/friends_export.py <path> --format md --out friends.md
-    python tools/friends_export.py <path> --format json --out friends.json
+    python writer/tools/friends_export.py <path> --format md --out friends.md
+    python writer/tools/friends_export.py <path> --format json --out friends.json
 
     # filter
-    python tools/friends_export.py <path> --search bhattacharya --limit 20
+    python writer/tools/friends_export.py <path> --search bhattacharya --limit 20
 
 The parser accepts the JSON export layout
 (`your_activity_across_facebook/connections/friends/*.json`), the HTML layout
@@ -45,7 +45,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402

@@ -15,7 +15,7 @@ word.akshar-count tool. Native counting is never used — Bengali consonant
 clusters (যুক্তব্যঞ্জন) require the engine for accurate results.
 
 Usage (standalone test):
-    python tools/mcpbangla/sonnet_utils.py "আমার সোনার বাংলা আমি তোমায় ভালোবাসি"
+    python writer/tools/mcpbangla/sonnet_utils.py "আমার সোনার বাংলা আমি তোমায় ভালোবাসি"
 """
 
 import os
@@ -316,8 +316,8 @@ def _self_test(text: str) -> None:
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(
-            "Usage: python tools/mcpbangla/sonnet_utils.py \"<bengali line>\"\n"
-            "Example: python tools/mcpbangla/sonnet_utils.py \"আমার সোনার বাংলা আমি তোমায় ভালোবাসি\""
+            "Usage: python writer/tools/mcpbangla/sonnet_utils.py \"<bengali line>\"\n"
+            "Example: python writer/tools/mcpbangla/sonnet_utils.py \"আমার সোনার বাংলা আমি তোমায় ভালোবাসি\""
         )
         sys.exit(1)
 

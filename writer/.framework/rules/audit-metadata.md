@@ -13,9 +13,9 @@ fields, or reader-facing content.
 Applies to every `.md` and `.json` file an agent writes under:
 
 ```text
-workspaces/backlog/**
-workspaces/pipeline/**        # except chapters, below
-workspaces/published/**
+workspaces/projects/<bookname>/backlog/**
+workspaces/projects/<bookname>/pipeline/**        # except chapters, below
+workspaces/projects/<bookname>/published/**
 workspaces/discovery/**
 ```
 
@@ -32,7 +32,7 @@ Does **not** apply to:
 1. **Pipeline chapters.** Skip the entire chapters tree:
 
    ```text
-   workspaces/pipeline/<bookname>/chapters/**
+   workspaces/projects/<bookname>/pipeline/chapters/**
    ```
 
    This includes `chapter.md`, `chapter.json`, `mood.json`, segment state,
@@ -53,10 +53,10 @@ Does **not** apply to:
    byte-faithful and carry no audit fields, even though both are `.md`:
 
    ```text
-   workspaces/backlog/<bookname>/override.md
-   workspaces/pipeline/<bookname>/override.md
-   workspaces/backlog/<bookname>/bookseed.md
-   workspaces/pipeline/<bookname>/bookseed.md
+   workspaces/projects/<bookname>/backlog/override.md
+   workspaces/projects/<bookname>/pipeline/override.md
+   workspaces/projects/<bookname>/backlog/bookseed.md
+   workspaces/projects/<bookname>/pipeline/bookseed.md
    ```
 
    `override.md` is the author's human-authored craft mandate; `bookseed.md` is a plain

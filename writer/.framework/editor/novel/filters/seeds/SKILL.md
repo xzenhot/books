@@ -19,11 +19,11 @@ the seed is the compressed story the writer expands.
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/characters.json` — the full roster.
-2. `workspaces/backlog/<bookname>/storyline.md` — the story source of truth.
-3. `workspaces/pipeline/<bookname>/book.json` — the chapter list and summaries.
-4. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — current state.
-5. `workspaces/pipeline/<bookname>/chapters/<n>/mood.json` — the register to sustain.
+1. `workspaces/projects/<bookname>/pipeline/characters.json` — the full roster.
+2. `workspaces/projects/<bookname>/backlog/storyline.md` — the story source of truth.
+3. `workspaces/projects/<bookname>/pipeline/book.json` — the chapter list and summaries.
+4. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — current state.
+5. `workspaces/projects/<bookname>/pipeline/chapters/<n>/mood.json` — the register to sustain.
 
 ## Method
 

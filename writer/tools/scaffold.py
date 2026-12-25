@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create, resume, or extend a poetry pipeline without replacing existing work."""
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -111,7 +111,7 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
     if form is not None:
         if form != "poetry":
             raise ValueError(
-                "tools/scaffold.py is the poetry scaffold; use scaffold_novel for novels"
+                "writer/tools/scaffold.py is the poetry scaffold; use scaffold_novel for novels"
             )
         plan["form"] = form
     if chapter_count is not None:

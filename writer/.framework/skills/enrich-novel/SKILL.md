@@ -28,16 +28,16 @@ This skill applies to the **novel** form only. The novel filter chain is
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/filters/filters.json` — the authoritative filter list.
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter's metadata (the only per-chapter input).
-3. `workspaces/pipeline/<bookname>/chapters/<n>/mood.json` — the chapter's mood (novel, optional).
-4. The active filters' own outputs under `workspaces/pipeline/<bookname>/filters/<filter>/` — the fused guidance's source material.
-5. `workspaces/pipeline/<bookname>/bookseed.md` — the book's vocabulary and phrase seed (human-staged plus any prior derived block). Read it before Step 4 so new derivations append rather than duplicate.
+1. `workspaces/projects/<bookname>/pipeline/filters/filters.json` — the authoritative filter list.
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the chapter's metadata (the only per-chapter input).
+3. `workspaces/projects/<bookname>/pipeline/chapters/<n>/mood.json` — the chapter's mood (novel, optional).
+4. The active filters' own outputs under `workspaces/projects/<bookname>/pipeline/filters/<filter>/` — the fused guidance's source material.
+5. `workspaces/projects/<bookname>/pipeline/bookseed.md` — the book's vocabulary and phrase seed (human-staged plus any prior derived block). Read it before Step 4 so new derivations append rather than duplicate.
 
-**Style reference.** Ensure `workspaces/pipeline/<bookname>/style.md` exists (copy
+**Style reference.** Ensure `workspaces/projects/<bookname>/pipeline/style.md` exists (copy
 `.framework/editor/poetry/styles/pijush/style.md` into it if missing,
 without overwriting a human-edited file), then rewrite it from
-`workspaces/pipeline/<bookname>/book.json` and `override.md` so its subject matter
+`workspaces/projects/<bookname>/pipeline/book.json` and `override.md` so its subject matter
 matches this book's story — re-grounding any stale/unrelated narrative to the current
 book. Keep the voice/philosophy/register intact; only re-ground the "what". If
 `override.md` carries a transformation mandate, fold it in.
@@ -95,7 +95,7 @@ reads this enrichment metadata and composes `chapter.md` accordingly.
 
 After the **full enrichment scope** has completed — never per chapter, and never on the
 single-chapter write/style prerequisite — synthesize this book's own lexicon into
-`workspaces/pipeline/<bookname>/bookseed.md`. By now every chapter's enrichment exists,
+`workspaces/projects/<bookname>/pipeline/bookseed.md`. By now every chapter's enrichment exists,
 so the book's recurring diction and imagery are visible at once.
 
 1. **Read every enriched chapter in the scope.** Source the lexicon from each chapter's
@@ -133,17 +133,17 @@ so the book's recurring diction and imagery are visible at once.
 
 ## Output
 
-1. **Chapter model** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` without dropping unrelated fields:
+1. **Chapter model** — update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` without dropping unrelated fields:
    - `state` — set to `"enriched"`.
    - `enrich` — an object recording the result: `{ active_filters: [...], status: "enriched" }`, where `active_filters` lists the fused filter names in order.
 
-- **Book seed** — after the full scope, `workspaces/pipeline/<bookname>/bookseed.md`
+- **Book seed** — after the full scope, `workspaces/projects/<bookname>/pipeline/bookseed.md`
   gains a `<!-- bookseed:derived -->` block holding the book's recurring vocabulary,
   images & motifs, phrases & refrains, and sound notes (Step 4). Plain text; no audit
   stamp; human-authored lines preserved.
 
 `chapter.md` is **not** written here; it is written only later by the writing agent. Do
-not write to `workspaces/published/`. Do not create per-filter files. Do not overwrite unrelated
+not write to `workspaces/projects/<bookname>/published/`. Do not create per-filter files. Do not overwrite unrelated
 `chapter.json` fields.
 
 ## Report

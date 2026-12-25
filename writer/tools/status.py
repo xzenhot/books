@@ -5,7 +5,7 @@ Implements the `/book status <bookname>` command: a single, human-readable
 snapshot of the book plan, its filter chain, its per-chapter write/validate/
 publish readiness, its segment coverage, and its published versions.
 
-    python tools/status.py status <bookname>
+    python writer/tools/status.py status <bookname>
 
 Read-only: it never creates, edits, or deletes any file.
 
@@ -14,7 +14,7 @@ Exit code 0 on success; 1 when the pipeline is missing or unreadable.
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os
 import sys as _sys
 
@@ -233,7 +233,7 @@ def report(bookname: str) -> int:
 if __name__ == "__main__":
     _argv = _normalize_arg_order(sys.argv[1:], {"status"}, tool="status.py")
     if len(_argv) != 1 or _argv[0].startswith("-"):
-        sys.exit("Usage: python tools/status.py status <bookname>")
+        sys.exit("Usage: python writer/tools/status.py status <bookname>")
     try:
         sys.exit(report(_argv[0]))
     except FileNotFoundError as error:

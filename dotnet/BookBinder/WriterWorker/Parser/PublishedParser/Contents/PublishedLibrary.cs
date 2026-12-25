@@ -14,7 +14,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
     /// Finds the published book folders below a published root (for example
-    /// <c>...\writer\workspaces\published</c>, or the projects folder whose books keep their
+    /// <c>...\workspaces\projects\{book}\published</c>, or the older <c>...\workspaces\published</c> tree whose books keep their
     /// editions in <c>{book}\published</c>) and the version folders each of them holds.
     /// <para>
     /// The published tree is the read-only side of the writer pipeline: the publish step copies the
@@ -157,7 +157,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 
         /// <summary>
         /// A book of the published tree: a book folder whose parent chain contains a folder named
-        /// <c>published</c> (for example <c>...\writer\workspaces\published\nouka</c>).
+        /// <c>published</c> (for example <c>...\workspaces\projects\nouka\published</c>).
         /// </summary>
         public static bool IsPublishedTree(string? folder)
         {

@@ -8,10 +8,10 @@ model.json, updating `state` and `filter_history`. Creates the lazy
 `filters/syntax/` folder on first run.
 
 Usage:
-    python tools/syntax_filter.py <bookname> [all|1|1-5|continue]
+    python writer/tools/syntax_filter.py <bookname> [all|1|1-5|continue]
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402

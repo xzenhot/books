@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """config_report.py — generate the pipeline `config.json` report and `profile.json`.
 
-Rebuilds `workspaces/pipeline/<bookname>/config.json` from the authoritative
+Rebuilds `workspaces/projects/<bookname>/pipeline/config.json` from the authoritative
 pipeline state, so the report can never drift from what the book actually is:
 
 - `book.json`     -> title, language, form, model, provider, factory, counts
@@ -25,12 +25,12 @@ the profile folder the same way.
 It runs automatically after `enrich` and `write` (through
 `workplan.sync_outputs`) and can be run by hand:
 
-    python tools/config_report.py <bookname>
+    python writer/tools/config_report.py <bookname>
 """
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -406,7 +406,7 @@ def _pipeline_source(bookname: str) -> dict:
     The block names the folder the content is printed from, so the profile can be
     copied into a published edition - or handed to a printer - and still be
     followed back to the `book.json` it describes. `source_path` is relative to
-    `workspaces/pipeline`, so the workspace can be moved to another machine.
+    `workspaces/projects/<bookname>/pipeline`, so the workspace can be moved to another machine.
     """
     return {
         "book_name": bookname,
@@ -767,7 +767,7 @@ def sync_profile(bookname: str) -> bool:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("usage: python tools/config_report.py <bookname>", file=sys.stderr)
+        print("usage: python writer/tools/config_report.py <bookname>", file=sys.stderr)
         return 2
     bookname = argv[0].strip()
     if not bookname or "/" in bookname or "\\" in bookname:

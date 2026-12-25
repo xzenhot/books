@@ -31,10 +31,10 @@ Do not impose a fixed domain. Read the chapter's context and check the claims th
 
 ## Your Task
 
-1. Read the chapter folder at `workspaces/pipeline/<bookname>/chapters/<n>/` — it is the chapter's own context:
+1. Read the chapter folder at `workspaces/projects/<bookname>/pipeline/chapters/<n>/` — it is the chapter's own context:
    - `model.json` — the chapter's research data (`subject`, `era`, `place`, `figures`, `events`, `grounding_notes`, `sources`) and the seed text (`chapter_summary`). This is the only per-chapter input; `chapter.md` is an output file owned by the writing path and is never read here.
    - `mood.json` — the chapter's mood (optional, for register).
-2. Read the epic at `workspaces/backlog/<bookname>/storyline.md` — the single source of truth for the story.
+2. Read the epic at `workspaces/projects/<bookname>/backlog/storyline.md` — the single source of truth for the story.
 3. Determine the correctness bar from the chapter's `subject` and `era` — is it historical, geographical, biological, philosophical, or a blend?
 4. Verify every fact, term, and claim against the epic and the chapter's `sources`.
 5. Update the chapter model to record the verification result.
@@ -59,7 +59,7 @@ Do not impose a fixed domain. Read the chapter's context and check the claims th
 
 ## Chapter Model
 
-For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`. Preserve all existing fields, and add or update:
+For each chapter, update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`. Preserve all existing fields, and add or update:
 
 - `state` — set to `"correctness"` once verified.
 - `correctness` — an object recording the result: `{ status, corrections, flagged_uncertainties }`.
@@ -68,5 +68,5 @@ Do not overwrite unrelated fields; merge the correctness state into the existing
 
 ## Output
 
-- **Chapter models** — update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` with the `correctness` result.
+- **Chapter models** — update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` with the `correctness` result.
 - **Filter summary** — report a single summary on screen (no `filter-summary.md` file), summarizing the verification: the chapters checked, the corrections made, and the uncertainties flagged.

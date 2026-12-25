@@ -1,6 +1,6 @@
 """Render the pipeline map (`README.md`) for a scaffolded book pipeline.
 
-Scaffold writes ``workspaces/pipeline/<bookname>/README.md`` so the pipeline is
+Scaffold writes ``workspaces/projects/<bookname>/pipeline/README.md`` so the pipeline is
 self-describing: what each root file, chapter folder, and runtime registry holds,
 and which agent owns it. The document is book-specific (form, chapter count,
 filter/quality chains, style), not a static template.
@@ -10,7 +10,7 @@ the next scaffold run, because its facts (counts, chains) are scaffold output. A
 README without the marker is treated as hand-written and is never overwritten.
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -82,7 +82,7 @@ def render(bookname, *, form="poetry", chapter_count=None, word_target=None,
         f"This folder is the live **{form} pipeline** for `{bookname}`. It is a self-contained "
         "snapshot: after scaffold, every later command (`enrich`, `filter`, `write`, `style`, "
         "`translate`, `publish`) reads and writes here and never falls back to "
-        f"`workspaces/backlog/{bookname}/`. If a file listed below is missing, the fix is a "
+        f"`workspaces/projects/{bookname}/backlog/`. If a file listed below is missing, the fix is a "
         "re-scaffold — not reading the backlog.",
         "",
         "## Book facts",
@@ -167,15 +167,15 @@ def render(bookname, *, form="poetry", chapter_count=None, word_target=None,
         "| Actor | May write | Must not touch |",
         "|---|---|---|",
         "| `scaffold` | Pipeline structure, root planning files, the two registries, this README | "
-        "Filter output, finished drafts, `workspaces/published/` |",
+        "Filter output, finished drafts, `workspaces/projects/<bookname>/published/` |",
         "| `filter:<name>` | Its own `filters/<name>/` folder and chapter **models** | `chapter.md`, "
-        "another filter's folder, `workspaces/published/` |",
+        "another filter's folder, `workspaces/projects/<bookname>/published/` |",
         "| `enrich` | Chapter models and the derived lexicon block in `bookseed.md` | `chapter.md` |",
         "| `write` / `chapter` / `poet` | `chapter.md`, `segments/1/writer/`, `history/`, "
-        "`progress.json` | `workspaces/backlog/` |",
+        "`progress.json` | `workspaces/projects/<bookname>/backlog/` |",
         "| `review` / `humanize` | Editor commentary and language corrections | "
-        "`workspaces/published/` |",
-        "| `publish` | `workspaces/published/<bookname>/<version>/` and `progress.json` | Pipeline "
+        "`workspaces/projects/<bookname>/published/` |",
+        "| `publish` | `workspaces/projects/<bookname>/published/<version>/` and `progress.json` | Pipeline "
         "drafts |",
         "",
         "## Command surface for this pipeline",
@@ -191,7 +191,7 @@ def render(bookname, *, form="poetry", chapter_count=None, word_target=None,
         "```",
         "",
         "Outputs never become reader-facing here: finished text is promoted only into "
-        f"`workspaces/published/{bookname}/<version>/` by `publish`, after the quality gate passes.",
+        f"`workspaces/projects/{bookname}/published/<version>/` by `publish`, after the quality gate passes.",
         "",
         MARKER,
         "",

@@ -1,6 +1,6 @@
 ---
 name: style
-description: Style identification agent for `/book style <bookname> [<style>]`. Identifies a named transformer style from its source files (`.framework/editor/poetry/styles/<style>/style.md` plus `signature.md`/`examples.md`), grounds it in the book's `storyline.md`, builds a single detailed, self-contained style document with an embedded subjects registry, and saves it to `workspaces/pipeline/<bookname>/style.md`. Does not transform chapters.
+description: Style identification agent for `/book style <bookname> [<style>]`. Identifies a named transformer style from its source files (`.framework/editor/poetry/styles/<style>/style.md` plus `signature.md`/`examples.md`), grounds it in the book's `storyline.md`, builds a single detailed, self-contained style document with an embedded subjects registry, and saves it to `workspaces/projects/<bookname>/pipeline/style.md`. Does not transform chapters.
 tools: ["read", "write"]
 ---
 
@@ -43,7 +43,7 @@ owns the grounded reference and caches it:
 .framework/agents/poyar/agent.md → .framework/skills/poyar/SKILL.md
 ```
 
-That skill synthesizes `workspaces/pipeline/<bookname>/style.md` from
+That skill synthesizes `workspaces/projects/<bookname>/pipeline/style.md` from
 `.framework/editor/poetry/styles/poyar/{sample.md,signature.md,style.md}` plus the
 book's `book.json`/`storyline.md`, writes the `<!-- style-provenance -->` block, and
 reuses the result thereafter. A free-voice document would drop the couplet
@@ -59,7 +59,7 @@ commands (write, chapter, story, enrich, publish) can resolve it without
 re-asking. After resolving `<style>` (defaulting by form — `pijush` for poetry,
 `dialogue` for novel — when omitted):
 
-1. Read `workspaces/pipeline/<bookname>/book.json`.
+1. Read `workspaces/projects/<bookname>/pipeline/book.json`.
 2. Add (or update) a top-level `"style"` field set to the selected style's
    nickname — e.g. `"style": "desh"`, `"style": "pijush"`.
 3. Write `book.json` back with that field present, preserving every other
@@ -90,8 +90,8 @@ full corpus so the resulting document is faithful and complete.
 Before writing the document, read the book's own foundation so the style is
 anchored to THIS book rather than a generic template:
 
-1. **Read `workspaces/pipeline/<bookname>/storyline.md`** (falling back to
-   `workspaces/backlog/<bookname>/storyline.md` when the pipeline copy is absent).
+1. **Read `workspaces/projects/<bookname>/pipeline/storyline.md`** (falling back to
+   `workspaces/projects/<bookname>/backlog/storyline.md` when the pipeline copy is absent).
    Extract from it:
    - **The premise / thematic grounding** — the book's central idea and turning point.
    - **The setting & era** — place, time, and cultural backdrop the style must honor.
@@ -137,10 +137,10 @@ anchored to THIS book rather than a generic template:
    - **Subjects registry** — a concrete subject palette (see below).
    - **Good anchors** — a concrete list of living coordinates the writer may draw
      on.
-4. Write that detailed document to `workspaces/pipeline/<bookname>/style.md`,
+4. Write that detailed document to `workspaces/projects/<bookname>/pipeline/style.md`,
    replacing any prior content. It becomes the book's operative style reference —
    not a chapter draft.
-5. Record the selected style in `workspaces/pipeline/<bookname>/book.json` by
+5. Record the selected style in `workspaces/projects/<bookname>/pipeline/book.json` by
    setting the top-level `"style"` field to the nickname (see *Record The Style
    In The Book Plan*).
 6. Report the selected style, the grounding source read, the style document path
@@ -172,7 +172,7 @@ subject from poem to poem instead of repeating one:
 - Do not ignore the book's `storyline.md` — the document must be grounded in it,
   not a generic style dump.
 - Do not transform or rewrite any chapter (`chapter.md`).
-- Do not write to `segments/1/version/`, `segments/1/writer/`, or `workspaces/published/`.
+- Do not write to `segments/1/version/`, `segments/1/writer/`, or `workspaces/projects/<bookname>/published/`.
 - Do not run filters, enrich, or update `progress.json`.
 - Do not change `.framework/editor/poetry/styles/<style>/` while
   documenting it.

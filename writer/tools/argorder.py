@@ -2,11 +2,11 @@
 """argorder.py — one normalizer for the canonical verb-first command order.
 
 Every `/book` command is written `<verb> <bookname> [args...]`. The standalone
-tools under `tools/` accept that order, and still accept the retired
+tools under `writer/tools/` accept that order, and still accept the retired
 `<bookname> <verb> [args...]` order with a deprecation warning, so existing
 scripts and shell history keep working.
 
-`tools/book.py` (the unified engine) is stricter: it requires a verb, because it
+`writer/tools/book.py` (the unified engine) is stricter: it requires a verb, because it
 has no implicit one. The per-stage tools are themselves the verb, so a bare
 bookname stays valid there. A leading help flag is always passed through as
 `--help`, never treated as a book name.
@@ -21,7 +21,7 @@ HELP_TOKENS = frozenset({"-h", "--help", "help"})
 
 
 def split_verb(argv: Sequence[str], verbs: frozenset[str], *, tool: str) -> tuple[str | None, list[str]]:
-    """Return ``(verb, args)`` for one `tools/` invocation.
+    """Return ``(verb, args)`` for one `writer/tools/` invocation.
 
     ``args`` always starts at the book name, so each tool's existing book-first
     parser keeps working.

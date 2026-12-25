@@ -3,7 +3,7 @@ What I want:
 
 # What this system should do (in plain English)
 
-## Part 1 — Planning a book (`workspaces/backlog/`)
+## Part 1 — Planning a book (`workspaces/projects/<bookname>/backlog/`)
 
 This is the *idea* stage. Nothing is written yet — you are only deciding what the book will be.
 
@@ -25,7 +25,7 @@ This is the *idea* stage. Nothing is written yet — you are only deciding what 
 
 
 
-## Part 2 — Building the book (`workspaces/pipeline/`)
+## Part 2 — Building the book (`workspaces/projects/<bookname>/pipeline/`)
 
 This is the *writing* stage. The blueprint from Part 1 becomes the actual book.
 
@@ -40,7 +40,7 @@ This is the *writing* stage. The blueprint from Part 1 becomes the actual book.
 5. **style** — pick the voice each chapter is written in (default: `pijush`); this is recorded in `book.json` so the writer knows which style to use.
 6. **write** — the actual chapter/poem text is authored here (one chapter, or all), in the style from `book.json`.
 7. **review** — audit the written chapter/poem against its quality dimensions before it is marked done.
-8. **publish** — copy the finished chapters into the final book at `workspaces/published/<bookname>/`.
+8. **publish** — copy the finished chapters into the final book at `workspaces/projects/<bookname>/published/`.
 
 
 

@@ -19,15 +19,15 @@ Use this skill for a novel pipeline after scaffold and before research or later 
 Read, in order:
 
 1. The pipeline book plan (cloned from the backlog):
-   - workspaces/pipeline/<bookname>/book.json
+   - workspaces/projects/<bookname>/pipeline/book.json
 2. The matching chapter model (the only per-chapter input):
-   - workspaces/pipeline/<bookname>/chapters/<n>/chapter.json
+   - workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json
 3. The novel backlog source:
-   - workspaces/backlog/<bookname>/storyline.md
-   - workspaces/backlog/<bookname>/gist.md
+   - workspaces/projects/<bookname>/backlog/storyline.md
+   - workspaces/projects/<bookname>/backlog/gist.md
 4. Any available upstream research and seed files in the pipeline.
 
-Never read an existing `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`. If it already exists, leave it untouched. The initial draft may be created only when the file is absent.
+Never read an existing `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md`. If it already exists, leave it untouched. The initial draft may be created only when the file is absent.
 
 The epic is the story source of truth. Use the gist only to orient the premise. Do not invent characters, events, history, or outcomes beyond the epic and available research.
 
@@ -60,7 +60,7 @@ Report the run summary on screen (do not write a `filter-summary.md` file). Incl
 ## Guardrails
 
 - Work only in the named pipeline, its chapter models, and the initial chapter-root draft when creating it for the first time.
-- Do not create or modify workspaces/published.
+- Do not create or modify workspaces/projects/<bookname>/published.
 - Do not run research, correctness, theme, syntax, override, or quality.
 - Do not place writer output in segments/1/writer; that is a later stage.
 - The result must remain a prose narrative with a continuous story.

@@ -69,7 +69,7 @@ keeps that signature consistent across parallel lines and verses.
 
 ## MCP Protocol
 
-All MCP traffic uses `tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
+All MCP traffic uses `writer/tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
 endpoint, `BASE_URL`). Call tools with `call_tool(name, arguments)` and read
 results with `extract_text(result)`. Do not launch a stdio server and do not open a
 stdio session.
@@ -190,7 +190,7 @@ to that signature **within ±10 %** (`.framework/rules/meter-tolerance.md`).
 - The refrain must repeat verbatim — never paraphrase it on repetition.
 - Keep the syllable signature consistent across parallel verse lines, within the
   ±10 % band.
-- Work only inside `workspaces/pipeline/<bookname>/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
 - Valid only for books with `form: poetry`.
 
 
@@ -311,11 +311,11 @@ Here: This is the refrain, repeated verbatim after each stanza. The refrain is a
 
 ## Audit Tooling
 
-`tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
+`writer/tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
 re-deriving checks inline:
 
 ```bash
-python tools/mcpbangla/verse.py audit <file> --form lyrics
+python writer/tools/mcpbangla/verse.py audit <file> --form lyrics
 ```
 
 It measures every line via MCP and fails the run on any contract violation.

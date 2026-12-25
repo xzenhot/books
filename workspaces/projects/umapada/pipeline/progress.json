@@ -14,12 +14,12 @@
       "category": "",
       "status": "published",
       "file_path": "chapters/1/chapter.md",
-      "completed_date": "2026-12-25T13:59:13+00:00",
+      "completed_date": "2026-12-25T14:18:35+00:00",
       "written": true,
       "validated": true,
       "published": true,
-      "published_sha256": "d46710bc8e91deb44ffdd5a92fb9cd39fb6e59ad457545796556cfbb208a1cea",
-      "published_version": 1
+      "published_sha256": "50d4d2de7dc3b8008a003710961835d5b2c0161b03e5199c2409933603262805",
+      "published_version": 3
     },
     {
       "chapter_number": 2,
@@ -27,18 +27,18 @@
       "category": "",
       "status": "published",
       "file_path": "chapters/2/chapter.md",
-      "completed_date": "2026-12-25T13:59:13+00:00",
+      "completed_date": "2026-12-25T14:18:35+00:00",
       "written": true,
       "validated": true,
       "published": true,
-      "published_sha256": "a19e085b460d899ded308de410052f6501f0c3e23b8e52b57fad3886d1908110",
-      "published_version": 1
+      "published_sha256": "5565e633302fd11beee57f6945ed8719fda4ae66f656caa253648bcad28ac9d1",
+      "published_version": 3
     }
   ],
   "written_chapters": 2,
   "published": true,
-  "published_version": 1,
-  "published_at": "2026-12-25T14:05:02.668162+00:00",
+  "published_version": 3,
+  "published_at": "2026-12-25T14:18:45.207345+00:00",
   "updated_by": "publish",
-  "updated_date": "2026-12-25T14:05:02Z"
+  "updated_date": "2026-12-25T14:18:45Z"
 }

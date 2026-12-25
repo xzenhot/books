@@ -30,4 +30,4 @@ SearXNG is the default provider.
 
 ## Configuration
 
-Set `DEFAULT_SEARCH_PROVIDER` in `tools/.env` to change the default. The `backend` argument on the `search` tool overrides it per-call.
+Set `DEFAULT_SEARCH_PROVIDER` in `writer/tools/.env` to change the default. The `backend` argument on the `search` tool overrides it per-call.

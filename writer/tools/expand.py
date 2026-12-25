@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Python equivalent of the `workshop expand` verb.
 
-Expands the backlog book plan `workspaces/backlog/<bookname>/book.json` by running
+Expands the backlog book plan `workspaces/projects/<bookname>/backlog/book.json` by running
 the four workshop dimensions on each selected chapter, in order:
 
     1. summary    — expand chapter_summary into a longer, richer seed
@@ -19,11 +19,11 @@ The plan is snapshotted before writing and replaced atomically, so a failure nev
 corrupts book.json.
 
 Usage:
-    python tools/expand.py workshop <bookname> [n|range|list|all|*] [--verb summary|character|reference|update|expand]
-    python tools/expand.py workshop <bookname> all --verb expand --model gemma4:latest
+    python writer/tools/expand.py workshop <bookname> [n|range|list|all|*] [--verb summary|character|reference|update|expand]
+    python writer/tools/expand.py workshop <bookname> all --verb expand --model gemma4:latest
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -329,7 +329,7 @@ def main(argv=None, orchestrator_chat_context=None):
         prog="expand.py workshop",
         description="Expand backlog chapters (workshop expand).",
     )
-    parser.add_argument("bookname", help="Book folder under workspaces/backlog/.")
+    parser.add_argument("bookname", help="Book folder under workspaces/projects/<bookname>/backlog/.")
     parser.add_argument("scope", nargs="?", default="all", help="n, range, list, all, or '*'.")
     parser.add_argument("--verb", default="expand",
                         help="summary|character|reference|update|expand (default: expand).")

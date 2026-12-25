@@ -24,7 +24,7 @@ import math
 from typing import Optional
 
 # ---------------------------------------------------------------------------
-# Import mcpclient from the same tools/ directory
+# Import mcpclient from the same writer/tools/ directory
 # ---------------------------------------------------------------------------
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _THIS_DIR not in sys.path:

@@ -19,9 +19,9 @@ story source of truth; research deepens and verifies it, never invents it.
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the chapter metadata.
-2. `workspaces/pipeline/<bookname>/book.json` — the plan (chapter list).
-3. `workspaces/backlog/<bookname>/storyline.md` + `gist.md` — the declared story.
+1. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the chapter metadata.
+2. `workspaces/projects/<bookname>/pipeline/book.json` — the plan (chapter list).
+3. `workspaces/projects/<bookname>/backlog/storyline.md` + `gist.md` — the declared story.
 
 `chapter.md` is never read; it is an output owned by the writing path.
 
@@ -30,7 +30,7 @@ story source of truth; research deepens and verifies it, never invents it.
 1. Identify the chapter's subject, era, place, figures, and events from its model.
 2. Verify every fact, term, and claim against the epic and authoritative sources.
 3. Determine the target mastery level (default `Experienced`).
-4. Use the local research MCP (`tools/server.py` → `search`) for external grounding;
+4. Use the local research MCP (`writer/tools/server.py` → `search`) for external grounding;
    fall back to the epic and chapter sources when the MCP is unavailable.
 5. Record the shaping directive: **flat, continuous prose**, the resolved `word_target`,
    and the verified grounding.
@@ -49,5 +49,5 @@ Merge into `chapter.json` (never drop unrelated fields):
 
 - Never read or write `chapter.md`.
 - Never invent facts, figures, events, or sources.
-- Do not write to `workspaces/published/`.
+- Do not write to `workspaces/projects/<bookname>/published/`.
 - Report the run summary on screen; write no `filter-summary.md` file.

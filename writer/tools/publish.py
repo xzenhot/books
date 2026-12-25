@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish validated latest-stage segments and legacy chapter-root drafts."""
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -50,7 +50,7 @@ def stamp_published_source(stage, bookname, version):
 
     A pipeline's profile names the pipeline as the folder its content comes from.
     A published version holds the content itself, so the copy is rewritten to
-    name the version folder - relative to ``workspaces/published`` - which is what
+    name the version folder - relative to ``workspaces/projects/<bookname>/published`` - which is what
     lets a profile read on its own be followed back to its book.
     """
     path = stage / "profile" / "publish" / "default" / "profile.json"

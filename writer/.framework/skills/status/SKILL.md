@@ -23,12 +23,12 @@ publication.
 
 Read (falling back to legacy names where noted):
 
-- `workspaces/pipeline/<bookname>/book.json` (fall back to `model.json`) — book
+- `workspaces/projects/<bookname>/pipeline/book.json` (fall back to `model.json`) — book
   identity: `book_long_title`, `form`, `language`, `style`, `factory`,
   `chapter_count`, `filter_chain`, `chapters[]`.
-- `workspaces/pipeline/<bookname>/progress.json` — per-chapter `written`,
+- `workspaces/projects/<bookname>/pipeline/progress.json` — per-chapter `written`,
   `validated`, `published`, `published_version`, `published_at`.
-- `workspaces/pipeline/<bookname>/filters/filters.json` — filter registry
+- `workspaces/projects/<bookname>/pipeline/filters/filters.json` — filter registry
   (`order`, `name`, `autorun`).
 - For each chapter `chapters/<n>/`:
   - `chapter.json` (fall back to `model.json`) — `chapter_title`, `state`,
@@ -50,11 +50,11 @@ Read (falling back to legacy names where noted):
    - segment coverage (`staged/planned`) for segmented chapters.
 4. **Totals** — written / validated / published counts.
 5. **Published versions** — the version folders under
-   `workspaces/published/<bookname>/`, with a marker for a missing `book.md`.
+   `workspaces/projects/<bookname>/published/`, with a marker for a missing `book.md`.
 
 ## Rules
 
-- Read-only. Never write to any pipeline, `workspaces/published/`, or config file.
+- Read-only. Never write to any pipeline, `workspaces/projects/<bookname>/published/`, or config file.
 - Never run filters, write, style, translate, review, or publish.
 - Derive every field from actual on-disk state; never report a cached or
   remembered value.

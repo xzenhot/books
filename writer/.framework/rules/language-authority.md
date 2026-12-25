@@ -10,8 +10,8 @@ This rule is binding on all commands, in both forms, in every phase.
 
 | Phase | Read `language` from |
 |---|---|
-| Pipeline (write, style, translate, enrich, filter, publish, preview) | `workspaces/pipeline/<bookname>/book.json` |
-| Backlog (init, layout) | `workspaces/backlog/<bookname>/book.json` |
+| Pipeline (write, style, translate, enrich, filter, publish, preview) | `workspaces/projects/<bookname>/pipeline/book.json` |
+| Backlog (init, layout) | `workspaces/projects/<bookname>/backlog/book.json` |
 
 A chapter-level override, when one exists, may narrow the language for that one
 unit:

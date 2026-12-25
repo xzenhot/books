@@ -49,7 +49,7 @@ namespace WriterWorker.Parser.PipelineParser.Contents
             Chapters.FirstOrDefault(chapter => string.Equals(chapter.Name, name, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>
-        /// Example: D:\lab\github\books\writer\workspaces\pipeline\nouka
+        /// Example: D:\lab\github\books\workspaces\projects\nouka\pipeline
         /// </summary>
         /// <param name="pipelineFolder"></param>
         public void Fill(string pipelineFolder)

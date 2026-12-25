@@ -220,15 +220,15 @@
         <tr><td><code>.framework/skills/layout-novel/SKILL.md</code></td><td><strong>The novel layout authority.</strong> Owns novel scaffold shape, <code>book.json</code>, characters, moods, workshop metadata, filters, and chapter/segment path invariants.</td></tr>
         <tr><td><code>.framework/skills/layout-poetry/SKILL.md</code></td><td><strong>The poetry layout authority.</strong> Owns poetry scaffold shape, <code>book.json</code>, progress, override, filters, and one-segment chapter layout.</td></tr>
         <tr><td><code>.framework/editor/&lt;form&gt;/filters/research/SKILL.md</code></td><td><strong>Research support.</strong> A chain filter reached through the filter agent; performs research against the epic/gist as contextual source.</td></tr>
-        <tr><td><code>workspaces/backlog/&lt;bookname&gt;/storyline.md</code></td><td><strong>The backlog epic.</strong> The single source of truth for a novel's story. Created/updated by the bare <code>/book &lt;bookname&gt; [&lt;gist&gt;]</code> command.</td></tr>
-        <tr><td><code>workspaces/backlog/&lt;bookname&gt;/book.json</code></td><td><strong>The backlog book plan.</strong> The chapter-layout plan plus the authoritative <code>filter_chain</code> and <code>word_target</code>. Produced by <code>init</code>; the blueprint <code>scaffold</code> builds from.</td></tr>
-        <tr><td><code>workspaces/pipeline/&lt;bookname&gt;/</code></td><td><strong>The book pipeline.</strong> Holds model data, characters, filters, chapter plans, segments, and progress state.</td></tr>
-        <tr><td><code>workspaces/pipeline/&lt;bookname&gt;/book.json</code></td><td><strong>The book plan.</strong> A complete clone of backlog <code>book.json</code>, preserved unchanged throughout scaffold and the master-prompt phase. Later explicit config or runtime operations may update it. Its <code>chapters[]</code> array is the poetry index — each entry (a <code>chapter_title</code> + <code>chapter_summary</code>) becomes one poem.</td></tr>
+        <tr><td><code>workspaces/projects/&lt;bookname&gt;/backlog/storyline.md</code></td><td><strong>The backlog epic.</strong> The single source of truth for a novel's story. Created/updated by the bare <code>/book &lt;bookname&gt; [&lt;gist&gt;]</code> command.</td></tr>
+        <tr><td><code>workspaces/projects/&lt;bookname&gt;/backlog/book.json</code></td><td><strong>The backlog book plan.</strong> The chapter-layout plan plus the authoritative <code>filter_chain</code> and <code>word_target</code>. Produced by <code>init</code>; the blueprint <code>scaffold</code> builds from.</td></tr>
+        <tr><td><code>workspaces/projects/&lt;bookname&gt;/pipeline/</code></td><td><strong>The book pipeline.</strong> Holds model data, characters, filters, chapter plans, segments, and progress state.</td></tr>
+        <tr><td><code>workspaces/projects/&lt;bookname&gt;/pipeline/book.json</code></td><td><strong>The book plan.</strong> A complete clone of backlog <code>book.json</code>, preserved unchanged throughout scaffold and the master-prompt phase. Later explicit config or runtime operations may update it. Its <code>chapters[]</code> array is the poetry index — each entry (a <code>chapter_title</code> + <code>chapter_summary</code>) becomes one poem.</td></tr>
         <tr><td><code>.framework/editor/&lt;form&gt;/</code></td><td><strong>The stereotype templates.</strong> Signatures, references, themes, qualities, and syntax samples for each form.</td></tr>
-        <tr><td><code>workspaces/published/&lt;bookname&gt;/&lt;version&gt;/</code></td><td><strong>Verified output.</strong> Chapters and the consolidated book live inside a fresh version folder.</td></tr>
+        <tr><td><code>workspaces/projects/&lt;bookname&gt;/published/&lt;version&gt;/</code></td><td><strong>Verified output.</strong> Chapters and the consolidated book live inside a fresh version folder.</td></tr>
       </tbody>
     </table>
-    <p>To write a new book: prepare the backlog with the bare <code>/book &lt;bookname&gt; [&lt;gist&gt;]</code> command and <code>init</code>, scaffold the pipeline under <code>workspaces/pipeline/</code>, run the filter chain (or <code>enrich</code>), and write finished output under <code>workspaces/published/</code>. The workflow file stays subject-agnostic.</p>
+    <p>To write a new book: prepare the backlog with the bare <code>/book &lt;bookname&gt; [&lt;gist&gt;]</code> command and <code>init</code>, scaffold the pipeline under <code>workspaces/projects/&lt;bookname&gt;/pipeline/</code>, run the filter chain (or <code>enrich</code>), and write finished output under <code>workspaces/projects/&lt;bookname&gt;/published/</code>. The workflow file stays subject-agnostic.</p>
 
     <h2 id="agent-flow">Agent Flow</h2>
     <p>The diagram below shows the flow of agents through the workflow phases — from backlog preparation, through scaffolding and the filter chain, to writing and promotion.</p>
@@ -264,11 +264,11 @@
     <table>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><code>&lt;bookname&gt;</code> (bare)</td><td>Creates <code>workspaces/backlog/&lt;bookname&gt;/storyline.md</code> if it does not exist, auto-generating the gist from the book name. If the epic already exists, reports that it exists. Does not scaffold a pipeline.</td></tr>
+        <tr><td><code>&lt;bookname&gt;</code> (bare)</td><td>Creates <code>workspaces/projects/&lt;bookname&gt;/backlog/storyline.md</code> if it does not exist, auto-generating the gist from the book name. If the epic already exists, reports that it exists. Does not scaffold a pipeline.</td></tr>
         <tr><td><code>&lt;bookname&gt; [&lt;gist&gt;] [form] [refresh]</code></td><td>Creates, updates, or rewrites the epic (recording the seed in <code>gist.md</code>) and develops it into a rich narrative foundation. If gist omitted, infers from book name. If <code>[form]</code> supplied, changes the book's form. Does <strong>not</strong> scaffold a pipeline. The former <code>gist</code> subcommand is merged into this command.</td></tr>
         <tr><td><code>init [&lt;gist&gt;] [&lt;count&gt;] [form] [refresh]</code> (aliases: <code>backlog</code>, <code>layout</code>)</td><td>Fully configures the backlog epic folder — <code>gist.md</code>, <code>storyline.md</code>, <code>book.json</code> — and derives the ordered filter chain plus the chapter-layout plan. With an unchanged gist, a larger count appends missing chapters. Refresh compares the gist before deciding which artifacts to regenerate. Must run before <code>scaffold</code>.</td></tr>
-        <tr><td><code>scaffold &lt;gist&gt; count|chapter-count &lt;number&gt;</code></td><td>Creates or repairs <code>workspaces/pipeline/&lt;bookname&gt;/</code> through the scaffold agent (layout agent Phase 1 → layout skill → layout agent Phase 2), gated by the existence of <code>book.json</code>. Never creates or modifies <code>storyline.md</code>.</td></tr>
-        <tr><td><code>&lt;agentname&gt; &lt;chapter&gt;|&lt;n&gt;|all|continue</code></td><td>Runs any registered agent (<code>.framework/agents/&lt;agentname&gt;/agent.md</code>) against selected chapters in an existing pipeline. Does not promote output to <code>workspaces/published/</code>.</td></tr>
+        <tr><td><code>scaffold &lt;gist&gt; count|chapter-count &lt;number&gt;</code></td><td>Creates or repairs <code>workspaces/projects/&lt;bookname&gt;/pipeline/</code> through the scaffold agent (layout agent Phase 1 → layout skill → layout agent Phase 2), gated by the existence of <code>book.json</code>. Never creates or modifies <code>storyline.md</code>.</td></tr>
+        <tr><td><code>&lt;agentname&gt; &lt;chapter&gt;|&lt;n&gt;|all|continue</code></td><td>Runs any registered agent (<code>.framework/agents/&lt;agentname&gt;/agent.md</code>) against selected chapters in an existing pipeline. Does not promote output to <code>workspaces/projects/&lt;bookname&gt;/published/</code>.</td></tr>
         <tr><td><code>write &lt;n&gt;|all|continue</code></td><td>Writes selected chapters through the write agent, which routes to the poetry skill or novel skill by form. Preserves prior drafts and creates a fresh numeric output version after required validation.</td></tr>
         <tr><td><code>chapter</code> / <code>story</code></td><td>Aliases of <code>write</code> — write chapters through the write agent (→ poetry/novel skill by form).</td></tr>
         <tr><td><code>filter &lt;filter&gt; *|all|&lt;n&gt;</code></td><td>Runs a single named filter against a scope (<code>*</code>/<code>all</code> or one chapter <code>&lt;n&gt;</code>). Each filter is run separately, by name, in chain order.</td></tr>
@@ -283,7 +283,7 @@
         <tr><td><code>preview [&lt;language&gt;]</code></td><td>Assembles the same output as <code>publish</code> but skips the quality gate and review step — a draft preview for inspecting the full book as it stands.</td></tr>
         <tr><td><code>config [&lt;key&gt; [&lt;value&gt;]]</code></td><td>Gets or sets stereotype/model config such as <code>signature</code>, <code>reference</code>, <code>theme_set</code>, or <code>syntax</code>. Bare <code>config</code> prints the current configuration.</td></tr>
         <tr><td><code>add &lt;chapter-count&gt; filter &lt;filter&gt;</code></td><td>Adds more main chapters to an existing book pipeline, then runs the requested filter for the newly added chapters.</td></tr>
-        <tr><td><code>publish [&lt;language&gt;]</code></td><td>Promotes the latest writer-stage (or translator-stage) segments to a versioned <code>workspaces/published/&lt;bookname&gt;/version&lt;k&gt;/</code> and assembles the consolidated book.</td></tr>
+        <tr><td><code>publish [&lt;language&gt;]</code></td><td>Promotes the latest writer-stage (or translator-stage) segments to a versioned <code>workspaces/projects/&lt;bookname&gt;/published/version&lt;k&gt;/</code> and assembles the consolidated book.</td></tr>
         <tr><td><code>options</code></td><td>Lists available book pipelines and destinations.</td></tr>
         <tr><td><code>help</code></td><td>Shows command usage.</td></tr>
       </tbody>
@@ -292,7 +292,7 @@
     <h2 id="command-rules">Command Rules</h2>
     <ul>
       <li>Parse arguments left to right and preserve supplied text unless the workflow explicitly normalizes it. Subcommand keywords are literal.</li>
-      <li>Bare bookname and <code>init</code>/<code>backlog</code>/<code>layout</code> operate only in <code>workspaces/backlog/&lt;bookname&gt;/</code>. They never initialize a pipeline.</li>
+      <li>Bare bookname and <code>init</code>/<code>backlog</code>/<code>layout</code> operate only in <code>workspaces/projects/&lt;bookname&gt;/backlog/</code>. They never initialize a pipeline.</li>
       <li>Scaffold requires the existing backlog plan and, for novels, the epic. Explicit gist, count, and form must agree with the plan; resolve differences through <code>init</code>.</li>
       <li>Preserve an existing pipeline and resume from its state. Do not re-scaffold from scratch unless explicitly requested.</li>
       <li>Filters require an existing pipeline. A named filter runs regardless of <code>autorun</code>; <code>filter *</code> and <code>filter all</code> run only active entries in order. <code>enrich</code> fuses active guidance into a single pass.</li>
@@ -325,8 +325,8 @@
     <div class="callout danger">
       <div class="label">Mandatory path invariant</div>
       <ul style="margin:0">
-        <li>chapters live only at <code>workspaces/pipeline/&lt;bookname&gt;/chapters/&lt;n&gt;/</code></li>
-        <li>segments live only at <code>workspaces/pipeline/&lt;bookname&gt;/chapters/&lt;n&gt;/segments/&lt;x&gt;/</code></li>
+        <li>chapters live only at <code>workspaces/projects/&lt;bookname&gt;/pipeline/chapters/&lt;n&gt;/</code></li>
+        <li>segments live only at <code>workspaces/projects/&lt;bookname&gt;/pipeline/chapters/&lt;n&gt;/segments/&lt;x&gt;/</code></li>
         <li>never create root-level <code>&lt;n&gt;/</code> or <code>&lt;x&gt;/</code> folders under the book pipeline</li>
       </ul>
     </div>
@@ -335,7 +335,7 @@
     <h2 id="scaffolding">Scaffolding Flow</h2>
     <p>Prepare the backlog with the bare bookname command and <code>init</code>, then invoke <code>scaffold</code>. Scaffold creates structure only.</p>
     <ol>
-      <li>Require <code>workspaces/backlog/&lt;bookname&gt;/book.json</code>, and the existing epic for a novel. Read form, gist, and chapter count from that plan. Resolve mismatched explicit arguments through <code>init</code>.</li>
+      <li>Require <code>workspaces/projects/&lt;bookname&gt;/backlog/book.json</code>, and the existing epic for a novel. Read form, gist, and chapter count from that plan. Resolve mismatched explicit arguments through <code>init</code>.</li>
       <li>Preserve existing pipeline state. Route scaffold work through <code>.framework/agents/scaffold/agent.md</code>, which runs the <code>layout</code> agent (Phase 1) before the form-specific layout skill.</li>
       <li>Clone the complete backlog <code>book.json</code> to pipeline <code>book.json</code>. Preserve every field, value, and chapter entry throughout scaffold, initialization, and the master-prompt phase.</li>
       <li>Seed each chapter <code>model.json</code> as a single object from the matching plan entry. Match by <code>name</code> and verify <code>chapter_index</code>. Preserve <code>word_target</code>, <code>chapter_title</code>, <code>chapter_summary</code>, <code>further_references</code>, and any additional source fields.</li>
@@ -348,7 +348,7 @@
     <h2 id="gist">The Bare Bookname Command (gist merged)</h2>
     <p>For <code>/book &lt;bookname&gt; [&lt;gist&gt;] [form] [refresh]</code>:</p>
     <ol>
-      <li>Create or update <code>workspaces/backlog/&lt;bookname&gt;/storyline.md</code> and develop it into a well-groomed, detailed narrative foundation.</li>
+      <li>Create or update <code>workspaces/projects/&lt;bookname&gt;/backlog/storyline.md</code> and develop it into a well-groomed, detailed narrative foundation.</li>
       <li>Infer a one-sentence gist from the book name if none is supplied.</li>
       <li><strong>Novel:</strong> Develop a rich, well-groomed epic that includes:
         <ul>
@@ -361,7 +361,7 @@
         </ul>
       </li>
       <li><strong>Poetry:</strong> Create a thoughtful epic with thematic grounding, topical structure, and reference to poetic voice/tradition.</li>
-      <li>Do not create <code>workspaces/pipeline/&lt;bookname&gt;/</code>, do not run layout, and do not run research.</li>
+      <li>Do not create <code>workspaces/projects/&lt;bookname&gt;/pipeline/</code>, do not run layout, and do not run research.</li>
     </ol>
     <p>Every novel epic should include a metadata block near the top with title, book name, epic path, timestamps, authoring engine, language, genre, era, chapter count, and gist. Keep backlog metadata current when the epic changes. Backlog commands never update pipeline files.</p>
 
@@ -391,10 +391,10 @@
     <h2 id="add">The Add Command</h2>
     <p><code>/book &lt;bookname&gt; add &lt;chapter-count&gt; filter &lt;filter&gt;</code> extends an existing book pipeline with more main chapters, then runs the requested filter for those new chapters.</p>
     <ol>
-      <li>Stop if <code>workspaces/pipeline/&lt;bookname&gt;/</code> does not exist; use <code>scaffold</code> first.</li>
+      <li>Stop if <code>workspaces/projects/&lt;bookname&gt;/pipeline/</code> does not exist; use <code>scaffold</code> first.</li>
       <li>Treat <code>&lt;chapter-count&gt;</code> as the number of additional main chapters to append, not the new total.</li>
       <li>Update the backlog epic, book plan, and <code>chapter_count</code> fields to the new total.</li>
-      <li>Create only the new chapter folders and form-appropriate state files under <code>workspaces/pipeline/&lt;bookname&gt;/chapters/&lt;n&gt;/</code>.</li>
+      <li>Create only the new chapter folders and form-appropriate state files under <code>workspaces/projects/&lt;bookname&gt;/pipeline/chapters/&lt;n&gt;/</code>.</li>
       <li>Run the requested filter only for the newly added chapters.</li>
     </ol>
 
@@ -439,7 +439,7 @@
     <p>After each filter runs against a chapter, the workflow:</p>
     <ol>
       <li><strong>Snapshots the model first</strong> — before any chapter model update, copy <code>model.json</code> into <code>chapters/&lt;n&gt;/history/</code> with a unique timestamped or versioned name. Filters and enrich never read or modify <code>chapter.md</code>; they operate on model data and filter outputs.</li>
-      <li><strong>Updates the chapter state</strong> — <code>workspaces/pipeline/&lt;bookname&gt;/chapters/&lt;n&gt;/chapter.json</code> is updated: <code>state</code> is set to the filter that just ran, and a <code>filter_history</code> array entry records <code>{ filter, ran_at }</code>. All other fields are preserved (merge, never overwrite).</li>
+      <li><strong>Updates the chapter state</strong> — <code>workspaces/projects/&lt;bookname&gt;/pipeline/chapters/&lt;n&gt;/chapter.json</code> is updated: <code>state</code> is set to the filter that just ran, and a <code>filter_history</code> array entry records <code>{ filter, ran_at }</code>. All other fields are preserved (merge, never overwrite).</li>
     </ol>
 
     <h2 id="stereotypes">Stereotype Selection</h2>
@@ -479,14 +479,14 @@
     <h2 id="output-layout">Output and Publishing</h2>
     <p>Writing agents preserve an existing live draft before every replacement in <code>segments/&lt;x&gt;/version/chapter_v&lt;k&gt;.md</code>. A distinct writer-stage copy uses <code>writer_chapter_v&lt;k&gt;.md</code>. Verify the archive byte for byte before replacing the source; never overwrite an existing archive.</p>
     <p>Reader-facing output requires the validation gate. Each <code>write</code> invocation allocates a fresh numeric version:</p>
-    <pre><code>workspaces/published/&lt;bookname&gt;/&lt;number&gt;/
+    <pre><code>workspaces/projects/&lt;bookname&gt;/published/&lt;number&gt;/
 |-- book.md
 `-- chapters/
     |-- Introduction.md
     |-- 1.md ... N.md
     `-- Conclusion.md</code></pre>
     <p><code>/book &lt;bookname&gt; publish [&lt;language&gt;]</code> routes through the <a href="../agents/publish/agent.md">publish agent</a> and allocates a fresh <code>version&lt;k&gt;</code> folder. It copies existing segments and assembles them in canonical order; it does not run filters or author new text.</p>
-    <pre><code>workspaces/published/&lt;bookname&gt;/version&lt;k&gt;/
+    <pre><code>workspaces/projects/&lt;bookname&gt;/published/version&lt;k&gt;/
 |-- book.md                         # writer-stage publication
 |-- book_&lt;language&gt;.md              # translated publication
 `-- chapters/&lt;n&gt;/
@@ -497,7 +497,7 @@
     <p>Assembly opens with the book title and gist, appends chapters in canonical order with dividers, and includes Introduction and Conclusion for a complete novel. Poetry follows the configured topic order.</p>
 
     <h2 id="progress">Progress Tracking</h2>
-    <p>Always inspect pipeline <code>progress.json</code> and existing <code>workspaces/published/&lt;bookname&gt;/&lt;version&gt;/</code> folders before writing. The agent resumes from existing state and never restarts from the beginning unless explicitly asked.</p>
+    <p>Always inspect pipeline <code>progress.json</code> and existing <code>workspaces/projects/&lt;bookname&gt;/published/&lt;version&gt;/</code> folders before writing. The agent resumes from existing state and never restarts from the beginning unless explicitly asked.</p>
     <p>Use:</p>
     <ul>
       <li><code>/book &lt;bookname&gt; write continue</code> to resume at the next pending pipeline chapter in a fresh output version.</li>

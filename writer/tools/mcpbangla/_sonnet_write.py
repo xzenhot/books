@@ -74,6 +74,7 @@ for _d in (MCPBANGLA_DIR, TOOLS_DIR):
     if _d not in sys.path:
         sys.path.insert(0, _d)
 
+from project_paths import pipeline_dir  # noqa: E402
 import kamolika as _mcp
 
 TARGET = 14
@@ -125,7 +126,7 @@ VALID_FIRST_HALVES = sorted({a + b for a, b, _, _ in CAESURA_PATTERNS})
 #
 # NO LONGER HARDCODED. Resolved at runtime from:
 #   1. --lines FILE / --lines-json JSON   (explicit)
-#   2. --book/--chapter -> workspaces/pipeline/<book>/chapters/<n>/chapter.md
+#   2. --book/--chapter -> workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md
 # The literal below is a last-resort fallback so the module stays importable.
 # ---------------------------------------------------------------------------
 _DEFAULT_LINES = [
@@ -168,7 +169,7 @@ def resolve_lines(book, chapter, lines_path=None, lines_json=None) -> list:
     if lines_path:
         return load_lines(lines_path)
     if book and chapter:
-        draft = Path(BOOKS_ROOT) / "workspaces" / "pipeline" / book / "chapters" / str(chapter) / "chapter.md"
+        draft = pipeline_dir(BOOKS_ROOT, book) / "chapters" / str(chapter) / "chapter.md"
         if draft.is_file():
             got = load_lines(draft)
             if got:
@@ -257,8 +258,7 @@ def split_caesura(client, line):
 # ---------------------------------------------------------------------------
 
 def resolve_paths(book, chapter):
-    base = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", book,
-                        "chapters", str(chapter))
+    base = str(pipeline_dir(BOOKS_ROOT, book) / "chapters" / str(chapter))
     return {
         "chapter_md":  os.path.join(base, "chapter.md"),
         "chapter_json": os.path.join(base, "chapter.json"),

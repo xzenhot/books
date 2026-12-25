@@ -12,7 +12,7 @@ namespace WriterWorker.Parser.PipelineParser.Contents
 {
     /// <summary>
     /// Fills a <see cref="BookContent"/> from a writer workspace folder, for example
-    /// <c>...\workspaces\pipeline\nouka</c>:
+    /// <c>...\workspaces\projects\nouka\pipeline</c>:
     /// <list type="bullet">
     /// <item><c>book.json</c> and <c>progress.json</c> for plan and status.</item>
     /// <item><c>chapters/{n}/chapter.json</c> + <c>chapter.md</c> + <c>context.md</c>.</item>

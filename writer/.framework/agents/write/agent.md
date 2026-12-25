@@ -42,7 +42,7 @@ Reshape the draft to the target meter without changing meaning. The ruler is
 | lyrics / modern song, srijato | syllable | `word.syllable-count` (per word, summed) |
 
 Route through `.framework/agents/line/agent.md`. Every measurement goes through
-MCP (`tools/mcpbangla/kamolika.py`) — **never compute counts natively**, because
+MCP (`writer/tools/mcpbangla/kamolika.py`) — **never compute counts natively**, because
 Bengali conjuncts (যুক্তব্যঞ্জন) make visual counting invalid.
 
 **Poyar is akshar-metred with a tolerance band.** Every line targets **14 akshar**
@@ -55,7 +55,7 @@ an in-band line is never rewritten just to read exactly 14. Measure a line with
 membership; the two end words must also share an identical final rhyme unit.
 `শব্দ/গন্ধ` returns `1` and is still weak. **When line 2 cannot make a strong
 rhyme, rework line 1** — shuffle its words or replace the line — rather than
-accept the weak pair. Verify with `tools/mcpbangla/verse.py rhyme A B` (exits
+accept the weak pair. Verify with `writer/tools/mcpbangla/verse.py rhyme A B` (exits
 non-zero on a weak pair).
 
 For rhyme-schemed forms, task 3 also verifies rhyme with `word.rhyme-test`:
@@ -111,7 +111,7 @@ book's style and composed directly under the style contract.
 - `<a>,<b>` — a mixed list, e.g. `3.2,4.1` or `3,5`.
 - `continue` — the first chapter not yet written.
 
-- `<style>` — optional style selector. **When provided, it names a preset** resolved form-consciously (see *Style Resolution*). **When omitted, the book's own `workspaces/pipeline/<bookname>/style.md` is used.** If neither resolves, fall back to the form's default style: `pijush` for poetry, `dialogue` for novel.
+- `<style>` — optional style selector. **When provided, it names a preset** resolved form-consciously (see *Style Resolution*). **When omitted, the book's own `workspaces/projects/<bookname>/pipeline/style.md` is used.** If neither resolves, fall back to the form's default style: `pijush` for poetry, `dialogue` for novel.
 
 ## Execution Mode (mandatory route switch)
 
@@ -122,7 +122,7 @@ a float-segment, a range, a list, or `continue`. An explicit trailing
 absent, the rule's default is `online`.
 
 - **`online`**: this agent performs the writing **agentically** —
-  direct file reads and writes only. Never run `python`, `python tools/book.py
+  direct file reads and writes only. Never run `python`, `python writer/tools/book.py
   ... write`, or any helper script, even for `all`/`*`.
 - **`offline`**: **always** resolve the exact command from
   `.framework/offline_registry.md`. Normalize a spelled-out segment request
@@ -160,11 +160,11 @@ or altering source models.
 Resolve the effective master override for the selected chapter on **every**
 write:
 
-1. Read `workspaces/pipeline/<bookname>/chapters/<n>/override.md` first, if it
+1. Read `workspaces/projects/<bookname>/pipeline/chapters/<n>/override.md` first, if it
    exists. Count words as whitespace-separated tokens after trimming. Use this
    chapter override only when it contains **at least 20 words**.
 2. If the chapter file is absent or has fewer than 20 words, ignore its contents
-   and read `workspaces/pipeline/<bookname>/override.md` instead.
+   and read `workspaces/projects/<bookname>/pipeline/override.md` instead.
 3. If the selected file is absent, empty, or contains only `No transform
    required.`, there is no master override.
 
@@ -183,7 +183,7 @@ book-root override after this resolution.
 
 ## Bookseed Lexicon (mandatory, every write)
 
-Read `workspaces/pipeline/<bookname>/bookseed.md` when it exists and pass its
+Read `workspaces/projects/<bookname>/pipeline/bookseed.md` when it exists and pass its
 contents to the selected skill in both online and offline execution. Treat it as
 a supplemental word bank: reuse relevant words, phrases, images, and motifs
 when they fit naturally, preferring them over generic alternatives. Do not force
@@ -195,7 +195,7 @@ craft override. If the file is absent, continue without a bookseed.
 
 Fetch both fresh on **every** write (never cache, never assume a default):
 
-1. **Language** — read `workspaces/pipeline/<bookname>/book.json` → `language`;
+1. **Language** — read `workspaces/projects/<bookname>/pipeline/book.json` → `language`;
    a differing chapter-level `chapter.json` value wins. **Never** take the
    output language from `override.md`. If `language` is absent/empty, stop and
    report it.
@@ -214,7 +214,7 @@ Fetch both fresh on **every** write (never cache, never assume a default):
 Every write flattens first — never pass raw JSON to the writer. For the chapter:
 
 1. **Flatten** `chapter.json` into `context.md` (a readable Markdown projection
-   saved beside the model; never a machine dump) via `tools/flatten.py`
+   saved beside the model; never a machine dump) via `writer/tools/flatten.py`
    (`flatten_chapter`).
 2. **Build the prompt** from that `context.md` plus the resolved style — never
    the raw JSON.
@@ -386,7 +386,7 @@ On success, resume dispatch with the refreshed metadata.
 The selected skill owns writing the chapter (honoring the required format—e.g., including headings for poetry), honoring the blueprint, signature, theme, and style voice, and applying the override as additional craft constraints within that voice. For a multi-segment poetry chapter, the skill writes each segment as its own **complete, standalone poem** to `segments/<m>/writer/segment.md`, then assembles `chapters/<n>/chapter.md` as the ordered anthology of those poems (archiving prior copies); for a single-segment chapter it writes `chapters/<n>/chapter.md` directly.
 
 The write agent must **not**: write chapter content directly; scaffold or run
-filters; write to `workspaces/published/`; update
+filters; write to `workspaces/projects/<bookname>/published/`; update
 `progress.json`; or apply a form the pipeline's
 model doesn't declare.
 

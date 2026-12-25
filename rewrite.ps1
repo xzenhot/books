@@ -3,26 +3,26 @@
     PowerShell command wrapper for the /book workflow registry.
 
 .DESCRIPTION
-    book.ps1 mirrors the command surface defined in .framework/workflows/book.md.
+    book.ps1 mirrors the command surface defined in writer/.framework/workflows/book.md.
     It parses the same arguments as `/book <subcommand> <bookname> ...` and forwards
     each command to the appropriate Python tool under tools/. It defines no workflow
     behavior of its own - it only routes, exactly like the Markdown registry.
 
     The command is split into two phases, matching the two workflow specs:
 
-    Backlog creation (Phase 0-1, owned by .framework/workflows/backlog.md):
+    Backlog creation (Phase 0-1, owned by writer/.framework/workflows/backlog.md):
       - init <bookname>            create/update the backlog gist.md only
       - backlog <bookname>         create/update gist.md (alias of init)
       - layout <bookname>          rewrite storyline.md from gist + materials,
                                    then derive book.json (the chapter plan)
       - init <bookname> idea       rewrite the gist with AI assistance
 
-    Pipeline (Phase 2 onward, owned by .framework/workflows/pipeline.md):
+    Pipeline (Phase 2 onward, owned by writer/.framework/workflows/pipeline.md):
       - scaffold                   build the pipeline tree from the backlog plan
       - enrich / write / review    produce and refine finished chapters
       - filter / humanize / eval   run a single filter, language cleanup, or check
       - style / translate          apply a style or produce a translation
-      - publish / preview          promote to workspaces/published/ (with or
+      - publish / preview          promote to workspaces/projects/<bookname>/published/ (with or
                                    without the quality gate)
       - form / config              inspect or change book-level configuration
       - add ... filter             append chapters and run one filter on them
@@ -50,8 +50,8 @@
 
 .PARAMETER bookname
     The logical book name (the second positional argument). Maps to
-    workspaces/backlog/<bookname>/, workspaces/pipeline/<bookname>/, and
-    workspaces/published/<bookname>/<version>/.
+    workspaces/projects/<bookname>/backlog/, workspaces/projects/<bookname>/pipeline/, and
+    workspaces/projects/<bookname>/published/<version>/.
 
 .INPUTS
     None. All arguments are positional strings read from the automatic $args.
@@ -99,10 +99,10 @@
     - Exit code 1 is returned when the forwarded Python command fails.
 
 .LINK
-    .framework/workflows/book.md
-    .framework/workflows/backlog.md
-    .framework/workflows/pipeline.md
-    .framework/offline_registry.md
+    writer/.framework/workflows/book.md
+    writer/.framework/workflows/backlog.md
+    writer/.framework/workflows/pipeline.md
+    writer/.framework/offline_registry.md
 #>
 
 # No param() block and no [CmdletBinding()]: this script passes its arguments
@@ -117,7 +117,7 @@ $ErrorActionPreference = 'Stop'
 # Repo root = the directory containing this script (parent of tools/).
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 # Every Python tool expects to run from the workspace root: paths are relative to
-# it (workspaces/, .framework/, tools/) and tools/env.py resolves .env from there.
+# it (workspaces/, writer/.framework/, tools/) and tools/env.py resolves .env from there.
 # Anchor the working directory to the script rather than the caller's shell.
 Set-Location -LiteralPath $RepoRoot
 # The Python interpreter used to run tools/*.py. Override to a venv path if the
@@ -131,7 +131,7 @@ $Remaining = @($args | ForEach-Object { [string]$_ })
 # --- Verb groups ------------------------------------------------------------
 # Each subcommand keyword maps to exactly one group. A group decides which
 # Python tool (or which routing note) the command forwards to. The grouping
-# mirrors the Command Reference in .framework/workflows/book.md.
+# mirrors the Command Reference in writer/.framework/workflows/book.md.
 
 # Backlog subcommands owned by backlog.md (Phase 0-1).
 $BacklogVerbs = @('init', 'backlog', 'layout')
@@ -144,9 +144,9 @@ $BookPyVerbs = @('scaffold', 'enrich', 'review', 'humanize', 'write', 'publish',
 $WriteAliases = @('chapter', 'story')
 
 # Pipeline subcommands routed to a dedicated tool (not book.py's verb list).
-#  - form/config -> tools/config.py
-#  - add          -> tools/add_chapters.py
-#  - eval         -> tools/verify_pipeline.py (read-only)
+#  - form/config -> writer/tools/config.py
+#  - add          -> writer/tools/add_chapters.py
+#  - eval         -> writer/tools/verify_pipeline.py (read-only)
 $ConfigVerbs = @('form', 'config')
 
 # Agentic-only commands (no standalone Python CLI): filter, style, translate,
@@ -227,19 +227,20 @@ function Get-BookList {
         List every book folder across the three workspace roots.
 
     .DESCRIPTION
-        Scans workspaces/backlog/, workspaces/pipeline/, and workspaces/published/
-        and prints each book folder name, grouped by root. This backs the read-only
+        Scans workspaces/projects/ and prints each book folder name grouped by the
+        stage it holds (backlog, pipeline, published). This backs the read-only
         `-o` / `--options` / `list` command. It writes nothing and changes nothing.
     #>
-    $roots = @(
-        (Join-Path $RepoRoot 'workspaces\backlog'),
-        (Join-Path $RepoRoot 'workspaces\pipeline'),
-        (Join-Path $RepoRoot 'workspaces\published')
-    )
-    foreach ($root in $roots) {
-        if (Test-Path $root) {
-            Write-Host "`n== $root ==" -ForegroundColor Yellow
-            Get-ChildItem $root -Directory | Sort-Object Name | ForEach-Object { Write-Host "  $($_.Name)" }
+    $projects = Join-Path $RepoRoot 'workspaces\projects'
+    if (-not (Test-Path $projects)) {
+        Write-Host "No projects found under $projects" -ForegroundColor Yellow
+        return
+    }
+    $stages = @('backlog', 'pipeline', 'published', 'printer', 'promotion')
+    foreach ($stage in $stages) {
+        Write-Host "`n== $stage ==" -ForegroundColor Yellow
+        Get-ChildItem $projects -Directory | Sort-Object Name | ForEach-Object {
+            if (Test-Path (Join-Path $_.FullName $stage)) { Write-Host "  $($_.Name)" }
         }
     }
 }
@@ -256,29 +257,33 @@ function Invoke-BookCommand {
 }
 
 function Invoke-AllBacklogBooks {
-    $backlogRoot = Join-Path $RepoRoot 'workspaces\backlog'
-    if (-not (Test-Path -LiteralPath $backlogRoot -PathType Container)) {
-        throw "Backlog folder not found: $backlogRoot"
+    $projectsRoot = Join-Path $RepoRoot 'workspaces\projects'
+    if (-not (Test-Path -LiteralPath $projectsRoot -PathType Container)) {
+        throw "Projects folder not found: $projectsRoot"
     }
 
     $books = @()
     $skipped = @()
-    foreach ($folder in (Get-ChildItem -LiteralPath $backlogRoot -Directory | Sort-Object Name)) {
-        $missing = @('book.json', 'gist.md', 'storyline.md') | Where-Object {
-            -not (Test-Path -LiteralPath (Join-Path $folder.FullName $_) -PathType Leaf)
-        }
-        if ($missing.Count -gt 0) {
-            $skipped += "$($folder.Name) (missing $($missing -join ', '))"
+    foreach ($project in (Get-ChildItem -LiteralPath $projectsRoot -Directory | Sort-Object Name)) {
+        $backlog = Join-Path $project.FullName 'backlog'
+        if (-not (Test-Path -LiteralPath $backlog -PathType Container)) {
             continue
         }
-        $books += $folder
+        $missing = @('book.json', 'gist.md', 'storyline.md') | Where-Object {
+            -not (Test-Path -LiteralPath (Join-Path $backlog $_) -PathType Leaf)
+        }
+        if ($missing.Count -gt 0) {
+            $skipped += "$($project.Name) (missing $($missing -join ', '))"
+            continue
+        }
+        $books += $project
     }
 
     if ($skipped.Count -gt 0) {
         Write-Host "Skipping incomplete backlog folders: $($skipped -join '; ')" -ForegroundColor Yellow
     }
     if ($books.Count -eq 0) {
-        throw "No complete backlog books found under $backlogRoot"
+        throw "No complete backlog books found under $projectsRoot"
     }
 
     $venvPython = Join-Path $RepoRoot '.venv\Scripts\python.exe'
@@ -360,14 +365,14 @@ if ($first -in $ReadOnlyFlags) {
 # eval-judge (read-only, agentic).
 if ($first -eq 'eval-judge') {
     Write-Host "eval-judge is a read-only agentic check (no Python CLI)." -ForegroundColor Yellow
-    Write-Host "See .framework/workflows/eval-judge.md and .framework/rules/self-eval.md."
+    Write-Host "See writer/.framework/workflows/eval-judge.md and writer/.framework/rules/self-eval.md."
     exit 0
 }
 
 $bookname = $first
 if ($rest.Count -eq 0) {
     # Bare bookname -> same as init (gist-only).
-    Invoke-Python @('tools/book.py', $bookname, 'init')
+    Invoke-Python @('writer/tools/book.py', $bookname, 'init')
     exit 0
 }
 
@@ -379,21 +384,21 @@ switch ($verb) {
     { $_ -in $BacklogVerbs } {
         # init [gist] [form] [refresh]; init idea; layout [count] [form] [offline|online]
         if ($verb -eq 'init' -and $verbRest.Count -gt 0 -and $verbRest[0] -eq 'idea') {
-            Invoke-Python @('tools/book.py', $bookname, 'init', 'idea')
+            Invoke-Python @('writer/tools/book.py', $bookname, 'init', 'idea')
         }
         else {
-            $pyArgs = @('tools/book.py', $bookname, $verb) + $verbRest
+            $pyArgs = @('writer/tools/book.py', $bookname, $verb) + $verbRest
             Invoke-Python $pyArgs
         }
     }
     { $_ -in $BookPyVerbs } {
         # scaffold/enrich/review/humanize/write/publish/preview -> book.py
-        $pyArgs = @('tools/book.py', $bookname, $verb) + $verbRest
+        $pyArgs = @('writer/tools/book.py', $bookname, $verb) + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $WriteAliases } {
         # chapter/story are aliases of write.
-        $pyArgs = @('tools/book.py', $bookname, 'write') + $verbRest
+        $pyArgs = @('writer/tools/book.py', $bookname, 'write') + $verbRest
         Invoke-Python $pyArgs
     }
     { $_ -in $ConfigVerbs } {
@@ -403,15 +408,15 @@ switch ($verb) {
                 throw "form requires a value: novel or poetry"
             }
             $formValue = $verbRest[0]
-            Invoke-Python @('tools/config.py', $bookname, 'book', "form=$formValue")
+            Invoke-Python @('writer/tools/config.py', $bookname, 'book', "form=$formValue")
         }
         else {
             # config [key [value]] -> pass through to config.py
             if ($verbRest.Count -eq 0) {
-                Invoke-Python @('tools/config.py', $bookname)
+                Invoke-Python @('writer/tools/config.py', $bookname)
             }
             else {
-                $pyArgs = @('tools/config.py', $bookname) + $verbRest
+                $pyArgs = @('writer/tools/config.py', $bookname) + $verbRest
                 Invoke-Python $pyArgs
             }
         }
@@ -421,20 +426,20 @@ switch ($verb) {
         if ($verbRest.Count -eq 0) {
             throw "add requires a chapter count: add <count> filter <filter>"
         }
-        Write-Host "Appending chapters via tools/add_chapters.py" -ForegroundColor Yellow
-        Invoke-Python @('tools/add_chapters.py', $bookname)
+        Write-Host "Appending chapters via writer/tools/add_chapters.py" -ForegroundColor Yellow
+        Invoke-Python @('writer/tools/add_chapters.py', $bookname)
         $filterIdx = [Array]::IndexOf($verbRest, 'filter')
         if ($filterIdx -ge 0 -and $filterIdx + 1 -lt $verbRest.Count) {
             $filterName = $verbRest[$filterIdx + 1]
-            Write-Host "Filter '$filterName' runs through the filter agent (.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
+            Write-Host "Filter '$filterName' runs through the filter agent (writer/.framework/agents/filter/agent.md) - no standalone CLI." -ForegroundColor Yellow
         }
     }
     'eval' {
         # eval (read-only) -> verify_pipeline.py
-        Invoke-Python @('tools/verify_pipeline.py', $bookname)
+        Invoke-Python @('writer/tools/verify_pipeline.py', $bookname)
     }
     'workshop' {
-        # workshop chapter <n|range|*> update <verb> -> tools/expand.py
+        # workshop chapter <n|range|*> update <verb> -> writer/tools/expand.py
         # Syntax: workshop <bookname> chapter <scope> update summary|character|reference|update|expand
         $scope = 'all'
         $verb = 'expand'
@@ -448,22 +453,22 @@ switch ($verb) {
         if ($updateIdx -ge 0 -and $updateIdx + 1 -lt $verbRest.Count) {
             $verb = $verbRest[$updateIdx + 1]
         }
-        Invoke-Python @('tools/expand.py', $bookname, $scope, '--verb', $verb)
+        Invoke-Python @('writer/tools/expand.py', $bookname, $scope, '--verb', $verb)
     }
     { $_ -in $AgenticVerbs } {
         $agent = $_
         Write-Host "'$agent' is agent-driven (no standalone Python CLI)." -ForegroundColor Yellow
-        Write-Host "  filter    -> .framework/agents/filter/agent.md"
-        Write-Host "  style     -> .framework/agents/style/agent.md"
-        Write-Host "  translate -> .framework/agents/translate/agent.md"
-        Write-Host "  poet      -> .framework/agents/write/agent.md (single finished poem)"
+        Write-Host "  filter    -> writer/.framework/agents/filter/agent.md"
+        Write-Host "  style     -> writer/.framework/agents/style/agent.md"
+        Write-Host "  translate -> writer/.framework/agents/translate/agent.md"
+        Write-Host "  poet      -> writer/.framework/agents/write/agent.md (single finished poem)"
         switch ($agent) {
-            'line'      { Write-Host "  line      -> .framework/agents/line/agent.md -> .framework/skills/sonnet/SKILL.md (calibration)" -ForegroundColor Cyan }
-            'rhyme'     { Write-Host "  rhyme     -> .framework/agents/rhyme/agent.md -> .framework/skills/sonnet/SKILL.md (composition)" -ForegroundColor Cyan }
-            'lyrics'     { Write-Host "  lyrics     -> .framework/agents/lyrics/agent.md -> .framework/skills/lyrics/SKILL.md" -ForegroundColor Cyan }
-            'limerick'  { Write-Host "  limerick  -> .framework/agents/limerick/agent.md -> .framework/skills/limerick/SKILL.md" -ForegroundColor Cyan }
+            'line'      { Write-Host "  line      -> writer/.framework/agents/line/agent.md -> writer/.framework/skills/sonnet/SKILL.md (calibration)" -ForegroundColor Cyan }
+            'rhyme'     { Write-Host "  rhyme     -> writer/.framework/agents/rhyme/agent.md -> writer/.framework/skills/sonnet/SKILL.md (composition)" -ForegroundColor Cyan }
+            'lyrics'     { Write-Host "  lyrics     -> writer/.framework/agents/lyrics/agent.md -> writer/.framework/skills/lyrics/SKILL.md" -ForegroundColor Cyan }
+            'limerick'  { Write-Host "  limerick  -> writer/.framework/agents/limerick/agent.md -> writer/.framework/skills/limerick/SKILL.md" -ForegroundColor Cyan }
             'limeric'   { Write-Host "  limeric   -> alias of limerick" -ForegroundColor Cyan }
-            'haiku'     { Write-Host "  haiku     -> .framework/agents/haiku/agent.md -> .framework/skills/haiku/SKILL.md" -ForegroundColor Cyan }
+            'haiku'     { Write-Host "  haiku     -> writer/.framework/agents/haiku/agent.md -> writer/.framework/skills/haiku/SKILL.md" -ForegroundColor Cyan }
         }
     }
     default {

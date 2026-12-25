@@ -28,7 +28,7 @@ never injects a place the gist/storyline does not already declare.
 
 ## Your Task
 
-1. Read the chapter model at `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` —
+1. Read the chapter model at `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` —
    its `subject`, `place`, and any spatial notes.
 2. Read the book's gist and storyline — the source of truth for declared places.
 3. Build or verify the chapter's spatial grounding: where the scene lives, how it is
@@ -44,7 +44,7 @@ never injects a place the gist/storyline does not already declare.
 
 ## Chapter Model
 
-For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`:
+For each chapter, update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`:
 
 - `spatality` — an object `{ place, season, route, texture }`.
 - `state` — set to `"spatality"` once grounded.

@@ -19,14 +19,14 @@ Use this skill for a poetry pipeline after scaffold and before research or later
 Read, in order:
 
 1. The pipeline book plan (cloned from the backlog):
-   - workspaces/pipeline/<bookname>/book.json
+   - workspaces/projects/<bookname>/pipeline/book.json
 2. The matching chapter model (the only per-chapter input):
-   - workspaces/pipeline/<bookname>/chapters/<n>/chapter.json
+   - workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json
 3. The backlog sources:
-   - workspaces/backlog/<bookname>/gist.md
-   - workspaces/backlog/<bookname>/storyline.md
+   - workspaces/projects/<bookname>/backlog/gist.md
+   - workspaces/projects/<bookname>/backlog/storyline.md
 
-Never read an existing `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md`. If it already exists, leave it untouched. The initial draft may be created only when the file is absent.
+Never read an existing `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md`. If it already exists, leave it untouched. The initial draft may be created only when the file is absent.
 
 The chapter_summary is the seed, not the finished work. The epic is the primary source of truth: derive every chapter's guidance from the epic's premise, setting, thematic threads, topical structure, and world-building, so each poem is grounded in the book's full narrative foundation rather than the one-line seed alone. Use the gist for the high concept and the epic for the concrete material. Do not invent historical claims, figures, events, or sources that are absent from those inputs.
 
@@ -63,14 +63,14 @@ Preserve chapter_index, level, segments, and all existing runtime fields.
 
 ## Epic Grounding
 
-Before expanding a chapter, read `workspaces/backlog/<bookname>/storyline.md` in full and locate the material that belongs to this chapter: its entry in the topical structure, the relevant thematic threads, and the world-building images that fit the chapter's subject. Extend the chapter from that material so the poem is recognizably part of the book's larger narrative arc. If the epic has no direct entry for a chapter, derive the story from the epic's premise, setting, and recurring images rather than from the seed alone. The resulting draft must be substantial enough to serve as the input for the full filter chain (research, correctness, theme, syntax, override, quality) that prepares it for publish.
+Before expanding a chapter, read `workspaces/projects/<bookname>/backlog/storyline.md` in full and locate the material that belongs to this chapter: its entry in the topical structure, the relevant thematic threads, and the world-building images that fit the chapter's subject. Extend the chapter from that material so the poem is recognizably part of the book's larger narrative arc. If the epic has no direct entry for a chapter, derive the story from the epic's premise, setting, and recurring images rather than from the seed alone. The resulting draft must be substantial enough to serve as the input for the full filter chain (research, correctness, theme, syntax, override, quality) that prepares it for publish.
 
 Report the run summary on screen (do not write a `filter-summary.md` file). Include the processed chapters, target word counts, and any grounding limitation. Report measured word count only when actually measured. Do not write runtime content into other filter folders.
 
 ## Guardrails
 
 - Work only in the named pipeline, its chapter history, and the initial chapter-root draft when creating it for the first time.
-- Do not create or modify workspaces/published.
+- Do not create or modify workspaces/projects/<bookname>/published.
 - Do not run research, correctness, theme, syntax, override, or quality.
 - Do not place writer output in segments/1/writer; that is a later stage.
 - Preserve human-edited chapter content; never replace an existing chapter-root draft.

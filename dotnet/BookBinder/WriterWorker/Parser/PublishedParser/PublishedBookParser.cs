@@ -5,7 +5,7 @@ namespace WriterWorker.Parser.PublishedParser
 {
     /// <summary>
     /// Reads a finished edition: a published book folder
-    /// (<c>...\workspaces\published\nouka</c>) or one of its version folders
+    /// (<c>...\workspaces\projects\nouka\published</c>) or one of its version folders
     /// (<c>...\published\nouka\version6</c>). A book folder always resolves to its newest version,
     /// because a version never changes once the publish step has renamed it into place.
     /// </summary>

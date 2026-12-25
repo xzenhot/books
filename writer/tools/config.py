@@ -6,13 +6,13 @@ Sets top-level attributes on the book plan and per-chapter attributes on the
 
 USAGE
 -----
-    python tools/config.py book <bookname> <attr>=<value> [<attr>=<value> ...]
-    python tools/config.py chapter <bookname> <range> <attr>=<value> [<attr>=<value> ...]
+    python writer/tools/config.py book <bookname> <attr>=<value> [<attr>=<value> ...]
+    python writer/tools/config.py chapter <bookname> <range> <attr>=<value> [<attr>=<value> ...]
 
 The two clauses may be combined in one invocation, and the retired
 `<bookname> <clause> ...` order is still accepted with a deprecation warning:
 
-    python tools/config.py book <bookname> <attr>=<value> chapter <range> <attr>=<value>
+    python writer/tools/config.py book <bookname> <attr>=<value> chapter <range> <attr>=<value>
 
 <bookname>  Logical book name, e.g. `fresco`.
 <range>     `*` | `all` | `<n>` | `<n>-<m>` | `<n>,<m>,...` — selects chapters by name.
@@ -22,14 +22,14 @@ The two clauses may be combined in one invocation, and the retired
 
 EXAMPLES
 --------
-    python tools/config.py book fresco form=novel language=Bengali
-    python tools/config.py chapter fresco 1-5 word_target=800
-    python tools/config.py chapter fresco all chapter_title="The Wall"
+    python writer/tools/config.py book fresco form=novel language=Bengali
+    python writer/tools/config.py chapter fresco 1-5 word_target=800
+    python writer/tools/config.py chapter fresco all chapter_title="The Wall"
 """
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -72,7 +72,7 @@ def resolve_book_json(bookname: str) -> Path:
             return candidate
     raise FileNotFoundError(
         f"No book.json found for {bookname!r} in pipeline or backlog.\n"
-        "Run scaffold first: python tools/book.py scaffold <bookname>"
+        "Run scaffold first: python writer/tools/book.py scaffold <bookname>"
     )
 
 
@@ -286,7 +286,7 @@ def main() -> int:
     except (FileNotFoundError, RuntimeError, ValueError, KeyError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         print(
-            "Usage: python tools/config.py book|chapter <bookname> [<range>] "
+            "Usage: python writer/tools/config.py book|chapter <bookname> [<range>] "
             "<attr>=<value> ...",
             file=sys.stderr,
         )

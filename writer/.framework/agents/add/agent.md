@@ -46,12 +46,12 @@ chapters, filters, drafts, or override files.
 
 ### Step 1 — Verify and read
 
-1. Stop if `workspaces/pipeline/<bookname>/` does not exist — "use `scaffold`
+1. Stop if `workspaces/projects/<bookname>/pipeline/` does not exist — "use `scaffold`
    first".
-2. Read `workspaces/pipeline/<bookname>/book.json` (fall back to
+2. Read `workspaces/projects/<bookname>/pipeline/book.json` (fall back to
    `model.json`). Record `form`, `chapter_count`, `word_target`,
    `filter_chain`, and the `chapters[]` array.
-3. Read `workspaces/pipeline/<bookname>/gist.md` and `storyline.md` (backlog
+3. Read `workspaces/projects/<bookname>/pipeline/gist.md` and `storyline.md` (backlog
    copies when the pipeline copies are absent). These are the **only** source of
    what the book is about — the new chapter must belong to this world.
 
@@ -120,7 +120,7 @@ only — `Introduction`/`Conclusion` are not counted). Stamp the file `updated_b
 ### Step 5 — Create the chapter's on-disk state
 
 Follow `.framework/rules/chapter-layout.md`. Under
-`workspaces/pipeline/<bookname>/chapters/<name>/`:
+`workspaces/projects/<bookname>/pipeline/chapters/<name>/`:
 
 - Create `chapter.json` as a single JSON object copied from the new book-plan
   entry, plus runtime metadata (`level`, `state`, `segments`), preserving the

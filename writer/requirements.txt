@@ -1,6 +1,6 @@
 # Writer — repository dependencies
 #
-# The /book workflow engine (tools/book.py and its siblings) uses only the
+# The /book workflow engine (writer/tools/book.py and its siblings) uses only the
 # Python standard library. The optional packages below are required by the
 # search layer (tools/search/), the FastAPI publish service
 # (tools/search/db/publish_api.py), and the .env loader.
@@ -11,7 +11,7 @@
 # --- Search providers (tools/search/providers/) ---
 requests>=2.31.0
 
-# --- MCP servers (tools/server.py, tools/book_server.py,
+# --- MCP servers (writer/tools/server.py, writer/tools/book_server.py,
 #     tools/mcpbangla/mcpfacebook/facebook.py) ---
 mcp>=1.2.0
 

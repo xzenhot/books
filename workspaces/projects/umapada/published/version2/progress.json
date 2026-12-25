@@ -1,0 +1,44 @@
+{
+  "total_chapters": 2,
+  "completed_chapters": 2,
+  "current_chapter": null,
+  "factory": "online",
+  "model": "gemma4:latest",
+  "provider": "ollama",
+  "book_name": "umapada",
+  "form": "novel",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "topic": "উমপাদা — পর্ব 1",
+      "category": "",
+      "status": "published",
+      "file_path": "chapters/1/chapter.md",
+      "completed_date": "2026-12-25T13:59:13+00:00",
+      "written": true,
+      "validated": true,
+      "published": true,
+      "published_sha256": "d46710bc8e91deb44ffdd5a92fb9cd39fb6e59ad457545796556cfbb208a1cea",
+      "published_version": 2
+    },
+    {
+      "chapter_number": 2,
+      "topic": "লেন্ডিং লাইব্রেরির হিসাবের খাতা",
+      "category": "",
+      "status": "published",
+      "file_path": "chapters/2/chapter.md",
+      "completed_date": "2026-12-25T13:59:13+00:00",
+      "written": true,
+      "validated": true,
+      "published": true,
+      "published_sha256": "a19e085b460d899ded308de410052f6501f0c3e23b8e52b57fad3886d1908110",
+      "published_version": 2
+    }
+  ],
+  "written_chapters": 2,
+  "published": true,
+  "published_version": 2,
+  "published_at": "2026-12-25T14:11:15.097540+00:00",
+  "updated_by": "publish",
+  "updated_date": "2026-12-25T14:11:14Z"
+}

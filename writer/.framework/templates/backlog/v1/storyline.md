@@ -1,7 +1,7 @@
 # Fresco
 
 - **Book name:** fresco
-- **Storyline path:** workspaces/backlog/fresco/storyline.md
+- **Storyline path:** workspaces/projects/fresco/backlog/storyline.md
 - **Created:** 2026-10-04T00:00:00Z
 - **updated_by:** init
 - **updated_date:** 2026-10-04T00:00:00Z

@@ -8,12 +8,12 @@ quality_review results and sets state to "completed" on pass.
 
 USAGE
 -----
-    python tools/review.py <bookname> [all|*|<n>|<range>|continue]
+    python writer/tools/review.py <bookname> [all|*|<n>|<range>|continue]
 """
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -949,7 +949,7 @@ def run_review(bookname: str, target: str, language: str | None = None,
     if not chapters_root.exists():
         raise FileNotFoundError(
             f"Pipeline not found: {chapters_root}\n"
-            "Run scaffold first: python tools/book.py scaffold <bookname>"
+            "Run scaffold first: python writer/tools/book.py scaffold <bookname>"
         )
 
     # Load book model
@@ -1240,7 +1240,7 @@ def run_review(bookname: str, target: str, language: str | None = None,
 if __name__ == "__main__":
     _argv = _normalize_arg_order(sys.argv[1:], {"review"}, tool="review.py")
     if len(_argv) < 1 or _argv[0].startswith("-"):
-        print("Usage: python tools/review.py review <bookname> [all|*|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|continue]", file=sys.stderr)
+        print("Usage: python writer/tools/review.py review <bookname> [all|*|<n>|<n.m>|<n.m>-<n.k>|<n>-<k>|list|continue]", file=sys.stderr)
         sys.exit(1)
 
     bookname = _argv[0]

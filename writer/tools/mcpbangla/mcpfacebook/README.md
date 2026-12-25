@@ -3,7 +3,7 @@
 A stdio [Model Context Protocol](https://modelcontextprotocol.io) server that
 gives the writing agents Page publishing tools: publish or schedule a post,
 upload a photo, read insights, and moderate comments. It is the Facebook
-counterpart of `tools/server.py` (search) and `tools/book_server.py` (book API).
+counterpart of `writer/tools/server.py` (search) and `writer/tools/book_server.py` (book API).
 
 ```text
 tools/mcpbangla/mcpfacebook/facebook.py

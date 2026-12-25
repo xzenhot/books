@@ -9,21 +9,21 @@ kamolika.py — nothing is computed natively.
 Usage
 -----
     # measure every line of a chapter (akshar + syllable)
-    python tools/mcpbangla/verse.py measure workspaces/pipeline/durga/chapters/7/chapter.md
+    python writer/tools/mcpbangla/verse.py measure workspaces/projects/durga/pipeline/chapters/7/chapter.md
 
     # test a single rhyme pair
-    python tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
+    python writer/tools/mcpbangla/verse.py rhyme মাটি বৃষ্টি
 
     # list verified rhyme-class candidates for a word
-    python tools/mcpbangla/verse.py family মাটি
+    python writer/tools/mcpbangla/verse.py family মাটি
 
     # audit a chapter against a form contract
-    python tools/mcpbangla/verse.py audit workspaces/pipeline/durga/chapters/7/chapter.md --form poyar
-    python tools/mcpbangla/verse.py audit <file> --form srijato --scheme ACBD
+    python writer/tools/mcpbangla/verse.py audit workspaces/projects/durga/pipeline/chapters/7/chapter.md --form poyar
+    python writer/tools/mcpbangla/verse.py audit <file> --form srijato --scheme ACBD
 
     # report-only review for the composing agent: per line, per word
-    python tools/mcpbangla/verse.py review workspaces/pipeline/durga/chapters/7/chapter.md
-    python tools/mcpbangla/verse.py review <file> --target 14 --json
+    python writer/tools/mcpbangla/verse.py review workspaces/projects/durga/pipeline/chapters/7/chapter.md
+    python writer/tools/mcpbangla/verse.py review <file> --target 14 --json
 
 Forms
 -----

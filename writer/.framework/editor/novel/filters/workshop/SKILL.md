@@ -20,9 +20,9 @@ premise.
 
 ## Inputs
 
-1. `workspaces/pipeline/<bookname>/book.json` — the plan (chapter list).
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — the only per-chapter input.
-3. `workspaces/backlog/<bookname>/storyline.md` + `gist.md` — the declared story.
+1. `workspaces/projects/<bookname>/pipeline/book.json` — the plan (chapter list).
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — the only per-chapter input.
+3. `workspaces/projects/<bookname>/backlog/storyline.md` + `gist.md` — the declared story.
 4. Any upstream research/seed files already in the pipeline.
 
 Never read an existing `chapters/<n>/chapter.md`; if it exists, leave it untouched.
@@ -50,6 +50,6 @@ Merge into `chapter.json` (never drop unrelated fields):
 
 - Work only in the named pipeline and the initial chapter-root draft (create-if-absent).
 - Never read or overwrite an existing `chapter.md`.
-- Do not write to `workspaces/published/` or `segments/1/writer/`.
+- Do not write to `workspaces/projects/<bookname>/published/` or `segments/1/writer/`.
 - Do not invent characters, events, history, or outcomes beyond the epic and research.
 - Report the run summary on screen; write no `filter-summary.md` file.

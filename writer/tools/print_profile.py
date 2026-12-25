@@ -2,7 +2,7 @@
 """print_profile.py - build the print profile of a published book version.
 
 `/book print <bookname>` requires an already-published book and always operates
-on its **latest** `workspaces/published/<bookname>/version<n>/`. It creates
+on its **latest** `workspaces/projects/<bookname>/published/version<n>/`. It creates
 
     <version>/profile/preface.md
     <version>/profile/author.md
@@ -677,9 +677,9 @@ def _book_storyline(bookname: str) -> str:
     """
     for path in (
         _pipeline(bookname) / "storyline.md",
-        (PIPELINE_ROOT / bookname / "backlog" / "storyline.md"
-         if PIPELINE_ROOT.name.lower() == "projects"
-         else BOOKS_ROOT / "workspaces" / "backlog" / bookname / "storyline.md"),
+        PIPELINE_ROOT / bookname / "backlog" / "storyline.md",
+        BOOKS_ROOT / "workspaces" / "projects" / bookname / "backlog" / "storyline.md",
+        BOOKS_ROOT / "workspaces" / "backlog" / bookname / "storyline.md",
     ):
         if path.is_file():
             try:

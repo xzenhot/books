@@ -7,8 +7,8 @@ Usage:
     python layout.py <bookname> [--chapter-count N] [--gist "one-line premise"]
 
 Produces:
-    workspaces/pipeline/book_<name>/   (folder tree + state files + planning artifacts)
-    workspaces/published/book_<name>/      (empty destination for finished chapters)
+    workspaces/projects/<name>/pipeline/   (folder tree + state files + planning artifacts)
+    workspaces/projects/<name>/published/  (empty destination for finished chapters)
 
 The layout is static and deterministic: book -> chapters/<n> -> segments/<x>
 -> writer/editor/latest/translator. Planning artifacts (book.json, characters.json,
@@ -16,7 +16,7 @@ masterprompt.md, workshop_metadata.md) are seeded with placeholders that the
 writing agents fill in later.
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -41,7 +41,7 @@ PIPELINE_DIR = REPO_ROOT / "workspaces" / "projects"
 SOURCE_DIR = REPO_ROOT / "workspaces" / "projects"
 
 # Prompt dataset templates (masterprompt.md, workshop_metadata.md). FRAMEWORK
-# here resolves to the writer repo root (this script lives in tools/, so
+# here resolves to the writer repo root (this script lives in writer/tools/, so
 # SCRIPT_DIR.parent == repo root), which is where .framework/ actually sits.
 LAYOUT_PROMPTS = PromptSet(framework_layout_dir(FRAMEWORK), "layout")
 
@@ -138,7 +138,7 @@ def scaffold(book_name: str, chapter_count: int, gist: str) -> None:
         "user_name": "novelist",
         "book_summary": gist if gist else "Provide a one-line summary of the book.",
         "gist": gist if gist else "Provide a one-line summary of the book.",
-        "epic_path": f"workspaces/backlog/{book_name}/storyline.md",
+        "epic_path": f"workspaces/projects/{book_name}/backlog/storyline.md",
         "filters": [
             {"order": i + 1, "name": name, "folder": f"filters/{folder}/", "purpose": purpose}
             for i, (folder, name, purpose) in enumerate(FILTERS)
@@ -239,7 +239,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description="Scaffold a novel pipeline from the canonical v1 segment-based template."
     )
-    parser.add_argument("bookname", help="The book's name; pipeline is workspaces/pipeline/book_<name>/")
+    parser.add_argument("bookname", help="The book's name; pipeline is workspaces/projects/<name>/pipeline/")
     parser.add_argument("--chapter-count", type=int, default=5,
                         help="Number of chapters (default: 5)")
     parser.add_argument("--gist", default="",

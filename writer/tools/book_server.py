@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Model Context Protocol (MCP) server exposing the Novelist book API.
 
-Wraps ``tools/lib/bookclient.py`` so the publish service's book/chapter
+Wraps ``writer/tools/lib/bookclient.py`` so the publish service's book/chapter
 CRUD and publish features are available as MCP tools, without the caller
 knowing the HTTP server details.
 
 Run:
-    python tools/book_server.py
+    python writer/tools/book_server.py
 
-Configure as an MCP server in your editor (e.g. tools/search/mcp-vscode.json).
-The underlying HTTP service must be running first (see tools/search/db/publish_api.py).
+Configure as an MCP server in your editor (e.g. writer/tools/search/mcp-vscode.json).
+The underlying HTTP service must be running first (see writer/tools/search/db/publish_api.py).
 """
 
 import json
@@ -225,7 +225,7 @@ def get_chapter_content_by_version(
 
 @mcp.tool()
 def publish(book_name: str, language: Optional[str] = None) -> str:
-    """Publish a book to a new versioned folder under workspaces/published/.
+    """Publish a book to a new versioned folder under workspaces/projects/<bookname>/published/.
 
     Args:
         book_name: Logical book name.

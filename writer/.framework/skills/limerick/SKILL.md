@@ -91,7 +91,7 @@ band is final; never rewrite it to hit the exact number.
 
 ## MCP Protocol
 
-All MCP traffic uses `tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
+All MCP traffic uses `writer/tools/mcpbangla/kamolika.py` (HTTP client for the Book.Backend
 endpoint, `BASE_URL`). Call tools with `call_tool(name, arguments)` and read
 results with `extract_text(result)`. Do not launch a stdio server and do not open a
 stdio session.
@@ -189,16 +189,16 @@ to `chapters/<n>/history/`, and record in `chapter.json`:
 - Long lines must sit within ±10 % of one another, and short lines within ±10 % of
   one another; a consistent line is never rewritten to hit the exact number.
 - The A and B rhyme families must be distinct.
-- Work only inside `workspaces/pipeline/<bookname>/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`.
 - Valid only for books with `form: poetry`.
 
 ## Audit Tooling
 
-`tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
+`writer/tools/mcpbangla/verse.py` audits this form mechanically — use it instead of
 re-deriving checks inline:
 
 ```bash
-python tools/mcpbangla/verse.py audit <file> --form limerick
+python writer/tools/mcpbangla/verse.py audit <file> --form limerick
 ```
 
 It derives the poem's chosen long/short pattern from the lines themselves (modal

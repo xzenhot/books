@@ -35,7 +35,7 @@ This agent is only a dispatcher. It must not apply the quality review directly; 
 - `continue` — the first chapter written but not yet completed.
 
 - `<language>` is optional. The target language **resolves from
-  `workspaces/pipeline/<bookname>/book.json` → `language`** (the sole authority
+  `workspaces/projects/<bookname>/pipeline/book.json` → `language`** (the sole authority
   per `.framework/rules/language-authority.md`); an explicit `<language>`
   argument narrows this run only and is reported when it differs from the plan.
   Accept a language name or code (e.g. `bengali`, `bn`, `english`, `en`,
@@ -128,8 +128,8 @@ promoted, and `publish` refreshes it again from the published poem.
 
 ## Dispatch
 
-1. Read `workspaces/pipeline/<bookname>/book.json` and the matching chapter model.
-2. **Regenerate the style reference from current context.** Ensure `workspaces/pipeline/<bookname>/style.md` exists (copy `.framework/editor/poetry/styles/pijush/style.md` into it if missing, without overwriting a human-edited file), then rewrite it from `workspaces/pipeline/<bookname>/book.json` and `override.md` so its subject matter matches this book's topics — re-grounding any stale/unrelated narrative (e.g. a Behula template) to the current book. Keep the voice/philosophy/register intact; only re-ground the "what". If `override.md` carries a transformation mandate, fold it in. **Exception — form-grounded cache:** if `style.md` opens with a `<!-- style-provenance ... -->` block whose `style:` is a fixed form (`poyar`) rather than a free voice, do **not** overwrite it with the `pijush` template. That file is the operative reference for a metred form; leave it intact and audit the chapter against its contract instead.
+1. Read `workspaces/projects/<bookname>/pipeline/book.json` and the matching chapter model.
+2. **Regenerate the style reference from current context.** Ensure `workspaces/projects/<bookname>/pipeline/style.md` exists (copy `.framework/editor/poetry/styles/pijush/style.md` into it if missing, without overwriting a human-edited file), then rewrite it from `workspaces/projects/<bookname>/pipeline/book.json` and `override.md` so its subject matter matches this book's topics — re-grounding any stale/unrelated narrative (e.g. a Behula template) to the current book. Keep the voice/philosophy/register intact; only re-ground the "what". If `override.md` carries a transformation mandate, fold it in. **Exception — form-grounded cache:** if `style.md` opens with a `<!-- style-provenance ... -->` block whose `style:` is a fixed form (`poyar`) rather than a free voice, do **not** overwrite it with the `pijush` template. That file is the operative reference for a metred form; leave it intact and audit the chapter against its contract instead.
 3. Resolve the form from the pipeline model first, then the chapter model's `syntax.form`, then the cloned book plan.
 4. If the form is `poetry`, read and invoke `.framework/skills/quality-poetry/SKILL.md`.
 5. If the form is `novel`, read and invoke `.framework/skills/quality-novel/SKILL.md`.
@@ -153,7 +153,7 @@ The selected skill owns:
 The quality agent must not:
 
 - read the backlog or the epic;
-- write final output to `workspaces/published/`;
+- write final output to `workspaces/projects/<bookname>/published/`;
 - run any earlier filter;
 - discard unrelated chapter-model fields;
 - apply a fixed form to a pipeline whose model declares another form;

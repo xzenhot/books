@@ -14,7 +14,7 @@ namespace WriterWorker.Parser.PublishedParser.Contents
 {
     /// <summary>
     /// Fills a <see cref="BookContent"/> from one published version folder, for example
-    /// <c>...\writer\workspaces\published\nouka\version6</c>:
+    /// <c>...\workspaces\projects\nouka\published\version6</c>:
     /// <list type="bullet">
     /// <item><c>manifest.json</c> for the publication date and the chapter order.</item>
     /// <item><c>book.md</c> for the book title and the publish stamps.</item>

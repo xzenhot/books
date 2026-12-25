@@ -66,6 +66,7 @@ for _d in (MCPBANGLA_DIR, TOOLS_DIR):
     if _d not in sys.path:
         sys.path.insert(0, _d)
 
+from project_paths import pipeline_dir  # noqa: E402
 import kamolika as _mcp
 
 
@@ -120,7 +121,7 @@ VALID_FIRST_HALVES = [8, 7, 6, 9, 5, 11]
 #
 # NO LONGER HARDCODED. Loaded at runtime from:
 #   1. --lines / --file (explicit)
-#   2. the chapter draft  workspaces/pipeline/<book>/chapters/<n>/chapter.md
+#   2. the chapter draft  workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md
 #   3. --lines-json (a JSON array on the command line)
 # The literal below is only a last-resort fallback so the module stays importable.
 # ---------------------------------------------------------------------------
@@ -164,7 +165,7 @@ def resolve_lines(args) -> list:
     if getattr(args, "lines", None):
         return load_lines(args.lines)
     if getattr(args, "book", None) and getattr(args, "chapter", None):
-        draft = Path(BOOKS_ROOT) / "workspaces" / "pipeline" / args.book / "chapters" / str(args.chapter) / "chapter.md"
+        draft = pipeline_dir(BOOKS_ROOT, args.book) / "chapters" / str(args.chapter) / "chapter.md"
         if draft.is_file():
             got = load_lines(draft)
             if got:

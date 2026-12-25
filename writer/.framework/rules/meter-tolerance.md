@@ -55,7 +55,7 @@ consistency; `--maxlen`/`--shortlen` pin a specific pattern.
 - The **exact target** is still the preferred line and is reported first.
 - Report `exact` and `within band` counts separately, so drift stays visible
   instead of hiding inside a pass.
-- `tools/mcpbangla/verse.py audit` applies this band by default; pass
+- `writer/tools/mcpbangla/verse.py audit` applies this band by default; pass
   `--akshar-tolerance N` to tighten or widen it for a single run.
 
 ## Write → review → repair loop
@@ -65,7 +65,7 @@ authors and repairs.
 
 ```text
 1. write  — the agent authors the lines and appends them to the chapter draft
-2. review — python tools/mcpbangla/verse.py review <file> --form <form>
+2. review — python writer/tools/mcpbangla/verse.py review <file> --form <form>
 3. repair — the agent reads the per-line/per-word report and rewrites only
             the lines and couplets it flags
 4. repeat until the review prints === PASS ===

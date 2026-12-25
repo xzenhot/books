@@ -34,9 +34,9 @@ write finished chapters, and never read or write `chapters/<n>/chapter.md`
 
 ## Dispatch
 
-1. Stop if `workspaces/pipeline/<bookname>/` does not exist; instruct the user to
+1. Stop if `workspaces/projects/<bookname>/pipeline/` does not exist; instruct the user to
    run `scaffold` first.
-2. Read the filter registry at `workspaces/pipeline/<bookname>/filters/filters.json`
+2. Read the filter registry at `workspaces/projects/<bookname>/pipeline/filters/filters.json`
    to resolve the filter name to its skill path and `autorun` flag. Each entry
    carries only `order`, `name`, `agent` (the skill path), and `autorun`.
 3. **Load the filter skill from its folder directory.** Resolve the filter name to
@@ -55,12 +55,12 @@ write finished chapters, and never read or write `chapters/<n>/chapter.md`
    untouched.
 6. **Snapshot the model state before any update.** Before a filter changes a
    chapter model, copy the current model into
-   `workspaces/pipeline/<bookname>/chapters/<n>/history/`. No filter may modify
+   `workspaces/projects/<bookname>/pipeline/chapters/<n>/history/`. No filter may modify
    chapter data before its snapshot exists.
 7. **Run the filter skill** — the skill applies its guidance to each target
    chapter's `chapter.json` and writes its own `filters/<filter>/` outputs.
 8. **Update the chapter state.** After the filter runs, update
-   `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`: set `state` to the
+   `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`: set `state` to the
    filter name that just ran, and add/update a `filter_history` array entry
    recording `{ filter, ran_at }`. Preserve all other fields; merge, never overwrite.
 9. Report the filter run, the chapters processed, and the resulting `state`.
@@ -77,7 +77,7 @@ The filter skill owns:
 The filter agent must not:
 
 - scaffold pipelines;
-- write finished chapters or promote output to `workspaces/published/`;
+- write finished chapters or promote output to `workspaces/projects/<bookname>/published/`;
 - read or overwrite `chapters/<n>/chapter.md` (workshop may create it only when absent);
 - run the `*` / `all` bulk form (each filter runs separately, by name, in order).
 

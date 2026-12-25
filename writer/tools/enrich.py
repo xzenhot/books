@@ -2,13 +2,13 @@
 """Enrich chapter model.json files with book-aware, variety-driven planning tags.
 
 Usage:
-    python tools/enrich.py <bookname> <number|range|list|all|*>
-    python tools/enrich.py <bookname> --list-lenses
+    python writer/tools/enrich.py <bookname> <number|range|list|all|*>
+    python writer/tools/enrich.py <bookname> --list-lenses
 
 Two models are read for every enriched chapter:
 
-1. the pipeline book model  workspaces/pipeline/<bookname>/model.json      (context)
-2. the chapter model        workspaces/pipeline/<bookname>/chapters/<n>/model.json
+1. the pipeline book model  workspaces/projects/<bookname>/pipeline/model.json      (context)
+2. the chapter model        workspaces/projects/<bookname>/pipeline/chapters/<n>/model.json
 
 The tool asks a local Ollama model for one additive patch that (a) fills empty
 planning tags whose meaning is clear and (b) adds fresh angles, subject rotations,
@@ -22,7 +22,7 @@ Original bytes are backed up to the chapter history directory before replacement
 chapter.md is never read or written.
 """
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -66,7 +66,7 @@ DRY_RUN = False
 
 # Variation lenses: every chapter is briefed with one primary direction plus one twist
 # so a long book stops giving adjacent subjects the same treatment.
-# Loaded per form from workspaces/pipeline/<bookname>/layout/enrich-{novel|poetry}/.
+# Loaded per form from workspaces/projects/<bookname>/pipeline/layout/enrich-{novel|poetry}/.
 LENSES: tuple = ()
 TWISTS: tuple = ()
 CREATIVE_REQUIRED: dict = {}
@@ -195,7 +195,7 @@ def resolve_chapters_root(bookname):
 def resolve_layout_dir(bookname):
     """Resolve the book's own pipeline `layout/` template folder (mandatory).
 
-    Returns the Path to `workspaces/pipeline/<bookname>/layout/`. Raises
+    Returns the Path to `workspaces/projects/<bookname>/pipeline/layout/`. Raises
     ValueError when it is missing, since enrich templates are no longer read
     from the shared framework tree.
     """
@@ -262,7 +262,7 @@ def load_book_sources(bookname):
 
 
 def resolve_book_form(bookname):
-    """Read the book's form from workspaces/pipeline/<bookname>/book.json.
+    """Read the book's form from workspaces/projects/<bookname>/pipeline/book.json.
 
     Falls back to the legacy `model.json` only when `book.json` is absent, so the
     form is always taken from the canonical book plan.
@@ -1001,7 +1001,7 @@ def describe_additions(before, after):
 def _flatten_markdown(value, title: str) -> str:
     """Render a JSON value as readable Markdown via the shared flatten routine.
 
-    Reuses ``tools/flatten.py`` so the enrich prompt presents its inputs the same
+    Reuses ``writer/tools/flatten.py`` so the enrich prompt presents its inputs the same
     human-readable way the writer's ``context.md`` does (headings, inline
     scalars, bullet lists, "Item N" sub-sections) instead of raw JSON.
     """
@@ -1232,23 +1232,23 @@ def main():
         description="Enrich chapter model.json with book-aware, variety-driven tags via Ollama.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
-  python tools/enrich.py lau 15
-  python tools/enrich.py lau 2.3            Chapter 2, segment 3 only (float-segment)
-  python tools/enrich.py lau 2.3-2.5        Chapter 2, segments 3 through 5
-  python tools/enrich.py lau 2-5,8
-  python tools/enrich.py lau all --seed 42
-  python tools/enrich.py lau 15 --lens witness --show-prompt
-  python tools/enrich.py lau 15 --dry-run
-  python tools/enrich.py lau --list-lenses
-  python tools/enrich.py lau help
+  python writer/tools/enrich.py lau 15
+  python writer/tools/enrich.py lau 2.3            Chapter 2, segment 3 only (float-segment)
+  python writer/tools/enrich.py lau 2.3-2.5        Chapter 2, segments 3 through 5
+  python writer/tools/enrich.py lau 2-5,8
+  python writer/tools/enrich.py lau all --seed 42
+  python writer/tools/enrich.py lau 15 --lens witness --show-prompt
+  python writer/tools/enrich.py lau 15 --dry-run
+  python writer/tools/enrich.py lau --list-lenses
+  python writer/tools/enrich.py lau help
 
-Reads:   workspaces/pipeline/<bookname>/book.json               (book context + form)
-         workspaces/pipeline/<bookname>/chapters/<n>/model.json  (target chapter)
-Backups: workspaces/pipeline/<bookname>/chapters/<n>/history/model_enrich_<timestamp>_<id>.json
+Reads:   workspaces/projects/<bookname>/pipeline/book.json               (book context + form)
+         workspaces/projects/<bookname>/pipeline/chapters/<n>/model.json  (target chapter)
+Backups: workspaces/projects/<bookname>/pipeline/chapters/<n>/history/model_enrich_<timestamp>_<id>.json
 Writes:  only the target model.json; chapter.md is never read or written.
 """,
     )
-    parser.add_argument("bookname", help="Book folder under workspaces/pipeline/.")
+    parser.add_argument("bookname", help="Book folder under workspaces/projects/<bookname>/pipeline/.")
     parser.add_argument("chapters", nargs="?", help="Chapter/segment selector: <n>, <n.m>, <n.m>-<n.k>, <n>-<k>, list, all, or '*'.")
     parser.add_argument("-v", "--verbose", action="store_true")
     parser.add_argument("-p", "--show-prompt", action="store_true",

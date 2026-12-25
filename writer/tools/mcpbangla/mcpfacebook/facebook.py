@@ -5,7 +5,7 @@ facebook.py — Model Context Protocol (MCP) server for Facebook Pages.
 Exposes the parts of the Facebook Graph API that matter for publishing book
 posts: page discovery, publishing/scheduling posts, reading post insights, and
 listing/moderating comments. It is the Facebook counterpart of the
-`novelist-*` servers (`tools/server.py`, `tools/book_server.py`).
+`novelist-*` servers (`writer/tools/server.py`, `writer/tools/book_server.py`).
 
 Credentials are read from the environment (never from the JSON config, so
 tokens stay out of source control):

@@ -11,14 +11,14 @@ the workflows, the agents, and the skills).
 
 Resolve it from the correct `book.json` for the command's phase:
 
-- **Backlog commands** read `workspaces/backlog/<bookname>/book.json`.
-- **Pipeline commands** read `workspaces/pipeline/<bookname>/book.json`.
+- **Backlog commands** read `workspaces/projects/<bookname>/backlog/book.json`.
+- **Pipeline commands** read `workspaces/projects/<bookname>/pipeline/book.json`.
 
 **Search order (pipeline commands).** When resolving `factory` for a pipeline
 command, search in this order and stop at the first `book.json` that exists:
 
-1. `workspaces/pipeline/<bookname>/book.json` — the pipeline book plan.
-2. `workspaces/backlog/<bookname>/book.json` — fall back to the backlog book plan when the pipeline copy is not yet available (e.g. before scaffold).
+1. `workspaces/projects/<bookname>/pipeline/book.json` — the pipeline book plan.
+2. `workspaces/projects/<bookname>/backlog/book.json` — fall back to the backlog book plan when the pipeline copy is not yet available (e.g. before scaffold).
 
 Read `factory` from whichever `book.json` is found first. If neither exists,
 treat `factory` as `"online"` and report that no book plan was found.
@@ -27,15 +27,15 @@ The `factory` value governs how every workflow, agent, and skill must run:
 
 | `factory` | Meaning |
 |---|---|
-| `"offline"` | **Display the resolved repository Python CLI command (`.tools/*.py`) and ask the user whether to proceed — do not execute it.** The agent resolves the exact command with the correct parameters, presents it to the user, and waits for the user's go-ahead before running anything. |
-| `"online"` | **Do not use Python at all.** No `python .tools/*.py`, no `run_in_terminal` Python invocation, no Python helper scripts — for any workflow, agent, or skill. Perform every step agentically (direct file reads/writes by the agents/skills themselves). |
+| `"offline"` | **Display the resolved repository Python CLI command (`./writer/tools/*.py`) and ask the user whether to proceed — do not execute it.** The agent resolves the exact command with the correct parameters, presents it to the user, and waits for the user's go-ahead before running anything. |
+| `"online"` | **Do not use Python at all.** No `python ./writer/tools/*.py`, no `run_in_terminal` Python invocation, no Python helper scripts — for any workflow, agent, or skill. Perform every step agentically (direct file reads/writes by the agents/skills themselves). |
 
 ### Offline Mode — Display And Confirm
 
 In `offline` mode, the agent does **not** run Python on its own authority. It must:
 
 1. **Resolve the command from `.framework/offline_registry.md`.** Do not re-read
-   or re-scan the `tools/` folder to discover commands — consult
+   or re-scan the `writer/tools/` folder to discover commands — consult
    `.framework/offline_registry.md`, the authoritative index of every offline
    command, and pick the matching entry with the correct, concrete parameters
    (book name, verb, count, form, scope, style, language, etc.) — no
@@ -97,7 +97,7 @@ Before applying this rule, read `workspaces/start.md` — the user-maintained de
 These commands operate only inside the backlog folder:
 
 ```text
-workspaces/backlog/<bookname>/
+workspaces/projects/<bookname>/backlog/
 ```
 
 They are allowed to create, read, or modify only the backlog files:
@@ -123,18 +123,18 @@ The backlog commands are:
 
 ### Invariants
 
-- A backlog command must **never** create, read, or modify any file under `workspaces/pipeline/<bookname>/`.
-- A backlog command must **never** create, read, or modify any file under `workspaces/published/<bookname>/`.
+- A backlog command must **never** create, read, or modify any file under `workspaces/projects/<bookname>/pipeline/`.
+- A backlog command must **never** create, read, or modify any file under `workspaces/projects/<bookname>/published/`.
 - If a pipeline already exists, backlog commands must leave it untouched.
-- If `init` produces a filter chain, it must write the result to `workspaces/backlog/<bookname>/book.json` (the `filter_chain` field), not to `workspaces/pipeline/<bookname>/filters/filters.json`.
+- If `init` produces a filter chain, it must write the result to `workspaces/projects/<bookname>/backlog/book.json` (the `filter_chain` field), not to `workspaces/projects/<bookname>/pipeline/filters/filters.json`.
 
 ## Pipeline commands (4–10)
 
 These commands operate only on the pipeline and the final output folder:
 
 ```text
-workspaces/pipeline/<bookname>/
-workspaces/published/<bookname>/
+workspaces/projects/<bookname>/pipeline/
+workspaces/projects/<bookname>/published/
 ```
 
 The pipeline commands are:
@@ -155,13 +155,13 @@ The pipeline commands are:
 | 16 | `/book humanize <bookname> *|all|<n>` | Target-language-only polish |
 | 17 | `/book eval <bookname> all|*|<n>|<range>|continue` | Evaluate pipeline completeness (read-only) |
 | 17a | `/book status <bookname>` | Report a complete read-only status snapshot of the book |
-| 18 | `/book publish <bookname> [<language>]` | Promote to `workspaces/published/` |
+| 18 | `/book publish <bookname> [<language>]` | Promote to `workspaces/projects/<bookname>/published/` |
 | 19 | `/book preview <bookname> [<language>]` | Draft preview (skips the quality gate) |
 | 20 | `/book cleanup <bookname> <n>|range|all|*|continue [--enrich]` | Remove write/review output and history; preserve enrichment unless `--enrich` is supplied |
 
 ### Invariants
 
-- A pipeline command must **never** create, modify, or delete `workspaces/backlog/<bookname>/storyline.md` or `workspaces/backlog/<bookname>/book.json`, except scaffold may repair the book plan's filter chain to the resolved form's canonical order as specified by `.framework/agents/scaffold/agent.md`.
+- A pipeline command must **never** create, modify, or delete `workspaces/projects/<bookname>/backlog/storyline.md` or `workspaces/projects/<bookname>/backlog/book.json`, except scaffold may repair the book plan's filter chain to the resolved form's canonical order as specified by `.framework/agents/scaffold/agent.md`.
 - Scaffold may repair `book.json`'s filter chain to the resolved form's canonical order as specified by `.framework/agents/scaffold/agent.md`. It never stages files in the backlog: `signature.md` is read directly from `.framework/editor/<form>/styles/<style>/`, and `bookseed.md` is staged by the backlog `layout`/`refresh` path. No pipeline command may otherwise write to the backlog.
 - Pipeline commands may otherwise read the backlog as read-only input (for example, scaffold reads `storyline.md` and `book.json`).
 - If the required pipeline does not exist, a pipeline command must stop and tell the user to run `scaffold` first.
@@ -171,7 +171,7 @@ The pipeline commands are:
 1. `init` must complete before `scaffold`.
 2. `scaffold` must complete before any agent, filter, form change, chapter command, or add command.
 3. `filter all` or equivalent upstream filters should complete before `chapter` commands.
-4. `write all` or `write continue` should complete before final promotion to `workspaces/published/<bookname>/book.md`.
+4. `write all` or `write continue` should complete before final promotion to `workspaces/projects/<bookname>/published/book.md`.
 
 ## Error messages
 

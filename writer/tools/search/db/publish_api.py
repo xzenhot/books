@@ -28,12 +28,15 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
 BOOKS_ROOT = os.path.dirname(ROOT)
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from project_paths import backlog_dir, pipeline_dir, published_dir  # noqa: E402
+
 app = FastAPI(
     title="Novelist Publish Service",
     version="1.0.0",
     description=(
         "Promotes the latest writer-stage (or translator-stage) segments from "
-        "the pipeline to a new versioned folder under `workspaces/published/<bookname>/` "
+        "the pipeline to a new versioned folder under `workspaces/projects/<bookname>/published/` "
         "and assembles the consolidated `book.md`."
     ),
     docs_url="/docs",
@@ -106,15 +109,15 @@ class ChapterContent(BaseModel):
 # ---------------------------------------------------------------------------
 
 def _backlog_dir(bookname: str) -> str:
-    return os.path.join(BOOKS_ROOT, "workspaces", "backlog", bookname)
+    return str(backlog_dir(BOOKS_ROOT, bookname))
 
 
 def _pipeline_dir(bookname: str) -> str:
-    return os.path.join(BOOKS_ROOT, "workspaces", "pipeline", bookname)
+    return str(pipeline_dir(BOOKS_ROOT, bookname))
 
 
 def _src_dir(bookname: str) -> str:
-    return os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)
+    return str(published_dir(BOOKS_ROOT, bookname))
 
 
 def _chapter_dir(bookname: str, chapter: str | int) -> str:
@@ -161,8 +164,8 @@ def _resolve_chapter_identifier(plan: dict, chapter: str) -> str:
 
 def publish(bookname: str, language: Optional[str] = None) -> PublishResult:
     BOOK = bookname
-    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
-    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", BOOK)
+    PIPE = str(pipeline_dir(BOOKS_ROOT, BOOK))
+    SRC = str(published_dir(BOOKS_ROOT, BOOK))
 
     if not os.path.isdir(PIPE):
         raise HTTPException(
@@ -296,7 +299,7 @@ def health() -> dict:
 
 @app.get("/books/{bookname}/versions", response_model=list[str])
 def list_versions(bookname: str) -> list[str]:
-    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", bookname)
+    SRC = str(published_dir(BOOKS_ROOT, bookname))
     if not os.path.isdir(SRC):
         raise HTTPException(
             status_code=404, detail=f"no source folder for '{bookname}'"

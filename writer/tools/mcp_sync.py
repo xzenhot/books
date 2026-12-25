@@ -12,13 +12,13 @@ divergent state.
 Usage
 -----
     # show the canonical source, targets, and whether they are in sync
-    python tools/mcp_sync.py
+    python writer/tools/mcp_sync.py
 
     # regenerate every target from the canonical file
-    python tools/mcp_sync.py sync
+    python writer/tools/mcp_sync.py sync
 
     # exit 1 when a target has drifted (for CI / pre-commit)
-    python tools/mcp_sync.py check
+    python writer/tools/mcp_sync.py check
 
 Transformations
 ---------------
@@ -27,19 +27,19 @@ Transformations
     ${workspaceFolder:NAME} / ${workspaceFolder}
                        -> absolute path of that workspace folder
     env blocks           -> dropped for stdio servers (they load <writer>/.env
-                          through tools/env.py, so no client injects secrets)
+                          through writer/tools/env.py, so no client injects secrets)
     headers with ${input:ID}
                           -> whole server omitted (the CLI cannot prompt)
     builtin servers    -> skipped (the CLI ships its own `github` server)
 
 Secrets live in exactly one place: ``<writer>/.env``, loaded by every Python
-entry point through ``tools/env.py``. They are never written into a generated
+entry point through ``writer/tools/env.py``. They are never written into a generated
 config.
 """
 
 from __future__ import annotations
 
-# Load the workspace .env and force UTF-8 output (see tools/env.py).
+# Load the workspace .env and force UTF-8 output (see writer/tools/env.py).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from env import bootstrap as _env_bootstrap  # noqa: E402
@@ -152,7 +152,7 @@ def convert_server(name: str, server: dict[str, Any], warnings: list[str]) -> di
     if isinstance(converted.get("args"), list):
         converted["args"] = [resolve_workspace_vars(str(arg)) for arg in converted["args"]]
 
-    # stdio servers load <writer>/.env themselves through tools/env.py, so a
+    # stdio servers load <writer>/.env themselves through writer/tools/env.py, so a
     # client-side env block is redundant and would duplicate secrets.
     if server_type == "stdio":
         converted.pop("env", None)
@@ -271,7 +271,7 @@ def command_status() -> int:
 
     print()
     if drift:
-        print(f"{drift} target(s) out of sync — run: python tools/mcp_sync.py sync")
+        print(f"{drift} target(s) out of sync — run: python writer/tools/mcp_sync.py sync")
         return 1
     print("All targets match the canonical .vscode/mcp.json.")
     return 0
@@ -302,7 +302,7 @@ def command_check() -> int:
             print(f"DRIFT: {_display_path(target['path'])} does not match .vscode/mcp.json")
             drift = True
     if drift:
-        print("\nRun: python tools/mcp_sync.py sync")
+        print("\nRun: python writer/tools/mcp_sync.py sync")
         return 1
     print("MCP configs are in sync with .vscode/mcp.json.")
     return 0

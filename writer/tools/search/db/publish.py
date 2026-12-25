@@ -3,11 +3,11 @@
 Reusable publish tool.
 
 Promotes the latest writer-stage (or translator-stage) segments from the
-pipeline to a new versioned folder under `workspaces/published/<bookname>/` and
+pipeline to a new versioned folder under `workspaces/projects/<bookname>/published/` and
 assembles the consolidated `book.md`.
 
 Usage:
-    python tools/publish.py <bookname> [<language>]
+    python writer/tools/publish.py <bookname> [<language>]
 
 - Without <language>: publishes writer-stage segments (latest chapter_v*.md).
 - With <language>: publishes translator-stage segments matching that language.
@@ -22,11 +22,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 # The live book data (workspaces/) lives at the repository root, one level above writer/.
 BOOKS_ROOT = os.path.dirname(ROOT)
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from project_paths import pipeline_dir, published_dir  # noqa: E402
+
 
 def publish(bookname: str, language: str | None = None) -> None:
     BOOK = bookname
-    PIPE = os.path.join(BOOKS_ROOT, "workspaces", "pipeline", BOOK)
-    SRC = os.path.join(BOOKS_ROOT, "workspaces", "published", BOOK)
+    PIPE = str(pipeline_dir(BOOKS_ROOT, BOOK))
+    SRC = str(published_dir(BOOKS_ROOT, BOOK))
 
     if not os.path.isdir(PIPE):
         sys.exit(f"ERROR: pipeline missing for '{BOOK}'. Run scaffold first.")
@@ -130,6 +133,6 @@ def publish(bookname: str, language: str | None = None) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("Usage: python tools/publish.py <bookname> [<language>]")
+        sys.exit("Usage: python writer/tools/publish.py <bookname> [<language>]")
     lang = sys.argv[2] if len(sys.argv) > 2 else None
     publish(sys.argv[1], lang)

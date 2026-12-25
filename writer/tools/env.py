@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """env.py — the single `.env` loader for every Python tool in this workspace.
 
-Canonical location: ``<writer>/.env`` (the directory this `tools/` folder lives
+Canonical location: ``<writer>/.env`` (the directory this `writer/tools/` folder lives
 in). Every entry point calls :func:`load_env` before reading the environment, so
 all tools agree on one file regardless of which script was invoked.
 
 Resolution is anchored to this module's own path, not to the process working
 directory, so a tool behaves the same whether it is launched from the writer
-root, from `tools/`, or by an MCP client from an arbitrary directory.
+root, from `writer/tools/`, or by an MCP client from an arbitrary directory.
 
 Precedence (highest first):
 
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-# tools/env.py -> tools -> <writer>
+# writer/tools/env.py -> tools -> <writer>
 WRITER_ROOT = Path(__file__).resolve().parent.parent
 # The live book data (workspaces/) moved to the repository root, one level above
 # writer/. BOOKS_ROOT is that repository root; WRITER_ROOT still holds the engine.

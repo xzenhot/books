@@ -1,6 +1,6 @@
 ---
 name: poyar
-description: Dedicated Bengali poyar (পয়ার) skill — two-line couplets (দ্বিপদী), 14 akshar per line measured 8 + 6 with ±10% tolerance (12–16 akshar), strong L1~L2 rhyme inside each couplet, no cross-couplet rhyme, daily-used spoken register, couplets bound by continuous meaning. Default style is `poyar`, grounded from `.framework/editor/poetry/styles/poyar/` and cached per book as `workspaces/pipeline/<bookname>/style.md`. Owns poyar composition end to end; never delegates to the generic poetry skill. Alias: "payar".
+description: Dedicated Bengali poyar (পয়ার) skill — two-line couplets (দ্বিপদী), 14 akshar per line measured 8 + 6 with ±10% tolerance (12–16 akshar), strong L1~L2 rhyme inside each couplet, no cross-couplet rhyme, daily-used spoken register, couplets bound by continuous meaning. Default style is `poyar`, grounded from `.framework/editor/poetry/styles/poyar/` and cached per book as `workspaces/projects/<bookname>/pipeline/style.md`. Owns poyar composition end to end; never delegates to the generic poetry skill. Alias: "payar".
 ---
 
 # Poyar Skill (পয়ার)
@@ -8,7 +8,7 @@ description: Dedicated Bengali poyar (পয়ার) skill — two-line couple
 ## Audit Metadata
 
 Chapter drafts and their history/version snapshots are exempt. The per-book style
-cache `workspaces/pipeline/<bookname>/style.md` is non-exempt: it must carry
+cache `workspaces/projects/<bookname>/pipeline/style.md` is non-exempt: it must carry
 `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`, stamped
 as the invoking `poyar` agent.
 
@@ -39,7 +39,7 @@ request is a contract violation, not a shortcut.
 > **The agent composes and repairs. MCP measures. Python reports. The agent reads
 > the report.**
 
-MCP (`word.akshar-count`, `word.rhyme-test`) is a ruler. `tools/mcpbangla/verse.py`
+MCP (`word.akshar-count`, `word.rhyme-test`) is a ruler. `writer/tools/mcpbangla/verse.py`
 is a **reviewer**, not a writer: it measures and emits a per-line, per-word report.
 It never composes, rewrites, replaces, or "fixes" a line — every repair is the
 agent's own authored edit. Bengali conjuncts (যুক্তব্যঞ্জন) make visual counting
@@ -49,7 +49,7 @@ The loop is **write → review → repair**, repeated until the exit criteria pa
 
 ```text
 1. write  — the agent authors the couplet(s) and appends them to chapter.md
-2. review — python tools/mcpbangla/verse.py review <file> --form poyar
+2. review — python writer/tools/mcpbangla/verse.py review <file> --form poyar
 3. repair — the agent reads the report and rewrites only the flagged lines
 4. repeat until review prints === PASS ===
 ```
@@ -141,8 +141,8 @@ consonant folded to its বর্গ row, must be **identical**.
 Verify with the CLI, which exits non-zero on a weak pair:
 
 ```bash
-python tools/mcpbangla/verse.py rhyme হাত রাত    # exit 0: STRONG
-python tools/mcpbangla/verse.py rhyme শব্দ গন্ধ   # exit 1: WEAK
+python writer/tools/mcpbangla/verse.py rhyme হাত রাত    # exit 0: STRONG
+python writer/tools/mcpbangla/verse.py rhyme শব্দ গন্ধ   # exit 1: WEAK
 ```
 
 **If line 2 cannot make a strong rhyme, rework line 1** — shuffle its words or
@@ -244,7 +244,7 @@ book's operative style reference.
 ### Cache location
 
 ```text
-workspaces/pipeline/<bookname>/style.md
+workspaces/projects/<bookname>/pipeline/style.md
 ```
 
 This is the same file the style agent writes and the quality/review agents
@@ -252,7 +252,7 @@ re-ground — one operative style reference per book, never a second copy.
 
 ### Resolution order (every poyar write)
 
-1. **Cache hit** — `workspaces/pipeline/<bookname>/style.md` exists **and** its
+1. **Cache hit** — `workspaces/projects/<bookname>/pipeline/style.md` exists **and** its
    provenance block declares `style: poyar` for this book **and** its form
    contract still states the 14-akshar target in the `8 + 6` couplet measure
    (with the ±10 % / 12–16 band). **Use it. Do not regenerate.** Regeneration on
@@ -288,9 +288,9 @@ Read, in order:
    plain-concrete anchoring, the oral narrator's address.
 2. `.framework/editor/poetry/styles/poyar/signature.md` — the distilled pattern.
 3. `.framework/editor/poetry/styles/poyar/style.md` — the full contract.
-4. `workspaces/pipeline/<bookname>/book.json` — `gist`, `book_summary`, `era`,
+4. `workspaces/projects/<bookname>/pipeline/book.json` — `gist`, `book_summary`, `era`,
    `language`, `form`, `chapters[]` titles and summaries.
-5. `workspaces/pipeline/<bookname>/storyline.md` — premise, thematic threads,
+5. `workspaces/projects/<bookname>/pipeline/storyline.md` — premise, thematic threads,
    voice, imagery.
 6. Read the book-root `override.md` and `filters/override/filter.md` for the
    shared, book-grounded style reference. Do not fold a chapter-specific
@@ -359,7 +359,7 @@ cache miss.
    `filters/override/filter.md` — binding craft directives. Apply silently;
    never quote them as lines.
 4. `storyline.md` — thematic grounding. Invent nothing beyond it.
-5. `workspaces/pipeline/<bookname>/style.md` — the **cached, book-grounded poyar
+5. `workspaces/projects/<bookname>/pipeline/style.md` — the **cached, book-grounded poyar
    reference** (resolve it per *Style Resolution and Caching* above; synthesize it
    only on a cache miss).
 6. `.framework/editor/poetry/styles/poyar/{signature.md,sample.md}` — form and
@@ -371,7 +371,7 @@ book and do not reuse their rhyme pairs or phrasings. Repetition across chapters
 reads as a tic, not a voice. Check:
 
 ```bash
-python tools/mcpbangla/verse.py audit workspaces/pipeline/<book>/chapters/<other>/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py audit workspaces/projects/<book>/pipeline/chapters/<other>/chapter.md --form poyar
 ```
 
 ## Composition Workflow
@@ -404,7 +404,7 @@ Write the opening line as a complete, singable statement in the daily register,
 ending on **A**. Then measure it:
 
 ```bash
-python tools/mcpbangla/verse.py measure <file-or-line>
+python writer/tools/mcpbangla/verse.py measure <file-or-line>
 ```
 
 - The line **targets 14 akshar** and passes anywhere in **12–16**. Keep the first
@@ -500,8 +500,8 @@ shows its state on disk rather than only at the end.
 **read-only**: it prints a per-line, per-word verdict and never touches the file.
 
 ```bash
-python tools/mcpbangla/verse.py review workspaces/pipeline/<book>/chapters/<n>/chapter.md --form poyar
-python tools/mcpbangla/verse.py review <file> --form poyar --json   # machine-readable
+python writer/tools/mcpbangla/verse.py review workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py review <file> --form poyar --json   # machine-readable
 ```
 
 The report is what the agent reads to find its own errors. Per line it gives the
@@ -540,8 +540,8 @@ Re-run `review` after every repair batch. The loop exits only on `=== PASS ===`.
 After the last couplet is appended:
 
 ```bash
-python tools/mcpbangla/verse.py review workspaces/pipeline/<book>/chapters/<n>/chapter.md --form poyar
-python tools/mcpbangla/verse.py audit  workspaces/pipeline/<book>/chapters/<n>/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py review workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form poyar
+python writer/tools/mcpbangla/verse.py audit  workspaces/projects/<book>/pipeline/chapters/<n>/chapter.md --form poyar
 ```
 
 `review` must print `=== PASS ===` and the audit must print `=== PASS ===`. If
@@ -610,7 +610,7 @@ both. Then record the form evidence in `chapter.json` (`stanza_count`,
 - **Never** compose poyar against a style that is not `poyar`-grounded. A Srijato
   or `pijush` reference mandates refrains and 6–12 syllable lines and contradicts
   this form.
-- **Never** regenerate `workspaces/pipeline/<bookname>/style.md` when it already
+- **Never** regenerate `workspaces/projects/<bookname>/pipeline/style.md` when it already
   carries a valid `style: poyar` provenance block for this book — reuse it.
 - Never use MCP or Python to generate, complete, or rewrite a line; MCP measures
   and Python reports only. Every line is authored by the agent.
@@ -634,20 +634,20 @@ both. Then record the form evidence in `chapter.json` (`stanza_count`,
   already on disk.
 - Never write `chapter.md` without archiving the prior copy first.
 - Never revert a cache marked `human_edited: true`.
-- Write only inside `workspaces/pipeline/<bookname>/`. Never promote to
-  `workspaces/published/` — that is `publish`.
+- Write only inside `workspaces/projects/<bookname>/pipeline/`. Never promote to
+  `workspaces/projects/<bookname>/published/` — that is `publish`.
 - Valid only for books with `form: poetry`.
 
 ## Audit Tooling
 
 | Script | Use |
 |---|---|
-| `tools/mcpbangla/verse.py review <file> --form poyar` | **report-only** per-line, per-word review for the repair loop; `=== PASS ===` required |
-| `tools/mcpbangla/verse.py audit <file> --form poyar` | full contract audit; `=== PASS ===` required (target 14, band 12–16) |
-| `tools/mcpbangla/verse.py measure <file> --syllable` | per-line akshar (and syllable, for reference) |
-| `tools/mcpbangla/verse.py rhyme A B` | single pair; exit 1 on weak or non-rhyme |
-| `tools/mcpbangla/verse.py family <word>` | verified rhyme-class candidates |
-| `tools/mcpbangla/kamolika.py` | MCP HTTP client (`BASE_URL`), imported not run |
+| `writer/tools/mcpbangla/verse.py review <file> --form poyar` | **report-only** per-line, per-word review for the repair loop; `=== PASS ===` required |
+| `writer/tools/mcpbangla/verse.py audit <file> --form poyar` | full contract audit; `=== PASS ===` required (target 14, band 12–16) |
+| `writer/tools/mcpbangla/verse.py measure <file> --syllable` | per-line akshar (and syllable, for reference) |
+| `writer/tools/mcpbangla/verse.py rhyme A B` | single pair; exit 1 on weak or non-rhyme |
+| `writer/tools/mcpbangla/verse.py family <word>` | verified rhyme-class candidates |
+| `writer/tools/mcpbangla/kamolika.py` | MCP HTTP client (`BASE_URL`), imported not run |
 
 `--floor N` on the audit sets the **akshar target** per line (default 14), and
 `--akshar-tolerance N` sets the allowed drift (default `ceil(N × 10%)`, so 2 for a
@@ -661,7 +661,7 @@ Poyar Report
 Book     : <bookname>
 Chapter  : <n>
 Mode     : poyar (14-akshar couplets, 8 + 6, band 12–16)
-Style    : poyar (<reused|synthesized> → workspaces/pipeline/<bookname>/style.md)
+Style    : poyar (<reused|synthesized> → workspaces/projects/<bookname>/pipeline/style.md)
 Target   : 16 couplets / 32 lines (default) | <count directive> | <word_target> words
 Language : <language>
 

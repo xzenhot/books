@@ -29,7 +29,7 @@ piece advances*; it never injects subject matter beyond the chapter's own summar
 
 ## Your Task
 
-1. Read the chapter model at `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` —
+1. Read the chapter model at `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` —
    its `chapter_summary`, `subject`, and any prior movement notes.
 2. Read the book's gist and storyline for the chapter's declared arc.
 3. Shape the chapter's movement: name the through-line, the pacing, the turn, and
@@ -46,7 +46,7 @@ piece advances*; it never injects subject matter beyond the chapter's own summar
 
 ## Chapter Model
 
-For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`:
+For each chapter, update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`:
 
 - `movement` — an object `{ through_line, pacing, turn, close }`.
 - `state` — set to `"movement"` once shaped.

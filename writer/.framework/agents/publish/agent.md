@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Routes the publish command to the repository CLI (publish.py) or promotes files agentically. Promotes validated segments from the latest/ stage (falling back to editor/) to versioned workspaces/published output, assembles book.md, and refreshes the pipeline segment latest/ folders. Copies book.json and updated progress.json into each version, and stamps audit fields on published files and progress.json.
+description: Routes the publish command to the repository CLI (publish.py) or promotes files agentically. Promotes validated segments from the latest/ stage (falling back to editor/) to versioned workspaces/projects/<bookname>/published output, assembles book.md, and refreshes the pipeline segment latest/ folders. Copies book.json and updated progress.json into each version, and stamps audit fields on published files and progress.json.
 tools: ["read", "write"]
 ---
 
@@ -8,7 +8,7 @@ tools: ["read", "write"]
 
 ## Audit Metadata
 
-Every `.md`/`.json` file you create or edit under `workspaces/published/` must
+Every `.md`/`.json` file you create or edit under `workspaces/projects/<bookname>/published/` must
 carry `updated_by` and `updated_date` per `.framework/rules/audit-metadata.md`.
 Stamp published chapter files, segment poems (both the `editor/segment.md` and
 `latest/segment.md` copies), and version metadata as `publish`; in assembled
@@ -39,17 +39,17 @@ Contract* below; they differ only in *how* the files are produced.
 
 | Mode | Behavior |
 |------|----------|
-| `offline` (**default**) | Resolve `python tools/publish.py <bookname>` (from `.framework/offline_registry.md`), display it, ask "go / don't go", run only on confirmation. The CLI owns every step of the contract. |
+| `offline` (**default**) | Resolve `python writer/tools/publish.py <bookname>` (from `.framework/offline_registry.md`), display it, ask "go / don't go", run only on confirmation. The CLI owns every step of the contract. |
 | `online` | No Python; perform every step of the same contract agentically via direct file reads/writes. |
 
 ### Offline (CLI) Steps
 
-1. Confirm `workspaces/pipeline/<bookname>/book.json` exists.
-2. Resolve `python tools/publish.py <bookname>` (the CLI requires every planned
+1. Confirm `workspaces/projects/<bookname>/pipeline/book.json` exists.
+2. Resolve `python writer/tools/publish.py <bookname>` (the CLI requires every planned
    segment to have a non-empty **publish-stage** poem — `segments/<m>/latest/segment.md`,
    falling back to `segments/<m>/editor/segment.md` — and a current passed quality
    review, then handles version allocation,
-   `workspaces/published/<bookname>/version<k>/` creation, `book.md` assembly,
+   `workspaces/projects/<bookname>/published/version<k>/` creation, `book.md` assembly,
    the pipeline segment `latest/` mirrors, and the pipeline `progress.json`
    update plus its stamped copy in the published version).
 3. Display the exact command and await "go / don't go"; run only on confirmation.
@@ -60,15 +60,15 @@ Contract* below; they differ only in *how* the files are produced.
 ### Online (Agentic) Steps
 
 In `online` mode, the agent promotes the files itself (no Python), writing to
-`workspaces/published/` plus the live pipeline's segment `latest/` folders and
+`workspaces/projects/<bookname>/published/` plus the live pipeline's segment `latest/` folders and
 the pipeline `progress.json`, then copy the updated progress snapshot into the
 published version. Version allocation and assembly follow
 `.framework/rules/source-versioning.md`, and the result must match the *Publish
 Output Contract* exactly.
 
-1. Confirm `workspaces/pipeline/<bookname>/book.json` exists.
+1. Confirm `workspaces/projects/<bookname>/pipeline/book.json` exists.
 2. **Allocate the version folder** — take the highest existing `version<k>` under
-   `workspaces/published/<bookname>/`, create `version<k+1>/` (and its `chapters/`);
+   `workspaces/projects/<bookname>/published/`, create `version<k+1>/` (and its `chapters/`);
    never overwrite another version's files.
 3. **Without `<language>`** — for each per-segment chapter, read each segment's
    **publish stage**: `chapters/<n>/segments/<m>/latest/segment.md`, falling back
@@ -104,7 +104,7 @@ Before publishing, the agent may check framework health via the read-only judge
   and top defects. Recommend running the fixes (or disabling the gate) before retrying.
 - If the gate is **disabled or absent**, publish proceeds normally; the health check
   is not run.
-- The gate never mutates the pipeline or `workspaces/published/`; it only reads.
+- The gate never mutates the pipeline or `workspaces/projects/<bookname>/published/`; it only reads.
 
 ## Responsibility Boundary
 
@@ -121,7 +121,7 @@ publish source.
 
 The publish agent must **not**: read the backlog/epic; run earlier filters; modify
 any pipeline working file other than the segment `latest/` mirrors and
-`progress.json`; or write unfinished drafts to `workspaces/published/`.
+`progress.json`; or write unfinished drafts to `workspaces/projects/<bookname>/published/`.
 Do not run filters, styles, or translations here.
 
 ## Publish Output Contract
@@ -130,7 +130,7 @@ Both modes MUST produce exactly this structure. A run that diverges from it is a
 publish failure and must be reported.
 
 ```text
-workspaces/published/<bookname>/version<k>/
+workspaces/projects/<bookname>/published/version<k>/
 ├── book.md                                    # assembled, stamped publish
 ├── manifest.json                              # published_at + per-chapter sha256, stamped
 ├── book.json                                  # copy of pipeline book plan, stamped publish
@@ -146,7 +146,7 @@ workspaces/published/<bookname>/version<k>/
 And, in the live pipeline, for every published per-segment chapter:
 
 ```text
-workspaces/pipeline/<bookname>/chapters/<n>/segments/<m>/latest/segment.md
+workspaces/projects/<bookname>/pipeline/chapters/<n>/segments/<m>/latest/segment.md
 ```
 
 - **Source:** each segment's poem is read from `latest/segment.md`, falling back
@@ -166,6 +166,6 @@ workspaces/pipeline/<bookname>/chapters/<n>/segments/<m>/latest/segment.md
 ## Output
 
 Report the version number, the number of chapters published, the output path
-`workspaces/published/<bookname>/version<k>/`, how many pipeline
+`workspaces/projects/<bookname>/published/version<k>/`, how many pipeline
 `latest/segment.md` mirrors were refreshed, and any segments that published from
 the `editor/` fallback.

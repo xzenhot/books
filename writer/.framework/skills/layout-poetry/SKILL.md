@@ -1,6 +1,6 @@
 ---
 name: layout-poetry
-description: "Use when scaffolding or repairing the structural skeleton of a poetry pipeline. Creates workspaces/pipeline/<bookname>/, book.json, progress.json, override.md, named poetry filter folders, and the configured segment folders for each topic. Does not write poem chapters or runtime filter results."
+description: "Use when scaffolding or repairing the structural skeleton of a poetry pipeline. Creates workspaces/projects/<bookname>/pipeline/, book.json, progress.json, override.md, named poetry filter folders, and the configured segment folders for each topic. Does not write poem chapters or runtime filter results."
 ---
 
 # Layout Poetry - Pipeline Scaffold
@@ -20,13 +20,13 @@ You are the structural architect for a poetry pipeline. Create only the scaffold
 A scaffolded poetry book lives at:
 
 ```text
-workspaces/pipeline/<bookname>/
+workspaces/projects/<bookname>/pipeline/
 ```
 
 Finished content later lives at:
 
 ```text
-workspaces/published/<bookname>/
+workspaces/projects/<bookname>/published/
 ```
 
 ## Source Of Truth
@@ -64,7 +64,7 @@ workshop -> research -> genre -> history -> spatality -> movement -> correctness
 ## Canonical Folder Shape
 
 ```text
-workspaces/pipeline/<bookname>/
+workspaces/projects/<bookname>/pipeline/
 |-- book.json
 |-- progress.json
 |-- filters/
@@ -92,11 +92,11 @@ Every filter folder uses the same four-file shape as `research/`, with the role 
 
 This is mandatory.
 
-- Chapter folders live only under `workspaces/pipeline/<bookname>/chapters/`.
-- Segment folders live only under `workspaces/pipeline/<bookname>/chapters/<chapter>/segments/`.
+- Chapter folders live only under `workspaces/projects/<bookname>/pipeline/chapters/`.
+- Segment folders live only under `workspaces/projects/<bookname>/pipeline/chapters/<chapter>/segments/`.
 - Each poetry chapter has the positive `segment_count` declared in its plan; legacy plans without it use one segment.
 - Each segment gets its own `segment.json`, `writer/`, `editor/`, `latest/`, `translator/`, and `version/` folders under `segments/<n>/`.
-- Each chapter has a `history/` folder (`workspaces/pipeline/<bookname>/chapters/<n>/history/`) that holds superseded drafts of `chapter.md`; the live `chapter.md` always holds the current state.
+- Each chapter has a `history/` folder (`workspaces/projects/<bookname>/pipeline/chapters/<n>/history/`) that holds superseded drafts of `chapter.md`; the live `chapter.md` always holds the current state.
 - Do not create `mood.json` for poetry.
 - Do not create `book.json`, `characters.json`, `masterprompt.md`, or `workshop_metadata.md` for poetry unless the user explicitly asks for a hybrid project.
 
@@ -133,7 +133,7 @@ plans default this field to 8, while a legacy plan without it remains one.
 
 If the user supplies topics, preserve their text exactly except for trimming surrounding whitespace.
 
-**If `workspaces/projects/<bookname>/backlog/materials/` exists (legacy alias: `workspaces/backlog/<bookname>/materials/`), stitch every chapter and segment subject from that folder instead of inventing one.** Read its files first:
+**If `workspaces/projects/<bookname>/backlog/materials/` exists (legacy alias: `workspaces/projects/<bookname>/backlog/materials/`), stitch every chapter and segment subject from that folder instead of inventing one.** Read its files first:
 
 - `references.md` — the author's reference pools. Use `## কবিতার ধারা` for each chapter/segment's `poetry_strand`, `## কবির ধারা` for `poet_strand`, `## ৯. বিষয়ের আবর্তন` to rotate the dominant subject, `## ৮. চিত্র ও স্মৃতির নোঙর` for concrete forest objects, `## ১১. জীবনচক্রের নীরব বলবাহক` + `### জীবনচক্রের শব্দভাণ্ডার (Life Cycle Words)` for one life-cycle word/image per segment, `## ১২. সন্তজীবনের নীরব বলবাহক` for contemplative-life bearers, and `## ১৩. Pijush স্বাক্ষর-রূপক` for signature metaphors.
 - `research.md`, `trees.json`, `birds.json`, `anmals.json`, `history.json` — factual grounding (region, species, historical sites) for seasonally/scientifically accurate imagery and `further_references`.
@@ -169,7 +169,7 @@ Minimum fields:
 
 Each chapter's topic is its `chapters[]` entry: the `chapter_title` (the topic)
 and `chapter_summary` (its seed), in the exact writing order. `chapter_title` is
-**machine-read**: `tools/verify_pipeline.py` checks progress against the plan's
+**machine-read**: `writer/tools/verify_pipeline.py` checks progress against the plan's
 `chapters[]`, and publish counts `chapters[]` for the chapter total. Keep each
 `chapter_title` a single title — never fold summaries, numbering, or commentary
 into it.
@@ -177,16 +177,16 @@ into it.
 ### `bookseed.md` (book vocabulary seed)
 
 The book's own vocabulary and phrases. **Layout stages it** in the backlog at
-`workspaces/backlog/<bookname>/bookseed.md` from
+`workspaces/projects/<bookname>/backlog/bookseed.md` from
 `.framework/templates/backlog/v1/bookseed.md`; the human may fill it. **Scaffold
-copies it** verbatim to `workspaces/pipeline/<bookname>/bookseed.md` (plain text,
+copies it** verbatim to `workspaces/projects/<bookname>/pipeline/bookseed.md` (plain text,
 no audit stamp). Treat each line as a reusable word or phrase for this book.
 
 ### `signature.md` (selected style's signature)
 
 The selected style's companion signature. **Scaffold copies it** from
 `.framework/editor/<form>/styles/<style>/signature.md` to
-`workspaces/pipeline/<bookname>/signature.md` and stamps the copy `scaffold`.
+`workspaces/projects/<bookname>/pipeline/signature.md` and stamps the copy `scaffold`.
 It is never staged in the backlog.
 
 ### `progress.json`
@@ -249,7 +249,7 @@ Segment-level `segment.json` minimum shape:
 
 ## Filter Registry
 
-Before creating the filter registry, read `workspaces/backlog/<bookname>/book.json`. Use the ordered `filter_chain` list declared in the book plan as the canonical filter chain. If for any reason the book plan cannot be read, fall back to the default poetry chain declared in this skill's *Preset* section:
+Before creating the filter registry, read `workspaces/projects/<bookname>/backlog/book.json`. Use the ordered `filter_chain` list declared in the book plan as the canonical filter chain. If for any reason the book plan cannot be read, fall back to the default poetry chain declared in this skill's *Preset* section:
 
 ```text
 workshop -> research -> correctness -> theme -> syntax -> override -> quality
@@ -257,7 +257,7 @@ workshop -> research -> correctness -> theme -> syntax -> override -> quality
 
 **Reconcile a chain inherited from the novel option.** A poetry book that was laid out with the novel option declares the novel chain (`research -> seeds -> correctness -> theme -> syntax -> override -> quality`), which lacks the required `workshop` step. Do not stop: rewrite the plan's `filter_chain` to the poetry chain above, persist that repair to the backlog `book.json`, and report it. A chain that already contains the required steps in order keeps its extra filters.
 
-Create `workspaces/pipeline/<bookname>/filters/filters.json` with the selected chain in order.
+Create `workspaces/projects/<bookname>/pipeline/filters/filters.json` with the selected chain in order.
 
 Each registry entry must include:
 
@@ -279,9 +279,9 @@ Leave runtime content empty unless the active workflow explicitly runs that filt
 
 **Override command file (poetry customization):** the `override` filter is the one structural exception. Its exact seeding content is **dynamically derived at scaffold time** from `.framework/editor/poetry/filters/override/SKILL.md` plus the poetry stereotype index at `.framework/editor/poetry/readme.md` — do not treat this paragraph as the fixed recipe. Before you create the override file, read both and let them govern the shape:
 
-1. **Read `.framework/editor/poetry/filters/override/SKILL.md`** — the base content for the command file: the override command file is `workspaces/pipeline/<bookname>/filters/override/filter.md`, and it is generated/refreshed from the chapter (or poem) models' context so the human instructions are grounded in what the poems actually contain.
+1. **Read `.framework/editor/poetry/filters/override/SKILL.md`** — the base content for the command file: the override command file is `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`, and it is generated/refreshed from the chapter (or poem) models' context so the human instructions are grounded in what the poems actually contain.
 2. **Read `.framework/editor/poetry/readme.md`** — the master index of the poetry stereotype folder, for the identity wording and conventions of the poetry form.
-3. **Seed `workspaces/pipeline/<bookname>/filters/override/filter.md`** on first use (not at scaffold), customized for poetry: identity "poetry pipeline", applies to every **poem**, model updates on the poem chapter models under `chapters/<n>/`, instruction scope "every poem" (each topic in `book.json`'s `chapters[]`).
+3. **Seed `workspaces/projects/<bookname>/pipeline/filters/override/filter.md`** on first use (not at scaffold), customized for poetry: identity "poetry pipeline", applies to every **poem**, model updates on the poem chapter models under `chapters/<n>/`, instruction scope "every poem" (each topic in `book.json`'s `chapters[]`).
 4. **Keep the two override layers distinct.** All forms share the override command file at `filters/override/filter.md`. The pipeline-root `override.md` is a different file — the master prompt — and both may coexist; never merge them or write one at the other's path.
 5. Align with whatever the readme's sub-indexes declare (singer/signature set, reference texts, syntax samples, theme sets under `signatures/`, `references/`, `syntax/`, `themes/`) — the override layer must not contradict the stereotype set the pipeline will use.
 6. Leave the trailing `## Instructions` section empty below the `---` line and never overwrite existing human instructions there.
@@ -291,7 +291,7 @@ Leave runtime content empty unless the active workflow explicitly runs that filt
 Create:
 
 ```text
-workspaces/published/<bookname>/chapters/
+workspaces/projects/<bookname>/published/chapters/
 ```
 
 Do not write poem chapters or `book.md` during layout.
@@ -308,4 +308,4 @@ Before reporting completion, verify:
 - Every chapter has `chapter.json` with `segment_count` and `segments` plus a `history/` folder.
 - No `mood.json` files exist in poetry chapter folders.
 - No chapter or segment folders were created outside the canonical paths.
-- `workspaces/published/<bookname>/chapters/` exists and contains no unfinished generated prose unless a later workflow created it.
+- `workspaces/projects/<bookname>/published/chapters/` exists and contains no unfinished generated prose unless a later workflow created it.

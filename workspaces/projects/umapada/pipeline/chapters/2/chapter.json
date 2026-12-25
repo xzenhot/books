@@ -56,15 +56,15 @@
     "variety_note": "যেহেতু প্রথম অধ্যায়টি ছিল উমপাদার অভ্যন্তরীণ কাব্যিক জগৎ এবং আত্মসমালোচনার, এই দ্বিতীয় অধ্যায়টি একটি কঠোরভাবে কাঠামোগত ও বাহ্যিক পরিবেশের মধ্যে দিয়ে তার সৃজনশীলতাকে প্রশ্ন করার মাধ্যমে ভিন্নতা আনবে।"
   },
   "draft": {
-    "sha256": "a19e085b460d899ded308de410052f6501f0c3e23b8e52b57fad3886d1908110",
+    "sha256": "5565e633302fd11beee57f6945ed8719fda4ae66f656caa253648bcad28ac9d1",
     "written_at": "2026-12-25T13:58:24.525966+00:00",
     "origin": "review"
   },
   "quality_review": {
     "status": "passed",
-    "sha256": "a19e085b460d899ded308de410052f6501f0c3e23b8e52b57fad3886d1908110",
+    "sha256": "5565e633302fd11beee57f6945ed8719fda4ae66f656caa253648bcad28ac9d1",
     "reviewer": "quality-agent",
-    "reviewed_at": "2026-12-25T13:59:13+00:00",
+    "reviewed_at": "2026-12-25T14:18:35+00:00",
     "notes": [
       "Default quality audit passed — poem is written, enriched, and meets quality parameters.",
       "Philosophical depth: present",

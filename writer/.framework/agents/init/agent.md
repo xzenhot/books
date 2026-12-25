@@ -26,10 +26,10 @@ You also own **idea generation** (the former gist agent's role): create a great 
 
 Init operates entirely inside the backlog:
 
-- **Input/output path:** `workspaces/backlog/<bookname>/`
+- **Input/output path:** `workspaces/projects/<bookname>/backlog/`
 - **Gist-only path (`init`, no refresh) creates/edits:** `gist.md` only.
 - **Full path (`init ... refresh` / `layout`) creates/edits:** `gist.md`, `storyline.md`, `book.json`, `progress.json`, `override.md`, `bookseed.md`, and the `materials/` directory (for the user's research materials).
-- **What you never create:** `workspaces/pipeline/<bookname>/`, `model.json`, chapter folders, or `filters/` directories, and never any subfolder under `workspaces/backlog/<bookname>/` other than `materials/`.
+- **What you never create:** `workspaces/projects/<bookname>/pipeline/`, `model.json`, chapter folders, or `filters/` directories, and never any subfolder under `workspaces/projects/<bookname>/backlog/` other than `materials/`.
 
 The `materials/` directory holds **research materials** for the book. Init seeds it with a small set of research documents generated from the gist (see *Seeding Research Materials* below); the user may also add their own source texts, notes, images, or references there. `layout` and `init ... refresh` read `materials/` and ground `storyline.md`/`book.json` in it.
 
@@ -60,7 +60,7 @@ agent may also stage the selected style signature before scaffold.
 | `progress.json` | The seeded progress plan — one `pending` entry per chapter (`chapter_number`, `topic`, `category`, `status`, `file_path`, `completed_date`), copied from `.framework/templates/backlog/progress.json` and re-seeded with the plan's actual chapters. `scaffold` copies it verbatim into the pipeline as the initial progress state. |
 | `override.md | The backlog master prompt — the book's static identity and mandate (the seed idea plus its craft directives). Seeded from `.framework/templates/backlog/v1/override.md(the canonical backlog override template), then human-editable. The layout agent (Phase 2) reads it to derive the pipeline's dynamic master prompt. |
 | `signature.md` (optional) | The selected style's companion signature. **Scaffold** copies it from `.framework/editor/<form>/styles/<style>/signature.md` into the pipeline root and stamps it `scaffold`. Init never creates or edits it, and it is never staged in the backlog. |
-| `bookseed.md` | The book's own **vocabulary and phrases** seed. Staged by the backlog `layout`/`refresh` path from `.framework/templates/backlog/v1/bookseed.md` into `workspaces/backlog/<bookname>/bookseed.md`, then copied into the pipeline by `scaffold`. Create-if-missing only: never overwrite a human-edited copy. |
+| `bookseed.md` | The book's own **vocabulary and phrases** seed. Staged by the backlog `layout`/`refresh` path from `.framework/templates/backlog/v1/bookseed.md` into `workspaces/projects/<bookname>/backlog/bookseed.md`, then copied into the pipeline by `scaffold`. Create-if-missing only: never overwrite a human-edited copy. |
 
 ### gist.md
 
@@ -99,7 +99,7 @@ later stage (storyline, layout, enrichment, writing), so the combined `## Canoni
 gist` + `## Expansion` must total **at least 400 words**. Pack the expansion with
 concrete specifics (a person, place, era, object, conflict, question) rather than
 abstract filler — dense but concise. The offline `init` path grows a short seed via
-Ollama (`tools/book.py` → `_expand_gist_seed`) and keeps a user-supplied seed that
+Ollama (`writer/tools/book.py` → `_expand_gist_seed`) and keeps a user-supplied seed that
 already meets the floor verbatim.
 
 If the caller supplied a gist, use it verbatim as the one-liner and expand it. If no
@@ -156,30 +156,30 @@ For normal init, keep each chapter_summary contextual and informative. Do not fo
 
 ## Seeding the Backlog Master Prompt
 
-Init seeds `workspaces/backlog/<bookname>/override.md — the **backlog master prompt** — from the canonical template `.framework/templates/backlog/v1/override.md This is the book's static identity and mandate: the author's declared premise (the "ভূমিকা"), how to write (the craft rules), and any enriched directives.
+Init seeds `workspaces/projects/<bookname>/backlog/override.md — the **backlog master prompt** — from the canonical template `.framework/templates/backlog/v1/override.md This is the book's static identity and mandate: the author's declared premise (the "ভূমিকা"), how to write (the craft rules), and any enriched directives.
 
 Rules:
 
-- **Copy, then reseed.** First copy the canonical template `.framework/templates/backlog/v1/override.md into `workspaces/backlog/<bookname>/override.md Then reseed the copy: rewrite it grounded in the book's own `gist.md` and `storyline.md` so the mandate reflects this book — its premise, subject, figures, and form — instead of the template's fixed placeholder premise. The template supplies the structure (ভূমিকা / কিভাবে লিখতে হবে) and the craft-rule shape; the reseed replaces the template's hardcoded subject and sample stanzas with the book's real identity. Never leave a backlog copy carrying another book's premise.
+- **Copy, then reseed.** First copy the canonical template `.framework/templates/backlog/v1/override.md into `workspaces/projects/<bookname>/backlog/override.md Then reseed the copy: rewrite it grounded in the book's own `gist.md` and `storyline.md` so the mandate reflects this book — its premise, subject, figures, and form — instead of the template's fixed placeholder premise. The template supplies the structure (ভূমিকা / কিভাবে লিখতে হবে) and the craft-rule shape; the reseed replaces the template's hardcoded subject and sample stanzas with the book's real identity. Never leave a backlog copy carrying another book's premise.
 - **Never encode the language.** Do **not** write the book's output language into `override.md` (no "Write in English", no "the language of the book is Bengali"). Output language is declared in `book.json` → `language` and nowhere else; `override.md` owns craft only. See `.framework/rules/language-authority.md`. When a language rule is needed at all, use the deferring form: *"Write in the language declared by `book.json` → `language`. This file never sets the output language."*
 - **Fill gaps only.** If `override.md` already exists, leave it untouched (the human may have edited it). Seed and reseed it only when the file is missing.
 - **Human-editable afterwards.** Once seeded, the human owns the file. Init never overwrites a human-edited copy.
-- **Consumed by the layout agent.** The layout agent (Phase 2) reads this backlog `override.md to derive the pipeline's dynamic master prompt (`workspaces/pipeline/<bookname>/override.md. The backlog file is the idea; the pipeline file is the resolved reality.
+- **Consumed by the layout agent.** The layout agent (Phase 2) reads this backlog `override.md to derive the pipeline's dynamic master prompt (`workspaces/projects/<bookname>/pipeline/override.md. The backlog file is the idea; the pipeline file is the resolved reality.
 
 ## Seeding The Book Seed
 
-Init stages `workspaces/backlog/<bookname>/bookseed.md` — the book's **vocabulary and phrases** seed — by copying the canonical template `.framework/templates/backlog/v1/bookseed.md`.
+Init stages `workspaces/projects/<bookname>/backlog/bookseed.md` — the book's **vocabulary and phrases** seed — by copying the canonical template `.framework/templates/backlog/v1/bookseed.md`.
 
 Rules:
 
 - **Create-if-missing only.** If `bookseed.md` already exists, leave it byte-for-byte untouched; the human may have filled it with this book's own words.
 - **Plain text, no audit stamp.** `bookseed.md` is not Markdown or JSON, so it carries no `updated_by`/`updated_date` block.
 - **Human-editable afterwards.** The backlog copy is the operative seed; the human owns it once staged.
-- **Consumed by scaffold.** `scaffold` copies the backlog `bookseed.md` into `workspaces/pipeline/<bookname>/bookseed.md` so downstream stages read the pipeline copy, never the backlog.
+- **Consumed by scaffold.** `scaffold` copies the backlog `bookseed.md` into `workspaces/projects/<bookname>/pipeline/bookseed.md` so downstream stages read the pipeline copy, never the backlog.
 
 ## Seeding Research Materials
 
-Init seeds `workspaces/backlog/<bookname>/materials/` with research documents derived **from the gist** (and, when present, the storyline), so the book starts with grounded source material even before the user adds their own. These are lightweight, factual starters — not the finished story and not a substitute for the research filter.
+Init seeds `workspaces/projects/<bookname>/backlog/materials/` with research documents derived **from the gist** (and, when present, the storyline), so the book starts with grounded source material even before the user adds their own. These are lightweight, factual starters — not the finished story and not a substitute for the research filter.
 
 What to generate (a small, focused set; do not over-produce):
 
@@ -198,8 +198,8 @@ Rules:
 
 1. **Determine the form.** Try these sources in order; stop at the first success:
    - The caller's `<form>` argument.
-   - The backlog storyline `workspaces/backlog/<bookname>/storyline.md` metadata or content (or legacy `epic.md` when storyline.md is absent).
-   - The existing `form` field in `workspaces/backlog/<bookname>/book.json`.
+   - The backlog storyline `workspaces/projects/<bookname>/backlog/storyline.md` metadata or content (or legacy `epic.md` when storyline.md is absent).
+   - The existing `form` field in `workspaces/projects/<bookname>/backlog/book.json`.
    - Default to `novel` if none of the above resolve the form.
    Record the resolved form in `book.json`'s `form` field so the form is always explicit, never inferred downstream.
 
@@ -208,7 +208,7 @@ Rules:
 When the caller runs `init` **without** `refresh`, write `gist.md` and nothing else:
 
 1. Resolve the gist: caller `<gist>` → existing `gist.md` → inferred from the book name.
-2. Write (or update) `workspaces/backlog/<bookname>/gist.md` in the canonical structure
+2. Write (or update) `workspaces/projects/<bookname>/backlog/gist.md` in the canonical structure
    (`# <bookname> — <title>`, `## Canonical gist`, `## Expansion`, `## Author Comment`)
    with the single-sentence gist and a dense expansion totalling at least 400 words.
    Preserve any existing `## Author Comment` content the author has written.
@@ -216,7 +216,7 @@ When the caller runs `init` **without** `refresh`, write `gist.md` and nothing e
 
 ## Full Path (`init ... refresh` / `layout`)
 
-2. **Check whether the gist is present.** The gist is present if `workspaces/backlog/<bookname>/gist.md` exists and contains a non-empty gist.
+2. **Check whether the gist is present.** The gist is present if `workspaces/projects/<bookname>/backlog/gist.md` exists and contains a non-empty gist.
 3. **If the gist is not present, bootstrap the whole folder.** Create all artifacts in order:
    1. `gist.md` — generate or record the seed idea.
    2. `storyline.md` — build the full narrative foundation from the gist, grounded in any `materials/` content (see *Storyline Generation*).
@@ -227,7 +227,7 @@ When the caller runs `init` **without** `refresh`, write `gist.md` and nothing e
 4. **If the gist is present, only fill gaps.** Ensure book.json exists (create if missing); leave gist.md and storyline.md untouched unless the caller explicitly asks to regenerate them. Every new chapter_summary must be a short, form-neutral context derived only from those two files. Ensure `override.md` exists (seed it from `.framework/templates/backlog/v1/override.md` if missing; never overwrite a human-edited copy). Ensure `bookseed.md` exists (seed it from `.framework/templates/backlog/v1/bookseed.md` if missing; never overwrite a human-edited copy). Ensure `materials/` exists and, if it is empty of both user files and seed files, seed it with the research documents (see *Seeding Research Materials*); never overwrite or delete anything the user has placed there.
 5. **`layout` rewrites the storyline first.** The `layout` command rewrites `storyline.md` from the gist (grounded in `materials/`), then derives `book.json` from the refreshed storyline. An explicit `<count>` and `<form>` control the resulting plan.
 6. **Parse the ordered sequence.** Read the `filter_chain` field from `book.json` and extract the ordered agent/filter list. Preserve the numeric order exactly. Return only the leading token (e.g. `workshop`).
-7. **Do not scaffold anything.** The init agent must not create `workspaces/pipeline/<bookname>/`, must not create `filters/` directories, and must not run any agent or filter.
+7. **Do not scaffold anything.** The init agent must not create `workspaces/projects/<bookname>/pipeline/`, must not create `filters/` directories, and must not run any agent or filter.
 
 
 ## Refresh Mode
@@ -237,7 +237,7 @@ When the caller supplies refresh, first compare the canonical one-line gist in g
 1. **Unchanged gist: book.json only.** If the canonical gist is unchanged, do not write, re-groom, or regenerate gist.md or storyline.md. Read them as source context and update only book.json: preserve the existing chapter count and plan unless an explicit count or form change requires reconciliation, refresh the chapter_summary values as simple varied form-neutral seeds, and preserve the filter chain and word targets unless the form changes.
 2. **Changed gist: rebuild the dependent backlog.** If the canonical gist differs, update gist.md, re-groom or regenerate storyline.md from the changed premise, and rebuild the affected book.json plan. Preserve the original Created timestamp in storyline.md and update `updated_by` and `updated_date`.
 3. **Missing gist or epic.** If either source artifact is missing, create or repair the missing artifact through the normal init path before writing book.json.
-4. **No pipeline work.** Never touch workspaces/pipeline/<bookname>/ or workspaces/published/ during refresh.
+4. **No pipeline work.** Never touch workspaces/projects/<bookname>/pipeline/ or workspaces/projects/<bookname>/published/ during refresh.
 5. **Report the branch taken.** State whether the gist was unchanged or changed, which artifacts were written, and the chapter count and summary range updated.
 
 ## The Incremental Count Rule
@@ -316,7 +316,7 @@ Begin the file with a compact metadata block after the title/subtitle:
 
 ```text
 - **Book name:** <bookname>
-- **Storyline path:** workspaces/backlog/<bookname>/storyline.md
+- **Storyline path:** workspaces/projects/<bookname>/backlog/storyline.md
 - **Created:** <ISO 8601 timestamp>
 - **updated_by:** init
 - **updated_date:** <ISO 8601 UTC timestamp>
@@ -351,7 +351,7 @@ When transforming an existing epic:
 
 Return:
 
-1. The absolute path to the configured backlog folder: `workspaces/backlog/<bookname>/`.
+1. The absolute path to the configured backlog folder: `workspaces/projects/<bookname>/backlog/`.
 2. The list of artifacts created or validated (`gist.md`, `storyline.md`, `book.json`, `materials/`), each marked `created` or `existing`.
 3. A plain ordered list of agent/filter names, one per line, in the same order declared by the numbered preset, e.g.:
 
@@ -368,7 +368,7 @@ The caller uses this list. Do not sort, deduplicate, or reorder it. Always appen
 
 ## Constraints
 
-- Do **not** create or modify any file under `workspaces/pipeline/<bookname>/`.
+- Do **not** create or modify any file under `workspaces/projects/<bookname>/pipeline/`.
 - Do **not** execute filters or other agents (except the storyline-generation method below to create a missing `storyline.md`).
 - Preserve an existing `gist.md` and `storyline.md`; create them only when the gist is absent or the caller explicitly asks.
 - The `gist.md` and `storyline.md` files are Markdown only; `book.json` is JSON. Do not add scripts, front-matter YAML, or wrapper files.

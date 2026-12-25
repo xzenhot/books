@@ -69,23 +69,23 @@ Review only chapters that already have a draft.
 
 Read, in order:
 
-1. `workspaces/pipeline/<bookname>/book.json` — `form`, `style`, `chapters[]`
+1. `workspaces/projects/<bookname>/pipeline/book.json` — `form`, `style`, `chapters[]`
    (topic and summary), `language`.
-2. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.md` — **the live draft
+2. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.md` — **the live draft
    and the only text under review.** Never review
    `segments/1/writer/chapter.md`; that file is legacy.
-3. `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` — `form`,
+3. `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` — `form`,
    `form_skill`, `sonnet_mode`, `rhyme_scheme`, `stanza_form`,
    `stanza_breaks`, `stanza_count`, `akshar_target`, `syllable_target`,
    `syllable_counts`, `caesura`, `volta_line`, `chapter_title`,
    `chapter_summary`.
-4. `workspaces/pipeline/<bookname>/style.md` — the book's style cache. Read its
+4. `workspaces/projects/<bookname>/pipeline/style.md` — the book's style cache. Read its
    `<!-- style-provenance ... -->` block when present (`style:`, `form:`,
    `meter:`).
 5. `.framework/editor/poetry/styles/<style>/style.md` — the style's own form
    contract (rhyme scheme, stanza shape, meter).
 
-Do not read the backlog, the epic, `workspaces/published/`, or any other
+Do not read the backlog, the epic, `workspaces/projects/<bookname>/published/`, or any other
 chapter's text. If `chapter.md` is missing or empty, skip that chapter and
 report `no draft`; do not score a scaffold or a summary.
 
@@ -114,7 +114,7 @@ form: poetry`.
 
 All measurements and every rhyme decision come from the Book.Backend MCP
 endpoint. When the runtime exposes the MCP tools directly, call them there;
-otherwise use `tools/mcpbangla/kamolika.py` (`BASE_URL`,
+otherwise use `writer/tools/mcpbangla/kamolika.py` (`BASE_URL`,
 `call_tool(name, arguments)`, `extract_text(result)`) as the client transport. Do
 not launch the kobi engine and do not open a stdio session. If the endpoint is
 unreachable, stop — an unmeasured review is invalid.
@@ -599,10 +599,10 @@ reproduced by MCP, never copied from this example.
   target, the parameter is `N/A`, not 10 and not 0.
 - **Never deduct without evidence.** Every continuity/stanza deduction quotes a
   line and a reason.
-- Work only inside `workspaces/pipeline/<bookname>/`; never write to
-  `workspaces/published/`.
+- Work only inside `workspaces/projects/<bookname>/pipeline/`; never write to
+  `workspaces/projects/<bookname>/published/`.
 - Poetry only. `form: novel` books are out of scope.
-- **MCP-only.** Never shell out to `tools/mcpbangla/verse.py`,
+- **MCP-only.** Never shell out to `writer/tools/mcpbangla/verse.py`,
   `_sonnet_measure.py`, `_sonnet_write.py`, or any other helper script. This
   agent calls the MCP tools through `kamolika.py` and computes its scores from
   those results.
@@ -611,7 +611,7 @@ reproduced by MCP, never copied from this example.
 
 | Condition | Response |
 |---|---|
-| MCP endpoint unreachable | Stop: "MCP endpoint unreachable — confirm Book.Backend is running and `BASE_URL` in `tools/mcpbangla/kamolika.py` is correct" |
+| MCP endpoint unreachable | Stop: "MCP endpoint unreachable — confirm Book.Backend is running and `BASE_URL` in `writer/tools/mcpbangla/kamolika.py` is correct" |
 | `chapter.md` missing or empty | Skip the chapter; report `no draft` |
 | Book `form` is not poetry | Stop: "`rhymereview` requires `form: poetry`" |
 | Scheme not recognized | Stop and list: sonnet `ABAB`/`ACBD`/`ABCDEFFEDCBA`; stanza `ACBD`/`ABAB`/`AABB`/`ABBA`; poyar `AA`; limerick `AABBA` |
@@ -628,7 +628,7 @@ reproduced by MCP, never copied from this example.
 ## Tooling
 
 Transport: the Book.Backend MCP endpoint. Call its tools directly when the
-runtime exposes them; otherwise use `tools/mcpbangla/kamolika.py` — the HTTP MCP
+runtime exposes them; otherwise use `writer/tools/mcpbangla/kamolika.py` — the HTTP MCP
 client (`BASE_URL`, `call_tool(name, arguments)`, `extract_text(result)`). All
 measurements come from these MCP tools; no helper script is invoked.
 

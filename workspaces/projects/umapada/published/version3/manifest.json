@@ -1,0 +1,15 @@
+{
+  "published_at": "2026-12-25T14:18:45.197227+00:00",
+  "chapters": [
+    {
+      "name": "1",
+      "sha256": "50d4d2de7dc3b8008a003710961835d5b2c0161b03e5199c2409933603262805"
+    },
+    {
+      "name": "2",
+      "sha256": "5565e633302fd11beee57f6945ed8719fda4ae66f656caa253648bcad28ac9d1"
+    }
+  ],
+  "updated_by": "publish",
+  "updated_date": "2026-12-25T14:18:45Z"
+}

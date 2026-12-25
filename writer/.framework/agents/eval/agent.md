@@ -17,7 +17,7 @@ For `/book eval <bookname> all|*|<n>|<range>|continue`, evaluate whether the
 pipeline is complete enough to `write` and `publish`. This agent is **read-only**:
 it inspects state and reports a verdict; it never scaffolds, runs filters, writes
 chapters, mutates `chapter.json`/`chapter.md`, updates `progress.json`, or touches
-`workspaces/published/`.
+`workspaces/projects/<bookname>/published/`.
 
 ## Scope Selection
 
@@ -33,14 +33,14 @@ If no scope is supplied, default to `all`.
 
 Read these paths (falling back to legacy names where noted):
 
-- `workspaces/pipeline/<bookname>/book.json` (fall back to `model.json`) — the book
+- `workspaces/projects/<bookname>/pipeline/book.json` (fall back to `model.json`) — the book
   plan: `form`, `chapter_count`, `chapters`, `filter_chain`.
-- `workspaces/pipeline/<bookname>/progress.json` — per-chapter `written`,
+- `workspaces/projects/<bookname>/pipeline/progress.json` — per-chapter `written`,
   `validated`, `published`, `status`.
-- `workspaces/pipeline/<bookname>/filters/filters.json` — the filter registry with
+- `workspaces/projects/<bookname>/pipeline/filters/filters.json` — the filter registry with
   `order`, `name`, `autorun`.
-- `workspaces/pipeline/<bookname>/book.json` (poetry) — the topic list (`chapters[]`).
-- `workspaces/pipeline/<bookname>/override.md` and
+- `workspaces/projects/<bookname>/pipeline/book.json` (poetry) — the topic list (`chapters[]`).
+- `workspaces/projects/<bookname>/pipeline/override.md` and
   `filters/override/filter.md` — override presence.
 - For each chapter in scope:
   - `chapters/<n>/chapter.json` (fall back to `model.json`) — runtime metadata,
@@ -96,7 +96,7 @@ When `all`/`*` is evaluated, also state the book-level gate:
 
 ## Rules
 
-- Read-only. Never write to any pipeline or `workspaces/published/` file.
+- Read-only. Never write to any pipeline or `workspaces/projects/<bookname>/published/` file.
 - Never run filters, write, style, translate, or publish.
 - Never invent completeness: a chapter is complete only when every criterion
   above is satisfied by actual on-disk state.

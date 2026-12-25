@@ -134,7 +134,7 @@ resolve the pipeline's `factory` as specified in
 | `story <bookname>` | Pipeline | `pipeline.md` | Alias of `write` — write chapters via the write agent. |
 | `style <bookname>` | Pipeline | `pipeline.md` | Transform writer-stage chapters through a style template. |
 | `translate <bookname>` | Pipeline | `pipeline.md` | Translate latest writer-stage chapter versions. |
-| `publish <bookname>` | Pipeline | `pipeline.md` | Promote segments to `workspaces/published/<bookname>/<version>/` and assemble `book.md`. |
+| `publish <bookname>` | Pipeline | `pipeline.md` | Promote segments to `workspaces/projects/<bookname>/published/<version>/` and assemble `book.md`. |
 | `preview <bookname> [<language>]` | Pipeline | `pipeline.md` | Assemble `book.md` from current drafts and skip the quality gate (draft preview). |
 | `cleanup <bookname> <n>\|range\|all\|*\|continue [--enrich]` | Pipeline | `pipeline.md` | Remove write/review output and history; preserve enrichment by default. `--enrich` removes enrichment too (destructive). |
 | `form <bookname>` | Pipeline | `pipeline.md` | Set/change the book's form. |
@@ -147,13 +147,13 @@ resolve the pipeline's `factory` as specified in
 | `amitra <bookname> <n> [<scheme>] [replace]` | Pipeline | `pipeline.md` | Compose Bengali অমিত্রাক্ষর ছন্দ (blank verse) via the amitra agent → `.framework/skills/amitra/SKILL.md`. Scheme: `blank` (no rhyme) \| `poyar` (couplets) \| `srijato` (quatrains). |
 | `line <bookname> ... sonnet` | Pipeline | `pipeline.md` | Calibrate a 14-line Bengali sonnet via the line agent. |
 | `rhyme <bookname> ... sonnet` | Pipeline | `pipeline.md` | Compose a rhymed Bengali sonnet via the rhyme agent → `.framework/skills/sonnet/SKILL.md`. |
-| `-o` / `--options` / `list` | Read-only | `pipeline.md` | List books across backlog, pipeline, and `workspaces/published`. |
+| `-o` / `--options` / `list` | Read-only | `pipeline.md` | List books across backlog, pipeline, and `workspaces/projects/*/published`. |
 | `-h` / `--help` | Read-only | `pipeline.md` | Show usage and phase overview. |
 | `eval-judge` | Read-only | `eval-judge.md` | Test framework completeness (via `self-eval`) and effectiveness (routing, boundary, lifecycle). |
 
 ## Delegation Rules
 
 - This registry never executes skill-backed work directly. Each owning workflow routes through its agents (`.framework/agents/<agent>/agent.md`), which may then read skills (`.framework/skills/<skill>/SKILL.md`).
-- Backlog commands operate only inside `workspaces/backlog/<bookname>/`. Pipeline commands operate only inside `workspaces/pipeline/<bookname>/` and `workspaces/published/`.
+- Backlog commands operate only inside `workspaces/projects/<bookname>/backlog/`. Pipeline commands operate only inside `workspaces/projects/<bookname>/pipeline/` and `workspaces/projects/<bookname>/published/`.
 - Do not invent alternate slash commands. Do not treat subcommand keywords as book names, chapter names, filters, or prose.
 - Every command — including read-only ones — must end with the **Next Steps** section per `.framework/rules/next-steps.md`.

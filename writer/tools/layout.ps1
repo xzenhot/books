@@ -5,8 +5,8 @@
 #   .\layout.ps1 -BookName <name> [-ChapterCount <n>] [-Gist <one-line premise>]
 #
 # Produces:
-#   workspaces/pipeline/book_<name>/   (folder tree + state files + planning artifacts)
-#   workspaces/published/book_<name>/      (empty destination for finished chapters)
+#   workspaces/projects/<name>/pipeline/   (folder tree + state files + planning artifacts)
+#   workspaces/projects/<name>/published/  (empty destination for finished chapters)
 #
 # The layout is static and deterministic: book -> chapters/<n> -> segments/<x>
 # -> writer/editor/latest/translator. Planning artifacts (book.json, characters.json,
@@ -32,11 +32,10 @@ $ScriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Framework   = Split-Path -Parent $ScriptDir            # .framework/
 $RepoRoot    = Split-Path -Parent $Framework            # novelist/
 $Template    = Join-Path $Framework "templates\novel"
-$PipelineDir = Join-Path $RepoRoot "workspaces\pipeline"
-$SourceDir   = Join-Path $RepoRoot "workspaces\published"
+$ProjectsDir = Join-Path $RepoRoot "workspaces\projects"
 
-$BookDir     = Join-Path $PipelineDir "book_$BookName"
-$OutDir      = Join-Path $SourceDir   "book_$BookName"
+$BookDir     = Join-Path $ProjectsDir "$BookName\pipeline"
+$OutDir      = Join-Path $ProjectsDir "$BookName\published"
 
 # --- Guards -----------------------------------------------------------------
 if (-not (Test-Path $Template)) {
@@ -98,7 +97,7 @@ $bookJson = [ordered]@{
     user_name        = "novelist"
     book_summary     = if ($Gist) { $Gist } else { "Provide a one-line summary of the book." }
     gist             = if ($Gist) { $Gist } else { "Provide a one-line summary of the book." }
-    epic_path        = "workspaces\backlog\$BookName\storyline.md"
+    epic_path        = "workspaces\projects\$BookName\backlog\storyline.md"
     chapters         = $chapters
     all_characters   = @()
     history          = @(@{ timestamp = "$now`T00:00:00Z"; action = "Initial scaffold created"; details = "Book pipeline structure established with $ChapterCount chapters" })

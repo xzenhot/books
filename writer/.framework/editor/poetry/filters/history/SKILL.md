@@ -30,9 +30,9 @@ declare.
 
 ## Your Task
 
-1. Read the chapter model at `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json` —
+1. Read the chapter model at `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json` —
    its `subject`, `era`, `place`, `figures`, `events`, and `sources`.
-2. Read the book's gist and storyline (`workspaces/pipeline/<bookname>/gist.md`,
+2. Read the book's gist and storyline (`workspaces/projects/<bookname>/pipeline/gist.md`,
    `storyline.md`) — the single source of truth for what the book declares.
 3. Verify every historical claim the chapter makes against those sources (and
    authoritative external sources where relevant).
@@ -47,7 +47,7 @@ declare.
 
 ## Chapter Model
 
-For each chapter, update `workspaces/pipeline/<bookname>/chapters/<n>/chapter.json`:
+For each chapter, update `workspaces/projects/<bookname>/pipeline/chapters/<n>/chapter.json`:
 
 - `history` — an object `{ status, corrections, flagged_uncertainties }`.
 - `state` — set to `"history"` once grounded.
