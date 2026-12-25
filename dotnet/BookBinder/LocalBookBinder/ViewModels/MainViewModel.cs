@@ -204,7 +204,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         FolderPath = path;
         Roots.Clear();
 
-        var root = new ExplorerNode(path, isDirectory: true)
+        var root = new ExplorerNode(ExplorerRootOf(path), isDirectory: true)
         {
             IsExpanded = true
         };
@@ -215,6 +215,24 @@ public sealed class MainViewModel : INotifyPropertyChanged
         IsSideBarVisible = true;
         StatusMessage = $"Opened folder {path}";
         WatchFolder(path);
+
+        // The workspace remembers the folder it was opened on, so the next session starts there.
+        WorkspaceConfiguration.WriteStartPath(path);
+    }
+
+    /// <summary>
+    /// Folder the explorer lists as its root. A workspace keeps its books under <c>workspaces</c>, so
+    /// that folder is the root and the workspace folder itself is not a level of its own. A folder
+    /// that is already the workspaces folder, or holds none, is listed as it is.
+    /// </summary>
+    private static string ExplorerRootOf(string folder)
+    {
+        var name = Path.GetFileName(folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        if (string.Equals(name, "workspaces", StringComparison.OrdinalIgnoreCase))
+            return folder;
+
+        var workspaces = Path.Combine(folder, "workspaces");
+        return Directory.Exists(workspaces) ? workspaces : folder;
     }
 
     public void OpenSettings()

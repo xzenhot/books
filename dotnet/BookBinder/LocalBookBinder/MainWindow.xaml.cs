@@ -45,8 +45,8 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
 
         _state = AppState.Load();
         _viewModel.Documents.CollectionChanged += Documents_CollectionChanged;
-        if (restoreLastSession && _state.LastFolder is { } lastFolder)
-            _viewModel.LoadFolder(lastFolder);
+        if (restoreLastSession)
+            LoadStartFolder();
         ApplyState();
         if (restoreLastSession)
             RestoreLastPage();
@@ -72,6 +72,26 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
             _viewModel.Documents.CollectionChanged -= Documents_CollectionChanged;
             _clockTimer.Stop();
         };
+    }
+
+    /// <summary>
+    /// Opens the workspace the configuration states (<c>application.workspaceStartPath</c> of
+    /// <c>writer\config.json</c>). The last folder of the previous session is only a fallback for a
+    /// configuration that states no usable folder, so the workspace always starts where it was left
+    /// configured to start.
+    /// </summary>
+    private void LoadStartFolder()
+    {
+        if (WorkspaceConfiguration.ReadStartPath() is { } configured && Directory.Exists(configured))
+        {
+            _viewModel.LoadFolder(configured);
+            return;
+        }
+
+        if (_state.LastFolder is { } lastFolder && Directory.Exists(lastFolder))
+        {
+            _viewModel.LoadFolder(lastFolder);
+        }
     }
 
     private void ApplyState()
@@ -255,6 +275,18 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
         var separator = key.IndexOf(':');
         var kind = key[..separator];
         var folder = key[(separator + 1)..];
+
+        // The book list stands for the workspace itself, so it reopens on the folder the workspace
+        // started with - never on the folder the previous session happened to be reading.
+        if (kind == "books")
+        {
+            if (_viewModel.FolderPath is { Length: > 0 } workspace)
+                ShowBooksPage(workspace);
+            else if (Directory.Exists(folder))
+                ShowBooksPage(folder);
+            return;
+        }
+
         if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
             return;
 
@@ -262,9 +294,6 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
         {
             switch (kind)
             {
-                case "books":
-                    ShowBooksPage(folder);
-                    break;
                 case "book":
                     OpenBookPage(BookGlyphs.Book, key, new BookPage(folder, this));
                     break;

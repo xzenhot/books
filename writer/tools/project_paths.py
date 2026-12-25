@@ -2,16 +2,12 @@
 """Canonical project paths for the writer engine.
 
 The engine lives under ``writer/`` (``.framework``, ``tools``, ``.env``), while
-the live book data (``workspaces/``) moved to the repository root, one level
-above ``writer/``. ``BOOKS_ROOT`` is that repository root; ``WRITER_ROOT`` is
-the engine root (the parent of ``writer/tools/``).
+the live book data (``workspaces/``) is relative to the passed `root` argument.
 """
 
 from pathlib import Path
 
-# writer/tools/project_paths.py -> tools -> writer -> books (the repository root).
-WRITER_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_ROOT = WRITER_ROOT.parent
+
 
 
 def project_dir(root: Path, bookname: str) -> Path:

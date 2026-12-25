@@ -188,7 +188,10 @@ Part of the toolchain is .NET, shipped prebuilt:
   `_sonnet_measure.py`) goes through it.
 - **[dotnet/BookBinder/](dotnet/BookBinder/)** — the desktop binder. `LocalBookBinder` locates and
   runs `book.ps1` for a book folder (`WriterCommandRunner` / `WriterCommandJob`), so the GUI never
-  reimplements a workflow step; `WriterWorker` holds the backlog/pipeline/published parsers.
+  reimplements a workflow step; `WriterWorker` holds the backlog/pipeline/published parsers. The
+  workspace it opens on startup is the `application.workspaceStartPath` of `writer/config.json`, and
+  opening another folder writes that node back, so the configuration stays the single record of
+  where the workspace starts.
 - **[.pkbook/](.pkbook/)** — state written by the legacy .NET `BookWriter` engine
   (`.pkbook/workspaces/<book>/`), retained for reference. The current engine keeps its state under
   `workspaces/projects/` instead.
