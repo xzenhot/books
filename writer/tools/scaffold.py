@@ -16,11 +16,14 @@ from quality import (read_json, write_json, atomic_bytes, canonical_names, sync_
                      stamp_markdown_file)
 from pipeline_readme import write_for_pipeline
 from project_paths import backlog_dir as project_backlog_dir, pipeline_dir
+import appconfig
 
 WRITER_ROOT = Path(__file__).resolve().parent.parent
-# The live book data (workspaces/) lives at the repository root, one level above
-# writer/. ROOT names that data root: it is the value a test may repoint.
-ROOT = str(WRITER_ROOT.parent)
+# The live book data (workspaces/) lives at the configured workspace root
+# (writer/config.json -> application.workspaceStartPath), which is the repository
+# only when the configuration names no other folder. ROOT names that data root:
+# it is the value a test may repoint. The engine stays under WRITER_ROOT.
+ROOT = str(appconfig.workspace_root())
 AUDIT_FIELDS = ("updated_by", "updated_date", "updated_at")
 
 # The quality dimensions a poetry pipeline assigns per poem, mirroring the
@@ -95,9 +98,9 @@ def scaffold(bookname, chapter_count=None, form=None, gist=None,
              word_target=None, filter_chain=None):
     if not bookname or bookname in {".", ".."} or any(c in bookname for c in '/\\:<>"|?*'):
         raise ValueError("Expected a single book folder name")
-    # ROOT is the book-data root (books/); the engine (.framework, tools) is writer/.
+    # ROOT is the book-data root (the workspace); the engine (.framework, tools) is WRITER_ROOT.
     root = Path(ROOT)
-    writer_root = root / "writer"
+    writer_root = WRITER_ROOT
     plan_path = project_backlog_dir(root, bookname) / "book.json"
     plan = read_json(plan_path)
 

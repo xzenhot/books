@@ -257,6 +257,13 @@
                                     ToolTip="Open Folder">
                                 <TextBlock Text="&#xE838;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
                             </Button>
+                            <Button Style="{StaticResource IconButtonStyle}"
+                                    Command="{Binding RefreshCommand}"
+                                    IsEnabled="{Binding HasFolder}"
+                                    ToolTip="Refresh Explorer"
+                                    AutomationProperties.Name="Refresh Explorer">
+                                <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                            </Button>
                         </StackPanel>
                     </Grid>
 
@@ -273,8 +280,16 @@
                                   ItemsSource="{Binding Roots}"
                                   SelectedItemChanged="ExplorerTree_SelectedItemChanged"
                                   TreeViewItem.Expanded="ExplorerTree_ItemExpanded"
+                                  PreviewMouseLeftButtonDown="ExplorerTree_PreviewMouseLeftButtonDown"
                                   ContextMenuOpening="ExplorerTree_ContextMenuOpening"
                                   Visibility="{Binding HasFolder, Converter={StaticResource BoolToVis}}">
+                            <!-- Expanded is kept in the node, so a refresh can reopen the same
+                                 folders and read the new items below them. -->
+                            <TreeView.ItemContainerStyle>
+                                <Style TargetType="TreeViewItem">
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                                </Style>
+                            </TreeView.ItemContainerStyle>
                             <TreeView.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
@@ -284,12 +299,18 @@
                                               Click="EnrichBook_Click" Visibility="Collapsed" />
                                     <MenuItem x:Name="WriteBookMenuItem" Header="Write Book"
                                               Click="WriteBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="ReviewBookMenuItem" Header="Review Book"
+                                              Click="ReviewBook_Click" Visibility="Collapsed" />
                                     <MenuItem x:Name="PublishBookMenuItem" Header="Publish Book"
                                               Click="PublishBook_Click" Visibility="Collapsed" />
                                     <MenuItem x:Name="LayoutBookMenuItem" Header="Layout Book"
                                               Click="LayoutBook_Click" Visibility="Collapsed" />
                                     <MenuItem x:Name="ScaffoldBookMenuItem" Header="Scaffold Book"
                                               Click="ScaffoldBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="NewBookMenuItem" Header="New Book"
+                                              Click="NewBook_Click" Visibility="Collapsed" />
+                                    <MenuItem x:Name="BooksListMenuItem" Header="Books List"
+                                              Click="BooksList_Click" Visibility="Collapsed" />
                                 </ContextMenu>
                             </TreeView.ContextMenu>
                         </TreeView>

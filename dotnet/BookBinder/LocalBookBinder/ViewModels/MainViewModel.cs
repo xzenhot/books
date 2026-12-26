@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -15,6 +16,12 @@ namespace LocalBookBinder.ViewModels;
 public sealed class MainViewModel : INotifyPropertyChanged
 {
     private const long MaxPreviewBytes = 2 * 1024 * 1024;
+
+    /// <summary>
+    /// Nodes listed when a folder is opened. Every folder and file of the workspace is shown at once;
+    /// this is only a runaway guard for a folder such as a whole drive.
+    /// </summary>
+    private const int MaxTreeNodes = 200000;
 
     private static readonly HashSet<string> TextExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -32,6 +39,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _activeActivity = "Explorer";
     private FileSystemWatcher? _watcher;
     private DispatcherTimer? _refreshTimer;
+    private int _refreshQueued;
+    private string? _changedPath;
 
     public MainViewModel()
     {
@@ -42,7 +51,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         SaveDocumentCommand = new RelayCommand(parameter => SaveDocument(parameter as DocumentTab));
         ToggleSideBarCommand = new RelayCommand(() => IsSideBarVisible = !IsSideBarVisible);
         ShowExplorerCommand = new RelayCommand(ShowExplorer);
-        RefreshCommand = new RelayCommand(RefreshExplorer);
+        RefreshCommand = new RelayCommand(() => RefreshExplorer());
         OpenSettingsCommand = new RelayCommand(OpenSettings);
         ExitCommand = new RelayCommand(() => Application.Current.Shutdown());
         AboutCommand = new RelayCommand(ShowAbout);
@@ -208,7 +217,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             IsExpanded = true
         };
-        root.EnsureChildren();
+
+        // The folders are listed up front, within a budget: a node that holds nothing yet draws no
+        // expander, so a folder read on demand would stay invisible until something refreshed it.
+        root.LoadTree(MaxTreeNodes);
         Roots.Add(root);
 
         ActiveActivity = "Explorer";
@@ -252,12 +264,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
         StatusMessage = "Settings";
     }
 
-    public void RefreshExplorer()
+    /// <summary>
+    /// Reads the tree again from disk. <paramref name="report"/> writes the outcome to the status
+    /// bar; a refresh the user did not ask for leaves the status of the running command alone.
+    /// </summary>
+    public void RefreshExplorer(bool report = true)
     {
         if (Roots.Count == 0) return;
 
         Roots[0].Refresh();
-        StatusMessage = "Explorer refreshed";
+        if (report)
+            StatusMessage = "Explorer refreshed";
     }
 
     /// <summary>Opens <paramref name="page"/> in a tab, reusing the tab already showing the same key.</summary>
@@ -312,6 +329,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _watcher = new FileSystemWatcher(path)
             {
                 IncludeSubdirectories = true,
+                // One pipeline run writes thousands of files; the largest buffer the watcher accepts
+                // keeps the events of a run from overflowing it.
+                InternalBufferSize = 64 * 1024,
                 NotifyFilter = NotifyFilters.FileName
                     | NotifyFilters.DirectoryName
                     | NotifyFilters.LastWrite
@@ -323,6 +343,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _watcher.Deleted += OnFolderChanged;
             _watcher.Renamed += OnFolderChanged;
             _watcher.Changed += OnFolderChanged;
+            _watcher.Error += OnWatcherError;
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException)
         {
@@ -332,24 +353,66 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void OnFolderChanged(object sender, FileSystemEventArgs e)
     {
+        _changedPath = e.FullPath;
+        QueueExplorerRefresh();
+    }
+
+    /// <summary>
+    /// The watcher dropped events - its buffer overflowed during a long run. The lost events cannot be
+    /// recovered, so the tree is simply read again from disk.
+    /// </summary>
+    private void OnWatcherError(object sender, ErrorEventArgs e) => QueueExplorerRefresh();
+
+    /// <summary>
+    /// Debounces file changes into one refresh. The flag keeps a run that writes thousands of files
+    /// from queueing one dispatcher callback per file.
+    /// </summary>
+    private void QueueExplorerRefresh()
+    {
+        if (Interlocked.Exchange(ref _refreshQueued, 1) == 1)
+            return;
+
         var dispatcher = Application.Current?.Dispatcher;
-        if (dispatcher is null) return;
+        if (dispatcher is null)
+        {
+            Interlocked.Exchange(ref _refreshQueued, 0);
+            return;
+        }
 
         dispatcher.BeginInvoke(() =>
         {
+            Interlocked.Exchange(ref _refreshQueued, 0);
+
             if (_refreshTimer is null)
             {
                 _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
                 _refreshTimer.Tick += (_, _) =>
                 {
                     _refreshTimer!.Stop();
-                    RefreshExplorer();
+                    RefreshChangedFolder();
                 };
             }
 
+            // Restarting the timer waits for the burst to end instead of refreshing on every event.
             _refreshTimer.Stop();
             _refreshTimer.Start();
         });
+    }
+
+    /// <summary>
+    /// Reads again the folder the last change happened in, and falls back to the whole tree when the
+    /// change is somewhere the tree does not hold. A run that writes thousands of files therefore
+    /// costs one folder per burst instead of the entire workspace.
+    /// </summary>
+    private void RefreshChangedFolder()
+    {
+        if (Roots.Count == 0) return;
+
+        var path = _changedPath;
+        _changedPath = null;
+
+        if (path is null || !Roots[0].RefreshPath(path))
+            Roots[0].Refresh();
     }
 
     public void OpenFile()

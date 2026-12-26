@@ -56,6 +56,9 @@ namespace WriterWorker.Views
 
         public string HeaderSubtitle { get; private set; } = string.Empty;
 
+        /// <summary>Stage the book has reached in the pipeline, shown beside the kind badge.</summary>
+        public string HeaderStage { get; private set; } = string.Empty;
+
         public string HeaderStats { get; private set; } = string.Empty;
 
         public string StatusText { get; private set; } = string.Empty;
@@ -100,6 +103,7 @@ namespace WriterWorker.Views
                 : $"{Book.WordCount:N0} words · {Book.ChapterCount} chapter(s) · {Book.SegmentCount:N0} segment(s)";
             CreatedBy = BookMeta.Text(Book?.Author);
             CreatedOn = BookMeta.Date(Book?.CreatedOn, bookFolder);
+            HeaderStage = BookStage.Of(Book);
 
             // Plain properties: reset the data context so every binding re-reads them.
             DataContext = null;
@@ -132,6 +136,9 @@ namespace WriterWorker.Views
                 Load(_folderPath);
             }
         }
+
+        /// <summary>The header refresh reads the book again, like the toolbar button does.</summary>
+        private void Header_RefreshRequested(object sender, RoutedEventArgs e) => Refresh_Click(sender, e);
 
         private void BookPage_Click(object sender, RoutedEventArgs e)
         {

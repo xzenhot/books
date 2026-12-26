@@ -1265,12 +1265,24 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
     chapter_model = read_chapter_model(chapter_dir)
     total = segment_count_for(chapter_model, form)
     per_segment_words = -(-int(chapter_model.get("word_target", WORDS_PER_SEGMENT)) // total)
-    info(f"[{number}] Novel chapter → {total} continuous segment(s) "
-         f"(~{per_segment_words} words each)")
+    # A float target such as 2.3 selects one segment; the other segments keep the
+    # prose they already hold, exactly as the poetry branch above does.
+    selection = None if segments is None else sorted(s for s in segments if 1 <= s <= total)
+    if selection is not None and not selection:
+        raise ValueError(f"No valid segments selected for chapter {number}")
+    if selection is None:
+        info(f"[{number}] Novel chapter → {total} continuous segment(s) "
+             f"(~{per_segment_words} words each)")
+    else:
+        info(f"[{number}] Novel chapter → writing segment(s) {selection} of {total} "
+             f"(preserving the rest)")
     t0 = time.time()
-    segments: list[str] = []
-    for idx in range(1, total + 1):
-        prior_text = continuity_window("\n\n".join(segments))
+    # The prose already on disk is kept for the segments that are not written now,
+    # so the continuity window and the assembled chapter.md still hold the whole
+    # chapter instead of only the segments of this run.
+    prose = _novel_segment_texts(chapter_dir, total)
+    for idx in (selection or range(1, total + 1)):
+        prior_text = continuity_window("\n\n".join(prose[: idx - 1]))
         prompt = build_segment_prompt(
             context, number, idx, total, per_segment_words,
             prior_text, language, bookseed,
@@ -1284,11 +1296,11 @@ def write_chapter(model_file: Path, segment: int | None = None, style: str | Non
         raise_on_gist_conflict(seg_out, number, idx)
         if not seg_out.strip():
             raise ValueError(f"Segment {idx}/{total} returned empty output")
-        segments.append(seg_out.strip())
+        prose[idx - 1] = seg_out.strip()
         # Write this segment's prose to its own segment.md.
-        _write_segment(chapter_dir, idx, seg_out.strip())
+        _write_segment(chapter_dir, idx, prose[idx - 1])
         vlog(f"[{number}] segment {idx}/{total}: {len(seg_out)} chars")
-    output = "\n\n".join(segments)
+    output = "\n\n".join(part for part in prose if part.strip())
     elapsed = time.time() - t0
     _finish_chapter(chapter_dir, out_file, output, previous, version_dir, number, elapsed)
 
@@ -1388,6 +1400,22 @@ def write_adhoc(bookname: str, chapter_ref: str) -> str:
     if not out_file.is_file():
         raise ValueError(f"Write produced no chapter.md for chapter {number}")
     return out_file.read_text(encoding="utf-8-sig")
+
+
+def _novel_segment_texts(chapter_dir: Path, total: int) -> list[str]:
+    """Prose already written for every segment, empty where a segment has none.
+
+    A partial write keeps the other segments' text, so the continuity window and
+    the assembled chapter.md still hold the whole chapter.
+    """
+    texts: list[str] = []
+    for idx in range(1, total + 1):
+        path = chapter_dir / "segments" / str(idx) / "segment.md"
+        try:
+            texts.append(path.read_text(encoding="utf-8-sig").strip() if path.is_file() else "")
+        except OSError:
+            texts.append("")
+    return texts
 
 
 def _write_segment(chapter_dir: Path, segment_index: int, text: str) -> Path:

@@ -49,6 +49,9 @@ namespace WriterWorker.Views
 
         public string HeaderSubtitle { get; private set; } = string.Empty;
 
+        /// <summary>Stage the chapter has reached in the pipeline, shown beside the kind badge.</summary>
+        public string HeaderStage { get; private set; } = string.Empty;
+
         public string HeaderStats { get; private set; } = string.Empty;
 
         public string StatusText { get; private set; } = string.Empty;
@@ -112,6 +115,8 @@ namespace WriterWorker.Views
             var words = chapter.Segments.Count > 0
                 ? chapter.Segments.Sum(segment => segment.WordCount)
                 : chapter.WordCount;
+
+            HeaderStage = BookStage.Of(chapter);
 
             HeaderStats = JoinParts(
                 $"{chapter.Segments.Count} segment(s)",
@@ -233,19 +238,30 @@ namespace WriterWorker.Views
                 return;
             }
 
-            StatusText = $"Reviewing chapter {chapterIndex}…";
+            // A selected segment narrows the review to that segment; without one the whole chapter
+            // is reviewed, which is what the verb does when it is given only a chapter number.
+            var segment = SelectedSegment;
+            var target = segment is null ? chapterIndex : $"{chapterIndex}.{segment.Index}";
+
+            StatusText = segment is null
+                ? $"Reviewing chapter {chapterIndex}…"
+                : $"Reviewing segment {chapterIndex}.{segment.Index}…";
             RefreshBindings();
 
             var exitCode = await _host!.RunWriterCommandAsync(
                 bookFolder,
                 "review",
-                chapterIndex,
+                target,
                 "Review Chapter",
                 "Reviewing");
 
             StatusText = exitCode == 0
-                ? $"Chapter {chapterIndex} reviewed."
-                : $"Chapter {chapterIndex} review failed.";
+                ? segment is null
+                    ? $"Chapter {chapterIndex} reviewed."
+                    : $"Segment {chapterIndex}.{segment.Index} reviewed."
+                : segment is null
+                    ? $"Chapter {chapterIndex} review failed."
+                    : $"Segment {chapterIndex}.{segment.Index} review failed.";
 
             RefreshChapter();
         }
@@ -407,6 +423,16 @@ namespace WriterWorker.Views
         }
 
         /// <summary>
+        /// The header refresh reads the chapter text and its segments again, for files the writer
+        /// scripts changed while the page was open.
+        /// </summary>
+        private void Header_RefreshRequested(object sender, RoutedEventArgs e)
+        {
+            StatusText = "Chapter re-read from disk.";
+            RefreshChapter();
+        }
+
+        /// <summary>
         /// Re-reads the chapter text and every segment of the chapter, for a command that rewrites
         /// them all - the review step does. The grid and the header counts follow the workspace.
         /// </summary>
@@ -466,7 +492,7 @@ namespace WriterWorker.Views
                 Key = segment.FolderPath is { Length: > 0 } directory
                     ? $"segment:{directory}"
                     : $"segment:{Directory}|{segment.Index}",
-                Content = new SegmentPage(segment, HeaderTitle),
+                Content = new SegmentPage(segment, HeaderTitle, _host),
             });
         }
     }

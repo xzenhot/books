@@ -216,6 +216,14 @@ namespace WriterWorker.Views
             _reader.Read(RootFolderText);
         }
 
+        /// <summary>The header refresh re-reads the three lists from the folders their tabs show.</summary>
+        private void Header_RefreshRequested(object sender, RoutedEventArgs e)
+        {
+            Refresh_Click(sender, e);
+            BacklogRefresh_Click(sender, e);
+            PublishedRefresh_Click(sender, e);
+        }
+
         private void Open_Click(object sender, RoutedEventArgs e) => OpenSelectedBook();
 
         private void RootBox_KeyDown(object sender, KeyEventArgs e)
@@ -268,8 +276,8 @@ namespace WriterWorker.Views
         }
 
         /// <summary>
-        /// The pipeline verbs follow the explorer menu: a working copy is authored, enriched, written
-        /// and published, and every verb needs a book and a host to run.
+        /// The pipeline verbs follow the explorer menu: a working copy is authored, enriched, written,
+        /// reviewed and published, and every verb needs a book and a host to run.
         /// </summary>
         private void BooksGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
         {
@@ -280,6 +288,7 @@ namespace WriterWorker.Views
             AuthorBookMenuItem.IsEnabled = hasBook;
             EnrichBookMenuItem.IsEnabled = canRun;
             WriteBookMenuItem.IsEnabled = canRun;
+            ReviewBookMenuItem.IsEnabled = canRun;
             PublishBookMenuItem.IsEnabled = canRun;
             PipelineCommandSeparator.Visibility = canRun ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -305,6 +314,9 @@ namespace WriterWorker.Views
 
         private async void WriteBook_Click(object sender, RoutedEventArgs e) =>
             await RunBookCommandAsync(SelectedPipelineBook, "write", "Writing");
+
+        private async void ReviewBook_Click(object sender, RoutedEventArgs e) =>
+            await RunBookCommandAsync(SelectedPipelineBook, "review", "Reviewing");
 
         private async void PublishBook_Click(object sender, RoutedEventArgs e) =>
             await RunBookCommandAsync(SelectedPipelineBook, "publish", "Publishing");

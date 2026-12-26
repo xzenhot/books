@@ -14,11 +14,13 @@ namespace WriterWorker.Views
 {
     /// <summary>
     /// Shows every available text of one segment (final, writer, editor, translator and each
-    /// saved version) in tabs. The texts come from the parsed <see cref="Segment"/>, and the refresh
-    /// button reads the segment folder again so the page follows the writer scripts.
+    /// saved version) in tabs. The texts come from the parsed <see cref="Segment"/>; refresh reads the
+    /// segment folder again, and enrich, write and review run the writer verbs for this segment and
+    /// the chapter that holds it.
     /// </summary>
     public partial class SegmentPage : UserControl, IBookPage
     {
+        private readonly IBookPageHost? _host;
         private string? _chapterTitle;
 
         public SegmentPage()
@@ -27,9 +29,10 @@ namespace WriterWorker.Views
             BookTheme.Ensure(this);
         }
 
-        public SegmentPage(Segment segment, string? chapterTitle = null)
+        public SegmentPage(Segment segment, string? chapterTitle = null, IBookPageHost? host = null)
             : this()
         {
+            _host = host;
             Load(segment, chapterTitle);
         }
 
@@ -47,6 +50,9 @@ namespace WriterWorker.Views
         public string CreatedOn { get; private set; } = BookMeta.Unknown;
 
         public string HeaderSubtitle { get; private set; } = string.Empty;
+
+        /// <summary>Stage the segment has reached in the pipeline, shown beside the kind badge.</summary>
+        public string HeaderStage { get; private set; } = string.Empty;
 
         public string HeaderStats { get; private set; } = string.Empty;
 
@@ -69,6 +75,7 @@ namespace WriterWorker.Views
                 $"{segment.WordCount:N0} words",
                 segment.WordTarget > 0 ? $"target {segment.WordTarget:N0}" : null,
                 $"text: {segment.TextSource ?? "none"}");
+            HeaderStage = BookStage.Of(segment);
             StatusText = segment.TextSource is null or "none"
                 ? "No text has been written for this segment yet."
                 : $"{CountTabs(segment)} text variant(s) available.";
@@ -104,6 +111,124 @@ namespace WriterWorker.Views
 
             DataContext = null;
             DataContext = this;
+
+            UpdateCommands();
+        }
+
+        /// <summary>The verbs need a host and a folder to act on, so they are disabled otherwise.</summary>
+        private void UpdateCommands()
+        {
+            var canRun = _host is not null && TryTarget(out _, out _, out _);
+
+            EnrichButton.IsEnabled = canRun;
+            WriteButton.IsEnabled = canRun;
+            ReviewButton.IsEnabled = canRun;
+        }
+
+        private async void Enrich_Click(object sender, RoutedEventArgs e) =>
+            await RunCommandAsync(
+                "enrich",
+                (chapter, segment) => $"{chapter}.{segment}",
+                "Enrich Segment",
+                "Enriching",
+                "enriched");
+
+        private async void Write_Click(object sender, RoutedEventArgs e) =>
+            await RunCommandAsync(
+                "write",
+                (chapter, segment) => $"chapter {chapter} segment {segment}",
+                "Write Segment",
+                "Writing",
+                "written");
+
+        private async void Review_Click(object sender, RoutedEventArgs e) =>
+            await RunCommandAsync(
+                "review",
+                (chapter, segment) => $"{chapter}.{segment}",
+                "Review Chapter",
+                "Reviewing",
+                "reviewed");
+
+        /// <summary>
+        /// Runs one writer verb for this segment and reads the segment folder again afterwards. The
+        /// scripts take the book name and the chapter/segment numbers, so the folder above
+        /// <c>chapters</c> and the two indexes are all they need.
+        /// </summary>
+        private async Task RunCommandAsync(
+            string verb,
+            Func<string, int, string> arguments,
+            string header,
+            string label,
+            string done)
+        {
+            if (_host is null || !TryTarget(out var bookFolder, out var chapterIndex, out var segmentIndex))
+            {
+                return;
+            }
+
+            StatusText = $"{label} segment {chapterIndex}.{segmentIndex}…";
+            RefreshBindings();
+
+            var exitCode = await _host.RunWriterCommandAsync(
+                bookFolder,
+                verb,
+                arguments(chapterIndex, segmentIndex),
+                header,
+                label);
+
+            if (exitCode == 0)
+            {
+                Reload();
+                StatusText = $"Segment {chapterIndex}.{segmentIndex} {done}.";
+            }
+            else
+            {
+                StatusText = $"{label} segment {chapterIndex}.{segmentIndex} failed (exit code {exitCode}).";
+            }
+
+            RefreshBindings();
+        }
+
+        /// <summary>Reads the segment folder again and shows what it now holds.</summary>
+        private void Reload()
+        {
+            if (Segment is { } segment && SegmentReloader.Reload(segment))
+            {
+                Load(segment, _chapterTitle);
+            }
+        }
+
+        /// <summary>
+        /// Book folder, chapter index and segment index of this segment. The writer scripts take the
+        /// book name and resolve its stages themselves, so the folder the chapters folder sits in is
+        /// enough: <c>chapters\3\segments\2</c> is segment 2 of chapter 3.
+        /// </summary>
+        private bool TryTarget(out string bookFolder, out string chapterIndex, out int segmentIndex)
+        {
+            bookFolder = string.Empty;
+            chapterIndex = string.Empty;
+            segmentIndex = Segment?.Index ?? 0;
+
+            if (Segment?.FolderPath is not { Length: > 0 } segmentFolder)
+            {
+                return false;
+            }
+
+            // segments\<n> -> chapters\<chapter> -> chapters -> the stage folder that holds it.
+            var segmentsFolder = Path.GetDirectoryName(segmentFolder);
+            var chapterFolder = segmentsFolder is null ? null : Path.GetDirectoryName(segmentsFolder);
+            var stageFolder = chapterFolder is null ? null : Path.GetDirectoryName(Path.GetDirectoryName(chapterFolder));
+
+            if (string.IsNullOrWhiteSpace(chapterFolder) || string.IsNullOrWhiteSpace(stageFolder))
+            {
+                return false;
+            }
+
+            bookFolder = stageFolder;
+            chapterIndex = Path.GetFileName(chapterFolder) is { Length: > 0 } name
+                ? name
+                : (Segment?.Index ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return chapterIndex.Length > 0;
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e)
@@ -148,6 +273,9 @@ namespace WriterWorker.Views
             DataContext = null;
             DataContext = this;
         }
+
+        /// <summary>The header refresh reads the segment again, like the toolbar button does.</summary>
+        private void Header_RefreshRequested(object sender, RoutedEventArgs e) => Refresh_Click(sender, e);
 
         private void AddDistinctTab(string header, string? text, string? current)
         {

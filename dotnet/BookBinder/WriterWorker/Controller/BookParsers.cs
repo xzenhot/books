@@ -5,6 +5,7 @@ using System.Linq;
 
 using WriterWorker.Models;
 using WriterWorker.Parser.BacklogParser;
+using WriterWorker.Parser.BacklogParser.Contents;
 using WriterWorker.Parser.PipelineParser.Contents;
 using WriterWorker.Parser.PublishedParser;
 using WriterWorker.Parser.PublishedParser.Contents;
@@ -29,6 +30,19 @@ namespace WriterWorker.Controller
 
         /// <summary>The parser that understands the folder, or null when none does.</summary>
         public static IBookParser? For(string? folder) => All.FirstOrDefault(parser => parser.CanParse(folder));
+
+        /// <summary>
+        /// True when the folder itself is a book: the backlog, pipeline or published stage folder of a
+        /// project, or a published version folder. A folder that only <em>holds</em> books - the
+        /// projects root, the workspaces root - is not one, so the explorer never opens a book page for
+        /// a container, even when the container happens to hold a single book.
+        /// </summary>
+        public static bool IsBook(string? folder) =>
+            !string.IsNullOrWhiteSpace(folder)
+            && (BacklogLibrary.IsBacklogBook(folder)
+                || BookLibrary.IsPipelineBook(folder)
+                || PublishedLibrary.IsPublishedBook(folder)
+                || PublishedVersion.IsVersionFolder(folder));
 
         /// <summary>Reads the book in the folder. Throws when the folder holds no readable book.</summary>
         public static Book Parse(string? folder)

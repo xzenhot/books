@@ -34,6 +34,30 @@ namespace WriterWorker.Views
             typeof(BookPageHeader),
             new PropertyMetadata(BookMeta.Unknown));
 
+        /// <summary>Whether the header offers the refresh button of the page.</summary>
+        public static readonly DependencyProperty ShowRefreshProperty = DependencyProperty.Register(
+            nameof(ShowRefresh),
+            typeof(bool),
+            typeof(BookPageHeader),
+            new PropertyMetadata(false));
+
+        /// <summary>
+        /// Stage the page has reached in the pipeline (backlog, enriched, written, published, ...),
+        /// shown beside the kind badge. Empty hides the badge.
+        /// </summary>
+        public static readonly DependencyProperty StageProperty = DependencyProperty.Register(
+            nameof(Stage),
+            typeof(string),
+            typeof(BookPageHeader),
+            new PropertyMetadata(string.Empty));
+
+        /// <summary>Raised when the reader asks the page to read its files again.</summary>
+        public static readonly RoutedEvent RefreshRequestedEvent = EventManager.RegisterRoutedEvent(
+            nameof(RefreshRequested),
+            RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler),
+            typeof(BookPageHeader));
+
         public BookPageHeader()
         {
             InitializeComponent();
@@ -62,5 +86,32 @@ namespace WriterWorker.Views
             get => (string)GetValue(CreatedOnProperty);
             set => SetValue(CreatedOnProperty, value);
         }
+
+        /// <summary>Shows the refresh button, which asks the page to read its files again.</summary>
+        public bool ShowRefresh
+        {
+            get => (bool)GetValue(ShowRefreshProperty);
+            set => SetValue(ShowRefreshProperty, value);
+        }
+
+        /// <summary>Stage the page has reached in the pipeline, or empty when it is not known.</summary>
+        public string Stage
+        {
+            get => (string)GetValue(StageProperty);
+            set => SetValue(StageProperty, value);
+        }
+
+        /// <summary>
+        /// Raised when the reader presses the refresh button. A page handles it to re-read what it
+        /// shows, so the view follows files the writer scripts changed.
+        /// </summary>
+        public event RoutedEventHandler RefreshRequested
+        {
+            add => AddHandler(RefreshRequestedEvent, value);
+            remove => RemoveHandler(RefreshRequestedEvent, value);
+        }
+
+        private void Refresh_Click(object sender, RoutedEventArgs e)
+            => RaiseEvent(new RoutedEventArgs(RefreshRequestedEvent, this));
     }
 }

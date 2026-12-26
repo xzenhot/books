@@ -28,7 +28,10 @@
                               Title="{Binding HeaderTitle}"
                               WindowTitle="{Binding WindowTitle}"
                               CreatedBy="{Binding CreatedBy}"
-                              CreatedOn="{Binding CreatedOn}" />
+                              CreatedOn="{Binding CreatedOn}"
+                              Stage="{Binding HeaderStage}"
+                              ShowRefresh="True"
+                              RefreshRequested="Header_RefreshRequested" />
 
         <Border Grid.Row="1" Style="{StaticResource BookToolbarStyle}">
             <Grid>

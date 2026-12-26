@@ -24,7 +24,7 @@
     "environment": "Prod",
     "secretRootPath": "D:\\Deployment\\KeysSecret\\newformat",
     "workspaceStartPath": "D:\\temp\\wf",
-    "agentRootPath": "D:\\lab\\visualstudio\\xzen\\BookWriter\\writer",
+    "agentRootPath": "D:\\lab\\github\\books\\dotnet\\BookBinder\\LocalBookBinder\\bin\\Debug\\net10.0-windows",
     "dataRootPath": "D:\\lab\\github\\books"
   },
   "services": {

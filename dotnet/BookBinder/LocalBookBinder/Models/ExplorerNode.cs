@@ -44,7 +44,11 @@ public sealed class ExplorerNode : INotifyPropertyChanged
 
     public void EnsureChildren()
     {
-        if (_childrenLoaded || !IsDirectory) return;
+        if (!IsDirectory) return;
+
+        // A folder that was empty when it was first read stays childless forever otherwise: the tree
+        // draws no expander for it, so nothing would ever ask for its children again.
+        if (_childrenLoaded && Children.Count > 0) return;
         _childrenLoaded = true;
 
         try
@@ -67,29 +71,105 @@ public sealed class ExplorerNode : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Reads this folder and every folder below it, so the whole tree is listed at once and every
+    /// folder shows its expander - the tree draws one only for a node that already holds items.
+    /// <paramref name="budget"/> is a runaway guard for a folder such as a whole drive, not a limit
+    /// the workspace is expected to reach. Returns the number of nodes listed.
+    /// </summary>
+    public int LoadTree(int budget)
+    {
+        if (!IsDirectory || budget <= 0)
+            return 0;
+
+        EnsureChildren();
+
+        var listed = 1;
+        foreach (var child in Children)
+        {
+            if (listed >= budget)
+                break;
+
+            listed += child.IsDirectory ? child.LoadTree(budget - listed) : 1;
+        }
+
+        return listed;
+    }
+
+    /// <summary>
+    /// Reads again the folder that holds <paramref name="path"/> - the deepest listed folder on the
+    /// way to it - so a change costs one folder instead of the whole tree. False when the path is
+    /// outside this tree, so the caller can read everything instead.
+    /// </summary>
+    public bool RefreshPath(string path)
+    {
+        if (!IsDirectory || !Holds(path))
+            return false;
+
+        foreach (var child in Children)
+        {
+            if (child.IsDirectory && child.Holds(path) && child.RefreshPath(path))
+                return true;
+        }
+
+        Refresh();
+        return true;
+    }
+
+    /// <summary>True when <paramref name="path"/> lies below this folder.</summary>
+    private bool Holds(string path) =>
+        path.Length > FullPath.Length
+        && path.StartsWith(FullPath, StringComparison.OrdinalIgnoreCase)
+        && (path[FullPath.Length] == Path.DirectorySeparatorChar
+            || path[FullPath.Length] == Path.AltDirectorySeparatorChar);
+
     public void Refresh()
     {
         if (!IsDirectory) return;
 
-        var expanded = Children
-            .Where(child => child.IsDirectory && child.IsExpanded)
-            .Select(child => child.FullPath)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Which folders are open is collected before the children are rebuilt: the new nodes start
+        // collapsed, so a later pass would only ever see the first level and drop everything below it.
+        var expanded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        CollectExpanded(this, expanded);
 
+        Reload(expanded);
+    }
+
+    private static void CollectExpanded(ExplorerNode node, HashSet<string> expanded)
+    {
+        foreach (var child in node.Children)
+        {
+            if (!child.IsDirectory)
+                continue;
+
+            if (child.IsExpanded)
+                expanded.Add(child.FullPath);
+
+            CollectExpanded(child, expanded);
+        }
+    }
+
+    /// <summary>
+    /// Reads the folder and every folder below it again and reopens the folders in
+    /// <paramref name="expanded"/>. Everything the reader could see before the refresh is listed
+    /// again - the whole tree, not only the part that happens to be open - so a refresh never hides a
+    /// folder or a file that was visible, and a collapsed folder still shows its expander.
+    /// </summary>
+    private void Reload(HashSet<string> expanded)
+    {
         Children.Clear();
         _childrenLoaded = false;
-
-        if (!IsExpanded && expanded.Count == 0) return;
-
         EnsureChildren();
 
         foreach (var child in Children)
         {
-            if (child.IsDirectory && expanded.Contains(child.FullPath))
-            {
+            if (!child.IsDirectory)
+                continue;
+
+            if (expanded.Contains(child.FullPath))
                 child.IsExpanded = true;
-                child.Refresh();
-            }
+
+            child.Reload(expanded);
         }
     }
 

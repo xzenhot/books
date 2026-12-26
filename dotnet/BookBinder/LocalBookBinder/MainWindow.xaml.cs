@@ -527,13 +527,14 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
             return;
         }
 
-        // The verbs follow the tree the folder lives in: a pipeline book is enriched, written and
-        // published, while a backlog plan is laid out and then scaffolded into the pipeline. "Bind
-        // Book" reads a finished edition, so it is offered only over a published book.
+        // The verbs follow the tree the folder lives in: a pipeline book is enriched, written,
+        // reviewed and published, while a backlog plan is laid out and then scaffolded into the
+        // pipeline. "Bind Book" reads a finished edition, so it is offered only over a published book.
         var source = BookWorkspaces.Detect(_contextNode.FullPath);
         var pipeline = source == BookSource.Pipeline;
         var backlog = source == BookSource.Backlog;
-        var published = BookParsers.For(_contextNode.FullPath)?.Source == BookSource.Published;
+        var published = BookParsers.IsBook(_contextNode.FullPath)
+            && BookParsers.For(_contextNode.FullPath)?.Source == BookSource.Published;
 
         BindBookMenuItem.Header = $"Bind Book \"{_contextNode.Name}\"";
         ShowMenuItem(BindBookMenuItem, published);
@@ -543,10 +544,45 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
 
         ShowMenuItem(EnrichBookMenuItem, pipeline);
         ShowMenuItem(WriteBookMenuItem, pipeline);
+        ShowMenuItem(ReviewBookMenuItem, pipeline);
         ShowMenuItem(PublishBookMenuItem, pipeline);
         ShowMenuItem(LayoutBookMenuItem, backlog);
         ShowMenuItem(ScaffoldBookMenuItem, backlog);
+
+        // The two folders that hold the books rather than a book offer the workspace verbs instead.
+        var container = IsWorkspaceContainer(_contextNode.FullPath);
+        ShowMenuItem(NewBookMenuItem, container);
+        ShowMenuItem(BooksListMenuItem, container);
+
         BookCommandSeparator.Visibility = pipeline || backlog ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>
+    /// True when the folder holds the books instead of being one: the <c>workspaces</c> folder and its
+    /// <c>projects</c> folder. The book verbs mean nothing there, so they offer "New Book" and
+    /// "Books List" instead.
+    /// </summary>
+    private static bool IsWorkspaceContainer(string folder)
+    {
+        var trimmed = folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var name = Path.GetFileName(trimmed);
+
+        if (string.Equals(name, "workspaces", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        return string.Equals(name, "projects", StringComparison.OrdinalIgnoreCase)
+            && Path.GetDirectoryName(trimmed) is { } parent
+            && string.Equals(Path.GetFileName(parent), "workspaces", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Opens the form that creates a book, the same one the toolbar button opens.</summary>
+    private void NewBook_Click(object sender, RoutedEventArgs e) => NewBooks_Click(sender, e);
+
+    /// <summary>Opens the book list on the workspace the menu was opened in.</summary>
+    private void BooksList_Click(object sender, RoutedEventArgs e)
+    {
+        if (_contextNode is { IsDirectory: true } node)
+            ShowBooksPage(node.FullPath);
     }
 
     private static void ShowMenuItem(MenuItem item, bool visible) =>
@@ -557,6 +593,9 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
 
     private async void WriteBook_Click(object sender, RoutedEventArgs e) =>
         await RunBookCommandAsync("write", "Writing");
+
+    private async void ReviewBook_Click(object sender, RoutedEventArgs e) =>
+        await RunBookCommandAsync("review", "Reviewing");
 
     private async void PublishBook_Click(object sender, RoutedEventArgs e) =>
         await RunBookCommandAsync("publish", "Publishing");
@@ -578,10 +617,10 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
             return;
         }
 
-        var root = WriterCommandRunner.FindRoot(node.FullPath);
+        var root = FindRootFor(node.FullPath);
         if (root is null)
         {
-            _viewModel.StatusMessage = $"Writer command line not found above {node.FullPath}.";
+            _viewModel.StatusMessage = $"Writer command line not found for {node.FullPath}.";
             return;
         }
 
@@ -597,10 +636,10 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
     /// <summary>Runs an agentic writer command requested by a book page (see <see cref="IBookPageHost"/>).</summary>
     public async Task<int> RunWriterCommandAsync(string bookFolder, string verb, string? arguments, string header, string label)
     {
-        var root = WriterCommandRunner.FindRoot(bookFolder);
+        var root = FindRootFor(bookFolder);
         if (root is null)
         {
-            _viewModel.StatusMessage = $"Writer command line not found above {bookFolder}.";
+            _viewModel.StatusMessage = $"Writer command line not found for {bookFolder}.";
             return -1;
         }
 
@@ -623,11 +662,23 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
         WriterCommandRunner.FindRoot(AppContext.BaseDirectory)
         ?? WriterCommandRunner.FindRoot(Environment.CurrentDirectory);
 
-    /// <summary>Folder a new book of that name would be created in.</summary>
+    /// <summary>
+    /// Root of the writer command line for a book folder: the repository above the folder, or - for a
+    /// workspace kept outside the repository (<c>workspaceStartPath</c>) - the repository the
+    /// application itself runs from. The scripts take the book name and resolve the workspace from
+    /// <c>writer\config.json</c>, so the book is found either way.
+    /// </summary>
+    private string? FindRootFor(string folder) =>
+        WriterCommandRunner.FindRoot(folder) ?? FindWriterRoot();
+
+    /// <summary>
+    /// Folder a new book of that name would be created in: the configured workspace
+    /// (<c>workspaceStartPath</c>), or the repository when the configuration states none.
+    /// </summary>
     public string? BookFolderOf(string bookName)
     {
-        var root = FindWriterRoot();
-        return root is null ? null : Path.Combine(root, "workspaces", "projects", bookName);
+        var workspace = WorkspaceConfiguration.ReadStartPath() ?? FindWriterRoot();
+        return workspace is null ? null : Path.Combine(workspace, "workspaces", "projects", bookName);
     }
 
     /// <summary>
@@ -722,11 +773,16 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
             _viewModel.StatusMessage = exitCode == 0
                 ? $"{label} {book} finished."
                 : $"{label} {book} failed (exit code {exitCode}){(job.FailureMessage is { } reason ? $": {reason}" : ".")}";
+
+            // Every verb creates or rewrites folders and files, and the watcher cannot be trusted to
+            // report a run that writes thousands of them: read the tree again once the run is over.
+            _viewModel.RefreshExplorer(report: false);
             return exitCode;
         }
         catch (Exception ex)
         {
             _viewModel.StatusMessage = $"{label} {book} failed: {ex.Message}";
+            _viewModel.RefreshExplorer(report: false);
             return -1;
         }
         finally
@@ -745,26 +801,67 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
         if (_contextNode is not { IsDirectory: true } node)
             return;
 
+        if (!OpenBookNode(node))
+        {
+            _viewModel.StatusMessage = BookParsers.Describe(node.FullPath);
+        }
+    }
+
+    /// <summary>
+    /// Opens the page of the book a double-clicked folder stands for - the same page "Bind Book"
+    /// opens. A folder that is not a book keeps the tree's own double-click behaviour, so only a
+    /// book opens a tab.
+    /// </summary>
+    private void ExplorerTree_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount != 2)
+            return;
+
+        if (FindAncestor<TreeViewItem>(e.OriginalSource as DependencyObject)?.DataContext is not ExplorerNode { IsDirectory: true } node)
+            return;
+
+        if (OpenBookNode(node))
+        {
+            e.Handled = true;
+            return;
+        }
+
+        // A folder that was empty when it was read has no expander, so a double-click is the only way
+        // to ask for its children: read them, and the tree's own toggle opens the folder.
+        node.EnsureChildren();
+    }
+
+    /// <summary>
+    /// Shows the page of the book <paramref name="node"/> stands for: a published edition opens the
+    /// edition page, everything else the chapter list. False when the folder is not itself a book, so
+    /// the caller can explain why - a folder that only holds books never opens one of them.
+    /// </summary>
+    private bool OpenBookNode(ExplorerNode node)
+    {
+        if (!BookParsers.IsBook(node.FullPath))
+        {
+            return false;
+        }
+
         var parser = BookParsers.For(node.FullPath);
         var bookFolder = parser?.Resolve(node.FullPath);
         if (parser is null || string.IsNullOrWhiteSpace(bookFolder))
         {
-            _viewModel.StatusMessage = BookParsers.Describe(node.FullPath);
-            return;
+            return false;
         }
 
         if (parser.Source == BookSource.Published)
         {
-            // "Bind Book" opens the edition the user selected: a version folder opens that version,
-            // while a book folder opens its newest edition. bookFolder is the folder parser.Resolve
-            // picked, which is the version folder itself when one was right-clicked.
+            // The edition the user selected opens itself: a version folder opens that version, while
+            // a book folder opens its newest edition.
             _viewModel.StatusMessage = $"Binding published book {node.Name}";
             OpenBookPage(BookGlyphs.Book, $"published:{bookFolder}", new BookPublishedPage(bookFolder), node.Name);
-            return;
+            return true;
         }
 
         _viewModel.StatusMessage = $"Binding book {node.Name}";
         OpenBookPage(BookGlyphs.Book, $"book:{bookFolder}", new BookPage(bookFolder, this), node.Name);
+        return true;
     }
 
     /// <summary>

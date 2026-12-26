@@ -28,7 +28,10 @@
                               Title="{Binding HeaderTitle}"
                               WindowTitle="{Binding WindowTitle}"
                               CreatedBy="{Binding CreatedBy}"
-                              CreatedOn="{Binding CreatedOn}" />
+                              CreatedOn="{Binding CreatedOn}"
+                              Stage="{Binding HeaderStage}"
+                              ShowRefresh="True"
+                              RefreshRequested="Header_RefreshRequested" />
 
         <Border Grid.Row="1" Style="{StaticResource BookToolbarStyle}">
             <Grid>
@@ -49,12 +52,29 @@
                            Style="{StaticResource BookLabelStyle}"
                            Margin="0,3,0,0" />
 
-                <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
-                        Content="Refresh"
-                        ToolTip="Read the segment files again"
-                        Style="{StaticResource BookButtonStyle}"
-                        VerticalAlignment="Center"
-                        Click="Refresh_Click" />
+                <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button x:Name="EnrichButton"
+                            Content="Enrich"
+                            ToolTip="Enrich this segment's model"
+                            Style="{StaticResource BookButtonStyle}"
+                            Click="Enrich_Click" />
+                    <Button x:Name="WriteButton"
+                            Content="Write"
+                            ToolTip="Write this segment"
+                            Style="{StaticResource BookButtonStyle}"
+                            Click="Write_Click" />
+                    <Button x:Name="ReviewButton"
+                            Content="Review"
+                            ToolTip="Review this segment"
+                            Style="{StaticResource BookButtonStyle}"
+                            Click="Review_Click" />
+                    <Button Content="Refresh"
+                            ToolTip="Read the segment files again"
+                            Style="{StaticResource BookButtonStyle}"
+                            Click="Refresh_Click" />
+                </StackPanel>
             </Grid>
         </Border>
 
