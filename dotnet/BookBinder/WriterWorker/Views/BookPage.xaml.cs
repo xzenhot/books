@@ -140,6 +140,10 @@ namespace WriterWorker.Views
         /// <summary>The header refresh reads the book again, like the toolbar button does.</summary>
         private void Header_RefreshRequested(object sender, RoutedEventArgs e) => Refresh_Click(sender, e);
 
+        /// <summary>Copies the folder of the selected chapter, relative to the workspace.</summary>
+        private void RelativePath_Click(object sender, RoutedEventArgs e)
+            => _host?.CopyRelativePath(SelectedChapter?.FolderPath);
+
         private void BookPage_Click(object sender, RoutedEventArgs e)
         {
             if (_folderPath.Length == 0)

@@ -292,6 +292,8 @@
                             </TreeView.ItemContainerStyle>
                             <TreeView.ContextMenu>
                                 <ContextMenu>
+                                    <MenuItem x:Name="RelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                                    <Separator x:Name="RelativePathSeparator" />
                                     <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
                                     <MenuItem x:Name="AuthorBookMenuItem" Header="Author Book" Click="AuthorBook_Click" Visibility="Collapsed" />
                                     <Separator x:Name="BookCommandSeparator" Visibility="Collapsed" />

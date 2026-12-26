@@ -224,6 +224,30 @@ namespace WriterWorker.Views
             PublishedRefresh_Click(sender, e);
         }
 
+        /// <summary>
+        /// Copies the folder of the row the menu was opened on, relative to the workspace. One handler
+        /// serves the three grids because the item it acts on is the row the menu belongs to.
+        /// </summary>
+        private void RelativePath_Click(object sender, RoutedEventArgs e)
+        {
+            var grid = (sender as MenuItem)?.Parent as ContextMenu is { } menu
+                ? menu.PlacementTarget as DataGrid
+                : null;
+            if (grid is null)
+            {
+                return;
+            }
+
+            var folder = grid.SelectedItem switch
+            {
+                BookListEntry book => book.FolderPath,
+                PublishedListEntry edition => edition.FolderPath,
+                _ => null,
+            };
+
+            _host?.CopyRelativePath(folder);
+        }
+
         private void Open_Click(object sender, RoutedEventArgs e) => OpenSelectedBook();
 
         private void RootBox_KeyDown(object sender, KeyEventArgs e)

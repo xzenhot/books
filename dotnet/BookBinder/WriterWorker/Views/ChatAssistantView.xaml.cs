@@ -59,6 +59,26 @@ public partial class ChatAssistantView : UserControl
         Composer.CaretIndex = Composer.Text.Length;
     }
 
+    /// <summary>
+    /// Inserts <paramref name="text"/> at the caret of the composer and focuses it, so a path picked
+    /// from a context menu lands where the reader was typing.
+    /// </summary>
+    public void InsertIntoComposer(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return;
+
+        var value = Composer.Text ?? string.Empty;
+        var caret = Composer.CaretIndex;
+        if (caret < 0 || caret > value.Length)
+        {
+            caret = value.Length;
+        }
+
+        Composer.Text = value.Insert(caret, text);
+        Composer.CaretIndex = caret + text.Length;
+        Composer.Focus();
+    }
+
     private void ViewModel_ContentChanged(object? sender, EventArgs e)
     {
         // Streaming fires this many times a second; queue at most one scroll and only while the reader is

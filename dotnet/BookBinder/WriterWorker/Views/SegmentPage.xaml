@@ -17,6 +17,11 @@
     </UserControl.Resources>
 
     <Grid>
+        <Grid.ContextMenu>
+            <ContextMenu>
+                <MenuItem x:Name="RelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+            </ContextMenu>
+        </Grid.ContextMenu>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />

@@ -520,10 +520,19 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
     {
         _contextNode = FindAncestor<TreeViewItem>(e.OriginalSource as DependencyObject)?.DataContext as ExplorerNode;
 
-        if (_contextNode is not { IsDirectory: true })
+        if (_contextNode is null)
         {
-            _contextNode = null;
             e.Handled = true;
+            return;
+        }
+
+        // Every node has a path, so the path verb is always offered - a file keeps only that one.
+        ShowMenuItem(RelativePathMenuItem, true);
+        RelativePathSeparator.Visibility = Visibility.Visible;
+
+        if (!_contextNode.IsDirectory)
+        {
+            HideBookVerbs();
             return;
         }
 
@@ -588,6 +597,29 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
     private static void ShowMenuItem(MenuItem item, bool visible) =>
         item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
+    /// <summary>Hides every book verb, for a node that is a file rather than a folder.</summary>
+    private void HideBookVerbs()
+    {
+        ShowMenuItem(BindBookMenuItem, false);
+        ShowMenuItem(AuthorBookMenuItem, false);
+        ShowMenuItem(EnrichBookMenuItem, false);
+        ShowMenuItem(WriteBookMenuItem, false);
+        ShowMenuItem(ReviewBookMenuItem, false);
+        ShowMenuItem(PublishBookMenuItem, false);
+        ShowMenuItem(LayoutBookMenuItem, false);
+        ShowMenuItem(ScaffoldBookMenuItem, false);
+        ShowMenuItem(NewBookMenuItem, false);
+        ShowMenuItem(BooksListMenuItem, false);
+        BookCommandSeparator.Visibility = Visibility.Collapsed;
+    }
+
+    /// <summary>Copies the node's path relative to the workspace and inserts it into the composer.</summary>
+    private void RelativePath_Click(object sender, RoutedEventArgs e)
+    {
+        if (_contextNode is { } node)
+            CopyRelativePath(node.FullPath);
+    }
+
     private async void EnrichBook_Click(object sender, RoutedEventArgs e) =>
         await RunBookCommandAsync("enrich", "Enriching");
 
@@ -646,6 +678,57 @@ public partial class MainWindow : Window, IBookPageHost, INewBookHost
         var book = BookProjects.BookNameOf(bookFolder);
         var job = new WriterCommandJob(root, verb, book, arguments, header, label);
         return await RunJobAsync(job, book, label);
+    }
+
+    /// <summary>
+    /// Puts the workspace-relative path of <paramref name="path"/> on the clipboard and into the
+    /// assistant composer at the caret, so a path picked from a menu can be used in a prompt.
+    /// </summary>
+    public bool CopyRelativePath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return false;
+        }
+
+        var relative = RelativePathOf(path);
+        try
+        {
+            Clipboard.SetText(relative);
+        }
+        catch (Exception exception) when (exception is System.Runtime.InteropServices.COMException
+            or ExternalException
+            or ArgumentException)
+        {
+            _viewModel.StatusMessage = $"Could not copy {relative} to the clipboard.";
+            return false;
+        }
+
+        AssistantView.InsertIntoComposer(relative);
+        _viewModel.StatusMessage = $"Copied {relative}";
+        return true;
+    }
+
+    /// <summary>
+    /// Path of <paramref name="path"/> relative to the workspace folder, which is what the writer
+    /// scripts and a prompt both expect; the absolute path when no workspace is open.
+    /// </summary>
+    private string RelativePathOf(string path)
+    {
+        var root = _viewModel.FolderPath;
+        if (string.IsNullOrWhiteSpace(root))
+        {
+            return path;
+        }
+
+        try
+        {
+            return Path.GetRelativePath(root, path);
+        }
+        catch (ArgumentException)
+        {
+            return path;
+        }
     }
 
     /// <summary>Opens the form that creates a book by running <c>book.ps1 author</c>.</summary>

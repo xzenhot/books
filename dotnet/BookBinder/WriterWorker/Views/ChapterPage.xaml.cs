@@ -128,6 +128,10 @@ namespace WriterWorker.Views
         /// <summary>The segment the commands of the context menu act on.</summary>
         private Segment? SelectedSegment => SegmentsGrid.SelectedItem as Segment;
 
+        /// <summary>Copies the folder of the selected segment, relative to the workspace.</summary>
+        private void RelativePath_Click(object sender, RoutedEventArgs e)
+            => _host?.CopyRelativePath(SelectedSegment?.FolderPath);
+
         /// <summary>Selects the segment that was right-clicked, so the menu acts on it.</summary>
         private void SegmentsGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {

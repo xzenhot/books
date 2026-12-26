@@ -86,6 +86,8 @@
                               ContextMenuOpening="BooksGrid_ContextMenuOpening">
                         <DataGrid.ContextMenu>
                             <ContextMenu>
+                                <MenuItem x:Name="RelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                                <Separator />
                                 <MenuItem x:Name="AuthorBookMenuItem" Header="Author Book" Click="AuthorBook_Click" />
                                 <Separator x:Name="PipelineCommandSeparator" />
                                 <MenuItem x:Name="EnrichBookMenuItem" Header="Enrich Book" Click="EnrichBook_Click" />
@@ -171,6 +173,8 @@
                               ContextMenuOpening="BacklogGrid_ContextMenuOpening">
                         <DataGrid.ContextMenu>
                             <ContextMenu>
+                                <MenuItem x:Name="BacklogRelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                                <Separator />
                                 <MenuItem x:Name="LayoutBookMenuItem" Header="Layout Book" Click="LayoutBook_Click" />
                                 <MenuItem x:Name="ScaffoldBookMenuItem" Header="Scaffold Book" Click="ScaffoldBook_Click" />
                             </ContextMenu>
@@ -252,6 +256,8 @@
                               ContextMenuOpening="PublishedGrid_ContextMenuOpening">
                         <DataGrid.ContextMenu>
                             <ContextMenu>
+                                <MenuItem x:Name="PublishedRelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                                <Separator />
                                 <MenuItem x:Name="BindBookMenuItem" Header="Bind Book" Click="BindBook_Click" />
                             </ContextMenu>
                         </DataGrid.ContextMenu>

@@ -76,6 +76,8 @@
                           ContextMenuOpening="ChaptersGrid_ContextMenuOpening">
                     <DataGrid.ContextMenu>
                         <ContextMenu>
+                            <MenuItem x:Name="RelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                            <Separator />
                             <MenuItem x:Name="EnrichChapterMenuItem" Header="Enrich Chapter" Click="EnrichChapter_Click" />
                             <MenuItem x:Name="WriteChapterMenuItem" Header="Write Chapter" Click="WriteChapter_Click" />
                             <MenuItem x:Name="ReviewChapterMenuItem" Header="Review Chapter" Click="ReviewChapter_Click" />

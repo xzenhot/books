@@ -46,6 +46,12 @@ namespace WriterWorker.Views
         /// <c>chapter 3 segment 2</c> for <c>write</c> or <c>3.2</c> for <c>enrich</c>.
         /// </summary>
         Task<int> RunWriterCommandAsync(string bookFolder, string verb, string? arguments, string header, string label);
+
+        /// <summary>
+        /// Puts the path of <paramref name="path"/> relative to the workspace on the clipboard and
+        /// inserts it into the assistant composer at the caret. False when there is no path.
+        /// </summary>
+        bool CopyRelativePath(string? path);
     }
 
     /// <summary>Glyphs of the book browser pages, from Segoe MDL2 Assets.</summary>

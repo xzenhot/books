@@ -60,6 +60,8 @@
                           ContextMenuOpening="SegmentsGrid_ContextMenuOpening">
                     <DataGrid.ContextMenu>
                         <ContextMenu>
+                            <MenuItem x:Name="RelativePathMenuItem" Header="Relative Path" Click="RelativePath_Click" />
+                            <Separator />
                             <MenuItem x:Name="EnrichMenuItem" Header="Enrich" Click="Enrich_Click" />
                             <MenuItem x:Name="WriteMenuItem" Header="Write" Click="Write_Click" />
                             <MenuItem x:Name="ReviewMenuItem" Header="Review" Click="Review_Click" />

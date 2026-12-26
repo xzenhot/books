@@ -123,7 +123,12 @@ namespace WriterWorker.Views
             EnrichButton.IsEnabled = canRun;
             WriteButton.IsEnabled = canRun;
             ReviewButton.IsEnabled = canRun;
+            RelativePathMenuItem.IsEnabled = _host is not null && Segment?.FolderPath is { Length: > 0 };
         }
+
+        /// <summary>Copies this segment's folder, relative to the workspace.</summary>
+        private void RelativePath_Click(object sender, RoutedEventArgs e)
+            => _host?.CopyRelativePath(Segment?.FolderPath);
 
         private async void Enrich_Click(object sender, RoutedEventArgs e) =>
             await RunCommandAsync(
