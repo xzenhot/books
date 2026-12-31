@@ -181,6 +181,42 @@ Each `chapters` item must include:
 - `chapter_summary`
 - `word_target` — the per-chapter target word count for this chapter instance (stamped from the book-level default unless overridden per chapter)
 
+**Schema parity is mandatory.** The generated `book.json` must carry **every**
+book-level key that `.framework/templates/backlog/v1/book.json` declares, not
+just the minimum list above. The template is the single source of truth for the
+properties that are not specific to one book — the published identity
+(`displayName`, `author`, `aboutAuthor`, `aboutBook`, `coverType`,
+`paperbackPrice`, `hardCoverPrice`, `isbn`, `publisher`, `publisherAddress`,
+`publisherLogo`, `composer`, `coverArtist`, `yearOfProduction`, `copyright`) and
+the engine settings (`language`, `factory`, `model`, `provider`, `style`,
+`signature`). Copy those forward verbatim; a key added to the template must reach
+every generated plan without a second edit. Derived values (`book_name`,
+`chapter_count`, `chapters`, `source_terms`, …) always win over the template's own
+sample values. A missing key is a defect; an empty string or an empty array is a
+legitimate default.
+
+`source_terms` is **derived**, never inherited: it is the ordered list of the
+plan's `chapters[].chapter_title` values, so it always matches the chapter plan.
+
+### No Placeholder Titles
+
+Every `chapter_title` must be a real, book-specific title derived from the
+storyline. **Never** emit a stub such as `Chapter 1`, `Bangla — পর্ব 1`, or
+`Chapter 1 — to be written from the storyline`.
+
+If generation fails for a chapter, the correct outcomes are, in order:
+
+1. **Retry** that chapter before giving up on it.
+2. **Stop and report** the failure, naming the chapter index and the reason, and
+   leave the previous `book.json` untouched.
+3. Only if the caller explicitly asks for a placeholder plan, write the stub —
+   and mark it: `"placeholder": true` on that chapter entry.
+
+Writing a silent placeholder into a book plan is prohibited: it reads as a real
+title downstream, reaches the pipeline through scaffold, and is never corrected.
+A plan containing a stub title is a defect the layout skill must report, not
+hide.
+
 Each `all_characters` item must include:
 
 - `character_id`

@@ -24,6 +24,29 @@ When `workspaceStartPath` is absent or empty, the root falls back to
 `application.dataRootPath` (the folder holding `book.ps1`), so a fresh clone with
 no configuration still works.
 
+### Reading The Shorthand
+
+Across the framework — workflows, agents, skills, and rules — a book path is
+written as the shorthand `workspaces/projects/<bookname>/...`. Read every such
+path as if it were prefixed:
+
+```text
+workspaces/projects/<bookname>/...   ≡   <workspaceStartPath>/workspaces/projects/<bookname>/...
+```
+
+The shorthand is **never** relative to the current working directory, the
+repository root, `writer/`, or the folder holding `book.ps1`. It is only a
+shorter way to spell the resolved path; the prefix is always the configured
+workspace root. The same applies to the globbing forms `workspaces/projects/*/`
+(one match per book folder in the workspace) and `workspaces/projects/`
+itself (the folder that holds the books).
+
+When `workspaceStartPath` falls back to `dataRootPath`, the resolved path happens
+to coincide with the repository's own `workspaces/projects`, which is why the
+shorthand looks repo-relative in a default checkout. It is not: as soon as the
+user points `workspaceStartPath` somewhere else, every shorthand resolves to that
+new root.
+
 ## Who Resolves It
 
 **`writer/tools/book.py` is the only reader of `writer/config.json`.** At command

@@ -10,7 +10,8 @@ pipeline state, so the report can never drift from what the book actually is:
 - `progress.json` -> status, written/validated/published flags, versions
 - publish stages  -> each segment's canonical `file_path` and `validated` flag
 
-The reference shape is `.framework/templates/backlog/v1/config.json`.
+The shape is assembled in code rather than from a template file; its print half
+lives in `profile.json` (see below).
 
 The publisher print profile — page setup, covers, publishing details and the
 designed pages — is *not* part of the report. It lives in the book source, in

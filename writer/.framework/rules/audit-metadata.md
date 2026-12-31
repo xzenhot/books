@@ -70,7 +70,26 @@ Does **not** apply to:
 | `updated_by` | string | The acting agent name (see the table below). |
 | `updated_date` | string | ISO 8601 UTC timestamp with seconds, `YYYY-MM-DDTHH:MM:SSZ` (for example `2026-10-29T09:41:07Z`). |
 
-### Agent Names
+### Exact Timestamp Format
+
+`updated_date`, `updated_at`, and `created_at` are **always** the same shape:
+
+```text
+YYYY-MM-DDTHH:MM:SSZ        correct    2026-12-31T19:49:23Z
+YYYY-MM-DDTHH:MM:SS+00:00   DEFECT     2026-12-31T19:49:23+00:00
+YYYY-MM-DDTHH:MM:SS.ffffffZ DEFECT     2026-12-31T19:49:23.123456Z
+```
+
+Rules:
+
+- The trailing marker is a literal `Z`, **not** an offset (`+00:00`) and **not** `+00:00` written by `isoformat()`.
+- Seconds are required; fractional seconds are never written.
+- The timezone is UTC. Never write local time, and never write an offset that happens to equal zero.
+- In Python, produce it with `datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")`. Do **not** use `.isoformat()` — bare `isoformat()` on an aware datetime yields `+00:00`, and on a naive one omits the marker entirely.
+- When a book plan already carries a stamp in a non-conforming shape, rewrite it to the conforming shape on the next write. Report the repair rather than silently normalising.
+- A command that writes several files in one run uses **one** timestamp string for all of them, so the stamps agree exactly.
+
+## Agent Names
 
 | Actor | `updated_by` value |
 |---|---|

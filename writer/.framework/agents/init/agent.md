@@ -57,7 +57,7 @@ agent may also stage the selected style signature before scaffold.
 | `gist.md` | The seed idea — a single-sentence gist plus a dense expansion (≥400 words total). The source of the book's premise. |
 | `storyline.md` | The full narrative foundation — premise, setting, characters, themes, chapter outline. The source of truth for a novel's story. |
 | `book.json` | The chapter-layout plan and filter chain — chapter count, per-chapter titles and summaries, characters, subject matter, and the ordered filter/agent sequence. The blueprint for `scaffold`. |
-| `progress.json` | The seeded progress plan — one `pending` entry per chapter (`chapter_number`, `topic`, `category`, `status`, `file_path`, `completed_date`), copied from `.framework/templates/backlog/progress.json` and re-seeded with the plan's actual chapters. `scaffold` copies it verbatim into the pipeline as the initial progress state. |
+| `progress.json` | The seeded progress plan — one `pending` entry per chapter (`chapter_number`, `topic`, `category`, `status`, `file_path`, `completed_date`), copied from `.framework/templates/backlog/v1/progress.json` and re-seeded with the plan's actual chapters. `scaffold` copies it verbatim into the pipeline as the initial progress state. |
 | `override.md | The backlog master prompt — the book's static identity and mandate (the seed idea plus its craft directives). Seeded from `.framework/templates/backlog/v1/override.md(the canonical backlog override template), then human-editable. The layout agent (Phase 2) reads it to derive the pipeline's dynamic master prompt. |
 | `signature.md` (optional) | The selected style's companion signature. **Scaffold** copies it from `.framework/editor/<form>/styles/<style>/signature.md` into the pipeline root and stamps it `scaffold`. Init never creates or edits it, and it is never staged in the backlog. |
 | `bookseed.md` | The book's own **vocabulary and phrases** seed. Staged by the backlog `layout`/`refresh` path from `.framework/templates/backlog/v1/bookseed.md` into `workspaces/projects/<bookname>/backlog/bookseed.md`, then copied into the pipeline by `scaffold`. Create-if-missing only: never overwrite a human-edited copy. |
@@ -113,13 +113,18 @@ The full narrative foundation. If `storyline.md` is missing and a legacy `epic.m
 
 ### book.json
 
-The chapter-layout plan. This is the blueprint that tells `scaffold` exactly how many chapters to build and how each chapter is laid out. Derive it from the epic (or, for poetry, from the topical structure in the epic). Use `.framework/templates/backlog/book.json` as the schema sample.
+The chapter-layout plan. This is the blueprint that tells `scaffold` exactly how many chapters to build and how each chapter is laid out. Derive it from the epic (or, for poetry, from the topical structure in the epic). Use `.framework/templates/backlog/v1/book.json` as the schema sample, and copy its book-level publishing properties forward — see *Prefilled Book Properties* in `.framework/workflows/backlog.md` for the key list and the never-clobber rule.
 If there are more than 10 chapters, always execute this in batch of 10 to minimise the token context windows.
 
 The `book.json` must contain:
 
+- **Every key the template declares.** `.framework/templates/backlog/v1/book.json` is the single source of truth for book-level properties. The generated plan must carry **all** of its keys, not just the ones listed here — a key added to the template reaches every generated book without a second edit. A missing key is a defect; an empty string or empty array is a legitimate default. Derived values always win over the template's own sample values.
 - **Identity fields** — `book_name`, `book_long_title`, `generic` (genre), `era`, `language`, `target_audience`, `chapter_count`, `factory` (`online` or `offline`), `created_at`, `user_name`, `gist`, and `form` (`novel` or `poetry`).
+- **Publishing identity (prefilled, never re-derived)** — `displayName`, `author`, `aboutAuthor`, `aboutBook`, `coverType`, `paperbackPrice`, `hardCoverPrice`, `isbn`, `publisher`, `publisherAddress`, `publisherLogo`, `composer`, `coverArtist`, `yearOfProduction`, and `copyright`, carried forward from `.framework/templates/backlog/v1/book.json`. Every key is always present; an empty string or `null` is a legitimate default. Fill only absent or empty keys so author edits are never clobbered. These properties travel unchanged to `pipeline/book.json` (scaffold) and `published/version<k>/book.json` (publish).
+- **`source_terms`** — derived, never inherited: the ordered list of `chapters[].chapter_title` values, so it always matches the chapter plan. Recompute it on every write.
+- **`signature`** — inherited from the template; names the selected style's companion signature.
 - **`book_summary`** — a 5–10 sentence paragraph outlining the complete story, derived from the epic.
+- **No placeholder titles.** Every `chapter_title` and `segment_title` must be a real, book-specific title derived from the epic. Never write a stub such as `Chapter 1`, `<bookname> — পর্ব 1`, `Segment 1`, or `Chapter 1 — to be written`. If generation fails for a chapter: retry it, then stop and report the chapter index and the reason, leaving the previous `book.json` untouched. Write a stub only when the caller explicitly asks for a placeholder plan, and mark that chapter entry `"placeholder": true`. A silent placeholder reaches the pipeline through scaffold and is never corrected.
 - **`chapters`** — an ordered array, one entry per chapter. Each entry carries:
   - `chapter_index` — `Introduction`, `1..N`, `Conclusion` for novels; `1..N` for poetry.
   - `name` — the chapter's canonical name (matches `chapter_index`).
@@ -147,7 +152,7 @@ The `book.json` must contain:
 - **Poetry:** `1..N` (N = the number of planned parent topics in the epic's
   topical structure); each topic declares its own `segment_count` (default 8)
   and its inline `segments` array (titles and summaries) at layout time.
-- **Format:** Sample book.json is here `.framework\templates\backlog\book.json`
+- **Format:** Sample book.json is here `.framework\templates\backlog\v1\book.json`
 
 This file gives the complete hint of how many chapters will be written, how each is laid out, and the ordered filter chain, so `scaffold` can build the pipeline without re-deriving the plan.
 

@@ -19,7 +19,16 @@ Every command in this workflow **must pass through** `.framework/rules/command-b
 
 ## Workspace Root
 
-Every `workspaces/projects/<bookname>/...` path in this workflow is relative to the workspace root declared by `application.workspaceStartPath` in `writer/config.json` — never to the current working directory and never to the folder holding `book.ps1`. Read `.framework/rules/workspace-root.md` first; it is binding on every command. When a book is not found in the configured workspace, stop and report the absolute path that was searched, recommending `init`/`scaffold`.
+Every path in this workflow is relative to **one configured workspace root**: `application.workspaceStartPath` in `writer/config.json`, resolved by `writer/tools/appconfig.py`. It is never the current working directory, never the repository root, and never the folder holding `book.ps1`.
+
+| Written in this file | Resolves to |
+|---|---|
+| `workspaces/projects/<bookname>/pipeline/` | `<workspaceStartPath>/workspaces/projects/<bookname>/pipeline/` |
+| `workspaces/projects/<bookname>/published/` | `<workspaceStartPath>/workspaces/projects/<bookname>/published/` |
+| `workspaces/projects/*/pipeline/` | one match per book folder in `<workspaceStartPath>/workspaces/projects/` |
+| `workspaces/` | `<workspaceStartPath>/workspaces/` |
+
+The bare `workspaces/projects` form used throughout this file is shorthand for the prefixed path — read it that way, never as a repository-relative path. Read `.framework/rules/workspace-root.md` first; it is binding on every command, including the `application.dataRootPath` fallback used when no `workspaceStartPath` is configured. When a book is not found in the configured workspace, stop and report the absolute path that was searched, recommending `init`/`scaffold`.
 
 ## Next Steps
 
@@ -133,7 +142,7 @@ command has an `offline` execution route, the agent resolves the command from
 | `print` | `.framework/agents/print/agent.md` | — |
 | `cleanup` | `.framework/agents/cleanup/agent.md` | — |
 | `form` | (workflow-level reconcile) | — |
-| `config` | (workflow-level, `model.json`) | — |
+| `config` | (workflow-level, `book.json`; legacy `model.json` read-only) | — |
 | `add ... filter` | (workflow-level) + `.framework/agents/filter/agent.md` | — |
 | `add <chapter-title> <chapter-summary-seed>` | `.framework/agents/add/agent.md` | (enrich via form skill when peers are enriched) |
 | `poet` / `poetry` / `poem` | `.framework/agents/write/agent.md` | `poetry` |
@@ -207,7 +216,7 @@ For `/book <agentname> <bookname> <chapter>|<n>|all|continue`:
 Responsibility: run one named agent against selected chapters inside an existing pipeline. Used mainly for ad-hoc filter work. The workflow routes the call to the agent; the agent may invoke its own skill.
 
 1. Stop if `workspaces/projects/<bookname>/pipeline/` does not exist; use `scaffold` first.
-2. Resolve the pipeline form from `model.json`. Stop if the form cannot be determined.
+2. Resolve the pipeline form from `book.json` (legacy `model.json` is read only when `book.json` is absent). Stop if the form cannot be determined.
 3. Resolve `<agentname>` to `.framework/agents/<agentname>/agent.md`. If the agent file does not exist, stop and report the missing agent.
 4. Read the agent file. If the agent needs a skill, it may invoke `.framework/skills/<agentname>/SKILL.md` or another skill as directed by its own instructions; this workflow does not execute skills directly.
 5. Resolve the target chapter(s):
@@ -215,7 +224,7 @@ Responsibility: run one named agent against selected chapters inside an existing
    - `<chapter>` targets that named chapter (`Introduction`, `Conclusion`, or a topic from `book.json`'s `chapters[].chapter_title`).
    - `all` targets every canonical chapter in order (`Introduction`, `1..N`, `Conclusion` for novels; `book.json` `chapters[]` order for poetry).
    - `continue` targets the first chapter that is pending in `progress.json` or missing the agent's expected upstream input.
-6. For each target chapter, collect its current context: `model.json`, `mood.json` (novel), segment state, upstream filter outputs, the epic (novel), or the topic (poetry).
+6. For each target chapter, collect its current context: the pipeline `book.json`, its `chapters/<n>/chapter.json`, `mood.json` (novel), segment state, upstream filter outputs, the epic (novel), or the topic (poetry).
 7. Pass that context to the agent and let the agent produce its output. Write the output to the location defined by the agent's contract (typically `workspaces/projects/<bookname>/pipeline/filters/<agentname>/` for filter-like agents, or another agent-specific folder).
 8. Do not promote output to `workspaces/projects/<bookname>/published/`; that is the responsibility of the `write` command or final assembly.
 9. Update any agent-specific summary or progress files as required by the agent.
@@ -265,8 +274,8 @@ folder, filter chain, chapter structure and word target, and source-of-truth fil
 - **Filters never scaffold.** The `filter` command is read/write on existing pipeline data only: it never creates folders, seeds planning artifacts, or runs layout or research scaffold steps.
 - **Archive before replacing drafts.** Every write/chapter/poet agent must copy and verify the existing `chapter.md` as the next `segments/<x>/version/chapter_v<k>.md` before overwriting it; see **Mandatory Draft Version Before Overwrite**.
 - **Version, never overwrite.** Every `write` invocation creates a fresh numeric version under `workspaces/projects/<bookname>/published/`; `write continue` chooses the next pending pipeline chapter, then writes it into that new version folder.
-- **The epic is the single source of truth for a novel's story.** Chapter narratives are drawn from the epic, never invented from the gist. The gist is indicative only. `model.json` is the source of truth for poetry: it holds *how* to write (language, register, quality, themes, reference, index) and *what* to write (the `chapters[]` array, one entry per topic — its `chapter_title` and `chapter_summary`).
-- **Gist vs. summary.** The gist is exactly one sentence (used for `book_long_title`). The book summary is a 5–10 sentence paragraph outlining the complete story, derived from the epic and stored as `book_summary`. When the epic changes, regenerate the gist and update `model.json`.
+- **The epic is the single source of truth for a novel's story.** Chapter narratives are drawn from the epic, never invented from the gist. The gist is indicative only. `book.json` is the source of truth for poetry: it holds *how* to write (language, register, quality, themes, reference, index) and *what* to write (the `chapters[]` array, one entry per topic — its `chapter_title` and `chapter_summary`).
+- **Gist vs. summary.** The gist is exactly one sentence (used for `book_long_title`). The book summary is a 5–10 sentence paragraph outlining the complete story, derived from the epic and stored as `book_summary`. When the epic changes, regenerate the gist and update `book.json`.
 - **Read before writing.** Before writing any chapter, read its seed/JSON from the pipeline's `filters/`, including `included_characters` and `quality_parameters` (novel) or the topic and category (poetry).
 - **Agents invoke skills.** Never execute a skill directly from this workflow. Route every skill-backed operation through an agent in `.framework/agents/<name>/agent.md`; the agent may then read and apply `.framework/skills/<name>/SKILL.md`. If the required agent does not exist, create that agent first, then have the agent invoke the skill.
 - **Offline commands resolve from `.framework/offline_registry.md`.** In `offline` mode, do **not** re-read or re-scan the `writer/tools/` folder to discover commands. Consult `.framework/offline_registry.md` — the authoritative index of every offline command — to resolve the exact command, display it to the user, and ask for confirmation before running. If a new helper script is genuinely required, add it to `writer/tools/` (never inside `workspaces/projects/<bookname>/pipeline/`) and record it in `.framework/offline_registry.md`. Prefer reusing an existing registered script over writing a new one. One-off content generation (the actual prose/verse of a chapter) is authored directly, not scripted; only structural, repeatable operations belong in `writer/tools/`.
@@ -288,7 +297,7 @@ Responsibility: build the pipeline structure from the backlog book plan and form
 5. Stop if the backlog epic is missing for a novel; do not create or rewrite it. The actual story always comes from the existing epic.
 6. Invoke the scaffold agent at `.framework/agents/scaffold/agent.md`; do not invoke layout skills directly. Pass the epic (novel) or the gist/topic list (poetry), the chapter count, and **the path to the backlog book plan** `workspaces/projects/<bookname>/backlog/book.json`.
 7. The scaffold agent MUST invoke the layout agent (`.framework/agents/layout/agent.md`, Phase 1) as its first step, before any layout work, to resolve the form, validate the book plan, and produce the pre-layout plan. The layout skill runs only after the pre-layout plan returns.
-8. **Clone the book plan and seed chapter models (mandatory).** After Phase 1 validation and before layout populates chapter folders, the scaffold agent must copy all three backlog source files — `gist.md`, `storyline.md`, and `book.json` — from `workspaces/projects/<bookname>/backlog/` to `workspaces/projects/<bookname>/pipeline/`. Copy `workspaces/projects/<bookname>/backlog/book.json` to `workspaces/projects/<bookname>/pipeline/book.json` in full, and copy `gist.md` and `storyline.md` verbatim alongside it. **Also copy `override.md` verbatim** — it carries the author's mandated voice, diction rules, and sample poems, and the pipeline is a self-contained snapshot: once it exists the backlog is never read again. Never write a neutral stub (`No transform required.`) over a backlog `override.md` that has content; use the stub only when the backlog supplies none. **Copy the staged style signature and book seed** from `workspaces/projects/<bookname>/backlog/signature.md` and `workspaces/projects/<bookname>/backlog/bookseed.md` to the pipeline root when each source exists and its destination does not; the offline scaffold CLI stages them from the selected style's companion signature and the `bookseed.md` template when needed. Preserve existing pipeline copies. `signature.md` is stamped as `scaffold`; `bookseed.md` is plain text and is copied verbatim without a stamp. For Behula, the book plan copy is `workspaces/projects/behula/backlog/book.json` → `workspaces/projects/behula/pipeline/book.json`. After copying, stamp each copied `.md`/`.json` with `updated_by: "scaffold"` and the current `updated_date` per `.framework/rules/audit-metadata.md`; the copy stays semantically identical. Preserve every other field, value, and chapter entry; do not substitute a template or a reduced runtime model. Seed each chapter model from its matching `chapters` entry according to the model contract below. **After layout creates each chapter folder, create an empty `chapters/<n>/override.md` unless one already exists; preserve any existing file.** The blank file is a per-chapter editing surface, distinct from the pipeline-root master override. Use the cloned plan's declared `filter_chain` sequence to build `filters/filters.json`, never the layout skills' preset chain. **Reconcile that chain to the resolved form first:** a poetry book laid out with the novel option declares the novel chain (which includes `seeds` and lacks `workshop`), so rewrite its `filter_chain` to the ordered `workshop -> research -> genre -> history -> spatality -> movement -> correctness -> override -> quality` chain, persist the repair to the backlog `book.json`, and report it — never refuse to scaffold a poetry book whose chain was inherited from the novel option. Scaffold creates **only** `filters/filters.json` (the registry); it does not create per-filter folders — each filter creates its own `filters/<filter>/` folder when it first runs. Scaffold also creates **only** `qualities/qualities.json` (the quality-dimension registry), resolved by form — poetry: `subject → genre → theme → syntax → signature`; novel: `genre → theme → syntax → signature` — and does not create per-quality folders (each quality dimension owns its `qualities/<dimension>/` folder on first use). These requirements take precedence over conflicting scaffold-agent or layout-skill model templates.
+8. **Clone the book plan and seed chapter models (mandatory).** After Phase 1 validation and before layout populates chapter folders, the scaffold agent must copy all three backlog source files — `gist.md`, `storyline.md`, and `book.json` — from `workspaces/projects/<bookname>/backlog/` to `workspaces/projects/<bookname>/pipeline/`. Copy `workspaces/projects/<bookname>/backlog/book.json` to `workspaces/projects/<bookname>/pipeline/book.json` in full, and copy `gist.md` and `storyline.md` verbatim alongside it. **Also copy `override.md` verbatim** — it carries the author's mandated voice, diction rules, and sample poems, and the pipeline is a self-contained snapshot: once it exists the backlog is never read again. Never write a neutral stub (`No transform required.`) over a backlog `override.md` that has content; use the stub only when the backlog supplies none. **Copy the staged style signature and book seed** from `workspaces/projects/<bookname>/backlog/signature.md` and `workspaces/projects/<bookname>/backlog/bookseed.md` to the pipeline root when each source exists and its destination does not; the offline scaffold CLI stages them from the selected style's companion signature and the `bookseed.md` template when needed. Preserve existing pipeline copies. `signature.md` is stamped as `scaffold`; `bookseed.md` is plain text and is copied verbatim without a stamp. For a book named `behula`, the plan copy is `<workspaceStartPath>/workspaces/projects/behula/backlog/book.json` → `<workspaceStartPath>/workspaces/projects/behula/pipeline/book.json`. After copying, stamp each copied `.md`/`.json` with `updated_by: "scaffold"` and the current `updated_date` per `.framework/rules/audit-metadata.md`; the copy stays semantically identical. Preserve every other field, value, and chapter entry; do not substitute a template or a reduced runtime model. Seed each chapter model from its matching `chapters` entry according to the model contract below. **After layout creates each chapter folder, create an empty `chapters/<n>/override.md` unless one already exists; preserve any existing file.** The blank file is a per-chapter editing surface, distinct from the pipeline-root master override. Use the cloned plan's declared `filter_chain` sequence to build `filters/filters.json`, never the layout skills' preset chain. **Reconcile that chain to the resolved form first:** a poetry book laid out with the novel option declares the novel chain (which includes `seeds` and lacks `workshop`), so rewrite its `filter_chain` to the ordered `workshop -> research -> genre -> history -> spatality -> movement -> correctness -> override -> quality` chain, persist the repair to the backlog `book.json`, and report it — never refuse to scaffold a poetry book whose chain was inherited from the novel option. Scaffold creates **only** `filters/filters.json` (the registry); it does not create per-filter folders — each filter creates its own `filters/<filter>/` folder when it first runs. Scaffold also creates **only** `qualities/qualities.json` (the quality-dimension registry), resolved by form — poetry: `subject → genre → theme → syntax → signature`; novel: `genre → theme → syntax → signature` — and does not create per-quality folders (each quality dimension owns its `qualities/<dimension>/` folder on first use). These requirements take precedence over conflicting scaffold-agent or layout-skill model templates. **Carry the prefilled publishing identity through unchanged:** `displayName`, `author`, `aboutAuthor`, `aboutBook`, `coverType`, `paperbackPrice`, `hardCoverPrice`, `isbn`, `publisher`, `publisherAddress`, `publisherLogo`, `composer`, `coverArtist`, `yearOfProduction`, and `copyright` are written into the backlog plan by `init`/`layout` (see `.framework/workflows/backlog.md` → *Prefilled Book Properties*) and must reach `pipeline/book.json` verbatim. Never drop, blank, or re-derive one of them, and never re-read the backlog to fill a gap in a live pipeline — report the gap and require a re-scaffold. `publish` then copies the whole plan, these fields included, into `published/version<k>/book.json`.
 8a. **Copy the style signature and book seed into the pipeline.** Copy the selected style's companion `signature.md` from `.framework/editor/<form>/styles/<style>/signature.md` and the backlog `bookseed.md` into the pipeline root; stamp `signature.md` as `scaffold`, and copy `bookseed.md` verbatim (plain text, no stamp). Scaffold writes only to the pipeline — it never stages backlog files. Preserve existing pipeline copies; if a source is unavailable, report that and continue.
 9. Apply form-specific initialization (below).
 10. **Seed the override command file lazily.** The override command file `workspaces/projects/<bookname>/pipeline/filters/override/filter.md` is not created at scaffold. It is seeded on first use — by the override filter, the write/poet path, or any step that needs it — with form-customized content derived from `.framework/editor/<form>/filters/override/SKILL.md` whenever `override` appears in the book plan's `filter_chain`.
@@ -313,21 +322,23 @@ The current scaffold invariants are:
 
 ### Form-specific initialization (after layout)
 
-**Both forms:** preserve the cloned root `model.json` unchanged during scaffold, including form-specific initialization and the master-prompt phase. Read book settings from it; do not regenerate titles, summaries, chapter plans, or add template defaults to the root model. Any required missing book configuration must be resolved through backlog `init` before scaffold. Later explicit `config` or runtime operations may update the pipeline independently.
+**Both forms:** preserve the cloned root `book.json` unchanged during scaffold, including form-specific initialization and the master-prompt phase. Read book settings from it (a legacy `model.json` is read only when `book.json` is absent); do not regenerate titles, summaries, chapter plans, or add template defaults to the root plan. Any required missing book configuration must be resolved through backlog `init` before scaffold. Later explicit `config` or runtime operations may update the pipeline independently.
 
 **Novel:** use the cloned `gist`, `form`, `book_long_title`, and `book_summary`. Resolve the epic at `workspaces/projects/<bookname>/backlog/storyline.md` without injecting an `epic_path` field into the cloned model.
 
 **Poetry:**
 1. Do not create any `workspaces/projects/<bookname>/published/` destination during scaffold; reader-facing version folders are created only by the `write` command.
-2. Read poetry settings from the cloned `model.json`; do not replace it with a poetry template or inject extra root fields during scaffold.
+2. Read poetry settings from the cloned `book.json`; do not replace it with a poetry template or inject extra root fields during scaffold.
 3. The chapter topics live in `book.json`'s `chapters[]` array (each entry's `chapter_title`/`chapter_summary`); there is no separate topic list. The override command file is `filters/override/filter.md`, seeded by scaffold step 10 from `.framework/editor/poetry/filters/override/SKILL.md` (dynamically customized for the poetry form and pipeline context). The pipeline-root `override.md` is the book-level fallback; each chapter also has its own optional `chapters/<n>/override.md`.
-4. Initialize `progress.json` with all topics pending if it does not already exist, using `.framework/templates/backlog/progress.json` as the template shape.
+4. Initialize `progress.json` with all topics pending if it does not already exist, using `.framework/templates/backlog/v1/progress.json` as the template shape.
 
 ### Progress tracking (both forms)
 
-For **poetry**, scaffold `progress.json` at the book pipeline root. The file tracks the writing state of each topic declared in `book.json`'s `chapters[]` array: total chapters, completed chapters, current chapter, and a per-topic array of `{chapter_number, topic, category, status, file_path, completed_date}`. Use `.framework/templates/backlog/progress.json` as the template shape, but re-seed it with the actual topics and categories from the current pipeline.
+For **poetry**, scaffold `progress.json` at the book pipeline root. The file tracks the writing state of each topic declared in `book.json`'s `chapters[]` array: total chapters, completed chapters, current chapter, and a per-topic array of `{chapter_number, topic, category, status, file_path, completed_date}`. Use `.framework/templates/backlog/v1/progress.json` as the template shape, but re-seed it with the actual topics and categories from the current pipeline.
 
 For **novels**, also scaffold `progress.json` at the book pipeline root. Use the same template shape, but populate it with the novel's canonical chapter order: `Introduction`, `1..N`, `Conclusion`. Set all chapters to `status: "pending"` and `completed_date: null` until written. Update the file after each chapter is written (mark status `completed` and set `completed_date` to the current ISO 8601 timestamp). Before `write continue` or `write all`, read `progress.json` to determine which chapters remain.
+
+`progress.json` exists only at the pipeline root. The `printer/` folder keeps a *snapshot* copy, taken by `print` from a published version, and never a second ledger.
 
 ### Config report (`config.json`)
 
@@ -335,25 +346,34 @@ Every `enrich` and `write` run finishes by reconciling `progress.json` and
 regenerating `config.json` (`writer/tools/config_report.py`) from the authoritative
 pipeline state — `book.json` for the book fields, each `chapter.json` for the
 chapter title, each `segment.json` for the segment title, and `progress.json` for
-`status`/written/validated/published. The generated report follows the reference
-shape at `.framework/templates/backlog/v1/config.json`: a chapter carries
-`chapter_number`, `topic`, `category`, `status`, `file_path`, `segments[]`, and a
-segment carries `segment_number`, `segment_title`, `file_path`, `validated`.
-Each segment `file_path` is its canonical publish source (`segments/<m>/latest/segment.md`,
-else `editor/`, else `writer/`). A human-supplied `printing` block (written as `layout`
-before the rename, which is still read) and a curated
-`context` line are preserved across runs; the write is a no-op when nothing
-changed, so the audit stamp never bumps without a real change.
+`status`/written/validated/published. `config.json` has **no template file**: its
+shape is assembled in code by `writer/tools/config_report.py`, and its print half
+moved to `profile.json`. The generated report has the top-level keys `title`,
+`language`, `context`, `total_chapters`, `completed_chapters`, `current_chapter`,
+`factory`, `model`, `provider`, `book_name`, `form`, `updated_by`, `updated_date`,
+`written_chapters`, `published`, `published_version`, `published_at`, and
+`chapters[]`; a chapter carries `chapter_number`, `topic`, `category`, `status`,
+`file_path`, `segments[]`, and a segment carries `segment_number`, `segment_title`,
+`file_path`, `validated`. Each segment `file_path` is its canonical publish source
+(`chapters/<n>/segments/<m>/latest/segment.md`, else `editor/`, else `writer/`). Any
+additional key a human added is preserved in its original order; the legacy print
+keys (`display`, `printing`, `layout`, `pages`, `overriden`) are **not** kept —
+they are migrated onto `profile.json` once and removed here. The write is a no-op
+when nothing changed, so the audit stamp never bumps without a real change.
 
-The sync first stages the reference configuration
-(`.framework/templates/backlog/v1/config.json`) and its `pages/` folder into the
-pipeline, then customizes them for the book: `printing.name` and the footer take
-the book's name and long title, the cover paths point at the pipeline's own
-`pages/cover/` images, each `pages[]` entry keeps the template's order and
-format but lists the files the pipeline actually holds (relative paths only,
-never an absolute one a design tool left behind), and `overriden.display_name`
-falls back to the long title. A staged file never overwrites one the pipeline
-already has, so a book's own pages and configuration survive every later run.
+The print half is staged separately into the pipeline's `profile/publish/default/`:
+`writer/tools/config_report.py` copies the reference print profile
+(`.framework/templates/profile/publish/default/profile.json`) and its `pages/`
+folder there, then customizes the copy for the book. `book.display_name` becomes
+the book's long title; `book.options.footer_text` defaults to that same title when
+the profile records none; `front_cover_image_path` / `back_cover_image_path` point
+at the copies of the pipeline's own cover images; and every `book.pages[]` entry
+keeps the template's order and format while its `paths[]` list is re-derived from
+the files the pipeline actually holds, recorded relative to the profile so a design
+tool's absolute path never survives. A page folder the profile does not name yet is
+appended, so no part of the book is left unprinted. A staged file never overwrites
+one the pipeline already has, so a book's own pages and profile survive every later
+run.
 
 ### Chapter layout contract
 
@@ -385,7 +405,7 @@ When creating an epic, always write this block; when the epic changes, keep it c
 
 ```
 gist → create epic (if absent)
-epic → summarize → gist (indicative, saved to model.json)
+epic → summarize → gist (indicative, saved to book.json)
 epic → layout → chapter plan (chapters, titles, summaries, characters)
 chapter plan → research → workshop → chapters
 ```
@@ -397,7 +417,7 @@ For `/book add <bookname> <chapter-count> filter <filter>`:
 Responsibility: extend an existing pipeline with additional main chapters and run a single named filter for only those new chapters.
 
 1. Stop if `workspaces/projects/<bookname>/pipeline/` does not exist; use `scaffold` first.
-2. Read `model.json`, `book.json`, and the existing chapter folders to determine the current main chapter count.
+2. Read the pipeline `book.json` and the existing chapter folders to determine the current main chapter count.
 3. Treat `<chapter-count>` as the number of additional main chapters to append, not the new total.
 4. Append the new chapter entries, continuing the existing narrative arc, to the **pipeline** plan (`workspaces/projects/<bookname>/pipeline/book.json`, the operative state). Keep the backlog plan untouched by default: a pipeline command never writes `workspaces/projects/<bookname>/backlog/storyline.md` or `book.json` (see `.framework/rules/command-boundary.md`). Mirror the entries into the backlog plan only when the user explicitly asks the backlog to follow.
 5. Update `chapter_count` in the pipeline `book.json` (and legacy `model.json`), and in `progress.json`, to the new total.
@@ -507,7 +527,7 @@ Running a filter (`/book filter <bookname> <filter> *|all|<n>`):
 
 For `/book enrich <bookname> <count>|range|*`:
 
-Responsibility: fuse the active filters into one combined agent and run it in a single pass over the selected chapters, recording the fused enrichment guidance in each chapter's `model.json`, ready for write or publish. This work is performed by the enrich agent at `.framework/agents/enrich/agent.md`, but **how it is executed depends on the target scope** (narrow = agentic, bulk = delegated):
+Responsibility: fuse the active filters into one combined agent and run it in a single pass over the selected chapters, recording the fused enrichment guidance in each chapter's `chapter.json`, ready for write or publish. This work is performed by the enrich agent at `.framework/agents/enrich/agent.md`, but **how it is executed depends on the target scope** (narrow = agentic, bulk = delegated):
 
 - `<count>` — a bare number targets that many chapters starting from chapter 1 (e.g. `enrich 5` → chapters 1–5).
 - `range` — a `start-end` range targets those chapters inclusive (e.g. `enrich 3-7` → chapters 3,4,5,6,7).

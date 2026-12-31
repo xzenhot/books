@@ -14,6 +14,18 @@ This file is the **single command surface** for `/book`. It lists every supporte
 
 `backlog.md` is the authoritative spec for backlog creation. `pipeline.md` is the authoritative spec for everything after the backlog. This registry is the index over both.
 
+## Workspace Root
+
+Every book path on this surface — in this registry, in `backlog.md`, in `pipeline.md`, and in every agent and skill they delegate to — resolves from **one configured workspace root**: `application.workspaceStartPath` in `writer/config.json`, via `writer/tools/appconfig.py`. It is never the current working directory, never the repository root, and never the folder holding `book.ps1`.
+
+The framework writes book paths in the shorthand `workspaces/projects/<bookname>/...`. Read every such path as prefixed by the configured root:
+
+```text
+workspaces/projects/<bookname>/...   ≡   <workspaceStartPath>/workspaces/projects/<bookname>/...
+```
+
+That holds for the glob forms too: `workspaces/projects/*/` means one match per book folder inside `<workspaceStartPath>/workspaces/projects/`, and a bare `workspaces/` means `<workspaceStartPath>/workspaces/`. When `workspaceStartPath` is absent or empty the root falls back to `application.dataRootPath`, so a default checkout still works and the shorthand happens to coincide with the repository's own `workspaces/projects` — but the configured value always wins. `.framework/rules/workspace-root.md` is the binding rule.
+
 ## How To Resolve A Command
 
 For every `/book [args...]` request, follow this procedure:
@@ -29,7 +41,7 @@ For every `/book [args...]` request, follow this procedure:
    - `init`, `backlog`, `layout`, `workshop` → **backlog.md**.
    - `scaffold`, `add`, `filter`, `enrich`, `eval`, `status`, `review`, `write`, `chapter`, `story`, `style`, `translate`, `publish`, `preview`, `cleanup`, `form`, `config`, `poet`/`poetry`/`poem`, `poyar`/`payar`, `amitra`, `line`/`rhyme`/`sonnet`, `lyrics`, `limerick`/`limeric`, `haiku`, or a `<filter>`/`<agentname>` → **pipeline.md**.
 4. Read the delegated workflow spec and execute its matching section.
-5. Stamp every `.md`/`.json` file written under `workspaces/` with `updated_by` and `updated_date`, per `.framework/rules/audit-metadata.md` — except the pipeline chapter tree and history/archive snapshots.
+5. Stamp every `.md`/`.json` file written under `workspaces/` (that is, `<workspaceStartPath>/workspaces/`) with `updated_by` and `updated_date`, per `.framework/rules/audit-metadata.md` — except the pipeline chapter tree and history/archive snapshots.
 6. Append the **Next Steps** section per `.framework/rules/next-steps.md` after **every** command (including read-only, no-op, and error stops).
 
 ## Command Families
@@ -147,13 +159,13 @@ resolve the pipeline's `factory` as specified in
 | `amitra <bookname> <n> [<scheme>] [replace]` | Pipeline | `pipeline.md` | Compose Bengali অমিত্রাক্ষর ছন্দ (blank verse) via the amitra agent → `.framework/skills/amitra/SKILL.md`. Scheme: `blank` (no rhyme) \| `poyar` (couplets) \| `srijato` (quatrains). |
 | `line <bookname> ... sonnet` | Pipeline | `pipeline.md` | Calibrate a 14-line Bengali sonnet via the line agent. |
 | `rhyme <bookname> ... sonnet` | Pipeline | `pipeline.md` | Compose a rhymed Bengali sonnet via the rhyme agent → `.framework/skills/sonnet/SKILL.md`. |
-| `-o` / `--options` / `list` | Read-only | `pipeline.md` | List books across backlog, pipeline, and `workspaces/projects/*/published`. |
+| `-o` / `--options` / `list` | Read-only | `pipeline.md` | List books across backlog, pipeline, and `workspaces/projects/*/published` — that is, in `<workspaceStartPath>/workspaces/projects/`. |
 | `-h` / `--help` | Read-only | `pipeline.md` | Show usage and phase overview. |
 | `eval-judge` | Read-only | `eval-judge.md` | Test framework completeness (via `self-eval`) and effectiveness (routing, boundary, lifecycle). |
 
 ## Delegation Rules
 
 - This registry never executes skill-backed work directly. Each owning workflow routes through its agents (`.framework/agents/<agent>/agent.md`), which may then read skills (`.framework/skills/<skill>/SKILL.md`).
-- Backlog commands operate only inside `workspaces/projects/<bookname>/backlog/`. Pipeline commands operate only inside `workspaces/projects/<bookname>/pipeline/` and `workspaces/projects/<bookname>/published/`.
+- Backlog commands operate only inside `workspaces/projects/<bookname>/backlog/` (in `<workspaceStartPath>/workspaces/projects/<bookname>/backlog/`). Pipeline commands operate only inside `workspaces/projects/<bookname>/pipeline/` and `workspaces/projects/<bookname>/published/` under the same root.
 - Do not invent alternate slash commands. Do not treat subcommand keywords as book names, chapter names, filters, or prose.
 - Every command — including read-only ones — must end with the **Next Steps** section per `.framework/rules/next-steps.md`.

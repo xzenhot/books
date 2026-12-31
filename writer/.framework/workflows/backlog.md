@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the init command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan and derive the ordered filter chain). Operates only in workspaces/projects/<bookname>/backlog/; never scaffolds a pipeline or writes finished chapters.
+description: Backlog creation and book-plan workflow. Owns the backlog-creation phase of the /book pipeline — the init command (create/update the backlog epic and its seed gist) and the init/backlog/layout command (configure the backlog book plan, prefill its publishing identity from the backlog template, and derive the ordered filter chain). Operates only in workspaces/projects/<bookname>/backlog/; never scaffolds a pipeline or writes finished chapters. The prefilled book properties then travel unchanged to pipeline/book.json (scaffold) and published/version<k>/book.json (publish).
 ---
 
 # The Backlog Workflow (Backlog Creation)
@@ -25,7 +25,16 @@ Every command in this workflow **must pass through** `.framework/rules/command-b
 
 ## Workspace Root
 
-Every `workspaces/projects/<bookname>/...` path below is relative to the workspace root declared by `application.workspaceStartPath` in `writer/config.json`, never to the current working directory and never to the folder holding `book.ps1`. Read `.framework/rules/workspace-root.md` first; it is binding.
+Every path in this workflow is relative to **one configured workspace root**: `application.workspaceStartPath` in `writer/config.json`, resolved by `writer/tools/appconfig.py`. It is never the current working directory, never the repository root, and never the folder holding `book.ps1`.
+
+| Written in this file | Resolves to |
+|---|---|
+| `workspaces/projects/<bookname>/backlog/` | `<workspaceStartPath>/workspaces/projects/<bookname>/backlog/` |
+| `workspaces/projects/<bookname>/` | `<workspaceStartPath>/workspaces/projects/<bookname>/` |
+| `workspaces/projects/*/` | one match per book folder in `<workspaceStartPath>/workspaces/projects/` |
+| `workspaces/` | `<workspaceStartPath>/workspaces/` |
+
+The bare `workspaces/projects` form used throughout this file is shorthand for the prefixed path — read it that way, never as a repository-relative path. Read `.framework/rules/workspace-root.md` first; it is binding, including the `application.dataRootPath` fallback used when no `workspaceStartPath` is configured.
 
 `init` (and its `backlog`/`layout` aliases) creates `<workspaceStartPath>/workspaces/projects` when it does not exist, so a workspace the user just pointed at becomes usable on the first `init` with no manual folder setup. Report the absolute path that was created.
 
@@ -88,6 +97,8 @@ switches to **full bootstrap** (gist + storyline + book.json, grounded in
    (single-sentence gist + information-dense 6–9 sentence expansion totalling at
    least 400 words + empty `## Author Comment`), and
    — only with `refresh` — regenerating `storyline.md` and `book.json`.
+   Every `book.json` it writes carries the prefilled publishing identity from
+   `.framework/templates/backlog/v1/book.json` (see *Prefilled Book Properties*).
 2. Without `refresh`, report that the user should run `layout` (or `init ... refresh`)
    to derive `storyline.md`/`book.json`.
 
@@ -105,9 +116,26 @@ then derive `book.json`. `layout` is its own command, not an alias of `init`.
    and updates `updated_by`/`updated_date`.
    - **Default chapter count:** when `<count>` is omitted, `book.json` derives
      **4 chapters** (`chapter_count: 4`). An explicit `<count>` overrides this.
+     Resolution order, first match wins: the `<count>` argument → the existing
+     plan's `chapter_count` → the default of 4. A missing or non-positive count is
+     never an error; it resolves to the default.
+   - **Careful with stray numbers.** In `layout <bookname> [<count>] [<form>]` the
+     count is the first decimal token after the book name. A command such as
+     `layout Bangla chapter 2 segment 2` would read `2` as the **chapter count**;
+     `layout` has no chapter or segment scope. To regenerate the plan without
+     restating a count, omit the number and let the existing plan's count apply.
    - **Default segment count (poetry only):** each poetry chapter declares
      **8 segments** (`segment_count: 8`) with an inline `segments[]` plan at
      layout time; retain an explicit count when the author specifies one.
+   - **Prefilled book properties:** the derived `book.json` starts from
+     `.framework/templates/backlog/v1/book.json` and carries that template's
+     publishing identity (`displayName`, `author`, `aboutAuthor`, `aboutBook`,
+     `coverType`, `paperbackPrice`, `hardCoverPrice`, `isbn`, `publisher`,
+     `publisherAddress`, `publisherLogo`, `composer`, `coverArtist`,
+     `yearOfProduction`, `copyright`) forward into
+     `workspaces/projects/<bookname>/backlog/book.json` every time — see
+     *Prefilled Book Properties* below, including the never-clobber rule for
+     values the author has already edited.
 
 ## The Idea Command
 
@@ -134,7 +162,95 @@ together with the selected style's `signature.md`.
 |------|------|
 | `gist.md` | The seed idea — single-sentence gist, dense expansion (≥400 words total), optional Author Comment. |
 | `storyline.md` | The full narrative foundation (novel) or thematic grounding (poetry). |
-| `book.json` | The chapter-layout plan + ordered filter chain — blueprint for `scaffold`. |
+| `book.json` | The chapter-layout plan + ordered filter chain — blueprint for `scaffold`. Carries the prefilled publishing identity (see *Prefilled Book Properties*). |
+
+## Prefilled Book Properties
+
+The publishing identity of a book is **data, not prose**. It must never be
+re-derived from the storyline and must never be retyped per book, so it is
+prefilled from the canonical backlog template.
+
+### 1. Prefill the backlog `book.json` from the template
+
+When `init ... refresh` / `layout` creates (or regenerates)
+`workspaces/projects/<bookname>/backlog/book.json`, it starts from
+`.framework/templates/backlog/v1/book.json` and carries that template's
+book-level publishing properties forward verbatim, next to the derived identity
+and chapter plan:
+
+| Field | Meaning (from `BookMetadata`) |
+|-------|-------------------------------|
+| `displayName` | Unique name the book is displayed under in the library and on the cover. |
+| `author` | Author printed on the cover and the title page. |
+| `aboutAuthor` | Short biography printed on the back cover or the about page. |
+| `aboutBook` | Description of the book printed on the back cover or the about page. |
+| `coverType` | Binding the book is sold in — `Paperback` or `HardCover`. |
+| `paperbackPrice` | Price of the paperback edition, or `null` when it is not sold on its own. |
+| `hardCoverPrice` | Price of the hard cover edition, or `null` when it is not sold on its own. |
+| `isbn` | ISBN of the edition, as printed above the barcode. |
+| `publisher` | Publisher name printed on the title and publisher pages. |
+| `publisherAddress` | Publisher's postal address. |
+| `publisherLogo` | Image of the publisher's logo, as a path relative to the book folder. |
+| `composer` | Composer of the music the book is set to, when it is. |
+| `coverArtist` | Artist who painted the cover. |
+| `yearOfProduction` | Year the edition was produced. |
+| `copyright` | Copyright line of the edition. |
+
+Rules for the prefill:
+
+- **Template is the source for the group as a whole.** Prefill every one of
+  these keys even when the template value is an empty string or `null`, so the
+  schema of a generated `book.json` is identical for every book. A missing key
+  is a defect; an empty value is a legitimate default.
+- **Derived fields still win.** `book_name`, `book_long_title`, `generic`,
+  `era`, `language`, `target_audience`, `chapter_count`, `form`, `model`,
+  `provider`, `book_summary`, `created_at`, `updated_at`, `user_name`, `gist`,
+  `chapters`, `filter_chain`, `quality_chain`, and `word_target` continue to be
+  derived by init/layout as specified in *book.json* above. The prefill never
+  overrides them.
+- **Values are not invented.** Never fabricate a biography, ISBN, address,
+  price, or copyright line for a book. Copy the template default and leave the
+  field for the author to refine — the template's own values (author,
+  `publisher`, `publisherAddress`, `publisherLogo`, prices, year, copyright)
+  are the intended defaults.
+- **Never clobber author edits.** On `refresh`/`layout` re-derivation, an
+  existing `backlog/book.json` keeps its own values for these keys; the
+  template fills only the keys that are absent or empty. This mirrors the
+  create-if-missing rule used for `bookseed.md` and `override.md`.
+- **Validate before writing.** The written file must parse as JSON, and
+  `coverType` must be `Paperback`, `HardCover`, or `""`; prices and
+  `yearOfProduction` must be numbers or `null`. `book.min.json` declares the
+  same key order for the minimal single-chapter plan.
+
+### 2. Propagate the properties downstream
+
+The prefilled properties are book identity: once in the plan, they travel with
+it unchanged for the rest of the lifecycle.
+
+```text
+.framework/templates/backlog/v1/book.json
+  → workspaces/projects/<bookname>/backlog/book.json          (act 1 — init/layout)
+  → workspaces/projects/<bookname>/pipeline/book.json         (act 2 — scaffold)
+  → workspaces/projects/<bookname>/published/version<k>/book.json  (act 2 — publish)
+```
+
+- **Backlog → pipeline (`scaffold`).** Scaffold copies the backlog plan in
+  full, so every prefilled property reaches `pipeline/book.json` verbatim, with
+  the same values and types. Scaffold must not substitute a template, drop a
+  key, or blank a value, and must not require the backlog to be re-read later.
+- **Pipeline → published (`publish`).** Every version folder carries a
+  self-contained copy of the pipeline plan at `published/version<k>/book.json`.
+  Publish copies all book-level properties, including every prefilled one, so a
+  published version describes its own edition without the pipeline beside it.
+- **Only the audit stamps change.** Each copy differs from its source only in
+  `updated_by` / `updated_date` (and the synchronized legacy `updated_at`), per
+  `.framework/rules/audit-metadata.md`. Everything else is byte-for-byte
+  identical semantics: no re-derivation, no reformatting of values, no
+  recomputation of prices or year.
+- **Repairs flow forward, never backward.** If a pipeline `book.json` is found
+  missing one of these keys, report it and require a re-scaffold; do not
+  re-read the backlog to patch a live pipeline. Later `publish` inherits the
+  repaired pipeline copy.
 
 ## Routing and Ownership
 

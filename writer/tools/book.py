@@ -134,7 +134,7 @@ BOOK_PROMPTS = PromptSet(framework_layout_dir(REPO_ROOT), "book")
 def _template_model_provider() -> tuple[str, str]:
     """Read the LLM ``model`` and ``provider`` defaults from the backlog template.
 
-    The template (``.framework/templates/backlog/book.json``) is the single
+    The template (``.framework/templates/backlog/v1/book.json``) is the single
     source of truth for these fields. They flow: template → backlog ``book.json``
     (via ``make_book_json`` / layout) → scaffold copies verbatim → pipeline
     ``book.json`` → consumed by enrich/write. Returns
@@ -153,10 +153,101 @@ def _template_model_provider() -> tuple[str, str]:
     return model, provider
 
 
+# Keys whose values describe THIS book and must always be derived by layout, never
+# inherited from the template. Everything else the template declares is inherited.
+DERIVED_BOOK_KEYS = frozenset({
+    "book_name", "book_long_title", "generic", "era", "target_audience",
+    "chapter_count", "form", "book_summary", "displayName", "displayChapter",
+    "created_at", "updated_by", "updated_date", "updated_at", "user_name",
+    "gist", "word_target", "register", "quality", "themes", "reference", "index",
+    "sacred_vocabulary", "translation_guide", "all_characters", "filter_chain",
+    "quality_chain", "chapters", "source_terms", "history", "epic_path",
+})
+
+# Derived keys that carry a neutral placeholder when layout cannot fill them, so the
+# generated plan always has the same key set as the template. An empty list/string is
+# a legitimate default; a missing key is not.
+PLACEHOLDER_BOOK_KEYS = {
+    "displayName": "",
+    "displayChapter": "0",
+    "register": "",
+    "quality": "",
+    "themes": [],
+    "reference": "",
+    "index": "",
+    "sacred_vocabulary": [],
+    "translation_guide": "",
+}
+
+
+def _template_book_defaults() -> dict[str, object]:
+    """Read the template's book-level defaults, minus the per-book derived keys.
+
+    The template (``.framework/templates/backlog/v1/book.json``) is the single
+    source of truth for every book-level property that is *not* specific to one
+    book: the published identity (``author``, ``publisher``, prices, ``isbn``,
+    ``copyright`` …) plus engine settings (``model``, ``provider``, ``style``,
+    ``signature``, ``language``, ``factory``). Layout must carry them into every
+    generated ``book.json`` so two books never end up with different schemas.
+
+    The keys in ``DERIVED_BOOK_KEYS`` are removed: layout derives them from the
+    gist, the storyline, and the command arguments. Returns an empty dict when
+    the template is absent or malformed.
+    """
+    if not BOOK_TEMPLATE.is_file():
+        return {}
+    try:
+        data = json.loads(BOOK_TEMPLATE.read_text(encoding="utf-8-sig"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if k not in DERIVED_BOOK_KEYS}
+
+
+def _merge_template_defaults(plan: dict[str, object]) -> dict[str, object]:
+    """Give *plan* every key the template declares, preserving layout's own values.
+
+    Template values fill only keys the plan does not already define, so a derived
+    value always wins over a template default. The plan keeps its key order and
+    the template-only keys are appended in the template's order. Derived keys the
+    plan left out are filled from ``PLACEHOLDER_BOOK_KEYS`` so the emitted plan is
+    never missing a template key.
+    """
+    for key, value in _template_book_defaults().items():
+        plan.setdefault(key, value)
+    if BOOK_TEMPLATE.is_file():
+        try:
+            declared = json.loads(BOOK_TEMPLATE.read_text(encoding="utf-8-sig"))
+        except (json.JSONDecodeError, OSError):
+            declared = {}
+        if isinstance(declared, dict):
+            for key in declared:
+                if key not in plan and key in PLACEHOLDER_BOOK_KEYS:
+                    placeholder = PLACEHOLDER_BOOK_KEYS[key]
+                    plan[key] = list(placeholder) if isinstance(placeholder, list) else placeholder
+    return plan
+
+
+def _template_source_terms(plan: dict[str, object]) -> list[str]:
+    """The plan's chapter titles — the canonical ``source_terms`` for a book."""
+    chapters = plan.get("chapters")
+    if not isinstance(chapters, list):
+        return []
+    terms: list[str] = []
+    for chapter in chapters:
+        if not isinstance(chapter, dict):
+            continue
+        title = chapter.get("chapter_title") or chapter.get("name")
+        if isinstance(title, str) and title.strip():
+            terms.append(title.strip())
+    return terms
+
+
 def _template_filter_chain() -> list[str]:
     """Read the canonical ``filter_chain`` from the backlog template.
 
-    The template (``.framework/templates/backlog/book.json``) is the single
+    The template (``.framework/templates/backlog/v1/book.json``) is the single
     source of truth for the ordered filter sequence. It is stored there as a
     list of ``{sl, filter, autorun, reference}`` objects; this helper normalizes
     it to the list of filter-name strings the pipeline consumes. Returns an
@@ -236,6 +327,11 @@ FILTER_CHAIN_POETRY = [
 # signature; novels assign genre, theme, syntax, and signature.
 QUALITY_CHAIN_POETRY = ["subject", "genre", "theme", "syntax", "signature"]
 QUALITY_CHAIN_NOVEL = ["genre", "theme", "syntax", "signature"]
+
+# Default chapter count when neither the caller nor an existing plan declares one.
+# This is the documented default (`.framework/workflows/backlog.md`): layout derives
+# 4 chapters unless an explicit count overrides it.
+DEFAULT_CHAPTER_COUNT = 4
 
 # ---------------------------------------------------------------------------
 # System prompt for layout generation
@@ -492,7 +588,7 @@ def make_book_json(
     Ollama may later replace it with a richer version via generate_layout().
     """
     model, provider = _template_model_provider()
-    return {
+    plan = {
         "book_name": bookname,
         "book_long_title": make_title(bookname, form),
         "generic": "আত্মঅনুসন্ধানী কবিতা" if form == "poetry" else "সাহিত্যিক কাহিনি",
@@ -505,6 +601,8 @@ def make_book_json(
         "provider": provider,
         "book_summary": gist,
         "created_at": now,
+        "updated_by": "layout",
+        "updated_date": now,
         "updated_at": now,
         "user_name": "pijush",
         "gist": gist,
@@ -513,13 +611,18 @@ def make_book_json(
         "filter_chain": FILTER_CHAIN_POETRY if form == "poetry" else FILTER_CHAIN_NOVEL,
         "quality_chain": QUALITY_CHAIN_POETRY if form == "poetry" else QUALITY_CHAIN_NOVEL,
         "word_target": 500 if form == "poetry" else 4500,
+        "source_terms": _template_source_terms({"chapters": chapters}),
     }
+    # Inherit every remaining book-level property the template declares (published
+    # identity, style, signature, language, factory …) so the generated plan is
+    # schema-identical to the template.
+    return _merge_template_defaults(plan)
 
 
 def write_backlog_progress(book_dir: Path) -> Path:
     """Create the backlog ``progress.json`` from the template, customized to the plan.
 
-    Copies the shape of ``.framework/templates/backlog/progress.json`` and re-seeds it
+    Copies the shape of ``.framework/templates/backlog/v1/progress.json`` and re-seeds it
     with the book's actual chapters (topic, category, pending status) so the backlog
     holds a ready-made progress plan. ``scaffold`` later copies this file verbatim into
     the pipeline as the initial progress state.
@@ -1054,7 +1157,7 @@ def _generate_chapter_batch(
 def _min_chapter_schema() -> str:
     """Return the minimal single-chapter schema from book.min.json.
 
-    ``.framework/templates/backlog/book.min.json`` carries one truncated chapter
+    ``.framework/templates/backlog/v1/book.min.json`` carries one truncated chapter
     entry; this is the smallest schema we send so the model stays on a tiny,
     parseable payload. Falls back to the inline ``BATCH_CHAPTER_SCHEMA`` when the
     file is absent or malformed.
@@ -1345,7 +1448,8 @@ def generate_layout(
     if form is None:
         form = "novel" if ("উপন্যাস" in epic or "novel" in epic.lower()) else "poetry"
 
-    # Resolve chapter_count from the existing book.json when not supplied.
+    # Resolve chapter_count: an explicit argument wins, else the existing plan's
+    # declared count, else the documented default of 4 chapters.
     if chapter_count is None:
         plan_file = book_dir / "book.json"
         if plan_file.exists():
@@ -1355,6 +1459,8 @@ def generate_layout(
                 ).get("chapter_count")
             except (json.JSONDecodeError, OSError):
                 chapter_count = None
+    if not isinstance(chapter_count, int) or chapter_count < 1:
+        chapter_count = DEFAULT_CHAPTER_COUNT
 
     print(f"Generating layout via {chat_context(bookname).provider} "
           f"({chat_context(bookname).model}) — form: {form}, {chapter_count} "
@@ -1404,6 +1510,8 @@ def generate_layout(
         "form": form,
         "book_summary": "Generated via per-chapter layout — update from storyline.md",
         "created_at": now,
+        "updated_by": "layout",
+        "updated_date": now,
         "updated_at": now,
         "user_name": "pijush",
         "gist": "Generated via per-chapter layout — update from storyline.md",
@@ -1412,6 +1520,7 @@ def generate_layout(
         "filter_chain": FILTER_CHAIN_POETRY if form == "poetry" else FILTER_CHAIN_NOVEL,
         "quality_chain": QUALITY_CHAIN_POETRY if form == "poetry" else QUALITY_CHAIN_NOVEL,
         "word_target": word_target,
+        "source_terms": _template_source_terms({"chapters": chapters}),
     }
 
     # Propagate the LLM model/provider from the backlog template so every plan
@@ -1428,6 +1537,11 @@ def generate_layout(
         chain = _template_filter_chain()
         if chain:
             layout["filter_chain"] = chain
+
+    # Inherit every remaining book-level property the template declares (published
+    # identity, style, signature, language, factory …) so the generated plan is
+    # schema-identical to the template. Derived values above always win.
+    _merge_template_defaults(layout)
 
     out_file = book_dir / "book.json"
     out_file.write_text(

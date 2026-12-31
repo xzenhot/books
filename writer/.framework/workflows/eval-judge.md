@@ -34,8 +34,8 @@ This workflow has a single read-only entry point:
 |------|---------------|
 | `--completeness` | Structural integrity (dimensions 1–5 below). Default when no flag is given. |
 | `--effectiveness` | Behavioral correctness (dimensions 6–8 below). |
-| `--book <bookname>` | Scope the effectiveness pass to one pipeline (`workspaces/projects/<bookname>/pipeline/`). |
-| `--all` | Run both passes, over every pipeline. |
+| `--book <bookname>` | Scope the effectiveness pass to one pipeline (`workspaces/projects/<bookname>/pipeline/`, i.e. `<workspaceStartPath>/workspaces/projects/<bookname>/pipeline/`). |
+| `--all` | Run both passes, over every pipeline found under `<workspaceStartPath>/workspaces/projects/*/pipeline/`. |
 
 With no flags, run the **completeness** pass (equivalent to `--completeness`).
 
@@ -86,7 +86,7 @@ clause that broke.
 ### 7. Boundary and execution-mode
 
 - No backlog command's spec touches `workspaces/projects/<bookname>/pipeline/` or
-  `workspaces/projects/<bookname>/published/`; no pipeline command writes `workspaces/projects/<bookname>/backlog/`.
+  `workspaces/projects/<bookname>/published/`; no pipeline command writes `workspaces/projects/<bookname>/backlog/`. All three resolve under the configured `<workspaceStartPath>` (`.framework/rules/workspace-root.md`); a spec that treats them as repository-relative is a violation.
 - The `factory` resolution (`.framework/rules/command-boundary.md`) is unambiguous:
   one search order, one per-agent default table, no two clauses that resolve a
   given command to different modes.

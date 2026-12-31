@@ -51,19 +51,21 @@ Score** (0–100).
 
 Read these in order. Use them as the source of truth for what *should* exist.
 
-1. `.framework/AGENTS.md` and root `AGENTS.md` (if present) — the command surface
-   and path map.
+1. `.framework/workflows/book.md` — the `/book` command surface and routing map
+   (the framework has no `AGENTS.md`; `book.md` is the registry that fills that role).
 2. `.framework/workflows/backlog.md`, `book.md`, `pipeline.md` — the specs.
 3. `.framework/rules/command-boundary.md`, `next-steps.md`,
    `audit-metadata.md`, `meter-tolerance.md` — the rules.
 4. `.framework/agents/` — every `agent.md`.
 5. `.framework/skills/` — every active `SKILL.md`. Retired/moved skills live under
    `.framework/skills/_retired/` and must not be referenced by any agent or workflow.
-6. `.framework/templates/` — `backlog/` (`book.json`, `book.min.json`, `progress.json`),
-   `preset/`, `moods/`, `subjects/`; the engine `writer/tools/`; and `.framework/editor/` — the
-   stereotype corpus (`novel/`, `poetry/`).
-7. `workspaces/start.md` — user defaults.
-8. `workspaces/projects/<bookname>/backlog/`, `workspaces/projects/<bookname>/pipeline/`, and `workspaces/projects/<bookname>/published/` — the data layers.
+6. `.framework/templates/` — `backlog/v1/` (`book.json`, `book.min.json`, `progress.json`,
+   `chapter.json`, `override.md`, `bookseed.md`, `signature.md`), `preset/`, `printer/`,
+   `profile/`, and `library/` (`moods/`, `subjects/`, `history/`, `wordset/`); the engine
+   `writer/tools/`; and `.framework/editor/` — the stereotype corpus (`novel/`, `poetry/`).
+7. `workspaces/start.md` — user defaults (in `<workspaceStartPath>/workspaces/`; see
+   `.framework/rules/workspace-root.md`).
+8. `workspaces/projects/<bookname>/backlog/`, `workspaces/projects/<bookname>/pipeline/`, and `workspaces/projects/<bookname>/published/` — the data layers. Every one of these resolves under the configured `<workspaceStartPath>`: `workspaces/projects/...` is shorthand for `<workspaceStartPath>/workspaces/projects/...`, never a repository-relative path.
 
 ## Method
 
@@ -107,24 +109,41 @@ and every dangling reference into a moved/retired skill as a defect.
 
 ### 4. Template & schema validity (10)
 
-- `templates/backlog/book.json` / `book.min.json` parse as JSON and their `chapters` entries carry
+- `templates/backlog/v1/book.json` / `book.min.json` parse as JSON and their `chapters` entries carry
   the required fields (`chapter_index`, `name`, `word_target`, `chapter_title`,
   `chapter_summary`, `further_references`).
-- `templates/backlog/progress.json` matches the current schema (numeric `chapter_number`,
-  `status` in the allowed set, `published_sha256`, `published_version`,
-  `humanized`).
-- Every `context/<form>/<sub>/registry.md` lists entries whose files exist.
-- `preset/` files are non-empty and referenced (or deliberately standalone).
+- `templates/backlog/v1/progress.json` matches the current schema: top-level
+  `total_chapters`, `completed_chapters`, `current_chapter`, `factory`, `model`,
+  `provider`, `book_name`, `form`, `chapters[]`; each chapter entry carries
+  `chapter_number`, `topic`, `category`, `status`, `file_path`, `completed_date`.
+  (A live pipeline's `progress.json` may additionally carry the runtime keys
+  `published_sha256`, `published_version`, and `humanized`, which the template
+  itself does not seed.)
+- The publishing-identity keys exist in `templates/backlog/v1/book.json` and
+  `book.min.json` with the same names (`displayName`, `author`, `aboutAuthor`,
+  `aboutBook`, `coverType`, `paperbackPrice`, `hardCoverPrice`, `isbn`, `publisher`,
+  `publisherAddress`, `publisherLogo`, `composer`, `coverArtist`, `yearOfProduction`,
+  `copyright`), so a generated book plan is schema-identical for every book.
+- `templates/profile/publish/default/profile.json` parses and every page folder it
+  names exists under its `pages/`.
+- Every `templates/library/<sub>/registry.md` lists entries whose files exist.
+- `templates/preset/` files are non-empty and referenced (or deliberately standalone).
 
 ### 5. Data-layer consistency (10)
 
-For each book in `workspaces/projects/<bookname>/backlog/` that has a `workspaces/projects/<bookname>/pipeline/` counterpart:
+For each book in `workspaces/projects/<bookname>/backlog/` (that is,
+`<workspaceStartPath>/workspaces/projects/<bookname>/backlog/`) that has a
+`workspaces/projects/<bookname>/pipeline/` counterpart under the same root:
 
 - `book.json` `chapter_count` equals the number of `chapters/` folders.
 - `progress.json` chapter entries match the plan's chapter names/topics.
 - Every chapter with `status: published` has a matching `workspaces/projects/<bookname>/published/` version
   and a non-empty `chapter.md`.
 - No pipeline references a `style.md`/`override.md` that is missing.
+- The pipeline `book.json` carries every prefilled publishing-identity key from the
+  backlog plan with an identical value and type (see
+  `.framework/workflows/backlog.md` → *Prefilled Book Properties*); a dropped or
+  blanked key is a defect.
 
 Score per book and aggregate.
 
